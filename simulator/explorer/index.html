@@ -5,7 +5,7 @@
     <title>Health cost simulator</title>
     <meta
       name="claude:search"
-      content="An interactive explainer of why American health care costs so much. The country is a small town of 1,000 people, like a city-building game: patients, workers, bills and coins move between homes, employers, insurers, a hospital and clinics. The reader follows one resident, compares prices for the same care, switches to 1999, tries 31 policy changes, runs a small clinic to see what a visit has to cost and looks up what any real hospital reports about its beds, patients and money. It also covers the AMA committee (RUC) that advises on doctors' fees, and why technology has not made care cheaper. A second view shows the money as moving dots."
+      content="An interactive explainer of why American health care costs so much. The country is a small town of 1,000 people, like a city-building game: patients, workers, bills and coins move between homes, employers, insurers, a hospital and clinics. The reader follows one resident, compares prices for the same care, switches to 1999, tries 34 policy changes, runs a small clinic to see what a visit has to cost and looks up what any real hospital reports about its beds, patients and money. It also covers who sets each price, price fixing, the AMA committee (RUC) that advises on doctors' fees, whether a failing market is to blame, and why technology has not made care cheaper. A second view shows the money as moving dots."
     />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -961,8 +961,17 @@
       .tint .peb span {
         background: var(--tintink);
       }
-      .tint .hot .peb span {
+      .tint .hot .peb span,
+      .tint .peb .listed {
         background: light-dark(#c22557, #ee5d86);
+      }
+      .peb .listed {
+        border-radius: 1px;
+      }
+      /* The hollow dots of a tinted section */
+      .tint .peb.less span {
+        background: none;
+        border-color: var(--tintink);
       }
       .multi {
         margin: 14px 0 0;
@@ -1012,10 +1021,6 @@
         width: 3px;
         background: var(--tint);
         box-shadow: 0 0 0 1px var(--tintink);
-      }
-      .multi .both {
-        flex: none;
-        font-weight: 600;
       }
       .peb .no {
         background: none;
@@ -1894,9 +1899,20 @@
             top two fifths four years later.
           </p>
           <p>
-            <b>The cost follows the money, in part.</b> Medicaid sometimes pays a hospital far more,
-            or far less, from one year to the next. Spending then moves the same way, a little
-            further each year.
+            <b>The cost follows the money, in part.</b> Medicaid insures people with low incomes.
+            Each state decides what it pays hospitals, within federal rules. At these hospitals the
+            pay for the same care jumped up <span data-n="raises"></span> times and down
+            <span data-n="cuts"></span> times. Spending had not moved before. Afterward it moved the
+            same way, a little further each year.
+          </p>
+          <p>
+            <b>Who pays for such a raise?</b> Mostly federal taxpayers. The state's part often comes
+            from a tax on the hospitals themselves, which they generally get back as higher pay.
+            States also order Medicaid's private plans to pay more:
+            <span data-n="directedBefore"></span> in 2021, <span data-n="directedAfter"></span> in
+            2025. For <span data-n="ownTaxes"></span> of the <span data-n="largeOrders"></span>
+            largest orders, the state's part came from the hospitals and other providers that got
+            the raise.
           </p>
           <p>
             <b>Costs alone bring in little.</b> When nurses were scarce, the bill for temporary
@@ -1914,7 +1930,7 @@
           </p>
         </div>
         <div>
-          <h3>Medicaid's raise brings in $100 more. What the hospital spends of it</h3>
+          <h3>A Medicaid raise brings in $100 more a year. What the hospital spends of that</h3>
           <div id="money-first"></div>
           <h3 style="margin-top: 30px">
             Temporary staff cost $100 more. What the hospital gets back
@@ -1924,6 +1940,13 @@
             >Each dot is $1. The hollow ones stay with the hospital, as a gain above and as a loss
             below. On made-up hospitals, where the truth is known, this method reads $10 to $20 too
             high.</small
+          >
+          <h3 style="margin-top: 30px">Where the money for a raise can come from</h3>
+          <div id="raise-example"></div>
+          <small
+            >An example by the commission that advises Congress on Medicaid. The hospitals end up
+            <span data-n="hospitalsAhead"></span> ahead. A hospital with few Medicaid patients can
+            still lose.</small
           >
         </div>
       </div>
@@ -2090,6 +2113,78 @@
         <span data-n="nurseEmergency"></span> more than care by doctors.
       </p>
       <button class="go" id="clinic-town">Open quick clinics in the town</button>
+    </section>
+
+    <section id="market" class="tint">
+      <h2>Is it a market that fails?</h2>
+      <p>
+        Partly. A market keeps prices down when buyers see the price, can say no and can go to
+        somebody else. Only about <span data-n="comparedPart"></span> of each $100 is spent that
+        way. Here is who set the price of each $100 in <span data-n="year"></span>. Each dot is $1.
+      </p>
+      <div class="reasons" id="who-sets"></div>
+      <p style="margin-top: 22px">
+        The squares pay doctors for services on the list that the AMA's committee advises on. They
+        are <span data-n="onList"></span> of each $100.
+      </p>
+      <div class="two" style="margin-top: 44px">
+        <div>
+          <h3>What something that cost $100 in 1999 costs now</h3>
+          <ul class="multi" id="same-thing"></ul>
+          <small
+            >After inflation. The notch marks $100. Brand-name drugs are mostly not the ones of
+            1999, so the last bar compares different things.</small
+          >
+          <p style="margin-top: 16px">
+            Competition works where it is let in. With one generic maker a drug costs
+            <span data-n="oneMaker"></span> less than the brand did before, and with six or more
+            over <span data-n="sixMakers"></span> less. For generics Americans pay
+            <span data-n="genericsLess"></span> less than people in other countries. For brand-name
+            drugs they pay about three times as much, even after rebates.
+          </p>
+        </div>
+        <div>
+          <h3>What private plans pay where Medicare pays $100</h3>
+          <ul class="multi" id="owner-prices"></ul>
+          <small>The notch marks the $100 that Medicare pays.</small>
+          <p style="margin-top: 16px">
+            The hunger for profit explains little of this. Nonprofit and public hospitals give
+            <span data-n="notForProfit"></span> of all hospital care, and they also get more than
+            twice Medicare's price. For-profit hospitals get about
+            <span data-n="forProfitMore"></span> more than similar nonprofit ones. Whoever can
+            charge more does.
+          </p>
+        </div>
+      </div>
+      <h3 style="margin-top: 44px">When sellers agree on prices</h3>
+      <p>Some of it is banned. Some of it is how the system works.</p>
+      <table class="stack" id="agreed">
+        <thead>
+          <tr>
+            <th>Who</th>
+            <th>On what</th>
+            <th>What came of it</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <h3 style="margin-top: 44px">What if the market worked?</h3>
+      <p>Each dot is $1 billion a year for the whole country. All of these are savings.</p>
+      <div class="reasons" id="market-rows"></div>
+      <p style="margin-top: 22px">
+        Even if every repair worked as well as the most hopeful studies say, it would save
+        <span data-n="repairedBest"></span>. That is the low end of what the rules would save.
+        Repairs help where buyers can choose. They cannot give a town a second hospital, and an
+        emergency patient cannot shop.
+      </p>
+      <p>
+        The market is not the whole story either. The government's own prices are far above what
+        public systems abroad pay. That alone is <span data-n="publicGap"></span> of the
+        <span data-n="gap"></span> gap. Similar countries limit prices, also where insurers are
+        private. In
+        <a href="https://www.bag.admin.ch/en/inpatient-tariff-structures">Switzerland</a> insurers
+        and hospitals bargain, and if they cannot agree, the canton sets the price.
+      </p>
     </section>
 
     <section id="levers">

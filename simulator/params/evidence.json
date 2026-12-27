@@ -1,5 +1,5 @@
 {
-  "_about": "Published findings the simulator is checked against after the fact. The model never reads them. A few were used by hand to tune it: src/validate.ts marks those as tuned, so they are not mistaken for tests. Under levers, \"input\" says what a lever shares with the estimate it is compared with; without it, the comparison is a fair test. Under fees and simple are facts about how doctors' fees are set and about what simple care costs in different places, which the page quotes. Under then are figures for 1999, in dollars of that year; src/then.ts compares them with the simulated 1999.",
+  "_about": "Published findings the simulator is checked against after the fact. The model never reads them. A few were used by hand to tune it: src/validate.ts marks those as tuned, so they are not mistaken for tests. Under levers, \"input\" says what a lever shares with the estimate it is compared with; without it, the comparison is a fair test. Under fees and simple are facts about how doctors' fees are set and about what simple care costs in different places, which the page quotes. Under market are cases where sellers agreed on prices, banned and allowed, where the money for a Medicaid raise can come from, and what competition does to the price of a drug. Under then are figures for 1999, in dollars of that year; src/then.ts compares them with the simulated 1999.",
   "facts": {
     "premiumSingle": {
       "v": [8435, 8435],
@@ -312,6 +312,58 @@
       "u": "how much more employer premiums rose where a state began to tax hospitals to raise Medicaid's pay, 2010 to 2019",
       "s": "aspe-taxes",
       "n": "20 states against those without such a tax. If private patients made up for Medicaid's low pay, premiums should have fallen."
+    }
+  },
+  "market": {
+    "association": {
+      "v": [1943, 1943],
+      "u": "year in which the Supreme Court upheld the conviction of the American Medical Association for working against a prepaid health plan with salaried doctors",
+      "s": "ama-1943"
+    },
+    "doctors": {
+      "v": [1750, 1750],
+      "u": "doctors in and around Phoenix whose foundation set the most they would charge, ruled illegal in 1982",
+      "s": "maricopa",
+      "n": "About 70% of the doctors of the county."
+    },
+    "insurers": {
+      "v": [2670, 2670],
+      "u": "$ millions that Blue Cross and Blue Shield insurers pay to settle claims that they had agreed not to compete, 2020",
+      "s": "blue-cross",
+      "n": "They deny any wrongdoing."
+    },
+    "hospitals": {
+      "v": [575, 575],
+      "u": "$ millions that Sutter Health pays to settle claims that it used its size to raise prices, 2021",
+      "s": "sutter",
+      "n": "It also has to let insurers take some of its hospitals without the others."
+    },
+    "drugMakers": {
+      "v": [255, 255],
+      "u": "$ millions in fines for Teva and Glenmark, which admitted fixing prices of generic drugs, 2023",
+      "s": "generic-fixing",
+      "n": "$225 million and $30 million."
+    },
+    "ownTaxes": {
+      "v": [26, 29],
+      "u": "of the 29 orders to Medicaid plans that raise pay by over $1 billion a year, how many are paid for by taxes on the providers or transfers from them, 2024",
+      "s": "macpac-directed"
+    },
+    "taxExample": {
+      "v": [120, 120, 200, 40],
+      "u": "$ in an official example of a tax on hospitals: the tax, the federal money it brings in, the raise in what Medicaid pays the hospitals, and what the state keeps",
+      "s": "macpac-taxes",
+      "n": "Of its two hospitals, the one with many Medicaid patients gains $100 and the other loses $20."
+    },
+    "makers": {
+      "v": [0.39, 0.54, 0.79, 0.95],
+      "u": "how much less a drug costs than the brand did before, with one, two, four, or six and more generic makers",
+      "s": "fda-generics"
+    },
+    "genericsAbroad": {
+      "v": [0.67, 0.67],
+      "u": "US price of generics without a brand name, relative to 33 other countries, 2022",
+      "s": "rand-drugs"
     }
   },
   "simple": {

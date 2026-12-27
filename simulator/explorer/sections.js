@@ -1,15 +1,24 @@
 // Everything below the town: reasons, prices, levers, checks and sources.
 globalThis.Sections = (() => {
   const { Clinic, Dots, HOSPITALS, UI } = globalThis;
-  const { $, bn, comma, dotRow, el, fillTable, GROUP, HOW, list, long } = UI;
+  const { $, bn, comma, dotRow, el, fillTable, GROUP, HOW, list, long, meters } = UI;
   const { ofHundred, pct, pebbles, policyRow, rangeText, sign, sim, tabs, usd, words } = UI;
 
   /** What the page says about hospitals followed over time. */
-  function sinceThen({ costs, facts, prices, years }) {
+  function sinceThen({ costs, facts, money, prices, years }) {
     const [slow] = prices.afterCosts;
     const nurses = (y) => `$${Math.round(years.find((x) => x.year === y).temporary)} billion`;
     const taxed = (100 * Dots.sum(facts.premiums)) / facts.premiums.length;
+    const { jumps, raises } = money.owners.all;
+    const [before, after] = facts.directedPayments;
     return {
+      raises: comma(raises.cases),
+      cuts: comma(jumps - raises.cases),
+      directedBefore: `$${before} billion`,
+      directedAfter: `$${after} billion`,
+      hospitalsAhead: usd(sim.market.taxExample[2] - sim.market.taxExample[0]),
+      ownTaxes: String(sim.market.ownTaxes[0]),
+      largeOrders: String(sim.market.ownTaxes[1]),
       followed: comma(Math.round(costs.owners.all.cases / 100) * 100),
       followedFrom: String(years[0].year),
       followedTo: String(years.at(-1).year),
@@ -19,6 +28,133 @@ globalThis.Sections = (() => {
       nursesBefore: nurses(2019),
       nursesAfter: nurses(2022),
       taxed: `${taxed.toFixed(1)}%`,
+    };
+  }
+
+  /** Who sets prices, what became of them since 1999, and what a working market would change. */
+  function market(gap) {
+    const { perPerson, sameThing, setters } = sim.then;
+    const ABOUT = {
+      compared:
+        'Dentists, glasses, generic drugs, drugstore goods, and home care and nursing homes that people pay for themselves.',
+      bargained:
+        'Private plans agree on a price with each hospital and practice. A plan without the big local hospital loses its customers, so it cannot really say no.',
+      patent:
+        'Brand-name drugs, after rebates. A patent keeps competitors out for years, to pay for the research.',
+      linked:
+        'Private Medicare plans. By law a hospital without a contract gets Medicare\u2019s price, so these plans pay about the same.',
+      posted:
+        'Medicare, Medicaid and the military announce what they pay. Hospitals and doctors take it or leave it.',
+      insurance: 'What insurers and programs spend on themselves, and insurers\u2019 profit.',
+      other:
+        'Research, buildings, public health, gifts and small programs such as workers\u2019 compensation.',
+    };
+    const [was, is] = ['then', 'now'].map((year) => ofHundred(setters.map((s) => s[year])));
+    const list = setters.map((s) => s.onList.now);
+    const listed = ofHundred(list, Math.round((100 * Dots.sum(list)) / perPerson.now));
+    const place = (id) => setters.findIndex((s) => s.id === id);
+    $('who-sets').append(
+      ...Object.entries(ABOUT).map(([id, note]) => {
+        const k = place(id);
+        const dots = pebbles(is[k]);
+        for (const dot of [...dots.children].slice(0, listed[k])) dot.className = 'listed';
+        return dotRow(setters[k].label, note, usd(is[k]), `${usd(was[k])} in 1999`, dots);
+      }),
+    );
+
+    meters(
+      'same-thing',
+      1,
+      sameThing.map(({ change, label }) => [label, 1 + change, usd(100 * (1 + change))]),
+    );
+    const { besideNonprofit, owners } = sim.hospitals.claims;
+    meters(
+      'owner-prices',
+      1,
+      owners.map((g) => [`${g.label} hospitals`, g.price, usd(100 * g.price)]),
+    );
+
+    const { doctors, drugMakers, hospitals, insurers } = sim.market;
+    const paid = ([x]) => (x >= 1000 ? `$${(x / 1000).toFixed(2)} billion` : `$${x} million`);
+    fillTable('agreed', [
+      [
+        'The American Medical Association',
+        'To keep doctors away from a prepaid health plan',
+        `Banned. The Supreme Court upheld the conviction in ${sim.market.association[0]}`,
+      ],
+      [
+        `About ${comma(doctors[0])} doctors in Arizona`,
+        'The most they would charge',
+        'Banned. The Supreme Court called it price fixing in 1982',
+      ],
+      [
+        'The Blue Cross insurers',
+        'Not to compete with each other, their customers said',
+        `Settled for ${paid(insurers)}. They deny it`,
+      ],
+      [
+        'Sutter Health, hospitals in California',
+        'Insurers had to take all of its hospitals or none, the state said',
+        `Settled for ${paid(hospitals)}. Such deals have to stop`,
+      ],
+      [
+        'Two makers of generic drugs',
+        'Prices of common drugs',
+        `Banned. They admitted it in 2023 and pay ${paid(drugMakers)}`,
+      ],
+      [
+        'The AMA\u2019s committee',
+        'What each service of a doctor is worth',
+        'Allowed. The government asks for the advice and decides',
+      ],
+      [
+        'States and their hospitals',
+        'How much more Medicaid pays, often with a tax on the hospitals',
+        'Allowed, if the federal government agrees',
+      ],
+    ]);
+
+    /** What part of the gap with similar countries a policy would close. */
+    const closes = (id) => {
+      const { change } = sim.policies.find((p) => p.id === id);
+      return pct(((-1000 * change) / sim.total) * (gap.us / gap.gap));
+    };
+    $('market-rows').append(
+      ...[
+        [
+          'working-market',
+          'Repair the market in every way at once',
+          'Large hospital systems are split up, prices are public, patients shop, insurers bargain hard, and there are more doctors, nurses with wider roles and quick clinics. The AMA\u2019s committee is gone.',
+        ],
+        [
+          'perfect-market',
+          'A perfect market for private patients',
+          'Hospitals get no more than the care costs them, and doctors no more than Medicare pays. Nobody knows how to get there.',
+        ],
+        [
+          'strong',
+          'For comparison: rules on prices',
+          'The strong package at the end of the next list. It limits private prices, pays for brand-name drugs what other countries pay, and covers everyone.',
+        ],
+      ].map(([id, label, note]) =>
+        policyRow(
+          id,
+          label,
+          `${note} That closes ${closes(id)} of the gap with similar countries.`,
+        ),
+      ),
+    );
+    const best = sim.policies.find((p) => p.id === 'working-market').low;
+    return {
+      comparedPart: usd(is[place('compared')]),
+      onList: usd(Dots.sum(listed)),
+      oneMaker: pct(sim.market.makers[0]),
+      sixMakers: pct(sim.market.makers.at(-1)),
+      genericsLess: pct(1 - sim.market.genericsAbroad[0]),
+      notForProfit: pct(1 - owners.find((g) => g.label === 'For-profit').ofAllCare),
+      forProfitMore: pct(besideNonprofit.forProfit.change),
+      repairedBest: `$${comma(-best)} billion`,
+      publicGap: usd(gap.price.factors.find((f) => f.factor === 'publicPrice').amount),
     };
   }
 
@@ -63,6 +199,7 @@ globalThis.Sections = (() => {
       slowFrom: String(shift.together[0]),
       slowTo: String(shift.together[1]),
       ...sinceThen(sim.overTime),
+      ...market(gap),
       ...Clinic.numbers(sim.clinic),
     };
     for (const node of document.querySelectorAll('[data-n]'))
@@ -197,20 +334,10 @@ globalThis.Sections = (() => {
     person(sim.portraits[0].id);
 
     const steps = sim.why.prices;
-    const most = Math.max(...steps.map((x) => x.price));
-    const cost = steps[steps.length - 1];
-    $('multiples').append(
-      ...steps.slice(0, -1).map((x, k) =>
-        el(
-          'li',
-          {
-            class: k === 0 ? 'hot' : '',
-            style: `--w:${(100 * x.price) / most}%;--cost:${(100 * cost.price) / most}%`,
-          },
-          el('span', {}, el('span', {}, x.label), el('b', {}, x.price.toFixed(2))),
-          el('div', { class: 'meter' }),
-        ),
-      ),
+    meters(
+      'multiples',
+      steps.at(-1).price,
+      steps.slice(0, -1).map((x, k) => [x.label, x.price, x.price.toFixed(2), k === 0]),
     );
 
     // What a hospital does with $100 from a private plan.
@@ -227,16 +354,10 @@ globalThis.Sections = (() => {
     );
 
     // Doctors' fees: what private insurers pay, and what would change without the committee.
-    const dearest = Math.max(...sim.fees.private.map((x) => x[1]));
-    $('fee-prices').append(
-      ...sim.fees.private.map(([label, x]) =>
-        el(
-          'li',
-          { style: `--w:${(100 * x) / dearest}%;--cost:${100 / dearest}%` },
-          el('span', {}, el('span', {}, label), el('b', {}, usd(100 * x))),
-          el('div', { class: 'meter' }),
-        ),
-      ),
+    meters(
+      'fee-prices',
+      1,
+      sim.fees.private.map(([label, x]) => [label, x, usd(100 * x)]),
     );
     const { moved } = sim.policies.find((p) => p.id === 'fees-measured');
     $('fee-rows').append(

@@ -315,6 +315,51 @@
   }
  },
  {
+  "id": "careful-insurers",
+  "label": "Insurers spend employers’ money as carefully as their own",
+  "group": "prices",
+  "basis": "imported",
+  "plain": "Most large employers pay the bills themselves and only rent an insurer’s contracts, so a high price costs the insurer nothing. Hospitals get about 8% more under such plans. Here the insurer bargains as hard as if it paid. The size of the gap is taken from a study in Massachusetts.",
+  "change": -27542300000,
+  "percent": -0.00559197,
+  "households": {
+   "outOfPocket": -278214000,
+   "workerPremiums": -6973960000,
+   "lostWages": -20796700000,
+   "ownPremiums": 509602000,
+   "taxes": -0.00053215
+  },
+  "incomes": {
+   "insurers/running": -758989000,
+   "insurers/profit": -117442000,
+   "doctors": -2299290000,
+   "nurses": -2445420000,
+   "caregivers": -1877830000,
+   "office": -1218190000,
+   "support": -299084000,
+   "suppliers": -2253910000,
+   "buildings": -1123170000,
+   "owners": -12379700000,
+   "untraced": -2766260000,
+   "drugCompanies": 0
+  },
+  "care": 0,
+  "moved": 0,
+  "privatePrices": {
+   "hospital": -0.0462503,
+   "physician": 2.22045e-16
+  },
+  "hospitals": {
+   "margin": 0.0434717,
+   "unitCost": -0.00974406,
+   "atRisk": 64,
+   "atRiskRange": [
+    10,
+    107
+   ]
+  }
+ },
+ {
   "id": "shop-around",
   "label": "Patients shop for tests and planned surgery",
   "group": "prices",
@@ -1256,6 +1301,96 @@
    "atRiskRange": [
     0,
     0
+   ]
+  }
+ },
+ {
+  "id": "working-market",
+  "label": "Repair the market in every way at once",
+  "group": "market",
+  "basis": "imported",
+  "plain": "No hospital system dominates its area. Prices are public, patients shop, and insurers bargain hard for employers. There are more doctors, quick clinics and wider roles for nurses. Fees no longer rest on advice from a committee of doctors. Billing follows one set of rules, malpractice is reformed, and the extra money for private Medicare plans and part of the tax break for insurance end. No law sets a price, and patents stay as they are. The range lets every repair work as badly, or as well, as studies allow, all at once.",
+  "change": -218950000000,
+  "percent": -0.0444539,
+  "households": {
+   "outOfPocket": -876671000,
+   "workerPremiums": -40006200000,
+   "lostWages": -119300000000,
+   "ownPremiums": 45368700000,
+   "taxes": -104132000000
+  },
+  "incomes": {
+   "insurers/running": -26329600000,
+   "insurers/profit": -2850680000,
+   "doctors": -69858000000,
+   "nurses": 24343300000,
+   "caregivers": -5375460000,
+   "office": -92084000000,
+   "support": -590375000,
+   "suppliers": -10786700000,
+   "buildings": 1278130000,
+   "owners": -27414700000,
+   "untraced": -7394500000,
+   "drugCompanies": -1884360000
+  },
+  "care": 0.0042897,
+  "moved": 49071863780,
+  "privatePrices": {
+   "hospital": -0.148472,
+   "physician": -0.1184
+  },
+  "hospitals": {
+   "margin": 0.0359011,
+   "unitCost": -0.0448639,
+   "atRisk": 130,
+   "atRiskRange": [
+    39,
+    191
+   ]
+  }
+ },
+ {
+  "id": "perfect-market",
+  "label": "A perfect market for private patients",
+  "group": "market",
+  "basis": "assumed",
+  "plain": "The most that competition could do. Private plans pay hospitals only what the care costs them, and doctors only what Medicare pays. No study shows a way to get there.",
+  "change": -456950000000,
+  "percent": -0.0927756,
+  "households": {
+   "outOfPocket": -19331800000,
+   "workerPremiums": -97361400000,
+   "lostWages": -290337000000,
+   "ownPremiums": -49917200000,
+   "taxes": -0.00053215
+  },
+  "incomes": {
+   "insurers/running": -16654200000,
+   "insurers/profit": -2576980000,
+   "doctors": -137415000000,
+   "nurses": -29632700000,
+   "caregivers": -28467000000,
+   "office": -18706300000,
+   "support": -3418570000,
+   "suppliers": -29620700000,
+   "buildings": -14814600000,
+   "owners": -140459000000,
+   "untraced": -35182700000,
+   "drugCompanies": -0.0000610352
+  },
+  "care": 0,
+  "moved": 0,
+  "privatePrices": {
+   "hospital": -0.502194,
+   "physician": -0.269033
+  },
+  "hospitals": {
+   "margin": -0.0504339,
+   "unitCost": -0.105756,
+   "atRisk": 965,
+   "atRiskRange": [
+    318,
+    1300
    ]
   }
  },

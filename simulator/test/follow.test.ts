@@ -232,6 +232,18 @@ test('what the page says about money and costs is what the hospitals report', ()
   assert.ok(step(costs, 2023).income.change < step(costs, 2021).income.change);
 });
 
+test('raises and cuts in what Medicaid pays are counted apart', () => {
+  const { jumps, raises } = money.owners.all;
+  assert.ok(raises!.cases > jumps! / 2 && raises!.cases < jumps!, say({ jumps, raises }));
+  // A typical raise is worth a few percent of what a hospital spends in a year.
+  assert.ok(raises!.usual > 0.02 && raises!.usual < 0.08);
+  const kinds = ['n', 'f', 'g'] as const;
+  assert.equal(
+    kinds.reduce((s, k) => s + money.owners[k].raises!.cases, 0),
+    raises!.cases,
+  );
+});
+
 test('published reports describe the same years', () => {
   assert.ok(inYearOf(2022).temporary > 3 * inYearOf(2019).temporary);
   assert.ok(inYearOf(2024).temporary > 1.5 * inYearOf(2019).temporary);

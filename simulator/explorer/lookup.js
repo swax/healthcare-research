@@ -378,6 +378,17 @@ globalThis.Lookup = (() => {
         ['In 2023 and 2024', staff.otherwise.find((x) => x.label === 'Two years later')],
       ]),
     );
+    const STEPS = [
+      'The hospitals pay a tax',
+      'The federal government adds',
+      'Medicaid pays the hospitals more',
+      'The state keeps',
+    ];
+    $('raise-example').append(
+      ...sim.market.taxExample.map((n, i) =>
+        el('div', { class: 'price' }, el('span', {}, STEPS[i]), el('b', {}, usd(n)), pebbles(n)),
+      ),
+    );
   }
 
   return {

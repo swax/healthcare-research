@@ -5,7 +5,7 @@ import { type ClaimsReport, readClaims } from './claims.ts';
 import { pack, packClaims, packHospitals } from './explorer.ts';
 import { balances, type Flow } from './flows.ts';
 import { privateDollar } from './hospitals.ts';
-import { allLevers, type LeverResult, type Study } from './levers.ts';
+import { allLevers, type LeverResult, REPAIRED, type Study } from './levers.ts';
 import {
   changedIn1999,
   evidence,
@@ -40,7 +40,7 @@ const HELP = `Usage: npm run sim -- <command> [--agents N] [--seed N]
   why         why the US pays more: the gap split by price and by income
   hospitals   what real hospitals report about their costs, profits and prices, and which moves first
   then        ${THEN} beside today: how much care, at what price, and who paid
-  levers      31 policies: savings, winners, losers and uncertainty
+  levers      34 policies: savings, winners, losers and uncertainty
   trace [who] one simulated person's year (${PORTRAITS.map((p) => p.id).join(', ')}, or a number)
   calibrate   recompute the correction factors for the full population
   all         everything above, saved to simulator/results/ and to the page in simulator/explorer/
@@ -128,6 +128,9 @@ async function runLevers(o: Options): Promise<{
     ...parts(4).map((only): Job => ({ agents: size, seed, knobs: true, only })),
     { agents: size, seed: seed + 1 },
     { agents: size, seed: seed + 2 },
+    ...(['least', 'most'] as const).map(
+      (repairs): Job => ({ agents: size, seed, repairs, only: [REPAIRED] }),
+    ),
     ...(Object.keys(STRUCTURAL) as Structural[]).flatMap((key) =>
       ([0, 1] as const).map(
         (side): Job => ({

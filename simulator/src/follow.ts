@@ -200,6 +200,8 @@ export interface Reaction {
   cases: number;
   /** In how many of them money suddenly changed, if that is what was looked for. */
   jumps?: number;
+  /** How many of these changes were raises, and what the middle one brought, as a share of spending. */
+  raises?: { cases: number; usual: number };
   /** Change in %, where the push was worth 1% of a hospital's spending. */
   income: Change;
   spending: Change;
@@ -298,7 +300,9 @@ function sudden(
 export function afterMoney(hospitals: readonly Followed[], how?: Sudden, size?: number): Reaction {
   const cases = sudden(hospitals, how);
   const jumps = cases.filter((c) => c.push !== 0).length;
-  return { ...react(cases, { ...MONEY, size }), jumps };
+  const up = cases.map((c) => c.push).filter((x) => x > 0);
+  const raises = { cases: up.length, usual: up.length > 0 ? middle(up) : 0 };
+  return { ...react(cases, { ...MONEY, size }), jumps, raises };
 }
 
 /** All hospitals in two pairs of years, and what came from outside in between. */

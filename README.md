@@ -94,7 +94,7 @@ The `.jg` also opens directly in the Jumpgate VS Code extension.
 The flow graph shows where the money goes. [`simulator/`](simulator/README.md) asks why the prices are
 what they are and what would change them. It runs a small copy of the country, with 338,000 made-up
 people who have families, jobs, insurance and bills and go to 4,516 real hospitals. It squares the result
-with the national accounts and tries 31 changes to the rules. It also runs 1999, to show what changed
+with the national accounts and tries 34 changes to the rules. It also runs 1999, to show what changed
 since.
 
 ![The simulated health system as a small town](simulator/docs/town.png)

@@ -17,7 +17,8 @@ _The town: 1,000 residents who together look like the country. Open
 - Private plans pay hospitals about 2.2 times what Medicare pays, because **an insurer cannot walk away
   from the local hospitals**.
 - Over the years, **costs follow prices more than prices follow costs**. Where a hospital's costs had grown
-  more, private plans did not pay more later. Of extra money, hospitals spent about half within two years.
+  more, private plans did not pay more later. When Medicaid brought in more money, hospitals spent about half
+  of it within two years.
 - The most expensive fifth of hospitals gets 3.7 times the Medicare price, the cheapest fifth 1.6 times.
   **The expensive ones do not treat more poor patients, and they are not rated better than the middle.**
   They spend a little more on the same care and keep far more.
@@ -25,6 +26,9 @@ _The town: 1,000 residents who together look like the country. Open
   they never got.
 - In today's dollars the country spent $8,342 per person in 1999 and $14,572 in 2023, **mostly because
   each stay, visit and prescription costs more**.
+- **It is partly a market that fails, and mostly not a market.** Only $12 of each $100 is spent where buyers can
+  compare and go elsewhere. Repairing the market in every way at once would close about a tenth of the gap, and
+  rules on prices about a quarter.
 - The AMA committee that advises on doctors' fees decides how money is divided among doctors. Replacing
   it would hardly change the total.
 - A quick visit to a nurse practitioner has to cost only about $50. But **easy care brings more patients**, so
@@ -46,7 +50,8 @@ _The town: 1,000 residents who together look like the country. Open
   takes in and what it keeps, beside the others in its area. On a computer with RAND's file it also shows
   what private plans pay the hospital and who owns it.
 - **Below that:** why the US pays more, the same care at four prices, who sets doctors' fees, a small clinic to
-  run yourself, why technology has not made care cheaper, 31 changes compared, and how far to trust all this.
+  run yourself, why technology has not made care cheaper, whether it is a market that fails, 34 changes compared,
+  and how far to trust all this.
 
 ## Running it
 
@@ -57,7 +62,7 @@ npm run sim                        # list the commands
 npm run sim -- today               # who pays and who receives
 npm run sim -- why                 # why the US pays more
 npm run sim -- then                # 1999 beside today
-npm run sim -- levers              # 31 changes, with ranges
+npm run sim -- levers              # 34 changes, with ranges
 npm run sim -- hospitals           # what real hospitals report and are paid, and what moves first
 npm run sim -- validate            # the model against published numbers
 npm run sim -- trace senior        # one simulated person's year

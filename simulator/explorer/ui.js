@@ -27,12 +27,12 @@ globalThis.UI = (() => {
   const words = (m) =>
     Math.abs(m) >= 1e6 ? `$${(m / 1e6).toFixed(1)} trillion` : `$${bn(m)} billion`;
   const usd = (x) => `${x <= -0.5 ? '\u2212' : ''}$${comma(Math.abs(x))}`;
-  /** Amounts as whole parts of 100 that still add up to 100. */
-  function ofHundred(amounts) {
-    const exact = amounts.map((x) => (100 * x) / Dots.sum(amounts));
+  /** Amounts as whole parts of 100, or of another number, that still add up to it. */
+  function ofHundred(amounts, total = 100) {
+    const exact = amounts.map((x) => (total * x) / Dots.sum(amounts));
     const parts = exact.map(Math.floor);
     const byRest = exact.map((x, k) => [x - parts[k], k]).sort((a, b) => b[0] - a[0]);
-    for (const [, k] of byRest.slice(0, 100 - Dots.sum(parts))) parts[k]++;
+    for (const [, k] of byRest.slice(0, total - Dots.sum(parts))) parts[k]++;
     return parts;
   }
   const pct = (x, digits = 0) => `${(100 * Math.abs(x)).toFixed(digits)}%`;
@@ -214,6 +214,7 @@ globalThis.UI = (() => {
     paperwork: 'Paperwork and overhead',
     use: 'Amount of care',
     coverage: 'Coverage',
+    market: 'Making the market work',
     package: 'Combinations',
   };
 
@@ -222,7 +223,7 @@ globalThis.UI = (() => {
     const [a, b] = [Math.abs(p.low), Math.abs(p.high)].sort((x, y) => x - y);
     const b0 = (x) => (x >= 10 ? comma(x) : x.toFixed(1).replace(/\.0$/, ''));
     if (p.low < -0.5 && p.high > 0.5)
-      return `anywhere from ${b0(-p.low)} billion less to ${b0(p.high)} billion more`;
+      return `anywhere from $${b0(-p.low)} billion less to $${b0(p.high)} billion more`;
     return `likely $${b0(a)} to $${b0(b)} billion`;
   }
 
@@ -247,6 +248,27 @@ globalThis.UI = (() => {
     const size = Math.abs(p.change);
     const dots = pebbles(size, p.change < 0 ? 'less' : '');
     return dotRow(label, note, `${sign(p.change)}$${comma(size)}B`, rangeText(p), dots);
+  }
+
+  /**
+   * Fill a list with a bar under each line and a notch at what to compare with. A row is its name,
+   * the length of its bar, the same in words, and whether it stands out.
+   */
+  function meters(id, notch, rows) {
+    const longest = Math.max(...rows.map((r) => r[1]));
+    $(id).append(
+      ...rows.map(([name, x, amount, hot]) =>
+        el(
+          'li',
+          {
+            class: hot ? 'hot' : '',
+            style: `--w:${(100 * x) / longest}%;--cost:${(100 * notch) / longest}%`,
+          },
+          el('span', {}, el('span', {}, name), el('b', {}, amount)),
+          el('div', { class: 'meter' }),
+        ),
+      ),
+    );
   }
 
   /** Buttons of which one is always pressed. */
@@ -294,6 +316,7 @@ globalThis.UI = (() => {
     LAYERS,
     list,
     long,
+    meters,
     noted,
     NOTES,
     ofHundred,

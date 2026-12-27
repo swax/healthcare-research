@@ -20,9 +20,12 @@ small town with patients, workers and money moving through it.
   spend about a tenth more on the same care and keep far more of what comes in. They do not treat more
   poor patients, and they are not rated better than hospitals in the middle.
 - **Costs follow prices more than prices follow costs.** Hospitals were followed from 2016 to 2024. Where
-  costs had grown more than at others, private prices did not rise more. Where Medicaid suddenly paid more,
-  hospitals spent about half of the extra money within two years. The margins are wide, so this is not
-  proof.
+  costs had grown more than at others, private prices did not rise more. Where Medicaid's pay for the same
+  care suddenly went up or down, spending followed about half of the way within two years. The margins are
+  wide, so this is not proof.
+- **It is partly a market that fails, and mostly not a market.** Only about $12 of each $100 is spent where
+  buyers can compare and go elsewhere. Repairing the market in every way at once would save about 4%, a tenth
+  of the gap. Rules on prices would save more than twice as much. The government's own prices are high as well.
 - **Everybody pays, and few people can see it.** Households carry nearly all of it in the end, but
   only 11% of that is paid at the counter.
 - **It was cheaper in the 1990s mostly because each service was.** In today's dollars the country
@@ -127,12 +130,38 @@ made-up hospitals, where the truth is known. Prices in dollars, for a stay or fo
 not follow either. The price seems to belong to the hospital: of the most expensive fifth in the claims of
 2016 to 2018, 94% were still among the most expensive two fifths in those of 2020 to 2022.
 
-**Costs follow money, in part and slowly.** Medicaid sometimes pays a hospital far more, or far less, from
-one year to the next, and stays there. This happened 611 times. Spending had not moved before such a jump.
-After it, spending followed. For a raise that brought in $100 more a year, hospitals spent $31 more in the
-first year, $51 in the second and $61 in the third (give or take 16, 31 and 41). Other ways of asking give
-$46 to $54 for the first two years together. The strictest one, which compares Medicaid's pay with that of
-the hospital's other payers, gives $25, give or take 29.
+**Costs follow money, in part and slowly.** The test is Medicaid, the insurance for people with low incomes.
+What it pays a hospital for the same care sometimes rises by more than a third, or falls by more than a
+quarter, from one year to the next, and stays there. Between 2018 and 2023 this happened 611 times: 447 raises
+and 164 cuts. The middle raise was worth 4.6% of what the hospital spends. Spending had not moved before such a
+jump. After it, spending followed. For a raise that brought in $100 more a year, hospitals spent $31 more in the
+first year, $51 in the second and $61 in the third (give or take 16, 31 and 41). Cuts count in the same way,
+the other way around. Other ways of asking give $46 to $54 for the first two years together. The strictest one,
+which compares Medicaid's pay with that of the hospital's other payers, gives $25, give or take 29.
+
+**Who decides on such a raise, and who pays for it?** Each state decides what Medicaid pays its hospitals,
+within federal rules. It can change its price list, pay lump sums on top, or order Medicaid's private plans to
+pay more. The federal government has to agree and carries most of the cost: in 2023 it paid 69% of all Medicaid
+spending. The state's part often comes from a tax on the hospitals themselves, which they generally get back as
+higher pay
+([HHS](https://aspe.hhs.gov/reports/financing-medicaid-through-provider-taxes-hospitals-spillover-effects-employment-based-coverage)).
+In 47 states hospitals pay such a tax
+([KFF](https://www.kff.org/medicaid/5-questions-and-answers-about-medicaid-and-provider-taxes/)). An official
+example shows how it works: the hospitals pay $120 in tax, the federal government adds $120, the hospitals get
+$200 more, and the state keeps $40
+([MACPAC](https://www.macpac.gov/wp-content/uploads/2020/01/Health-Care-Related-Taxes-in-Medicaid.pdf)).
+
+Orders to private plans have grown the most, from $43 billion in 2021 to $144 billion in 2025
+([HHS](https://aspe.hhs.gov/sites/default/files/documents/9c1230f7f2cac6000a60fd5ed8e8849c/State-Directed-Payments-Report.pdf)).
+For 26 of the 29 largest, the state's part came from the providers that got the raise. And 11 of them lifted
+pay to at least 90% of what private insurers pay
+([MACPAC](https://macpac.gov/wp-content/uploads/2024/10/Directed-Payments-in-Medicaid-Managed-Care.pdf)). So a
+government price was copied from the private one. A law of 2025 changes that. New orders may not go above
+Medicare's price, or 110% of it in states that did not expand Medicaid. Older ones shrink step by step from 2028
+([MACPAC](https://www.macpac.gov/wp-content/uploads/2026/09/02_September-Slides-State-Directed-Payments-and-Health-Care-Related-Taxes.pdf)).
+
+The hospitals' reports do not say why Medicaid's pay jumped. Some of it only replaced other money or was booked
+under another name, so the test counts only what raised the hospital's income as a whole.
 
 **Extra costs bring in little.** In 2021 and 2022 nurses were scarce. The bill for temporary staff rose from
 $13 billion in 2019 to $40 billion in 2022. Hospitals that needed more of them than their neighbors got back
@@ -634,6 +663,182 @@ RAND expected a little more from quick clinics than the model does. Its estimate
 that most of their visits are extra. No study turned up in which cheaper simple care lowered the total bill of a
 whole region.
 
+## Is it a market that fails?
+
+Does health care cost so much because capitalism fails in it, or because it was never left to work? Some of
+both. A market keeps prices down when buyers see the price, can say no and can go to somebody else. Where that
+is so, it mostly works in health care too. But little of American health care is bought that way. Repairing the market
+as far as studies allow would close about a tenth of the gap with similar countries.
+
+### Who sets the price
+
+Here every dollar is sorted by the deal behind its price. That is not the same as who pays: a patient's
+deductible pays a price that the insurer agreed to.
+
+| Who sets the price                                         | Of each $100 in 1999 | In 2023 | What it is                                                                                                        |
+| ---------------------------------------------------------- | -------------------: | ------: | ----------------------------------------------------------------------------------------------------------------- |
+| Buyers can compare and go elsewhere                        |                  $14 |     $12 | Dentists, glasses, generic drugs, drugstore goods, and home care and nursing homes that people pay for themselves |
+| An insurer bargains for it                                 |                  $22 |     $21 | Hospitals and doctors for people with private insurance                                                           |
+| Only one company may sell it                               |                   $8 |     $10 | Brand-name drugs, after rebates                                                                                   |
+| An insurer bargains, with Medicare's price to fall back on |                   $2 |      $6 | Hospitals and doctors for members of private Medicare plans                                                       |
+| A government posts it                                      |                  $29 |     $28 | What Medicare, Medicaid and the military pay                                                                      |
+| Running the insurance                                      |                   $5 |      $8 | What insurers and programs spend on themselves, and insurers' profit                                              |
+| Everything else                                            |                  $20 |     $15 | Research, buildings, public health, gifts and small programs                                                      |
+
+- **Apart from the last row, spending grew least where buyers can compare:** by 50% per person after inflation,
+  against 68% where a government posts the price and 69% where an insurer bargains. This is price and amount
+  together.
+- **Insurers bargain, but can seldom walk away.** In nearly half of the metro areas one or two hospital systems
+  have all the stays
+  ([KFF](https://www.kff.org/health-costs/issue-brief/one-or-two-health-systems-controlled-the-entire-market-for-inpatient-hospital-care-in-nearly-half-of-metropolitan-areas-in-2022/)).
+- **Sorting takes judgement.** Dental plans agree on fees with dentists too, for example. Counting them as
+  insurers that bargain would bring the $12 down to about $10.
+
+### The same thing in 1999 and now
+
+| What something that cost $100 in 1999 costs now, after inflation |  Now | Who sets the price           |
+| ---------------------------------------------------------------- | ---: | ---------------------------- |
+| A generic drug                                                   |  $62 | Many makers compete          |
+| A doctor visit, paid by Medicare                                 | $118 | The government posts it      |
+| A doctor visit, paid by a job plan                               | $131 | The insurer bargains         |
+| A hospital stay, paid by Medicare                                | $132 | The government posts it      |
+| A dental visit                                                   | $140 | Patients can compare         |
+| A hospital stay, paid by a job plan                              | $219 | The insurer bargains         |
+| A brand-name drug                                                | $477 | One maker, until patents end |
+
+- **Competition works where it is let in.** With one generic maker a drug costs 39% less than the brand did
+  before. With two it is 54%, with four 79%, and with six or more over 95%
+  ([FDA](https://www.fda.gov/media/133509/download)). For generics Americans pay a third less than people in
+  other countries. For brand-name drugs they pay about three times as much, even after rebates
+  ([RAND](https://www.rand.org/pubs/research_reports/RRA788-3.html)).
+- **It is no guarantee.** Patients can compare dentists, and still a visit to one rose more than a visit to a
+  doctor.
+- **Two rows are weak.** Brand-name drugs are mostly not the ones of 1999, so that row compares different things.
+  And the price of a generic in 1999 is an estimate. A government survey puts it higher
+  ([MEPS](https://meps.ahrq.gov/data_files/publications/st144/stat144.shtml)), which would make the fall larger.
+
+### Is it the hunger for profit?
+
+| Kind of hospital | Share of all hospital care | Private price, times Medicare | Spending on the same care, average is 100 | Kept of every $100 |
+| ---------------- | -------------------------: | ----------------------------: | ----------------------------------------: | -----------------: |
+| Nonprofit        |                        73% |                          2.58 |                                       100 |              $4.40 |
+| For-profit       |                        11% |                          2.74 |                                        83 |             $15.60 |
+| Public           |                        16% |                          2.29 |                                       112 |              $2.60 |
+
+Prices, spending and what is kept are those of the 2,455 general hospitals with a price from insurance claims.
+
+Profit explains little. Nonprofit and public hospitals give 89% of all hospital care, and private plans pay them
+more than twice Medicare's price as well. Beside similar nonprofit hospitals in the same state, for-profit ones
+are paid 9% more, give or take 9, and public ones 9% less, give or take 5. Whoever can charge more does,
+whatever the legal form. The difference is what becomes of the money: for-profit hospitals keep more of it, and
+the others spend more of it.
+
+It is similar elsewhere. Insurers' profit is 0.8% of spending, and all that hospitals and practices keep
+explains $232 of the $6,039 gap.
+
+### When sellers agree on prices
+
+Price fixing means that sellers agree instead of competing. One seller alone can do the same where buyers cannot
+avoid it. Health care has a long history of both. Some of it is banned, and some of it is how the system works.
+
+| Who                                         | On what                                                           | What came of it                                                                                                                                                                                          |
+| ------------------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The American Medical Association            | To keep doctors away from a prepaid health plan                   | Banned. The Supreme Court upheld the conviction in 1943 ([ruling](https://www.law.cornell.edu/supremecourt/text/317/519))                                                                                |
+| About 1,750 doctors around Phoenix, Arizona | The most they would charge                                        | Banned. The Supreme Court called it price fixing in 1982 ([ruling](https://www.law.cornell.edu/supremecourt/text/457/332))                                                                               |
+| The Blue Cross and Blue Shield insurers     | Not to compete with each other, their customers said              | Settled for $2.67 billion. They deny it ([settlement](https://www.bcbssettlement.com/))                                                                                                                  |
+| Sutter Health, hospitals in California      | Insurers had to take all of its hospitals or none, the state said | Settled for $575 million. Such deals have to stop ([California](https://oag.ca.gov/news/press-releases/attorney-general-bonta-announces-final-approval-575-million-settlement-sutter))                   |
+| Teva and Glenmark, makers of generic drugs  | Prices of common drugs                                            | Banned. They admitted it in 2023 and pay $255 million ([CNBC](https://www.cnbc.com/2023/08/21/teva-glenmark-enter-deferred-prosecution-deal-with-doj-over-price-fixing.html))                            |
+| The AMA's committee, the RUC                | What each service of a doctor is worth                            | Allowed. The government asks for the advice and decides ([AMA](https://www.ama-assn.org/about/rvs-update-committee-ruc/rvs-update-committee-ruc))                                                        |
+| States and their hospitals                  | How much more Medicaid pays, often with a tax on the hospitals    | Allowed, if the federal government agrees ([MACPAC](https://macpac.gov/wp-content/uploads/2024/10/Directed-Payments-in-Medicaid-Managed-Care.pdf)). See [above](#what-comes-first-the-price-or-the-cost) |
+
+**Is the committee a cartel?** It comes close. Sellers meet and work out what their services are worth, and
+specialists' societies name 22 of its 32 members
+([AMA](https://www.ama-assn.org/about/rvs-update-committee-ruc/composition-rvs-update-committee-ruc)). The
+services on its list cost $758 billion a year, $15 of each $100 spent on health. But it gives advice, and the
+government decides. And it says how fees compare with each other, not how high they are. Without it about
+$33 billion would move between doctors, and the total would change by about $3 billion (0 to 18), as shown
+[above](#the-committee-that-values-doctors-work).
+
+The government has begun to trust it less. Since January 2026 it takes 2.5% off the value of work that is not
+paid by time. It says that few doctors answer the committee's surveys, and that those who do may have an interest
+in the result
+([CMS](https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2026-medicare-physician-fee-schedule-final-rule-cms-1832-f)).
+The courts have not stepped in. Six primary-care doctors in Georgia sued over the committee, and in 2012 a judge
+dismissed the case, because taking part in Medicare is the doctors' own choice
+([American Medical News](https://amednews.com/2012/05/21/gvra0521.htm)).
+
+### What if the market worked?
+
+| Change                                                       | $ billions a year | Likely range | Part of the gap closed | More hospitals that lose over 5% |
+| ------------------------------------------------------------ | ----------------: | -----------: | ---------------------: | -------------------------------: |
+| Break up dominant hospital systems                           |               −15 |    −26 to −8 |                     1% |                               40 |
+| Insurers spend employers' money as carefully as their own    |               −28 |     −34 to 0 |                     1% |                               64 |
+| Patients shop for tests and planned procedures               |               −76 |  −128 to −25 |                     3% |                              109 |
+| **Repair the market in every way at once**                   |              −219 |  −481 to +12 |                    10% |                              130 |
+| **A perfect market for private patients**                    |              −457 | −532 to −366 |                    21% |                              965 |
+| _For comparison: rules on prices, the strong package below_  |              −564 | −646 to −475 |                    25% |                              410 |
+| _For comparison: no official list of doctors' fees any more_ |               +81 |  +43 to +150 |                      – |                                0 |
+
+"In every way at once" is a dozen repairs. Large hospital systems are broken up, every price is public, patients
+shop, and insurers bargain as hard for employers as for themselves. There are 10% more clinicians, wider roles for
+nurses and pharmacists, and quick clinics in drugstores. The committee is gone, billing follows one set of rules,
+and malpractice law is reformed. The tax break for insurance is limited, and private Medicare plans get no extra
+money. No law sets a price.
+
+- **Why so little?** Repairs work where buyers can choose. They cannot give a town a second hospital, and an
+  emergency patient cannot shop. They also leave alone what governments post and what patents protect.
+- **The range is wide** because it sets every repair to its weakest, and then to its strongest, at the same time.
+  Even at their best the repairs only reach the low end of what the rules would save.
+- **Congress's budget office expects less.** By its count, everything that could be done for competition would
+  lower private prices by 1% to 3% within ten years, and limits on prices by 3% to over 5%
+  ([CBO](https://collections.nlm.nih.gov/txt/nlm:nlmuid-9918487386706676-pdf)). Here all repairs together lower
+  private hospital prices by 15% and doctors' fees by 12%.
+- **A perfect market is a thought experiment.** Private patients pay hospitals only what their care costs today,
+  and doctors only what Medicare pays. Nobody knows how to get there. Many hospitals would lose money, because
+  private prices now cover what other patients leave unpaid.
+- **Taking the government out is not a repair.** If Medicare dropped its list of doctors' fees and paid the market
+  price, spending would rise.
+
+**The market is not the whole story.** The largest piece of the gap is what the government itself pays. Its prices
+are far above those of public systems abroad, and that alone is $2,328 of the $6,039, though it is also the
+[least certain piece](#where-the-gap-comes-from).
+
+### What other countries do
+
+They limit prices, also where insurers are private.
+
+- **Switzerland:** insurers and hospitals bargain. The canton has to approve the price, and it sets one if they
+  cannot agree ([Swiss government](https://www.bag.admin.ch/en/inpatient-tariff-structures)).
+- **The Netherlands:** insurers bargain over part of what hospitals charge. An authority sets a maximum for the
+  rest ([Health Systems Monitor](https://eurohealthobservatory.who.int/monitors/health-systems-monitor/countries-hspm/hspm/netherlands-2016/financing/payment-mechanisms),
+  as of 2016).
+- **Japan, Germany and France:** many insurers, but one national framework for fees
+  ([AJMC](https://ajmc.com/view/how-japan-germany-and-france-control-spending-in-a-fee-for-service-system)).
+
+So the line does not run between market and government. What counts is whether somebody can refuse a price. That is
+also what works best in the model, where a price to fall back on [does most of the work](#what-could-be-done).
+
+### Is it a spiral?
+
+- **The long rise is real, and not only American.** Health care took 5.0% of the economy in 1960 and 17.4% in 2013.
+  In the other member countries of the OECD the average went from 3.7% to 8.7%
+  ([CMS](https://www.cms.gov/Research-Statistics-Data-and-Systems/Statistics-Trends-and-Reports/NationalHealthExpendData/Downloads/HistoricalNHEPaper.pdf)).
+- **After 2013 it slowed.** Eleven years later, in 2024, the share was 18.1%. In 2025 it jumped to 18.5%
+  ([Peterson-KFF](https://www.healthsystemtracker.org/chart-collection/u-s-spending-healthcare-changed-time/)).
+  This time it is more about use than price: prices rose 2.6% that year, and the use of care 4.5%.
+- **A spiral needs a loop.** Prices push up costs, and costs push up prices. Hospitals' reports show the first half,
+  [in part](#what-comes-first-the-price-or-the-cost). They do not show the second, at least not for one
+  hospital compared with its neighbors.
+
+### What this cannot show
+
+- **It compares rules and does not prove a cause.** What each repair does comes from studies of small changes in a
+  few places. Nobody has seen all of them at once.
+- **Two repairs are missing,** because no usable numbers turned up: easier entry for new hospitals, and patents that
+  end sooner.
+- **Medicare's prices might follow.** If private prices fell and hospitals spent less, Medicare might pay less too.
+  That is not counted.
+
 ## What could be done
 
 Change in national spending once prices and costs have settled, which takes years. The total today is
@@ -648,6 +853,7 @@ that would start to lose over 5% a year.
 | Cap only out-of-network prices, at 2 × Medicare               |               −98 |  −141 to −34 | 184 more hospitals (39 to 285), which stay free to negotiate                                                       |
 | Patients shop for tests and planned procedures                |               −76 |  −128 to −25 | 109 more hospitals (16 to 147). Effect size from employers that tried it                                           |
 | Same price in a hospital clinic or an office                  |               −68 |   −81 to −54 | 223 more hospitals (39 to 341)                                                                                     |
+| Insurers spend employers' money as carefully as their own     |               −28 |     −34 to 0 | 64 more hospitals (10 to 107). Rests on one study from Massachusetts                                               |
 | Break up dominant hospital systems                            |               −15 |    −26 to −8 | 40 more hospitals (9 to 69). Mergers it would prevent later are not counted                                        |
 | Publish every price                                           |                −3 |      −6 to 0 | Effect size from CBO                                                                                               |
 | Every payer pays hospitals the same rate                      |                +5 |     −1 to +8 | About $220 billion moves from premiums to taxes. 397 fewer hospitals (106 to 487)                                  |
@@ -677,6 +883,9 @@ that would start to lose over 5% a year.
 | **Coverage**                                                  |                   |              |                                                                                                                    |
 | Cover everyone who is uninsured                               |               +98 |  +88 to +116 | 25 million people see doctors about two thirds more often                                                          |
 | Medicaid pays Medicare rates                                  |               +47 |   +46 to +49 | More doctors may then accept Medicaid, which is not counted                                                        |
+| **Making the market work**                                    |                   |              |                                                                                                                    |
+| A perfect market for private patients                         |              −457 | −532 to −366 | A thought experiment. 965 more hospitals (318 to 1,300)                                                            |
+| Repair the market in every way at once                        |              −219 |  −481 to +12 | 130 more hospitals (39 to 191). [What it includes](#what-if-the-market-worked)                                     |
 | **Combinations**                                              |                   |              |                                                                                                                    |
 | One public plan for everyone                                  |              −315 | −456 to −193 | 5% more care and 29 more hospitals (29 to 94). Taxes rise by $1,207 billion, other payments fall by $1,522 billion |
 | Moderate package                                              |              −321 | −363 to −269 | 293 more hospitals (71 to 441)                                                                                     |
@@ -687,7 +896,7 @@ rules, drug prices halfway, no extra Medicare Advantage payments and less low-va
 package tightens the hospital cap, caps doctor fees at 1.1 × Medicare, sets brand prices at the level
 of other countries and covers the uninsured.
 
-Five patterns stand out.
+Six patterns stand out.
 
 1. **Changing the fallback does most of the work.** A cap that applies only when a hospital refuses a
    contract gets about 90% of the savings of a direct cap, because negotiated prices move toward it.
@@ -705,6 +914,8 @@ Five patterns stand out.
    payers. The rest stays with hospitals and practices, and fewer hospitals lose money. This number is
    uncertain. If savings came to all hospitals at once, employers and insurers might get most of them.
    Together with a cap on prices simpler billing helps in another way: it softens the blow for hospitals.
+6. **Rules on prices do more than repairs to the market.** Even a perfect market for private patients saves less
+   than the strong package, as shown [above](#what-if-the-market-worked).
 
 Even the strong package leaves spending near $11,900 per person. That is well above similar countries
 and above the $9,201 expected for a country this rich.
@@ -774,10 +985,10 @@ private plans pay the other hospitals, and how strong each insurer is in each pl
 that states and the country come out right. They say nothing about any single hospital, and the page never
 shows them next to a real name.
 
-RAND does not allow posting its numbers for single hospitals, from this or its earlier rounds. They stay on the computer that runs the
-simulator, and only groups of hospitals appear here and in the saved results. Without RAND's file the
-model guesses owners from names and works out prices from the state's average and the hospital's own
-report. That moves no answer in the table above by more than about $3 billion.
+RAND does not allow posting its numbers for single hospitals, from this or its earlier rounds. They stay on the
+computer that runs the simulator, and only groups of hospitals appear here and in the saved results. Without
+RAND's file the model guesses owners from names and works out prices from the state's average and the hospital's
+own report. That moves no answer in the table above by more than about $3 billion.
 
 **What this leaves out:** health outcomes, waiting, quality, fairness, new treatments, the years of
 transition and politics. The ranges show how far an answer moves when one uncertain number changes.
@@ -803,4 +1014,6 @@ In order of how much each would teach us:
    to say no.
 6. **Measure how much care is simple,** from claims by procedure. The 4% that simple care could save rests
    on judgement about this.
-7. **Look up the numbers entered from memory,** listed in [MODEL.md](docs/MODEL.md#limits).
+7. **Test easier entry.** Some states require a permit before a hospital opens or grows, and others do not.
+   Comparing them could show what new competitors do to prices, a repair that is missing here.
+8. **Look up the numbers entered from memory,** listed in [MODEL.md](docs/MODEL.md#limits).

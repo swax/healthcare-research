@@ -187,13 +187,12 @@ export function buildPrices(
   const average = B.hospitalMultiple;
   // An antitrust limit splits any larger system into independent rivals of that size, so each of
   // its hospitals now bargains with at most the permitted share behind it.
-  const limit = policy.maxSystemShare;
-  const hospital = hospitalPrices(
-    P,
-    map,
-    seed,
-    limit === undefined ? undefined : (t) => ({ ...t, share: Math.min(t.share, limit) }),
-  );
+  const { maxSystemShare: limit = 1, carefulInsurers } = policy;
+  const hospital = hospitalPrices(P, map, seed, (t) => ({
+    ...t,
+    share: Math.min(t.share, limit),
+    self: carefulInsurers ? 0 : t.self,
+  }));
   if (policy.buyerDependence !== undefined) {
     // price = variable cost + dependence, in multiples of Medicare
     const cost = B.variableCostShare * averageCost;

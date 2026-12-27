@@ -11,7 +11,7 @@ For readers who want to check the model or change it. What it says is in
 - [Care](#care) and [one year](#one-year)
 - [Squaring with the national accounts](#squaring-with-the-national-accounts)
 - [Hospitals](#hospitals)
-- [Where the money goes](#where-the-money-goes)
+- [Where the money goes](#where-the-money-goes) and [who sets the price](#who-sets-the-price)
 - [Why the US pays more](#why-the-us-pays-more)
 - [The simulated 1999](#the-simulated-1999)
 - [What simple care has to cost](#what-simple-care-has-to-cost)
@@ -29,20 +29,20 @@ and receive bills. The bills add up to
 national totals that can be compared with the official accounts. To test a policy, the same people live
 the same year again under other rules.
 
-| Step         | What it does                                                   | Code in `src/`                                               |
-| ------------ | -------------------------------------------------------------- | ------------------------------------------------------------ |
-| 1. People    | Ages, families, health, work and income                        | `population.ts`                                              |
-| 2. Coverage  | Who is insured by what, and on which terms                     | `coverage.ts`, `plans.ts`                                    |
-| 3. Markets   | 895 areas with their real hospitals, and six insurers          | `filings.ts`, `markets.ts`                                   |
-| 4. Care      | How much care each person would use                            | `care.ts`                                                    |
-| 5. One year  | What happens to each person, at what price, and who pays       | `prices.ts`, `year.ts`                                       |
-| 6. Squaring  | National totals, matched to the official accounts              | `simulate.ts`, `accounts.ts`                                 |
-| 7. Hospitals | Revenue, cost and margin of every hospital                     | `hospitals.ts`, `reported.ts`, `claims.ts`, `follow.ts`      |
-| 8. Money     | The route of every dollar, from a household to who receives it | `flows.ts`                                                   |
-| 9. Questions | Why the US pays more, what levers do, how sure we can be       | `rootcause.ts`, `levers.ts`, `validate.ts`, `sensitivity.ts` |
-| 10. 1999     | The same steps with the inputs of 1999, next to today          | `then.ts`                                                    |
-| 11. A clinic | What a short visit has to cost, from pay, rent and supplies    | `clinic.ts`                                                  |
-| 12. Pictures | The town and the money map                                     | `town.ts`, `explorer.ts`, and `../explorer/`                 |
+| Step         | What it does                                                | Code in `src/`                                               |
+| ------------ | ----------------------------------------------------------- | ------------------------------------------------------------ |
+| 1. People    | Ages, families, health, work and income                     | `population.ts`                                              |
+| 2. Coverage  | Who is insured by what, and on which terms                  | `coverage.ts`, `plans.ts`                                    |
+| 3. Markets   | 895 areas with their real hospitals, and six insurers       | `filings.ts`, `markets.ts`                                   |
+| 4. Care      | How much care each person would use                         | `care.ts`                                                    |
+| 5. One year  | What happens to each person, at what price, and who pays    | `prices.ts`, `year.ts`                                       |
+| 6. Squaring  | National totals, matched to the official accounts           | `simulate.ts`, `accounts.ts`                                 |
+| 7. Hospitals | Revenue, cost and margin of every hospital                  | `hospitals.ts`, `reported.ts`, `claims.ts`, `follow.ts`      |
+| 8. Money     | The route of every dollar, and who set its price            | `flows.ts`, `setters.ts`                                     |
+| 9. Questions | Why the US pays more, what levers do, how sure we can be    | `rootcause.ts`, `levers.ts`, `validate.ts`, `sensitivity.ts` |
+| 10. 1999     | The same steps with the inputs of 1999, next to today       | `then.ts`                                                    |
+| 11. A clinic | What a short visit has to cost, from pay, rent and supplies | `clinic.ts`                                                  |
+| 12. Pictures | The town and the money map                                  | `town.ts`, `explorer.ts`, and `../explorer/`                 |
 
 Three choices shape everything else.
 
@@ -73,8 +73,9 @@ that only shape a curve sit in the code, next to where they are used.
 `data/` holds six derived files: the national accounts by service and payer (`nhe.json`), jobs and wages
 by employer (`labor.json`), what every hospital reports (`hospitals.json`), what happened to hospitals since
 2016 on average (`over-time.json`), and the saved correction factors for each year (`calibration.json` and
-`calibration-1999.json`). A seventh, `rand.json`, has what private plans pay each hospital and who owns it. RAND does not allow posting that, so git ignores the
-file, and the model also runs [without it](#without-rands-file).
+`calibration-1999.json`). A seventh, `rand.json`, has what private plans pay each hospital and who owns it. RAND
+does not allow posting that, so git ignores the file, and the model also runs
+[without it](#without-rands-file).
 
 ## People
 
@@ -366,6 +367,9 @@ hospital gets its own private prices.
   beside reports, and `fit.ts` measures what goes with what. It compares hospitals within a state or an
   area and treats the hospitals of one company as one piece of evidence. Large hospitals and prices with
   many patients behind them count for more.
+- **For-profit and public hospitals** are compared with nonprofit ones of the same state that are alike in size,
+  teaching, share of the local stays and share of poor patients. What cannot be seen, such as a good name or a
+  rich neighborhood, may still explain part of the difference.
 
 **The private price, from the hospitals' own books.** Take what hospitals took in, subtract what Medicare
 and Medicaid paid, and divide by the care given to everyone else with insurance. Small programs such as
@@ -394,6 +398,9 @@ rounds of RAND's claims, and saves averages in `data/over-time.json`. The result
   which sets prices itself, and Washington, D.C.
 - **Why sudden jumps.** A hospital that takes on harder cases earns more and spends more, and neither causes
   the other. Harder cases rarely come from one year to the next. Medicaid's raises do.
+- **What counts as a jump.** Medicaid's pay for the same care is at least 35% up or 26% down on the year before.
+  It is still that far away a year later, and it had moved by less than about 15% the year before. There are 611 of them
+  from 2018 to 2023, 447 up and 164 down. The reports do not give the reason, and none is assumed.
 - **Only money that really came in counts.** About 57 cents of each dollar that Medicaid paid more showed up in
   total income. The rest took the place of other money, or was only booked under another name. The question
   is what became of the 57 cents.
@@ -451,6 +458,36 @@ fees. Less billing work means fewer office staff.
 reaches payers (range none to 80%), and the rest stays with them. Nobody has measured this for savings. It is
 taken from the reverse: of extra costs for temporary staff, 24 cents of each dollar came back as income.
 Under one public plan, which sets its own prices, nothing comes off them.
+
+## Who sets the price
+
+`setters.ts` sorts all health spending of a year by the deal behind the price. The national accounts say who
+pays, which is a different question. A patient's deductible pays a price that the insurer agreed to, and a
+Medicare member's supplement pays a price that Medicare posts. So the spending of the simulated people is sorted
+by who covers them and what they bought, after it has been matched to the accounts. The groups add up to all
+health spending.
+
+| Group                                                      | What is in it                                                                                                                                                    |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A government posts it                                      | Hospitals and doctors for people with traditional Medicare, Medicaid, CHIP or military cover, and what public programs pay dentists, nursing homes and home care |
+| An insurer bargains, with Medicare's price to fall back on | Hospitals and doctors for members of private Medicare plans                                                                                                      |
+| An insurer bargains for it                                 | Hospitals and doctors for people with a job plan, their own plan or no insurance                                                                                 |
+| Only one company may sell it                               | Brand-name drugs after rebates, and what the makers get for drugs that hospitals and clinics give                                                                |
+| Buyers can compare and go elsewhere                        | Generic drugs, drugstore goods and glasses, and what people and private plans pay for dentists, therapists outside hospitals, home care and nursing homes        |
+| Running the insurance                                      | What insurers and programs spend on themselves, and insurers' profit                                                                                             |
+| Everything else                                            | Research, buildings, public health, gifts, and small programs such as workers' compensation                                                                      |
+
+The borders are judgement:
+
+- **Dental plans** agree on fees with dentists, but count as buyers who can compare. They are about $1.50 of the $12.
+- **Generic drugs** are compared by drugstore chains and drug plans more than by patients.
+- **Medicaid's private plans** bargain with hospitals too. They count as posted, because the model has one price
+  for all of Medicaid.
+- **People without insurance** are few and often pay a price that nobody agreed to.
+- **Dialysis** is counted together with drugs given in clinics, so a part of it stands under one seller by mistake.
+
+The same file lists seven things that were bought in both years, with who sets their price. Their prices come from
+the comparison of [1999](#the-simulated-1999) with today.
 
 ## Why the US pays more
 
@@ -526,6 +563,7 @@ Each lever changes one or more rules in `policy.ts`, and the whole year runs aga
 | Same rate for every payer              | One hospital price that keeps total hospital revenue                                                          | Hospitals treating Medicaid patients more willingly |
 | Same price in a clinic or an office    | Eligible hospital outpatient care is paid the office price                                                    | Hospitals closing clinics                           |
 | Break up hospital systems              | No system bargains with more than 30% of its market                                                           | Mergers it would prevent                            |
+| Insurers as careful for employers      | Plans that employers fund themselves no longer pay 8% more than other private plans at the same hospital      | What insurers would charge for it                   |
 | Publish every price                    | Buyers' dependence falls 0.8%, as CBO expects                                                                 | Hospitals learning what rivals charge               |
 | Patients shop                          | Private prices of scans, lab tests, day surgery and procedures fall 15%                                       | Hospitals raising other prices, bills for patients  |
 | Measured doctor fees                   | On Medicare's list visits gain 10%. The rest loses 9% so the total stays the same                             | More doctors choosing primary care                  |
@@ -546,6 +584,8 @@ Each lever changes one or more rules in `policy.ts`, and the whole year runs aga
 | Malpractice reform                     | 0.5% less hospital and doctor care, lower liability costs                                                     | Effects on safety                                   |
 | Cover the uninsured                    | A private plan with low cost sharing, paid for by taxes                                                       | People switching from employer plans                |
 | Medicaid pays Medicare rates           | Doctors get Medicare's price for Medicaid patients                                                            | Better access for them, and less for others         |
+| Every repair to the market             | Twelve of the rows above at once: none of them sets a price by law                                            | Easier entry for new hospitals, shorter patents     |
+| A perfect market                       | Private plans pay hospitals at most their average cost (1.13 × Medicare) and doctors at most Medicare's price | How to get there, costs that would fall further     |
 | One public plan                        | Everyone pays the same prices, and patients pay 5% of each bill                                               | How taxes would be designed, the transition         |
 
 **Doctor fees.** Medicare's list covers visits, procedures, therapy and scans. Lab tests have a list of
@@ -556,6 +596,14 @@ The range runs from doctors making up 30% of a cut with more care to 1.5% less c
 
 **Shopping.** The 15% is set so that private plans save close to 5% of what they pay for care, the
 published estimate for paying one set price wherever care can be planned.
+
+**The market.** The twelve repairs are: break up hospital systems, publish every price, careful insurers, patients
+who shop, 10% more clinicians, measured doctor fees, quick clinics, wider roles, one set of billing rules, no extra
+Medicare Advantage payments, a limited tax break and malpractice reform. Together they save about as much as one by
+one. The 8% comes from claims in Massachusetts
+([Craig et al.](https://sites.bu.edu/tpri/2022/04/26/how-important-is-price-variation-between-health-insurers/)).
+In the perfect market hospitals still lose money on Medicare patients, and their costs fall only as far as under
+other cuts.
 
 **Simple care.** What moves to quick clinics are visits for ten simple problems such as sore throats, bladder
 infections and vaccinations: 30% of children's and 13% of adults' primary-care visits, and 12% of emergency
@@ -586,11 +634,15 @@ insured patients ([Alexander and Schnell](https://www.nber.org/papers/w26095)).
 The range of a lever shows how far its answer moves when one uncertain number at a time goes to its low
 and high end.
 
-- Four assumptions about today rebuild the whole country: how much more private plans pay hospitals,
-  how much more they pay doctors, how strongly patients respond to price, and how much market share
-  raises prices.
+- Five assumptions about today rebuild the whole country: how much more private plans pay hospitals,
+  how much more they pay doctors, how strongly patients respond to price, how much market share raises
+  prices, and how much more hospitals get when the employer pays the bills.
 - Twenty-eight others matter only once a lever is pulled.
 - Two more runs with other random people show the effect of chance.
+- **Every repair to the market at once** rests on many numbers, so moving one at a time would say too little. Two
+  more runs set all of them to the end where the repairs save least, and to the end where they save most. Two
+  numbers stay in the middle: how far visits are underpaid, and how closely private fees follow Medicare's. They
+  decide who gets a doctor's dollar more than how many dollars there are, and their extremes multiply.
 
 These side runs use 100,000 people. Their job is to measure differences. A range does not cover several
 things being wrong at once, or a mechanism the model does not have.
@@ -670,6 +722,7 @@ insurers or services inside.
 - Ceilings on yearly use, the 80% of emergency and hospital use that stays when coverage changes, and
   who carries a cut in doctor fees are assumptions.
 - So is how far Medicare's list of doctor fees is off.
+- So is who sets a price, where several have a say, and that repairs to the market add up when made together.
 - How much of a saving in billing reaches payers is read off what came back of extra costs, one hospital at a
   time. If all save at once, more of it may.
 - So are the rent, equipment and management of a small clinic, how long its visits take, and how much of each
@@ -695,7 +748,7 @@ insurers or services inside.
 - Visit times, the length of hospital stays, how often a home aide comes and which resident holds which
   job are drawn for illustration.
 - When a policy is chosen, the amounts shown for one resident stay at today's level.
-- Where a policy pushes providers into a loss, the last column of the money map can add up to about 1%
+- Where a policy pushes providers into a loss, the last column of the money map can add up to about 1.5%
   more than the first. The loss is covered from reserves.
 
 ## Changing the model

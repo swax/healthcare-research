@@ -77,6 +77,13 @@ export interface ClaimsReport {
   dominated: number;
   /** Fifths of the hospitals, from the lowest private prices to the highest. */
   fifths: PriceGroup[];
+  /** By kind of owner, with its part of all hospital care in the country. */
+  owners: (PriceGroup & { label: string; ofAllCare: number })[];
+  /**
+   * How much more, as a share, private plans pay for-profit and public hospitals than nonprofit
+   * ones of the same state, size, teaching role, local share and share of poor patients.
+   */
+  besideNonprofit: { forProfit: Change; public: Change };
   /** Hospitals in metro areas whose owner has less than this share of the local stays. */
   byShare: (PriceGroup & { below: number })[];
   /** Share of the price differences between hospitals that goes with each of these. */
@@ -176,6 +183,21 @@ export function readClaims(P: Params['markets'], filings: Filings): ClaimsReport
     return { label, change: 0.1 * slopes[0]!, give: 0.1 * give[0]! };
   };
 
+  const owned = (owner: string) => (r: Case) => (r.f.owner === owner ? 1 : 0);
+  const teaching = (r: Case): number => Math.min(1, r.f.residents / r.f.beds);
+  const beside = fit({
+    effect: cases.map((r) => Math.log(r.price)),
+    causes: [owned('f'), owned('g'), size, local, teaching, poorShare].map((f) => cases.map(f)),
+    weight: cases.map(weightOf),
+    within: cases.map(state),
+    alike: cases.map(company),
+  });
+  /** A difference of logarithms as a share of the price of a nonprofit hospital. */
+  const dearer = (k: number): Change => {
+    const times = Math.exp(beside.slopes[k]!);
+    return { change: times - 1, give: times * beside.give[k]! };
+  };
+
   // What the price follows. Prices from under $1 million of care are too shaky for this.
   const sure = cases.filter((r) => r.seen >= 1);
   const prices = sure.map((r) => Math.log(r.price));
@@ -269,6 +291,22 @@ export function readClaims(P: Params['markets'], filings: Filings): ClaimsReport
     systems: new Set(listed.map((r) => r.claim!.system).filter(Boolean)).size,
     dominated: metros.filter((m) => m.systems.some((s) => s.share >= 0.5)).length / metros.length,
     fifths: [0, 1, 2, 3, 4].map((k) => group(sorted.slice(at(k), at(k + 1)))),
+    owners: (
+      [
+        ['Nonprofit', 'n'],
+        ['For-profit', 'f'],
+        ['Public', 'g'],
+      ] as const
+    ).map(([label, owner]) => ({
+      label,
+      ...group(cases.filter((r) => r.f.owner === owner)),
+      ofAllCare:
+        sum(
+          all.filter((r) => r.f.owner === owner),
+          (r) => r.w.units,
+        ) / sum(all, (r) => r.w.units),
+    })),
+    besideNonprofit: { forProfit: dearer(0), public: dearer(1) },
     byShare: SHARES.slice(1).map((end, k) => ({
       below: Math.min(1, end),
       ...group(cases.filter((r) => inMetro(area(r)) && local(r) >= SHARES[k]! && local(r) < end)),
@@ -281,10 +319,10 @@ export function readClaims(P: Params['markets'], filings: Filings): ClaimsReport
         (r) => careShare(r, 'medicare', 'advantage'),
         (r) => careShare(r, 'medicaid'),
         (r) => careShare(r, 'uninsured'),
-        (r) => (r.f.owner === 'f' ? 1 : 0),
-        (r) => (r.f.owner === 'g' ? 1 : 0),
+        owned('f'),
+        owned('g'),
         size,
-        (r) => Math.min(1, r.f.residents / r.f.beds),
+        teaching,
         (r) => (r.f.claim!.system ? 0 : 1),
       ),
       patients: explained(publicShare),

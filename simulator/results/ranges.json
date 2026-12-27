@@ -34,6 +34,11 @@
   "high": -419436000,
   "driver": "Effect of transparency found by CBO"
  },
+ "careful-insurers": {
+  "low": -34252100000,
+  "high": -458787000,
+  "driver": "How much more hospitals get when the employer pays the bills"
+ },
  "shop-around": {
   "low": -127614000000,
   "high": -24569300000,
@@ -138,6 +143,16 @@
   "low": 46410600000,
   "high": 49196600000,
   "driver": "How far insurer overhead shrinks along with claims"
+ },
+ "working-market": {
+  "low": -480679000000,
+  "high": 12099900000,
+  "driver": "How well each of the repairs works"
+ },
+ "perfect-market": {
+  "low": -532232000000,
+  "high": -365573000000,
+  "driver": "How much more private plans pay hospitals than Medicare does"
  },
  "single-payer": {
   "low": -455847000000,

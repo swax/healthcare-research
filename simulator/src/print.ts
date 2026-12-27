@@ -8,6 +8,7 @@ import type { FactorResult, RootCause, Why } from './rootcause.ts';
 import type { Range } from './sensitivity.ts';
 import type { ParamRow } from './params.ts';
 import type { Reported } from './reported.ts';
+import { SETTER_LABEL } from './setters.ts';
 import type { Shift, ThenAndNow } from './then.ts';
 import type { Trace } from './trace.ts';
 import { COVERAGES, SECTOR_LABEL } from './types.ts';
@@ -170,7 +171,7 @@ function validationTables(v: Validation): Table[] {
 export const validation = (v: Validation): void => show(validationTables(v));
 
 function thenTables(t: ThenAndNow): Table[] {
-  const { perPerson, places, shifts } = t;
+  const { perPerson, places, setters, sameThing, shifts } = t;
   const amount = (x: number, unit: Shift['unit']): string =>
     unit === 'number' ? x.toFixed(x < 10 ? 1 : 0) : value(x, unit);
   const row = (s: Pick<Shift, 'label' | 'unit' | 'then' | 'now'>): string[] => [
@@ -187,12 +188,45 @@ function thenTables(t: ThenAndNow): Table[] {
     return now === then ? now! : `${now} (1999: ${then})`;
   };
   const people = shifts.filter((s) => s.at.startsWith('people/'));
+  const ofHundred = (x: number, year: 'then' | 'now'): string =>
+    `$${((100 * x) / perPerson[year]).toFixed(1)}`;
   return [
     {
       title: '1999 and 2023: spending per person',
       intro: `In 2023 dollars: a 1999 dollar counts as $${t.worth.toFixed(2)}. If people today had the ages of 1999 and nothing else changed, spending would be ${percent(-t.agesAlone)} lower. Hospital spending grew ${percent(t.hospital.spending)}. At the prices of 1999, the care behind it grew ${percent(t.hospital.care)}. Private prices rising faster than Medicare\u2019s explain ${percent(t.hospital.privatePrices)} of the growth, or ${percent(t.hospital.privatePricesLow)} if the hospital association\u2019s survey is right about today\u2019s prices.`,
       head,
       rows: [...places.map(row), row({ label: 'Total', unit: 'dollars', ...perPerson })],
+    },
+    {
+      title: '1999 and 2023: who set the price',
+      intro:
+        'Spending per person in 2023 dollars, by the deal behind the price. The last column is the part that pays doctors for services on the list that the AMA\u2019s committee advises on.',
+      head: [
+        'Who set the price',
+        '>1999',
+        '>2023',
+        '>Change',
+        '>Of each $100, 1999',
+        '>2023',
+        '>On the doctors\u2019 list, 2023',
+      ],
+      rows: setters.map((s) => [
+        ...row({ ...s, unit: 'dollars' }),
+        ofHundred(s.then, 'then'),
+        ofHundred(s.now, 'now'),
+        s.onList.now > 0 ? ofHundred(s.onList.now, 'now') : '',
+      ]),
+    },
+    {
+      title: 'What something that cost $100 in 1999 costs now',
+      intro: 'After inflation, and by who sets the price.',
+      head: ['', 'Who sets the price', '>Now'],
+      rows: sameThing.map((x) => [
+        x.label,
+        SETTER_LABEL[x.setter],
+        `$${(100 * (1 + x.change)).toFixed(0)}`,
+      ]),
+      foot: 'A brand-name drug of today is mostly not the one of 1999. The price of a generic in 1999 is an estimate.',
     },
     {
       title: '1999 and 2023: how much care, what it cost, and who paid',
@@ -379,6 +413,8 @@ function claimsTables(c: ClaimsReport, perPoint?: number): Table[] {
   const count = (x: number): string => Math.round(x).toLocaleString('en-US');
   const change = (x: Change): string =>
     `${percent(x.change, 1)} (give or take ${percent(x.give, 1)})`;
+  const apart = (x: Change): string =>
+    `${percent(Math.abs(x.change), 1)} ${x.change < 0 ? 'less' : 'more'} (give or take ${percent(x.give, 1)})`;
   const names = ['Lowest prices', 'Second fifth', 'Middle fifth', 'Fourth fifth', 'Highest prices'];
   const { sisters, state, reports, patients, local } = c.follows;
   return [
@@ -443,6 +479,29 @@ function claimsTables(c: ClaimsReport, perPoint?: number): Table[] {
       foot: 'Metro areas can be large, so an owner with a small share may still be the only choice in its part of town.',
     },
     {
+      title: 'What private plans pay by kind of owner',
+      intro: 'General hospitals with a price in the claims.',
+      head: [
+        'Owner',
+        '>Hospitals',
+        '>Of all hospital care',
+        '>Times Medicare',
+        '>Spending',
+        '>Kept',
+        '>Care for Medicaid',
+      ],
+      rows: c.owners.map((g) => [
+        g.label,
+        count(g.hospitals),
+        percent(g.ofAllCare),
+        g.price.toFixed(2),
+        (100 * g.cost).toFixed(0),
+        percent(g.kept, 1),
+        percent(g.medicaid),
+      ]),
+      foot: `Beside nonprofit hospitals of the same state, size, teaching role, local share and share of poor patients, private plans pay for-profit hospitals ${apart(c.besideNonprofit.forProfit)}, and public ones ${apart(c.besideNonprofit.public)}.`,
+    },
+    {
       title: "What a hospital's private price goes with",
       head: ['Known about the hospital', '>Share of the differences explained'],
       rows: [
@@ -486,6 +545,7 @@ function overTimeTables({ prices, money, costs, timing }: OverTime): Table[] {
   const hundred = ({ change, give }: Change): string =>
     `${Math.round(100 * change)} (give or take ${Math.round(100 * give)})`;
   const { places, books } = prices;
+  const { all: moved } = money.owners;
   const followed =
     'Hospitals followed from 2016 to 2024, for the same amount of care, beside others in their state.';
   const kinds = { all: 'All', n: 'Nonprofit', f: 'For-profit', g: 'Public' } as const;
@@ -524,7 +584,7 @@ function overTimeTables({ prices, money, costs, timing }: OverTime): Table[] {
       'What hospitals did with extra money',
       'What they spent of each dollar if Medicaid suddenly paid more, or saved if it paid less.',
       money,
-      `Leaving out any one state gives ${money.withoutOneState.map((x) => Math.round(100 * x)).join(' to ')} cents. In a made-up country where the truth is known, this method reads about 10 cents too high. Where a raise was worth 1% of spending, all spending rose by ${percents(money.owners.all.spending)} and pay for staff by ${percents(money.owners.all.payroll)}.`,
+      `Medicaid\u2019s pay for the same care changed suddenly ${moved.jumps} times. ${moved.raises!.cases} of these changes were raises, and the middle one was worth ${percent(moved.raises!.usual, 1)} of the hospital\u2019s spending. The reports do not say why a change came. Leaving out any one state gives ${money.withoutOneState.map((x) => Math.round(100 * x)).join(' to ')} cents. In a made-up country where the truth is known, this method reads about 10 cents too high. Where a raise was worth 1% of spending, all spending rose by ${percents(money.owners.all.spending)} and pay for staff by ${percents(money.owners.all.payroll)}.`,
     ),
     became(
       'What extra costs brought in',
@@ -586,6 +646,7 @@ const GROUPS: Record<LeverResult['group'], string> = {
   paperwork: 'Paperwork and overhead',
   use: 'Amount of care',
   coverage: 'Coverage',
+  market: 'Making the market work',
   package: 'Combinations',
 };
 

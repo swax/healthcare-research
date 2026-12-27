@@ -149,7 +149,11 @@
      "change": 0.508,
      "give": 0.242
     },
-    "jumps": 611
+    "jumps": 611,
+    "raises": {
+     "cases": 447,
+     "usual": 0.0459
+    }
    },
    "n": {
     "cases": 4052,
@@ -169,7 +173,11 @@
      "change": 0.575,
      "give": 0.285
     },
-    "jumps": 387
+    "jumps": 387,
+    "raises": {
+     "cases": 287,
+     "usual": 0.0459
+    }
    },
    "f": {
     "cases": 1243,
@@ -189,7 +197,11 @@
      "change": 0.349,
      "give": 0.615
     },
-    "jumps": 132
+    "jumps": 132,
+    "raises": {
+     "cases": 96,
+     "usual": 0.0387
+    }
    },
    "g": {
     "cases": 745,
@@ -209,7 +221,11 @@
      "change": 0.197,
      "give": 0.55
     },
-    "jumps": 92
+    "jumps": 92,
+    "raises": {
+     "cases": 64,
+     "usual": 0.0659
+    }
    }
   },
   "path": [

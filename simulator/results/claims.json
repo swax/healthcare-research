@@ -73,6 +73,63 @@
    "good": 0.456842
   }
  ],
+ "owners": [
+  {
+   "label": "Nonprofit",
+   "hospitals": 1677,
+   "price": 2.5792,
+   "books": 2.15002,
+   "kept": 0.0435831,
+   "losing": 0.374478,
+   "cost": 1.00023,
+   "medicare": 0.456207,
+   "medicaid": 0.169962,
+   "local": 0.359807,
+   "alone": 0.0459153,
+   "good": 0.462714,
+   "ofAllCare": 0.732376
+  },
+  {
+   "label": "For-profit",
+   "hospitals": 464,
+   "price": 2.73589,
+   "books": 2.07815,
+   "kept": 0.156019,
+   "losing": 0.286638,
+   "cost": 0.829904,
+   "medicare": 0.426276,
+   "medicaid": 0.169441,
+   "local": 0.287784,
+   "alone": 0.0625,
+   "good": 0.252232,
+   "ofAllCare": 0.107801
+  },
+  {
+   "label": "Public",
+   "hospitals": 314,
+   "price": 2.29219,
+   "books": 2.16953,
+   "kept": 0.026045,
+   "losing": 0.490446,
+   "cost": 1.12141,
+   "medicare": 0.377762,
+   "medicaid": 0.219505,
+   "local": 0.326111,
+   "alone": 0.197452,
+   "good": 0.298013,
+   "ofAllCare": 0.159822
+  }
+ ],
+ "besideNonprofit": {
+  "forProfit": {
+   "change": 0.0885626,
+   "give": 0.0940547
+  },
+  "public": {
+   "change": -0.0892369,
+   "give": 0.0451028
+  }
+ },
  "byShare": [
   {
    "below": 0.1,

@@ -64,8 +64,8 @@ globalThis.Clinic = (() => {
   }
 
   function fill(page) {
-    const { $, comma, dotRow, el, fillTable, INK, pct, pebbles, policyRow, sim, tabs, usd } =
-      globalThis.UI;
+    const { $, comma, dotRow, el, fillTable, INK, meters, pct, pebbles, policyRow } = globalThis.UI;
+    const { sim, tabs, usd } = globalThis.UI;
     const { clinic } = sim;
     const { facts, prices, slots } = clinic;
     const chosen = { who: 'nurse', insured: true, patients: clinic.usual };
@@ -207,21 +207,14 @@ globalThis.Clinic = (() => {
       ['X-ray: doctor\u2019s office or hospital', facts.xray],
       ['MRI of the leg: imaging center or hospital', facts.legScan],
     ];
-    const most = Math.max(...PLACES.map(([, [a, b]]) => b / a));
-    $('clinic-places').append(
-      ...PLACES.map(([label, [cheap, dear]]) =>
-        el(
-          'li',
-          { style: `--w:${(100 * dear) / cheap / most}%;--cost:${100 / most}%` },
-          el(
-            'span',
-            {},
-            el('span', {}, label),
-            el('b', { class: 'both' }, `${usd(cheap)} or ${usd(dear)}`),
-          ),
-          el('div', { class: 'meter' }),
-        ),
-      ),
+    meters(
+      'clinic-places',
+      1,
+      PLACES.map(([label, [cheap, dear]]) => [
+        label,
+        dear / cheap,
+        `${usd(cheap)} or ${usd(dear)}`,
+      ]),
     );
 
     // ---------- Reasons ----------

@@ -255,10 +255,12 @@
     },
     "selfInsuredPenalty": {
       "v": 0.08,
+      "lo": 0,
+      "hi": 0.1,
       "u": "extra price paid on behalf of self-insured employers",
       "s": "craig-aso",
       "c": "reported",
-      "n": "The insurer negotiates, but the employer pays the claims, so the insurer has less reason to push."
+      "n": "The insurer negotiates, but the employer pays the claims, so the insurer has less reason to push. Measured in Massachusetts, without a margin of error that we could find. The range is our judgement: no difference at all, as some consultants to employers hold, to a quarter more."
     },
     "costSlope": {
       "v": 0.12,

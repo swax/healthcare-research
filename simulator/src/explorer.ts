@@ -94,6 +94,8 @@ export interface Pack {
   overTime: Pick<OverTime, 'years' | 'prices' | 'money' | 'costs' | 'timing'> & {
     facts: Record<string, number[]>;
   };
+  /** Published cases in which sellers agreed on prices, and what competition does to drug prices. */
+  market: Record<string, number[]>;
   portraits: unknown[];
   checks: Check[];
   closure: Validation['closure'];
@@ -413,6 +415,7 @@ export function pack(parts: Parts): Pack {
       timing: overTime.timing,
       facts: facts(evidence.overTime),
     },
+    market: facts(evidence.market),
     portraits: parts.portraitLabels.map(({ id, label }) => {
       const t = parts.portraits[id]!;
       const { age, sex, conditions, income, poverty, coverage, plan, total, outOfPocket } = t;

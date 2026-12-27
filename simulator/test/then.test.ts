@@ -61,6 +61,30 @@ test('the comparison is per person and in one kind of dollar', () => {
     assert.ok(Math.abs(add(people.map((p) => p[side])) - 1000) < 0.01, side);
 });
 
+test('somebody set the price of every dollar, in both years', () => {
+  const { perPerson, sameThing, setters } = compared;
+  for (const side of ['then', 'now'] as const) {
+    assert.ok(Math.abs(add(setters.map((s) => s[side])) / perPerson[side] - 1) < 1e-6, side);
+    for (const { id, onList, ...amounts } of setters) {
+      assert.ok(amounts[side] > 0 && onList[side] < amounts[side], `${id}, ${side}`);
+      // The committee's list is for doctors, whose prices are posted or bargained for.
+      const doctors = ['posted', 'linked', 'bargained'].includes(id);
+      assert.equal(onList[side] > 0, doctors, `${id}, ${side}`);
+    }
+  }
+  // Private Medicare plans have multiplied since 1999.
+  const linked = setters.find((s) => s.id === 'linked')!;
+  assert.ok(linked.now > 3 * linked.then);
+  // The list of things that people bought in both years runs from the largest fall to the largest rise.
+  const changes = sameThing.map((x) => x.change);
+  assert.deepEqual(
+    changes,
+    [...changes].sort((a, b) => a - b),
+  );
+  const stay = shift('stayJob');
+  assert.ok(changes.includes(stay.now / stay.then - 1));
+});
+
 test('what the findings say about 1999 holds in the model', () => {
   // An older population explains little of the growth.
   assert.ok(compared.agesAlone < -0.06 && compared.agesAlone > -0.11, `${compared.agesAlone}`);

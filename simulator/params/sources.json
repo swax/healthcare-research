@@ -104,6 +104,46 @@
     "url": "https://aspe.hhs.gov/sites/default/files/documents/9c1230f7f2cac6000a60fd5ed8e8849c/State-Directed-Payments-Report.pdf",
     "year": 2025
   },
+  "macpac-directed": {
+    "title": "MACPAC, Directed Payments in Medicaid Managed Care (October 2024)",
+    "url": "https://macpac.gov/wp-content/uploads/2024/10/Directed-Payments-in-Medicaid-Managed-Care.pdf",
+    "year": 2024
+  },
+  "macpac-taxes": {
+    "title": "MACPAC, Health Care-Related Taxes in Medicaid (May 2021)",
+    "url": "https://www.macpac.gov/wp-content/uploads/2020/01/Health-Care-Related-Taxes-in-Medicaid.pdf",
+    "year": 2021
+  },
+  "ama-1943": {
+    "title": "US Supreme Court, American Medical Association v. United States (1943)",
+    "url": "https://www.law.cornell.edu/supremecourt/text/317/519",
+    "year": 1943
+  },
+  "maricopa": {
+    "title": "US Supreme Court, Arizona v. Maricopa County Medical Society (1982)",
+    "url": "https://www.law.cornell.edu/supremecourt/text/457/332",
+    "year": 1982
+  },
+  "blue-cross": {
+    "title": "Blue Cross Blue Shield subscriber settlement (agreed in October 2020)",
+    "url": "https://www.bcbssettlement.com/",
+    "year": 2020
+  },
+  "sutter": {
+    "title": "California Attorney General, final approval of the settlement with Sutter Health (August 2021)",
+    "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-announces-final-approval-575-million-settlement-sutter",
+    "year": 2021
+  },
+  "fda-generics": {
+    "title": "FDA, Generic Competition and Drug Prices: New Evidence Linking Greater Generic Competition and Lower Generic Drug Prices (2019)",
+    "url": "https://www.fda.gov/media/133509/download",
+    "year": 2017
+  },
+  "generic-fixing": {
+    "title": "CNBC, Teva and Glenmark enter deferred prosecution deal with DOJ over price-fixing (August 2023)",
+    "url": "https://www.cnbc.com/2023/08/21/teva-glenmark-enter-deferred-prosecution-deal-with-doj-over-price-fixing.html",
+    "year": 2023
+  },
   "aspe-taxes": {
     "title": "Volkov, Mulligan and Bai, Financing Medicaid through Provider Taxes on Hospitals: Spillover Effects on Employment-Based Coverage Premiums (HHS, October 2026)",
     "url": "https://aspe.hhs.gov/reports/financing-medicaid-through-provider-taxes-hospitals-spillover-effects-employment-based-coverage",

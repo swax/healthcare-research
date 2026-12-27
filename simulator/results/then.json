@@ -70,6 +70,115 @@
    "now": 1097.78
   }
  ],
+ "setters": [
+  {
+   "id": "posted",
+   "label": "A government posts it",
+   "then": 2405.2,
+   "now": 4029.08,
+   "onList": {
+    "then": 420.523,
+    "now": 681.603
+   }
+  },
+  {
+   "id": "bargained",
+   "label": "An insurer bargains for it",
+   "then": 1825.52,
+   "now": 3093.43,
+   "onList": {
+    "then": 812.524,
+    "now": 1255.41
+   }
+  },
+  {
+   "id": "compared",
+   "label": "Buyers can compare and go elsewhere",
+   "then": 1149.94,
+   "now": 1726.1,
+   "onList": {
+    "then": 0,
+    "now": 0
+   }
+  },
+  {
+   "id": "patent",
+   "label": "Only one company may sell it",
+   "then": 637.651,
+   "now": 1505.68,
+   "onList": {
+    "then": 0,
+    "now": 0
+   }
+  },
+  {
+   "id": "linked",
+   "label": "An insurer bargains, with Medicare’s price to fall back on",
+   "then": 210.122,
+   "now": 880.329,
+   "onList": {
+    "then": 62.0045,
+    "now": 306.339
+   }
+  },
+  {
+   "id": "insurance",
+   "label": "Running the insurance",
+   "then": 451.553,
+   "now": 1097.78,
+   "onList": {
+    "then": 0,
+    "now": 0
+   }
+  },
+  {
+   "id": "other",
+   "label": "Everything else",
+   "then": 1662.09,
+   "now": 2239.55,
+   "onList": {
+    "then": 0,
+    "now": 0
+   }
+  }
+ ],
+ "sameThing": [
+  {
+   "setter": "compared",
+   "label": "A generic drug, many makers",
+   "change": -0.383486
+  },
+  {
+   "setter": "posted",
+   "label": "A doctor visit, Medicare posts the price",
+   "change": 0.177429
+  },
+  {
+   "setter": "bargained",
+   "label": "A doctor visit, an insurer bargains",
+   "change": 0.305917
+  },
+  {
+   "setter": "posted",
+   "label": "A hospital stay, Medicare posts the price",
+   "change": 0.322877
+  },
+  {
+   "setter": "compared",
+   "label": "A dental visit, patients can compare",
+   "change": 0.39908
+  },
+  {
+   "setter": "bargained",
+   "label": "A hospital stay, an insurer bargains",
+   "change": 1.19396
+  },
+  {
+   "setter": "patent",
+   "label": "A brand-name drug, one maker",
+   "change": 3.76995
+  }
+ ],
  "shifts": [
   {
    "id": "stays",
@@ -158,6 +267,14 @@
    "unit": "dollars",
    "then": 94.9177,
    "now": 452.753
+  },
+  {
+   "id": "genericPrice",
+   "at": "provider/drugs",
+   "label": "An average generic prescription",
+   "unit": "dollars",
+   "then": 32.9157,
+   "now": 20.293
   },
   {
    "id": "dental",

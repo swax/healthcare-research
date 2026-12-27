@@ -30,6 +30,7 @@ export type LeverGroup =
   | 'paperwork'
   | 'use'
   | 'coverage'
+  | 'market'
   | 'package';
 
 export interface Lever {
@@ -134,6 +135,9 @@ function simpleAtCost(P: Params): Policy['simpleCare'] {
   };
 }
 
+/** The lever that combines every repair to the market. */
+export const REPAIRED = 'working-market';
+
 export function allLevers(P: Params, neutralPrice: number): Lever[] {
   const L = P.levers;
   const brandToPeers = P.peers.brandDrugPrice;
@@ -180,6 +184,58 @@ export function allLevers(P: Params, neutralPrice: number): Lever[] {
     hospitalCap: 1.5,
   };
 
+  // Repairs to the market. None of them sets a price.
+  const antitrust: Policy = {
+    id: 'antitrust',
+    label: 'Break up dominant hospital systems',
+    maxSystemShare: 0.3,
+  };
+  const transparency: Policy = {
+    id: 'transparency',
+    label: 'Full price transparency',
+    buyerDependence: L.transparency,
+  };
+  const careful: Policy = {
+    id: 'careful-insurers',
+    label: 'Insurers spend employers\u2019 money as carefully as their own',
+    carefulInsurers: true,
+  };
+  const shopping: Policy = {
+    id: 'shop-around',
+    label: 'Patients shop for tests and planned surgery',
+    shoppedPrice: L.shoppedPrice,
+  };
+  const moreDoctors: Policy = {
+    id: 'more-doctors',
+    label: '10% more clinicians',
+    physicianPriceFactor: L.moreDoctors,
+  };
+  const measured: Policy = {
+    id: 'fees-measured',
+    label: 'Set doctor fees by measured time, without the AMA committee',
+    doctorFees: feesTilted(P, L.visitsUnderpaid),
+  };
+  const clinics: Policy = {
+    id: 'quick-clinics',
+    label: 'A quick clinic in every drugstore',
+    quickClinics: { price: L.quickPrice, extra: L.quickExtra },
+  };
+  const roles: Policy = {
+    id: 'wider-roles',
+    label: 'Nurses and pharmacists take over a quarter of doctors\u2019 visits',
+    widerRoles: { share: L.widerRoles, fee: L.widerRolesFee },
+  };
+  const taxCap: Policy = {
+    id: 'tax-cap',
+    label: 'Limit the tax break on employer insurance',
+    deductibleFactor: L.taxCapDeductible,
+  };
+  const malpractice: Policy = {
+    id: 'malpractice',
+    label: 'Malpractice reform',
+    malpracticeReform: true,
+  };
+
   return [
     make(
       'prices',
@@ -217,23 +273,25 @@ export function allLevers(P: Params, neutralPrice: number): Lever[] {
     make(
       'prices',
       'model',
-      { id: 'antitrust', label: 'Break up dominant hospital systems', maxSystemShare: 0.3 },
+      antitrust,
       'No hospital system may hold more than 30% of its local market.',
     ),
     make(
       'prices',
       'imported',
-      { id: 'transparency', label: 'Full price transparency', buyerDependence: L.transparency },
+      transparency,
       'Prices are public and comparable. The size of the effect is taken from CBO.',
     ),
     make(
       'prices',
       'imported',
-      {
-        id: 'shop-around',
-        label: 'Patients shop for tests and planned surgery',
-        shoppedPrice: L.shoppedPrice,
-      },
+      careful,
+      'Most large employers pay the bills themselves and only rent an insurer\u2019s contracts, so a high price costs the insurer nothing. Hospitals get about 8% more under such plans. Here the insurer bargains as hard as if it paid. The size of the gap is taken from a study in Massachusetts.',
+    ),
+    make(
+      'prices',
+      'imported',
+      shopping,
       'Private plans pay one set price for scans, lab tests and planned procedures. Patients who choose a more expensive place pay the difference, so sellers have to compete. The size of the effect is taken from firms that tried it.',
     ),
     make(
@@ -249,17 +307,13 @@ export function allLevers(P: Params, neutralPrice: number): Lever[] {
     make(
       'fees',
       'assumed',
-      { id: 'more-doctors', label: '10% more clinicians', physicianPriceFactor: L.moreDoctors },
+      moreDoctors,
       'More residencies and wider roles for nurse practitioners.',
     ),
     make(
       'fees',
       'assumed',
-      {
-        id: 'fees-measured',
-        label: 'Set doctor fees by measured time, without the AMA committee',
-        doctorFees: feesTilted(P, L.visitsUnderpaid),
-      },
+      measured,
       'Medicare stops asking the AMA\u2019s committee what each service is worth and measures the work instead. Visits gain 10%. Procedures, scans and tests lose as many dollars, because the law keeps Medicare\u2019s total the same. Private plans follow most of the way.',
     ),
     make(
@@ -290,21 +344,13 @@ export function allLevers(P: Params, neutralPrice: number): Lever[] {
     make(
       'simple',
       'imported',
-      {
-        id: 'quick-clinics',
-        label: 'A quick clinic in every drugstore',
-        quickClinics: { price: L.quickPrice, extra: L.quickExtra },
-      },
+      clinics,
       'Visits for sore throats, rashes and other simple problems move from doctors\u2019 offices and emergency rooms to walk-in clinics run by nurse practitioners, which cost a third less. Because the clinics are so easy to reach, people also go more often. The size of both effects is taken from published studies.',
     ),
     make(
       'simple',
       'imported',
-      {
-        id: 'wider-roles',
-        label: 'Nurses and pharmacists take over a quarter of doctors\u2019 visits',
-        widerRoles: { share: L.widerRoles, fee: L.widerRolesFee },
-      },
+      roles,
       'Every state lets nurse practitioners, physician assistants and pharmacists treat what they are trained for. They are paid 85% of a doctor\u2019s fee for a visit, as in Medicare today.',
     ),
     make(
@@ -362,16 +408,7 @@ export function allLevers(P: Params, neutralPrice: number): Lever[] {
       { id: 'deductibles', label: 'Raise employer deductibles by half', deductibleFactor: 1.5 },
       'Patients pay more of the bill, so they use less care, both needed and unneeded.',
     ),
-    make(
-      'use',
-      'model',
-      {
-        id: 'tax-cap',
-        label: 'Limit the tax break on employer insurance',
-        deductibleFactor: L.taxCapDeductible,
-      },
-      'Employers respond by offering plans with higher deductibles.',
-    ),
+    make('use', 'model', taxCap, 'Employers respond by offering plans with higher deductibles.'),
     make(
       'use',
       'model',
@@ -391,7 +428,7 @@ export function allLevers(P: Params, neutralPrice: number): Lever[] {
     make(
       'use',
       'imported',
-      { id: 'malpractice', label: 'Malpractice reform', malpracticeReform: true },
+      malpractice,
       'Less defensive care and lower liability premiums. The size is taken from CBO.',
     ),
     make(
@@ -405,6 +442,38 @@ export function allLevers(P: Params, neutralPrice: number): Lever[] {
       'model',
       { id: 'medicaid-parity', label: 'Medicaid pays Medicare rates', medicaidParity: true },
       'Raises what Medicaid pays doctors. More of them may then accept it, which is not counted here.',
+    ),
+    make(
+      'market',
+      'imported',
+      combine(
+        REPAIRED,
+        'Repair the market in every way at once',
+        antitrust,
+        transparency,
+        careful,
+        shopping,
+        moreDoctors,
+        measured,
+        clinics,
+        roles,
+        billing,
+        advantage,
+        taxCap,
+        malpractice,
+      ),
+      'No hospital system dominates its area. Prices are public, patients shop, and insurers bargain hard for employers. There are more doctors, quick clinics and wider roles for nurses. Fees no longer rest on advice from a committee of doctors. Billing follows one set of rules, malpractice is reformed, and the extra money for private Medicare plans and part of the tax break for insurance end. No law sets a price, and patents stay as they are. The range lets every repair work as badly, or as well, as studies allow, all at once.',
+    ),
+    make(
+      'market',
+      'assumed',
+      {
+        id: 'perfect-market',
+        label: 'A perfect market for private patients',
+        hospitalCap: 1 - P.finance.hospital.medicareMargin,
+        physicianCap: 1,
+      },
+      'The most that competition could do. Private plans pay hospitals only what the care costs them, and doctors only what Medicare pays. No study shows a way to get there.',
     ),
     make(
       'package',

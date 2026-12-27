@@ -9,6 +9,14 @@ import { balances, countPeople, type Flow, type PeopleRow } from './flows.ts';
 import { marginAt } from './hospitals.ts';
 import type { Study } from './levers.ts';
 import { evidence, raw, year1999 } from './load.ts';
+import {
+  SAME_THING,
+  type Setter,
+  SETTER_LABEL,
+  SETTERS,
+  type Settled,
+  whoSets,
+} from './setters.ts';
 import { INCOME_BANDS, type Outcome, simulate, spendAt } from './simulate.ts';
 import { before, newStudy } from './study.ts';
 import { buildTown, type Town } from './town.ts';
@@ -42,6 +50,8 @@ export interface YearRecord {
   total: number;
   /** What each kind of provider takes in, per person. */
   places: Record<string, number>;
+  /** All spending by who set the price. */
+  settled: Settled;
   readings: Reading[];
   /** People and their spending by age group. */
   ages: { people: number[]; spent: number[] };
@@ -66,6 +76,21 @@ export interface EarlierYear {
   town: Town;
 }
 
+/** What a person's care costs in both years, in today's dollars, where the price is set one way. */
+export interface SetterShift {
+  id: Setter;
+  label: string;
+  then: number;
+  now: number;
+  onList: { then: number; now: number };
+}
+/** Something people bought in both years, and how much its price changed after inflation. */
+export interface SameThing {
+  label: string;
+  setter: Setter;
+  change: number;
+}
+
 export interface ThenAndNow {
   /** What a dollar of the earlier year is worth today. */
   worth: number;
@@ -73,6 +98,10 @@ export interface ThenAndNow {
   perPerson: { then: number; now: number };
   /** The same, by who receives it first. */
   places: Shift[];
+  /** The same, by who set the price, with the part on the list that the AMA's committee advises on. */
+  setters: SetterShift[];
+  /** From the one whose price fell most to the one whose price rose most. */
+  sameThing: SameThing[];
   shifts: Shift[];
   /** Change in today's spending if people had the ages of the earlier year and nothing else changed. */
   agesAlone: number;
@@ -326,6 +355,7 @@ function readings(study: Study, records: Records): Reading[] {
   add('fills', 'Prescriptions per person', 'number', generic + brand);
   add('generic', 'Prescriptions that are generic', 'percent', generic / (generic + brand));
   add('brand', 'An average brand-name prescription', 'dollars', records.price(brands));
+  add('genericPrice', 'An average generic prescription', 'dollars', records.price(['generic']));
 
   at = 'provider/other';
   add('dental', 'Dental visits per person', 'number', records.perPerson('dental'));
@@ -410,6 +440,7 @@ export function recordYear(study: Study, records = new Records(study.base)): Yea
     places: Object.fromEntries(
       Object.keys(PLACES).map((id) => [id, income.get(id)! / records.people]),
     ),
+    settled: whoSets(study.base),
     readings: readings(study, records),
     ages,
     hospital: {
@@ -441,6 +472,15 @@ export function thenAndNow({ record: was, checks }: EarlierYear, is: YearRecord)
   // Today's spending at each age, with the ages of the earlier year.
   const younger = sum(was.ages.people.map((n, g) => (n * is.ages.spent[g]!) / is.ages.people[g]!));
   const agesAlone = younger / sum(was.ages.people) / (sum(is.ages.spent) / sum(is.ages.people)) - 1;
+  const shifts = was.readings.map(({ value, ...r }) => ({
+    ...r,
+    then: r.unit === 'dollars' ? worth * value : value,
+    now: today.get(r.id)!,
+  }));
+  const sameThing = SAME_THING.map(({ id, ...x }) => {
+    const { then, now } = shifts.find((s) => s.id === id)!;
+    return { ...x, change: now / then - 1 };
+  });
   return {
     worth,
     perPerson: { then: (worth * was.total) / was.people, now: is.total / is.people },
@@ -449,11 +489,15 @@ export function thenAndNow({ record: was, checks }: EarlierYear, is: YearRecord)
       then: worth * was.places[id]!,
       now: is.places[id]!,
     })),
-    shifts: was.readings.map(({ value, ...r }) => ({
-      ...r,
-      then: r.unit === 'dollars' ? worth * value : value,
-      now: today.get(r.id)!,
-    })),
+    setters: SETTERS.map((id) => {
+      const both = (of: keyof Settled): { then: number; now: number } => ({
+        then: (worth * was.settled[of][id]) / was.people,
+        now: is.settled[of][id] / is.people,
+      });
+      return { id, label: SETTER_LABEL[id], ...both('amounts'), onList: both('onList') };
+    }),
+    sameThing: sameThing.sort((a, b) => a.change - b.change),
+    shifts,
     agesAlone,
     hospital: hospitalGrowth(was, is, worth),
     checks,

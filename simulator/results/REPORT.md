@@ -336,6 +336,18 @@ General hospitals in metro areas, by the share of all local stays that their own
 
 Metro areas can be large, so an owner with a small share may still be the only choice in its part of town.
 
+## What private plans pay by kind of owner
+
+General hospitals with a price in the claims.
+
+| Owner | Hospitals | Of all hospital care | Times Medicare | Spending | Kept | Care for Medicaid |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Nonprofit | 1,677 | 73% | 2.58 | 100 | 4.4% | 17% |
+| For-profit | 464 | 11% | 2.74 | 83 | 15.6% | 17% |
+| Public | 314 | 16% | 2.29 | 112 | 2.6% | 22% |
+
+Beside nonprofit hospitals of the same state, size, teaching role, local share and share of poor patients, private plans pay for-profit hospitals 8.9% more (give or take 9.4%), and public ones 8.9% less (give or take 4.5%).
+
 ## What a hospital's private price goes with
 
 | Known about the hospital | Share of the differences explained |
@@ -400,7 +412,7 @@ Hospitals followed from 2016 to 2024, for the same amount of care, beside others
 | Larger hospitals count more | 46 cents | 24 cents |
 | All changes to 2023 and 2024, small ones too (less reliable) | 54 cents | 19 cents |
 
-Leaving out any one state gives 48 to 57 cents. In a made-up country where the truth is known, this method reads about 10 cents too high. Where a raise was worth 1% of spending, all spending rose by 0.29% (give or take 0.16) and pay for staff by 0.15% (give or take 0.18).
+Medicaid’s pay for the same care changed suddenly 611 times. 447 of these changes were raises, and the middle one was worth 4.6% of the hospital’s spending. The reports do not say why a change came. Leaving out any one state gives 48 to 57 cents. In a made-up country where the truth is known, this method reads about 10 cents too high. Where a raise was worth 1% of spending, all spending rose by 0.29% (give or take 0.16) and pay for staff by 0.15% (give or take 0.18).
 
 ## What extra costs brought in
 
@@ -460,6 +472,7 @@ $ billions per year once prices and costs have settled, at 2023 levels. Negative
 | Same price in a hospital clinic or an office | Prices of care | -68 | -81 to -54 | -1.4% | 0.0% | simulation |
 | Break up dominant hospital systems | Prices of care | -15 | -26 to -8 | -0.3% | 0.0% | simulation |
 | Full price transparency | Prices of care | -3 | -6 to 0 | -0.1% | 0.0% | published work |
+| Insurers spend employers’ money as carefully as their own | Prices of care | -28 | -34 to 0 | -0.6% | 0.0% | published work |
 | Patients shop for tests and planned surgery | Prices of care | -76 | -128 to -25 | -1.5% | 0.0% | published work |
 | Cap private physician fees at 1.25 x Medicare | Doctor fees | -67 | -146 to -30 | -1.4% | 0.0% | simulation |
 | 10% more clinicians | Doctor fees | -29 | -58 to 0 | -0.6% | 0.0% | assumption |
@@ -481,6 +494,8 @@ $ billions per year once prices and costs have settled, at 2023 levels. Negative
 | Malpractice reform | Amount of care | -18 | -30 to -8 | -0.4% | -0.3% | published work |
 | Cover everyone who is uninsured | Coverage | +98 | +88 to +116 | 2.0% | 0.8% | simulation |
 | Medicaid pays Medicare rates | Coverage | +47 | +46 to +49 | 1.0% | 0.0% | simulation |
+| Repair the market in every way at once | Making the market work | -219 | -481 to +12 | -4.4% | 0.4% | published work |
+| A perfect market for private patients | Making the market work | -457 | -532 to -366 | -9.3% | 0.0% | assumption |
 | One public plan for everyone | Combinations | -315 | -456 to -193 | -6.4% | 5.4% | simulation |
 | A moderate package | Combinations | -321 | -363 to -269 | -6.5% | -0.7% | simulation |
 | A strong package | Combinations | -564 | -646 to -475 | -11.5% | 0.0% | simulation |
@@ -498,6 +513,7 @@ Change in what households pay through each channel, $ billions per year.
 | Same price in a hospital clinic or an office | -1 | -10 | -10 | -30 | -16 | -68 |
 | Break up dominant hospital systems | 0 | -2 | -3 | -10 | 0 | -15 |
 | Full price transparency | 0 | 0 | -1 | -2 | 0 | -3 |
+| Insurers spend employers’ money as carefully as their own | 0 | +1 | -7 | -21 | 0 | -28 |
 | Patients shop for tests and planned surgery | -4 | -9 | -16 | -47 | 0 | -76 |
 | Cap private physician fees at 1.25 x Medicare | -5 | -8 | -14 | -40 | 0 | -67 |
 | 10% more clinicians | -2 | -3 | -6 | -17 | 0 | -29 |
@@ -519,6 +535,8 @@ Change in what households pay through each channel, $ billions per year.
 | Malpractice reform | -1 | -2 | -2 | -5 | -8 | -18 |
 | Cover everyone who is uninsured | -15 | -1 | -1 | -3 | +119 | +98 |
 | Medicaid pays Medicare rates | 0 | 0 | 0 | 0 | +47 | +47 |
+| Repair the market in every way at once | -1 | +45 | -40 | -119 | -104 | -219 |
+| A perfect market for private patients | -19 | -50 | -97 | -290 | 0 | -457 |
 | One public plan for everyone | -93 | -317 | -279 | -833 | +1207 | -315 |
 | A moderate package | -10 | +19 | -42 | -125 | -163 | -321 |
 | A strong package | -38 | -25 | -95 | -284 | -121 | -564 |
@@ -536,6 +554,7 @@ Change in money received, $ billions per year.
 | Same price in a hospital clinic or an office | -7 | -10 | -3 | -29 | 0 | -3 | -15 |
 | Break up dominant hospital systems | -1 | -2 | -1 | -7 | 0 | -1 | -4 |
 | Full price transparency | 0 | -1 | 0 | -2 | 0 | 0 | -1 |
+| Insurers spend employers’ money as carefully as their own | -2 | -4 | -1 | -12 | 0 | -1 | -6 |
 | Patients shop for tests and planned surgery | -32 | -9 | -3 | -18 | 0 | -3 | -11 |
 | Cap private physician fees at 1.25 x Medicare | -46 | -6 | -3 | -1 | 0 | -3 | -9 |
 | 10% more clinicians | -21 | -3 | -1 | 0 | 0 | -1 | -3 |
@@ -557,6 +576,8 @@ Change in money received, $ billions per year.
 | Malpractice reform | -2 | -3 | -8 | 0 | 0 | -1 | -4 |
 | Cover everyone who is uninsured | +19 | +18 | +6 | +23 | +2 | +8 | +22 |
 | Medicaid pays Medicare rates | +34 | +5 | +2 | 0 | 0 | +1 | +6 |
+| Repair the market in every way at once | -70 | +19 | -92 | -27 | -2 | -29 | -17 |
+| A perfect market for private patients | -137 | -58 | -19 | -140 | 0 | -19 | -83 |
 | One public plan for everyone | +90 | +63 | -212 | -35 | -40 | -239 | +59 |
 | A moderate package | +7 | -18 | -95 | -52 | -104 | -32 | -27 |
 | A strong package | -70 | -27 | -95 | -78 | -211 | -39 | -43 |
@@ -574,6 +595,7 @@ Margin counts all payers. "At risk" is the change in the number of hospitals los
 | Same price in a hospital clinic or an office | -8.0% | 0% | 3.3% | -2.4% | +223 | +39 to +341 |
 | Break up dominant hospital systems | -2.5% | 0.0% | 4.7% | -0.5% | +40 | +9 to +69 |
 | Full price transparency | -0.6% | 0.0% | 5.0% | -0.1% | +8 | +3 to +9 |
+| Insurers spend employers’ money as carefully as their own | -4.6% | 0.0% | 4.3% | -1.0% | +64 | +10 to +107 |
 | Patients shop for tests and planned surgery | -7.2% | -5.7% | 4.0% | -1.4% | +109 | +16 to +147 |
 | Cap private physician fees at 1.25 x Medicare | 0% | -11.5% | 5.1% | 0.0% | 0 | 0 to 0 |
 | 10% more clinicians | 0.0% | -5.0% | 5.1% | 0.0% | 0 | 0 to 0 |
@@ -595,6 +617,8 @@ Margin counts all payers. "At risk" is the change in the number of hospitals los
 | Malpractice reform | -0.2% | -0.2% | 5.1% | -0.2% | +1 | +1 to +2 |
 | Cover everyone who is uninsured | 0.0% | 0.0% | 6.4% | 1.4% | -122 | -167 to -29 |
 | Medicaid pays Medicare rates | 0.0% | 0.0% | 5.1% | 0.0% | 0 | 0 to 0 |
+| Repair the market in every way at once | -14.8% | -11.8% | 3.6% | -4.5% | +130 | +39 to +191 |
+| A perfect market for private patients | -50.2% | -26.9% | -5.0% | -10.6% | +965 | +318 to +1300 |
 | One public plan for everyone | -50.1% | -21.6% | 2.4% | -8.9% | +29 | +29 to +94 |
 | A moderate package | -20.9% | -0.8% | 1.8% | -6.3% | +293 | +71 to +441 |
 | A strong package | -35.6% | -20.8% | -0.1% | -8.4% | +410 | +118 to +629 |
@@ -626,6 +650,7 @@ Designs differ, so only the order of magnitude is comparable. Where a lever was 
 | Same price in a hospital clinic or an office | Savings when care is paid at the office price |
 | Break up dominant hospital systems | How much local market share raises prices |
 | Full price transparency | Effect of transparency found by CBO |
+| Insurers spend employers’ money as carefully as their own | How much more hospitals get when the employer pays the bills |
 | Patients shop for tests and planned surgery | How far prices fall when patients compare them |
 | Cap private physician fees at 1.25 x Medicare | How much more private plans pay doctors than Medicare does |
 | 10% more clinicians | Fee cut that more clinicians would bring |
@@ -647,6 +672,8 @@ Designs differ, so only the order of magnitude is comparable. Where a lever was 
 | Malpractice reform | How much care is ordered for legal protection |
 | Cover everyone who is uninsured | How far insurer overhead shrinks along with claims |
 | Medicaid pays Medicare rates | How far insurer overhead shrinks along with claims |
+| Repair the market in every way at once | How well each of the repairs works |
+| A perfect market for private patients | How much more private plans pay hospitals than Medicare does |
 | One public plan for everyone | Hospital prices the public plan pays |
 | A moderate package | How much more private plans pay hospitals than Medicare does |
 | A strong package | How much more private plans pay hospitals than Medicare does |
@@ -667,6 +694,36 @@ In 2023 dollars: a 1999 dollar counts as $1.83. If people today had the ages of 
 | Running the insurance | $452 | $1,098 | +143% |
 | Total | $8,342 | $14,572 | +75% |
 
+## 1999 and 2023: who set the price
+
+Spending per person in 2023 dollars, by the deal behind the price. The last column is the part that pays doctors for services on the list that the AMA’s committee advises on.
+
+| Who set the price | 1999 | 2023 | Change | Of each $100, 1999 | 2023 | On the doctors’ list, 2023 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A government posts it | $2,405 | $4,029 | +68% | $28.8 | $27.6 | $4.7 |
+| An insurer bargains for it | $1,826 | $3,093 | +69% | $21.9 | $21.2 | $8.6 |
+| Buyers can compare and go elsewhere | $1,150 | $1,726 | +50% | $13.8 | $11.8 |  |
+| Only one company may sell it | $638 | $1,506 | +136% | $7.6 | $10.3 |  |
+| An insurer bargains, with Medicare’s price to fall back on | $210 | $880 | +319% | $2.5 | $6.0 | $2.1 |
+| Running the insurance | $452 | $1,098 | +143% | $5.4 | $7.5 |  |
+| Everything else | $1,662 | $2,240 | +35% | $19.9 | $15.4 |  |
+
+## What something that cost $100 in 1999 costs now
+
+After inflation, and by who sets the price.
+
+|  | Who sets the price | Now |
+| --- | --- | ---: |
+| A generic drug, many makers | Buyers can compare and go elsewhere | $62 |
+| A doctor visit, Medicare posts the price | A government posts it | $118 |
+| A doctor visit, an insurer bargains | An insurer bargains for it | $131 |
+| A hospital stay, Medicare posts the price | A government posts it | $132 |
+| A dental visit, patients can compare | Buyers can compare and go elsewhere | $140 |
+| A hospital stay, an insurer bargains | An insurer bargains for it | $219 |
+| A brand-name drug, one maker | Only one company may sell it | $477 |
+
+A brand-name drug of today is mostly not the one of 1999. The price of a generic in 1999 is an estimate.
+
 ## 1999 and 2023: how much care, what it cost, and who paid
 
 Simulated, in 2023 dollars. Prices are what the model takes in or works out before any correction to the national accounts.
@@ -684,6 +741,7 @@ Simulated, in 2023 dollars. Prices are what the model takes in or works out befo
 | Prescriptions per person | 9.5 | 19 | +99% |
 | Prescriptions that are generic | 47% | 88% |  |
 | An average brand-name prescription | $95 | $453 | +377% |
+| An average generic prescription | $33 | $20 | -38% |
 | Dental visits per person | 1.6 | 1.7 | +6% |
 | A dental visit | $229 | $320 | +40% |
 | Nursing home residents per 1,000 people | 4.9 | 3.1 | -36% |

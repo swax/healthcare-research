@@ -155,10 +155,13 @@ function check(when: string, sim: Data, policies: Policy[]): void {
 
   test(`${when}: all money either goes home with the staff or leaves town`, () => {
     for (const policy of [null, ...policies]) {
-      const sizes = town.sizes(Dots.amountsUnder(sim, policy));
-      // Under a policy some providers lose money, which reserves cover.
+      const amounts = Dots.amountsUnder(sim, policy);
+      const sizes = town.sizes(amounts);
+      // Under a policy some providers lose money. Reserves cover it, so more goes out than comes in.
+      const losses = -add(amounts.map((x) => Math.min(0, x))) * town.scale;
+      assert.ok(policy || losses === 0);
       const ends = sizes.staff + sizes[Town.OUT]!.through;
-      near(ends, sizes.total, policy ? 0.01 : 0.0001, policy?.id ?? 'today');
+      near(ends, sizes.total + losses, 0.0001, policy?.id ?? 'today');
     }
   });
 

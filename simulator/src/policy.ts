@@ -29,6 +29,8 @@ export interface Policy {
   shoppedPrice?: number;
   /** Buyers' reluctance to walk away changes by this factor (transparency, reference prices). */
   buyerDependence?: number;
+  /** Insurers bargain as hard with an employer's money as they do with their own. */
+  carefulInsurers?: boolean;
 
   /** A quick clinic in every drugstore. Visits for simple problems move there. */
   quickClinics?: {

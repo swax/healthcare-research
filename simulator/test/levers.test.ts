@@ -2,7 +2,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { balances, type Flow } from '../src/flows.ts';
-import { allLevers, type LeverResult, neutralHospitalPrice, runLever } from '../src/levers.ts';
+import {
+  allLevers,
+  type LeverResult,
+  neutralHospitalPrice,
+  REPAIRED,
+  runLever,
+} from '../src/levers.ts';
 import { rangesFrom, type Variant } from '../src/sensitivity.ts';
 import { QUICK_VISIT } from '../src/care.ts';
 import { INCOME_BANDS, type Outcome, simulate, spendAt } from '../src/simulate.ts';
@@ -241,6 +247,39 @@ test('simple care at cost is a ceiling: nothing gets dearer and nobody gets less
   assert.ok(Math.abs(count(after) / count(base.outcome) - 1) < 0.005);
   for (const id of ['quick-clinics', 'wider-roles', 'shop-around'])
     assert.ok(result('simple-at-cost').change < 1.5 * result(id).change, id);
+});
+
+test('repairs to the market save about as much together as one by one, and set no price', () => {
+  const parts = [
+    ...['antitrust', 'transparency', 'careful-insurers', 'shop-around', 'more-doctors'],
+    ...['fees-measured', 'quick-clinics', 'wider-roles', 'simpler-billing', 'ma-parity'],
+    ...['tax-cap', 'malpractice'],
+  ];
+  const together = result(REPAIRED).change;
+  const alone = parts.reduce((s, id) => s + result(id).change, 0);
+  assert.ok(together < 0 && Math.abs(together / alone - 1) < 0.15, `${together}, ${alone}`);
+  for (const id of parts) assert.ok(together < result(id).change, id);
+  const { policy } = levers.find((l) => l.policy.id === REPAIRED)!;
+  const rules = [
+    ...(['hospitalCap', 'physicianCap', 'outOfNetworkCap', 'uniformHospitalPrice'] as const),
+    ...(['siteNeutral', 'brandPrice', 'singlePayer'] as const),
+  ];
+  for (const rule of rules) assert.equal(policy[rule], undefined, rule);
+  // The most that competition could do saves more, and rules on prices save still more.
+  assert.ok(result('perfect-market').change < together);
+  assert.ok(result('strong').change < result('perfect-market').change);
+});
+
+test('careful insurers pay hospitals less, but only if they were careless before', () => {
+  const { hospital, physician } = result('careful-insurers').privatePrices;
+  assert.ok(hospital < -0.03 && hospital > -0.08, `${hospital}`);
+  assert.ok(Math.abs(physician) < 1e-9);
+  const careful = newStudy({
+    agents: 20000,
+    edit: (P) => void (P.markets.bargaining.selfInsuredPenalty = 0),
+  });
+  const again = runLever(careful, levers.find((l) => l.policy.id === 'careful-insurers')!);
+  assert.ok(Math.abs(again.result.change) < 50e6, `${again.result.change}`);
 });
 
 test('directions agree with common sense', () => {

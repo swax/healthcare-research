@@ -8,8 +8,10 @@ import { balances } from '../src/flows.ts';
 import { allLevers, neutralHospitalPrice, runLever } from '../src/levers.ts';
 import { evidence, loadFilings, loadParams, sources } from '../src/load.ts';
 import { privateDollar } from '../src/hospitals.ts';
+import { refusals } from '../src/refuse.ts';
 import { readReports } from '../src/reported.ts';
 import { explainGap, priceExperiments } from '../src/rootcause.ts';
+import type { StatesReport } from '../src/states.ts';
 import { newStudy } from '../src/study.ts';
 import { earlierYear, recordYear, thenAndNow } from '../src/then.ts';
 import { buildTown, careUnder } from '../src/town.ts';
@@ -89,6 +91,8 @@ const sim = pack({
   },
   hospitals: readReports(loadParams().markets, loadFilings()),
   claims: {} as ClaimsReport,
+  states: {} as StatesReport,
+  refuse: refusals(study.base),
   portraits: { someone: tracer(study.base)(77) },
   portraitLabels: [{ id: 'someone', label: 'Someone' }],
   validation: validate(study.base, study.hospitals, study.flows, evidence),

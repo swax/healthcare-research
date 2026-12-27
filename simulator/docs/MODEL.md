@@ -11,7 +11,8 @@ For readers who want to check the model or change it. What it says is in
 - [Care](#care) and [one year](#one-year)
 - [Squaring with the national accounts](#squaring-with-the-national-accounts)
 - [Hospitals](#hospitals)
-- [Where the money goes](#where-the-money-goes) and [who sets the price](#who-sets-the-price)
+- [Where the money goes](#where-the-money-goes), [who sets the price](#who-sets-the-price) and [who can say
+  no](#who-can-say-no)
 - [Why the US pays more](#why-the-us-pays-more)
 - [The simulated 1999](#the-simulated-1999)
 - [What simple care has to cost](#what-simple-care-has-to-cost)
@@ -70,12 +71,12 @@ published findings the results are compared with, and `levers.json` holds number
 a policy is switched on. `1999.json` lists the inputs that had another value in 1999. A few constants
 that only shape a curve sit in the code, next to where they are used.
 
-`data/` holds six derived files: the national accounts by service and payer (`nhe.json`), jobs and wages
-by employer (`labor.json`), what every hospital reports (`hospitals.json`), what happened to hospitals since
-2016 on average (`over-time.json`), and the saved correction factors for each year (`calibration.json` and
-`calibration-1999.json`). A seventh, `rand.json`, has what private plans pay each hospital and who owns it. RAND
-does not allow posting that, so git ignores the file, and the model also runs
-[without it](#without-rands-file).
+`data/` holds seven derived files: the national accounts by service and payer (`nhe.json`), jobs and wages by
+employer (`labor.json`), what every hospital reports (`hospitals.json`), what happened to hospitals since 2016
+on average (`over-time.json`), general hospitals that opened (`openings.json`), and the saved correction factors
+for each year (`calibration.json` and `calibration-1999.json`). An eighth, `rand.json`, has what private plans
+pay each hospital and who owns it. RAND does not allow posting that, so git ignores the file, and the model also
+runs [without it](#without-rands-file).
 
 ## People
 
@@ -429,6 +430,13 @@ rounds of RAND's claims, and saves averages in `data/over-time.json`. The result
 - **What it cannot show.** Whatever happens to all hospitals of a state at once drops out of the comparison. So
   it says nothing about who pays for costs that rise everywhere.
 
+**Where Medicaid's jumps came from.** `raises.ts` counts them by state and year. The same rule is applied to
+Medicare's basic price for a stay, to see how unusual they are. A jump up can also mean that patients went away, so
+raises are split by whether Medicaid's money or its patients moved by more than a tenth. The programs of extra pay
+in `params/states.json` come from laws and official papers. A raise counts as on record if it falls into the state
+and the year of such a program. That makes the program the likely reason. It is not proof, and states with many
+raises were searched first.
+
 One input is taken from it: how much of what hospitals save on billing reaches payers. Another is checked
 against it: how much of a change in income they spend.
 
@@ -488,6 +496,56 @@ The borders are judgement:
 
 The same file lists seven things that were bought in both years, with who sets their price. Their prices come from
 the comparison of [1999](#the-simulated-1999) with today.
+
+## Who can say no
+
+`refuse.ts` goes through a year of hospital, doctor and drug care for everyone with private insurance, scaled like
+the national totals. It marks the money for which the patient or the insurer cannot refuse the price, or gains
+nothing by it. More than one reason can hold for the same dollar.
+
+| Reason    | What counts                                                                                              | Tried instead                        |
+| --------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| Limit     | The patient's payments reach the plan's yearly limit, or the family's. Then all care of that year counts | Limits 30% lower and 40% higher      |
+| Emergency | Emergency visits, ambulances and half of all hospital stays. Births are counted apart                    | 40% and 65% of stays                 |
+| Maker     | Brand-name drugs, and what makers get for drugs given in hospitals and clinics                           | –                                    |
+| Owner     | Hospital care where the owner has over 30% of the stays in the metro area, and all rural hospitals       | 25%, and 50% without rural hospitals |
+
+- **The whole year counts for the first reason,** because by its end a cheaper place would have saved the patient
+  nothing. During the year patients cannot be sure of that, so some may still look.
+- **It rests on how unevenly spending falls on people.** Three [checks](#checks) test that against claims. The costliest
+  tenth of members takes 68% of what job plans spend on hospitals and doctors, and 70% to 72% in claims. And 14% pay
+  over $2,400 a year themselves, against 12%, and 32% pay $1,000 or more, against 26%. So patients pay a little too much.
+  With 17% of ordinary bills through the deductible instead of 24%, and copays a fifth lower, the payments fit the
+  claims. Then $41 of each $100 instead of $49 goes to people at their limit, and $61 instead of $66 to at least one
+  reason.
+- **What patients keep** is worked out by paying each bill again at a place that charges a fifth less. Many bills have a
+  flat fee, so the patient saves nothing there either. Of each $100 saved on planned care they keep $6, and $11 if they
+  stay below their limit. A study of leg scans finds $28. In an ordinary plan the model sends 24% of every hospital and
+  test bill through the deductible, while real plans take some bills whole. That gives the right total, but too little
+  for a single scan.
+- **Room elsewhere** comes from the hospitals' reports: patients in beds, and free beds nearby if a hospital can fill
+  85% of its beds. It is not among the reasons.
+
+What happened when a buyer could say no is taken from published studies, listed in `params/evidence.json`. The model
+does not use it.
+
+## States with and without permits
+
+`states.ts` compares 26 states and Washington, D.C., where a new general hospital needs a permit, with 21 states where
+it does not. Minnesota, Nevada and Wisconsin are left out, because their rules fit neither group.
+
+- **New hospitals** are numbers that first appear in the reports to Medicare from July 2016 to December 2023.
+  Left out are hospitals of other kinds, those with fewer than 8 beds or 100 stays a year, and those that follow
+  another hospital in the same town within 550 days with a similar number of beds, because that is mostly a
+  sale. Stricter and looser rules give 9 to 17 with a permit and 50 to 92 without. Per head that is always five
+  to six times as many. A second building under an old number does not show up.
+- **Prices** come from RAND's claims, as they do in [the model](#prices). They are compared as they are, between
+  hospitals alike, within the four regions of the Census Bureau, and across borders inside one metro area. States are
+  the unit for the margins, because a permit law covers a whole state.
+- **By lot.** Permits are also handed to states at random, 4,000 times for new hospitals and 300 times for
+  prices, to see how often chance gives a difference as large.
+- **No proof.** States with a permit lie more in the East and grow more slowly. What else they have in common cannot be
+  told apart from the permit.
 
 ## Why the US pays more
 
@@ -661,9 +719,9 @@ miss. Misses are shown as prominently as matches.
 
 ## The town and the money map
 
-**The town** has 1,000 residents in 498 homes, or 468 in 1999. They are households from the simulated
-country, chosen so that together they match it in age, coverage, work, visits and spending. Their year comes from the same
-code as the national totals. The page lays out each resident's visits over 365 days, sends a bill after
+**The town** has 1,000 residents in 498 homes, or 468 in 1999. They are households from the simulated country,
+chosen so that together they match it in age, coverage, work, visits and spending. Their year comes from the
+same code as the national totals. The page lays out each resident's visits over 365 days, sends a bill after
 each visit, and moves the rest of the money in $500 coins. Buildings show their money by volume.
 
 The town has its share of the country's health jobs. The model does not know who works where, so each
@@ -692,6 +750,7 @@ insurers or services inside.
 - MedPAC finds that hospitals under financial pressure hold their costs down and lose less on Medicare
   patients. Here a low surplus means high costs, so they lose more.
 - Uninsured people leave less unpaid care behind than hospitals report.
+- More members of job plans pay $1,000 or more a year themselves (32%) than claims show (26%).
 - In Oregon's lottery, hospital stays grew more and spending grew less than the model expects.
 - Patients pay hospitals $83 billion in the model and $37 billion in the national accounts, which count
   these payments differently. The difference is scaled away.
@@ -723,6 +782,7 @@ insurers or services inside.
   who carries a cut in doctor fees are assumptions.
 - So is how far Medicare's list of doctor fees is off.
 - So is who sets a price, where several have a say, and that repairs to the market add up when made together.
+- So is when an owner is too large to refuse, and how many stays are emergencies.
 - How much of a saving in billing reaches payers is read off what came back of extra costs, one hospital at a
   time. If all save at once, more of it may.
 - So are the rent, equipment and management of a small clinic, how long its visits take, and how much of each
@@ -786,4 +846,6 @@ page shows a hospital's price and owner only if `rand.js` lies next to it.
 To follow hospitals over the years again, you also need the reports of all years from 2015 to 2024 and the
 "Supplemental Materials" of RAND's [round 3](https://www.rand.org/pubs/research_reports/RR4394.html) and
 [round 4](https://www.rand.org/pubs/research_reports/RRA1144-1.html). Then run
-`npm run sim:derive:over-time` and `all`. Only averages are saved, so `data/over-time.json` can be shared.
+`npm run sim:derive:over-time` and `all`. Only averages are saved, and raises counted by state from the
+public reports, so `data/over-time.json` can be shared. The same yearly reports, without RAND, give the list of
+new hospitals with `npm run sim:derive:openings`.

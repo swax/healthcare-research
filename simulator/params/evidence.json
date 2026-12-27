@@ -1,5 +1,5 @@
 {
-  "_about": "Published findings the simulator is checked against after the fact. The model never reads them. A few were used by hand to tune it: src/validate.ts marks those as tuned, so they are not mistaken for tests. Under levers, \"input\" says what a lever shares with the estimate it is compared with; without it, the comparison is a fair test. Under fees and simple are facts about how doctors' fees are set and about what simple care costs in different places, which the page quotes. Under market are cases where sellers agreed on prices, banned and allowed, where the money for a Medicaid raise can come from, and what competition does to the price of a drug. Under then are figures for 1999, in dollars of that year; src/then.ts compares them with the simulated 1999.",
+  "_about": "Published findings the simulator is checked against after the fact. The model never reads them. A few were used by hand to tune it: src/validate.ts marks those as tuned, so they are not mistaken for tests. Under levers, \"input\" says what a lever shares with the estimate it is compared with; without it, the comparison is a fair test. Under fees and simple are facts about how doctors' fees are set and about what simple care costs in different places, which the page quotes. Under market are cases where sellers agreed on prices, banned and allowed, where the money for a Medicaid raise can come from, and what competition does to the price of a drug. Under refuse is what happened to prices where a buyer could say no, and where it could not. Under states are facts about taxes on hospitals and about permits. Under then are figures for 1999, in dollars of that year; src/then.ts compares them with the simulated 1999.",
   "facts": {
     "premiumSingle": {
       "v": [8435, 8435],
@@ -165,6 +165,24 @@
       "v": [0.84, 0.84],
       "u": "state and local part of premiums paid by governments as employers",
       "s": "model"
+    },
+    "privateTopTenth": {
+      "v": [0.7, 0.72],
+      "u": "share of private plans’ medical spending on the costliest tenth of members, 2012 and 2021",
+      "s": "claims-spread",
+      "n": "Worked out from averages by tenth."
+    },
+    "highPayers": {
+      "v": [0.12, 0.12],
+      "u": "share of people with a large employer’s plan who paid over $2,000 themselves in 2018",
+      "s": "high-payers",
+      "n": "$2,427 in dollars of 2023."
+    },
+    "payThousand": {
+      "v": [0.26, 0.26],
+      "u": "share of people with an employer’s plan who paid $1,000 or more themselves in 2023",
+      "s": "kff-cost-sharing",
+      "n": "On average they paid $869."
     }
   },
   "levers": {
@@ -364,6 +382,112 @@
       "v": [0.67, 0.67],
       "u": "US price of generics without a brand name, relative to 33 other countries, 2022",
       "s": "rand-drugs"
+    }
+  },
+  "refuse": {
+    "veteransDrugs": {
+      "v": [0.54, 399],
+      "u": "how much less the veterans’ health system paid per unit than Medicare’s drug plans in 2017, and for how many drugs",
+      "s": "veterans-drugs",
+      "n": "It buys as one, may leave a drug out, and has discounts set by law. How much each of these adds is not known."
+    },
+    "firstTen": {
+      "v": [0.22, 6],
+      "u": "how much less Medicare would have spent on ten drugs in 2023 at the prices it negotiated for 2026, and $ billions",
+      "s": "first-ten-drugs"
+    },
+    "nextFifteen": {
+      "v": [0.44, 12],
+      "u": "the same for fifteen more drugs, on spending of 2024, at the prices from 2027 on",
+      "s": "next-fifteen-drugs"
+    },
+    "sameInsurer": {
+      "v": [1.8, 2.2, 2.4],
+      "u": "what job plans pay relative to private Medicare plans of the same insurer at the same hospital: surgery and medicine, lab tests and emergency visits, scans",
+      "s": "same-insurer",
+      "n": "2,434 hospitals, 2022. A hospital without a contract gets Medicare’s own price for members of a private Medicare plan, by law."
+    },
+    "oregonCap": {
+      "v": [0.25, 0.03, 107.5, 24],
+      "u": "after Oregon capped what its plan for teachers and state workers pays hospitals: fall in the price of outpatient care and of a stay, $ millions saved in 27 months, and hospitals under the cap, all of which stayed",
+      "s": "oregon-cap",
+      "n": "At most twice Medicare’s price in the network and 1.85 times outside it."
+    },
+    "contractsEnded": {
+      "v": [0.08, 0.28, 0.02],
+      "u": "of nearly 15,000 pairs of a hospital and a private insurer, 2021 to 2025: share with a public threat to part, share of those that did part, and share of all pairs",
+      "s": "contract-disputes"
+    },
+    "awards": {
+      "v": [3.27, 4.45],
+      "u": "middle award relative to the insurer’s usual price where a doctor or hospital won before an arbitrator, 2023 and 2024",
+      "s": "arbitration",
+      "n": "Where the insurer won, it was 1.0 and 1.1 times."
+    },
+    "awardsWon": {
+      "v": [0.85, 1.46],
+      "u": "share of such disputes won by doctors and hospitals in 2024, and millions of disputes filed",
+      "s": "arbitration-count"
+    },
+    "narrowOffered": {
+      "v": [0.08, 0.17],
+      "u": "share of firms offering a plan that leaves many hospitals out: firms with 50 workers or more, and with 5,000 or more, 2025",
+      "s": "kff-ehbs-25"
+    },
+    "narrowSaved": {
+      "v": [0.1, 0.4],
+      "u": "state workers in Massachusetts who switched to such a plan when it was cheaper, as a share of those who could, and how much less was spent on them",
+      "s": "narrow-plans"
+    },
+    "scanShopping": {
+      "v": [84.37, 220.49, 0.0074, 0.52],
+      "u": "$ that patients and their insurers would have saved per scan of the leg at the cheapest place within the distance that the patient traveled, share of patients who looked up a price, and part of the differences in price that goes with the doctor who sent them",
+      "s": "mri-shopping",
+      "n": "50,409 planned scans of 2013, for $851 on average, of which patients paid $307."
+    }
+  },
+  "states": {
+    "largestTaxes": {
+      "v": [23, 47],
+      "u": "states with a tax on hospitals, 2009 and 2026",
+      "s": "aspe-taxes"
+    },
+    "taxesNow": {
+      "v": [61.8, 98.6, 0.18],
+      "u": "$ billions a year from taxes on hospitals and on all providers, and the part of the states’ share of Medicaid that they pay, 2026",
+      "s": "kff-taxes"
+    },
+    "taxLimit": {
+      "v": [0.06, 0.035],
+      "u": "highest tax allowed, as a share of the hospitals’ income: now, and from 2032 in states that expanded Medicaid",
+      "s": "kff-taxes"
+    },
+    "fromProviders": {
+      "v": [0.21, 0.28],
+      "u": "part of the states’ share of Medicaid that came from providers and local governments, 2008 and 2018",
+      "s": "gao-funding"
+    },
+    "sharedPayment": {
+      "v": [100, 50, 10, 40],
+      "u": "$ in an official example of a Medicaid payment to hospitals: the payment, the federal part, the part from the state’s budget, and the part from a tax on the hospitals",
+      "s": "gao-funding"
+    },
+    "louisiana": {
+      "v": [900, 126, 0.55, 0.91],
+      "u": "plan of 2021 for a raise: $ millions a year for hospitals, $ millions that hospitals pay toward it, and Medicaid’s pay relative to private plans before and after",
+      "s": "la-analysis",
+      "n": "One condition for the plan was that it take no more money from the state’s budget. In force since July 2022. The final amounts may differ."
+    },
+    "stateKeeps": {
+      "v": [110],
+      "u": "$ millions a year that North Carolina takes from its hospital tax for its own Medicaid budget, 2021 to 2022",
+      "s": "nc-hospital-tax",
+      "n": "It rises with an index, and other fixed amounts have come on top since."
+    },
+    "permitObjections": {
+      "v": [0.16, 0.57, 262],
+      "u": "share of requests with a full review that Kentucky denied, if nobody objected and if a competitor did, and all requests studied, 2019 to 2023",
+      "s": "permit-review"
     }
   },
   "simple": {

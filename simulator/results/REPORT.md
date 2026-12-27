@@ -49,7 +49,7 @@ US health spending in 2023: $4925 billion, $14,572 per person. Includes taxes an
 
 ## Checks nothing was tuned to
 
-10 match (within 5%), 11 close (within 20%), 4 miss.
+11 match (within 5%), 12 close (within 20%), 5 miss.
 
 | Check | Model | Published | Result |
 | --- | ---: | ---: | --- |
@@ -60,6 +60,9 @@ US health spending in 2023: $4925 billion, $14,572 per person. Includes taxes an
 | Private physician claims, share of the national accounts | 70% | 100% | miss |
 | Average employer premium, one person | $8,018 | $8,435 | match |
 | Average employer premium, family | $22,028 | $23,968 | close |
+| Private plans’ medical spending on the costliest tenth of members | 68% | 70% to 72% | match |
+| Members of job plans who pay $1,000 or more a year themselves | 32% | 26% | miss |
+| Members of job plans who pay over $2,400 a year themselves | 13.9% | 12.0% | close |
 | Spending on the least costly half | 3.5% | 3.0% | match |
 | Spending per child, relative to the average person | 48% | 41% | close |
 | Spending per person 65 and over, relative to the average | 192% | 219% | close |
@@ -458,6 +461,132 @@ Hospitals followed from 2016 to 2024, for the same amount of care, beside others
 | Spending | 4 | 2.0% | 0.8% | 0.8% | 1.0% |
 
 This proves no cause. Hospitals that simply keep growing show the same.
+
+## Where nobody can say no to a price
+
+Simulated. Of each $100 spent on hospitals, doctors and drugs for the 175 million people with private insurance, $1,264 billion a year in all. The rows overlap.
+
+| Why nobody can, or has no reason to | Of each $100 | Likely range |
+| --- | ---: | ---: |
+| The patient reaches the yearly limit | $49 | $36 to $63 |
+| It is an emergency | $10 | $9 to $12 |
+| Only one company sells the drug | $16 |  |
+| One owner has a large part of the local hospital care | $21 | $11 to $24 |
+| At least one of these | $66 | $54 to $75 |
+| Neither the patient nor the insurer can | $23 | $13 to $30 |
+
+5.9% of these people reach their yearly limit (3.2% to 10.9%). A large part of the local hospital care means over 30% of all stays, or a rural area. The range tries 50% without rural areas and 25%, emergencies from 40% to 65% of all stays, and yearly limits from 30% lower to 40% higher.
+
+## What patients keep if they pick a cheaper place
+
+Of each $100 saved by going to a place that charges a fifth less. The rest stays with the insurer or the employer.
+
+| Care | The patient keeps | Likely range |
+| --- | ---: | ---: |
+| Care that can be planned: outpatient surgery, scans, tests, procedures | $6 | $5 to $7 |
+| The same, for patients who stay below their yearly limit | $11 | $10 to $13 |
+| Hospital stays | $0 | $0 to $1 |
+
+In a study of leg scans it was $28 of each $100. The model spreads the deductible evenly over many bills, so it probably shows too little for a single scan. Leaving a hospital out also takes room elsewhere. In metro areas, owners who treat 59% of all hospital patients have more of them than the free beds of all others nearby could take, if a hospital can fill 85% of its beds. For 37% of the patients not even half of their owner's would fit, and for 12% not even the part that one large insurer brings.
+
+## States that require a permit for a new hospital, and states that do not
+
+A permit is called a certificate of need, and the state decides on it. New hospitals are general ones that opened from 2016-07 to 2023-12, found in their reports to Medicare. Prices come from insurance claims of 2020 to 2022.
+
+|  | Permit needed | No permit |
+| --- | ---: | ---: |
+| States, with D.C. | 27 | 21 |
+| Millions of people | 153.5 | 163.2 |
+| Growth in people, 2010 to 2020 | 5.8% | 8.8% |
+| New hospitals | 12 | 76 |
+| New hospitals per 10 million people | 0.8 | 4.7 |
+| Beds of the middle new hospital | 26 | 43 |
+| Hospitals per million people | 9.0 | 9.6 |
+| Beds per 1,000 people | 1.91 | 1.91 |
+| What private plans pay, times Medicare | 2.47 | 2.58 |
+| The same, from RAND’s published averages by state | 2.60 | 2.80 |
+| $ that private plans pay per stay | $27,986 | $27,425 |
+| Owner’s share of local stays | 36% | 33% |
+| Share of income kept | 3.7% | 6.7% |
+| Spending on the same care, all of these hospitals 100 | 101 | 99 |
+
+Where a permit is needed, 3.7 fewer hospitals opened per 10 million people (give or take 2.5), with the growth in people held constant. If permits are handed to states by lot, a difference as large comes up in 0.1% of draws. For prices it comes up in 97%. Florida dropped its permit in 2019-07: 1 new hospital before, 7 after.
+
+## New hospitals per 10 million people, counted in other ways
+
+|  | Permit needed | No permit |
+| --- | ---: | ---: |
+| With at least 25 beds | 0.5 | 3.4 |
+| With at least 100 beds | 0.0 | 0.9 |
+| States that grew by more than 7% in ten years | 1.0 | 5.7 |
+| States that grew by less | 0.7 | 3.8 |
+| Indiana and Nebraska counted as states with a permit | 1.0 | 4.7 |
+| Without Florida, whose permit ended in 2019 | 0.8 | 4.8 |
+
+## Do private plans pay more where a permit is needed?
+
+How much higher the price is than in states without a permit. A minus sign means that it is lower.
+
+| Compared | Hospitals | Price | Give or take |
+| --- | ---: | ---: | ---: |
+| As they are | 2,333 | -5.7% | 11.2% |
+| Hospitals alike in size, owner, teaching, patients and place | 2,333 | -3.7% | 11.6% |
+| The same, compared within the four regions of the country | 2,333 | -0.5% | 11.2% |
+| In the same metro area, on two sides of a state border | 215 | 4.9% | 13.1% |
+
+Between hospitals alike in one region, the owner's share of local stays is +1.7 points in states with a permit (give or take 2.2), spending on the same care +1.2% (3.9), and the share of income kept -1.4 points (2.1). 11 metro areas have hospitals on both sides of such a border.
+
+## How often a program suddenly pays a hospital far more
+
+Pay for the same care that rose by over 35% or fell by over 26% from one year to the next and stayed there, 2018 to 2023.
+
+| Program | Hospital-years judged | Raises | Cuts | One raise in |
+| --- | ---: | ---: | ---: | ---: |
+| Medicaid | 6,040 | 447 | 164 | 14 hospital-years |
+| Medicare, basic price of a stay | 11,703 | 65 | 54 | 180 hospital-years |
+
+The middle raise of Medicaid was 72% more for the same care. It took Medicaid's pay from 48% to 74% of what others pay. Where nothing jumped, it went from 55% to 53%. In 242 raises only the money grew, in 147 money grew and patients became fewer, and in 58 there was hardly more money for far fewer patients. All raises together come to $8.5 billion a year, 47% of it in the thirty largest. 116 of them came to two or more hospitals of one company in the same state and year.
+
+## Where and when Medicaid’s raises came
+
+The states and years with the most money. A program of extra pay is on record for 125 of the 447 raises and 34% of the money.
+
+| State | Year | Raises | Hospitals judged | $ millions a year | Program on record |
+| --- | ---: | ---: | ---: | ---: | --- |
+| CA | 2021 | 9 | 65 | 674 |  |
+| NC | 2021 | 31 | 32 | 633 | yes |
+| TX | 2023 | 10 | 48 | 495 | yes |
+| NY | 2022 | 4 | 43 | 434 |  |
+| NY | 2023 | 5 | 37 | 345 |  |
+| KY | 2021 | 5 | 29 | 323 | yes |
+| LA | 2023 | 3 | 28 | 242 | yes |
+| FL | 2022 | 2 | 71 | 219 | yes |
+| TX | 2020 | 20 | 42 | 198 | yes |
+| IL | 2019 | 9 | 22 | 193 | yes |
+| CA | 2020 | 7 | 52 | 179 |  |
+| CA | 2018 | 6 | 67 | 176 |  |
+| SC | 2021 | 2 | 17 | 164 |  |
+| CA | 2023 | 2 | 103 | 135 |  |
+| KY | 2022 | 1 | 30 | 134 | yes |
+| TX | 2022 | 14 | 46 | 130 | yes |
+| OK | 2023 | 4 | 27 | 119 |  |
+| TX | 2021 | 8 | 34 | 119 | yes |
+| KS | 2022 | 1 | 8 | 118 |  |
+| MA | 2022 | 2 | 44 | 111 |  |
+
+## Did hospitals end up with more money in all?
+
+Hospitals of a state taken together. All income is beside that of the states not listed, where 2020 is 100.
+
+| State | Medicaid’s part of income, 2018 | 2020 | 2022 | 2023 | All income, 2022 | 2023 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| NC | 7.0% | 7.2% | 11.3% | 11.3% | 100 | 107 |
+| KY | 17.2% | 17.4% | 21.5% | 21.2% | 103 | 106 |
+| TX | 7.8% | 8.2% | 9.3% | 9.0% | 103 | 105 |
+| IL | 11.7% | 12.8% | 13.6% | 14.2% | 99 | 98 |
+| FL | 7.0% | 6.2% | 5.6% | 5.2% | 103 | 106 |
+| LA | 16.4% | 15.2% | 17.1% | 15.7% | 98 | 104 |
+| All other states | 11.6% | 11.7% | 12.4% | 12.3% | 100 | 100 |
 
 ## What each lever does to national health spending
 

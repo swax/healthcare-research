@@ -14,15 +14,18 @@ import {
   loadFilings,
   loadParams,
   nhe,
+  openings,
   overTime,
   raw,
   sources,
 } from './load.ts';
 import { listParams } from './params.ts';
 import * as print from './print.ts';
+import { refusals } from './refuse.ts';
 import { type Reported, readReports } from './reported.ts';
 import { explainGap, priceExperiments, type Why } from './rootcause.ts';
 import { type Job, type Range, rangesFrom, STRUCTURAL, type Structural } from './sensitivity.ts';
+import { compareStates, type StatesReport } from './states.ts';
 import { before, FULL, newStudy, THEN, YEAR } from './study.ts';
 import { recordYear, thenAndNow } from './then.ts';
 import { buildTown, type CareChange } from './town.ts';
@@ -39,6 +42,8 @@ const HELP = `Usage: npm run sim -- <command> [--agents N] [--seed N]
   validate    how well the simulated country matches the real one
   why         why the US pays more: the gap split by price and by income
   hospitals   what real hospitals report about their costs, profits and prices, and which moves first
+  refuse      where nobody can say no to a price: patients at their limit, emergencies, sole sellers
+  states      states that require a permit for a new hospital beside the others, and Medicaid's raises
   then        ${THEN} beside today: how much care, at what price, and who paid
   levers      34 policies: savings, winners, losers and uncertainty
   trace [who] one simulated person's year (${PORTRAITS.map((p) => p.id).join(', ')}, or a number)
@@ -89,14 +94,20 @@ const today = (s: Study): print.Today => ({
 
 const hospitals = (): Reported => readReports(loadParams().markets, loadFilings());
 
-/** What insurance claims show. Without RAND's file, what they showed when it was last at hand. */
-function claims(): ClaimsReport {
-  if (hasClaims) return readClaims(loadParams().markets, loadFilings());
+/** Results that need RAND's file. Without it, what they were when it was last at hand. */
+function fromClaims<T>(name: string, find: () => T): T {
+  if (hasClaims) return find();
   console.log(
-    "RAND's prices by hospital are not on this machine, so averages by state are used and results differ a little. See simulator/scripts/derive-rand.ts.",
+    `RAND's prices by hospital are not on this machine, so results/${name}.json stays as it is, averages by state are used elsewhere, and results differ a little. See simulator/scripts/derive-rand.ts.`,
   );
-  return JSON.parse(readFileSync(new URL('claims.json', RESULTS), 'utf8')) as ClaimsReport;
+  return JSON.parse(readFileSync(new URL(`${name}.json`, RESULTS), 'utf8')) as T;
 }
+/** What insurance claims show. */
+const claims = (): ClaimsReport =>
+  fromClaims('claims', () => readClaims(loadParams().markets, loadFilings()));
+/** States with and without a permit for new hospitals. */
+const states = (): StatesReport =>
+  fromClaims('states', () => compareStates(loadParams(), loadFilings(), openings));
 
 const why = (base: Study['base']): Why => ({
   gap: explainGap(base, labor),
@@ -176,6 +187,10 @@ async function main(): Promise<void> {
     }
     case 'hospitals':
       return print.hospitals(hospitals(), claims(), overTime);
+    case 'refuse':
+      return print.refuse(refusals(newStudy(o).base));
+    case 'states':
+      return print.states(states(), overTime.raises, loadParams().states.programs);
     case 'then': {
       const running = runEarlierYear(o);
       const now = recordYear(newStudy(o));
@@ -227,6 +242,8 @@ async function main(): Promise<void> {
         why: why(s.base),
         hospitals: hospitals(),
         claims: claims(),
+        states: states(),
+        refuse: refusals(s.base),
         portraits: Object.fromEntries(
           PORTRAITS.map((p) => [p.id, tracer(s.base)(findPortrait(s.base, p.id as Portrait))]),
         ),
@@ -238,7 +255,13 @@ async function main(): Promise<void> {
       for (const [name, data] of Object.entries(everything)) save(`${name}.json`, data);
       save(
         'REPORT.md',
-        print.report({ ...everything, overTime, evidence, calibration: s.base.calibration }),
+        print.report({
+          ...everything,
+          overTime,
+          programs: loadParams().states.programs,
+          evidence,
+          calibration: s.base.calibration,
+        }),
       );
       save('PARAMETERS.md', print.parameters(listParams(raw), sources, changedIn1999()));
       const page = pack({

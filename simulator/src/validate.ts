@@ -9,6 +9,7 @@ import { type Baseline, overheadFrom, targetOf } from './accounts.ts';
 import { useFactors } from './care.ts';
 import type { Flow } from './flows.ts';
 import { type HospitalReport, marginAt, paidByCase } from './hospitals.ts';
+import { TODAY } from './policy.ts';
 import { FUNDING, INCOME_BANDS, simulate, spendAt, toAccounts } from './simulate.ts';
 import {
   bit,
@@ -21,6 +22,7 @@ import {
   SECTOR_LABEL,
   SECTORS,
 } from './types.ts';
+import { YearSimulator } from './year.ts';
 
 export type CheckKind = 'tuned' | 'held out' | 'experiment';
 export type Verdict = 'match' | 'close' | 'miss';
@@ -205,6 +207,35 @@ export function validate(
     employerOutOfPocket(base),
     fact('esiOutOfPocket'),
     'Medical and drug claims only, before scaling to the national accounts.',
+  );
+
+  // Whether private plans' spending falls on as few people as in claims. src/refuse.ts rests on it.
+  const members = jobPlans(base);
+  add(
+    'private-top10',
+    'Private plans\u2019 medical spending on the costliest tenth of members',
+    'held out',
+    'percent',
+    members.topTenth,
+    fact('privateTopTenth'),
+  );
+  add(
+    'pay-thousand',
+    'Members of job plans who pay $1,000 or more a year themselves',
+    'held out',
+    'percent',
+    members.payThousand,
+    fact('payThousand'),
+    'Patients pay a little too much here. So the simulator may count too many who reach their yearly limit.',
+  );
+  add(
+    'high-payers',
+    'Members of job plans who pay over $2,400 a year themselves',
+    'held out',
+    'percent',
+    members.payMuch,
+    fact('highPayers'),
+    'The published share is for plans of large employers, which ask a little less of their members.',
   );
 
   // How spending is spread over people.
@@ -606,6 +637,47 @@ function employerOutOfPocket(base: Baseline): number {
   let members = 0;
   for (const c of world.cov.main) if (c === COV.employer) members += world.pop.weight;
   return paid / members;
+}
+
+/** $2,000 of 2018, the limit of a published count, in dollars of 2023. */
+const MUCH = 2427;
+/**
+ * People under 65 with a job plan, in the same run as in src/refuse.ts: how much of the spending on
+ * hospitals and doctors goes to the costliest tenth, and how many pay a lot themselves.
+ */
+function jobPlans({ world, calibration }: Baseline): {
+  topTenth: number;
+  payThousand: number;
+  payMuch: number;
+} {
+  const { pop, items } = world;
+  const year = new YearSimulator(world, TODAY, calibration);
+  const Q = PAYERS.length;
+  const medical: number[] = [];
+  let [thousand, many] = [0, 0];
+  for (let i = 0; i < pop.n; i++) {
+    if (year.coverageOf(i) !== COV.employer) continue;
+    // Older members are run too, because families share a deductible and a yearly limit.
+    year.run(i);
+    if (pop.age[i]! >= 65) continue;
+    let [spent, own] = [0, 0];
+    for (const k of year.touched) {
+      const { side } = items[k]!;
+      if (side === 'simple' || side === 'longTerm') continue;
+      own += year.pay[k * Q + PAY.oop]!;
+      if (side !== 'drug') spent += year.pay[k * Q + PAY.oop]! + year.pay[k * Q + PAY.phi]!;
+    }
+    medical.push(spent);
+    if (own >= 1000) thousand++;
+    if (own > MUCH) many++;
+  }
+  medical.sort((a, b) => b - a);
+  const all = (list: number[]): number => list.reduce((s, x) => s + x, 0);
+  return {
+    topTenth: all(medical.slice(0, Math.round(medical.length / 10))) / all(medical),
+    payThousand: thousand / medical.length,
+    payMuch: many / medical.length,
+  };
 }
 
 function byPerson(base: Baseline): {

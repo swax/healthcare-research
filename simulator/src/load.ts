@@ -9,6 +9,7 @@ import finance from '../params/finance.json' with { type: 'json' };
 import peers from '../params/peers.json' with { type: 'json' };
 import levers from '../params/levers.json' with { type: 'json' };
 import clinic from '../params/clinic.json' with { type: 'json' };
+import states from '../params/states.json' with { type: 'json' };
 import year1999 from '../params/1999.json' with { type: 'json' };
 import evidence from '../params/evidence.json' with { type: 'json' };
 import sources from '../params/sources.json' with { type: 'json' };
@@ -16,28 +17,31 @@ import nhe from '../data/nhe.json' with { type: 'json' };
 import labor from '../data/labor.json' with { type: 'json' };
 import hospitals from '../data/hospitals.json' with { type: 'json' };
 import followed from '../data/over-time.json' with { type: 'json' };
+import openings from '../data/openings.json' with { type: 'json' };
 import calibrationNow from '../data/calibration.json' with { type: 'json' };
 import calibrationThen from '../data/calibration-1999.json' with { type: 'json' };
 import type { Claim, Filing, Filings } from './filings.ts';
 import type { OverTime, Round } from './follow.ts';
+import type { Raises } from './raises.ts';
 import { listParams, overlay, type Params, type ParamRow, unwrap } from './params.ts';
 
 /** The two years that can be simulated. */
 export type Year = 1999 | 2023;
 
 /** Parameter files exactly as written, with sources and confidence labels. */
-export const raw = { people, coverage, care, markets, finance, peers, levers, clinic };
+export const raw = { people, coverage, care, markets, finance, peers, levers, clinic, states };
 /** What was different in 1999, and how to compare it with today. */
 export { year1999 };
 
-export { evidence, sources, nhe, labor };
+export { evidence, sources, nhe, labor, openings };
 
 /**
- * What happened to hospitals from 2015 to 2024 after extra money or extra costs, and how much care
- * each round of RAND's claims covers: hospitals with a price, then $ millions paid and what
- * Medicare would have paid. Saved by `npm run sim:derive:over-time`.
+ * What happened to hospitals from 2015 to 2024 after extra money or extra costs, what was behind the
+ * extra money, and how much care each round of RAND's claims covers: hospitals with a price, then
+ * $ millions paid and what Medicare would have paid. Saved by `npm run sim:derive:over-time`.
  */
 export const overTime = followed as unknown as OverTime & {
+  raises: Raises;
   claims: Record<Round, { hospitals: number; paid: number; medicare: number }>;
 };
 

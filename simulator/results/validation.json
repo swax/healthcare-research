@@ -103,6 +103,44 @@
    "verdict": "match"
   },
   {
+   "id": "private-top10",
+   "label": "Private plans’ medical spending on the costliest tenth of members",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.682447,
+   "low": 0.7,
+   "high": 0.72,
+   "source": "claims-spread",
+   "gap": 0.0250751,
+   "verdict": "match"
+  },
+  {
+   "id": "pay-thousand",
+   "label": "Members of job plans who pay $1,000 or more a year themselves",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.316067,
+   "low": 0.26,
+   "high": 0.26,
+   "source": "kff-cost-sharing",
+   "note": "Patients pay a little too much here. So the simulator may count too many who reach their yearly limit.",
+   "gap": 0.215642,
+   "verdict": "miss"
+  },
+  {
+   "id": "high-payers",
+   "label": "Members of job plans who pay over $2,400 a year themselves",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.138964,
+   "low": 0.12,
+   "high": 0.12,
+   "source": "high-payers",
+   "note": "The published share is for plans of large employers, which ask a little less of their members.",
+   "gap": 0.15803,
+   "verdict": "close"
+  },
+  {
    "id": "top1",
    "label": "Spending on the costliest 1% of people",
    "kind": "tuned",

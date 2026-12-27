@@ -1,11 +1,13 @@
-// Follows hospitals from 2015 to 2024 to see what comes first, high prices or high costs. The method
-// is in src/follow.ts. This only brings the files together.
+// Follows hospitals from 2015 to 2024 to see what comes first, high prices or high costs, and what was
+// behind the years in which Medicaid suddenly paid some of them more. The methods are in
+// src/follow.ts and src/raises.ts. This only brings the files together.
 //
 //   npm run sim:derive:over-time   # reads references/, writes simulator/data/over-time.json
 //
 // It needs Medicare's cost reports of all ten years and the tables behind three rounds of RAND's
-// hospital price study. Only averages over many hospitals are saved: RAND allows noncommercial use
-// of its tables, but not posting them online.
+// hospital price study. RAND allows noncommercial use of its tables, but not posting them online. So
+// only averages over many hospitals are saved. Medicaid's raises are also counted by state and year,
+// from the public reports alone.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
@@ -15,7 +17,8 @@ import {
   type PeriodReport,
   type Round,
 } from '../src/follow.ts';
-import { openBook, ownerOf, readCostReports, ROOT, STATES } from './read.ts';
+import { behindRaises } from '../src/raises.ts';
+import { openBook, ownerOf, readCostReports, ROOT, STATES, withoutOverlap } from './read.ts';
 
 const OURS = join(ROOT, 'simulator', 'data', 'hospitals.json');
 const OUT = join(ROOT, 'simulator', 'data', 'over-time.json');
@@ -74,16 +77,7 @@ for (const year of YEARS)
       claims: {},
     });
   }
-// Where two reports cover the same days, the longer one counts, or else the later one.
-for (const h of hospitals.values()) {
-  const kept: PeriodReport[] = [];
-  const length = (r: PeriodReport): number => r.to - r.from;
-  for (const r of h.reports.sort(
-    (a, b) => length(b) - length(a) || number.get(b)! - number.get(a)!,
-  ))
-    if (!kept.some((k) => r.from <= k.to - 5 && r.to >= k.from + 5)) kept.push(r);
-  h.reports = kept.sort((a, b) => a.from - b.from);
-}
+for (const h of hospitals.values()) h.reports = withoutOverlap(h.reports, (r) => number.get(r)!);
 
 const claimed: Partial<Record<Round, { hospitals: number; paid: number; medicare: number }>> = {};
 for (const round of [3, 4, 5] as const) {
@@ -119,13 +113,14 @@ for (const round of [3, 4, 5] as const) {
 }
 
 const started = Date.now();
-const found = follow([...hospitals.values()]);
+const everyone = [...hospitals.values()];
+const found = { ...follow(everyone), raises: behindRaises(everyone) };
 const tidy = (_: string, x: unknown): unknown =>
   typeof x === 'number' && !Number.isInteger(x) ? Number(x.toPrecision(3)) : x;
 const data = {
   _generated: 'simulator/scripts/derive-over-time.ts',
   source:
-    'CMS, Hospital Provider Cost Reports, 2015 to 2024. RAND, Prices Paid to Hospitals by Private Health Plans, rounds 3, 4 and 5.1. Averages over many hospitals only.',
+    'CMS, Hospital Provider Cost Reports, 2015 to 2024. RAND, Prices Paid to Hospitals by Private Health Plans, rounds 3, 4 and 5.1. Averages over many hospitals, and raises counted by state from the public reports alone.',
   claims: claimed,
   ...found,
 };

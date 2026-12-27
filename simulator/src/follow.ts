@@ -82,7 +82,8 @@ const LATE: Years = [2023, 2024];
 const sum = <T>(list: readonly T[], f: (x: T) => number): number =>
   list.reduce((s, x) => s + f(x), 0);
 const within = (x: number, low: number, high: number): number => Math.max(low, Math.min(high, x));
-const middle = (list: number[]): number => [...list].sort((a, b) => a - b)[list.length >> 1]!;
+export const middle = (list: number[]): number =>
+  [...list].sort((a, b) => a - b)[list.length >> 1]!;
 const dayOf = (year: number): number => Date.UTC(year, 0, 1) / 864e5;
 
 type Averages = Flows & { covered: number };
@@ -109,7 +110,7 @@ export function yearly(h: Followed, years: Years): Averages {
   before.set(key, answer);
   return answer;
 }
-const inYear = (h: Followed, year: number): Averages => yearly(h, [year, year]);
+export const inYear = (h: Followed, year: number): Averages => yearly(h, [year, year]);
 
 /** Whether these years can be compared with others: most days covered, and accounts that make sense. */
 const usable = (x: Averages): boolean =>
@@ -123,8 +124,8 @@ const usable = (x: Averages): boolean =>
 
 /** All care relative to the care of its stays, if charges are to be believed. */
 const beside = (x: Flows): number => 1 + x.outpatient / x.inpatient;
-const allCare = (x: Flows): number => x.stays * beside(x);
-const medicaidPart = (x: Flows): number => x.medicaid / (x.inpatient + x.outpatient);
+export const allCare = (x: Flows): number => x.stays * beside(x);
+export const medicaidPart = (x: Flows): number => x.medicaid / (x.inpatient + x.outpatient);
 /** Medicare's basic price of a stay: how sick the patients are. */
 const sickness = (x: Flows): number =>
   x.medicareStays > 50 ? x.medicareBasic / x.medicareStays : NaN;
@@ -133,12 +134,12 @@ const sickness = (x: Flows): number =>
 const divided = (x: Flows): boolean =>
   x.medicaidIncome > 0 && x.medicaid > 0 && medicaidPart(x) < 0.9 && x.income > x.medicaidIncome;
 /** What Medicaid pays for the same care, and what everyone else does. */
-const medicaidPays = (x: Flows): number => x.medicaidIncome / (allCare(x) * medicaidPart(x));
-const othersPay = (x: Flows): number =>
+export const medicaidPays = (x: Flows): number => x.medicaidIncome / (allCare(x) * medicaidPart(x));
+export const othersPay = (x: Flows): number =>
   (x.income - x.medicaidIncome) / (allCare(x) * (1 - medicaidPart(x)));
 
 /** A hospital before and after, and what came from outside in between, as a share of its spending. */
-interface Case {
+export interface Case {
   h: Followed;
   a: Flows;
   b: Flows;
@@ -252,8 +253,10 @@ function react(
 }
 
 /** Years in which Medicaid's pay may have jumped. Two years before and one after must be known. */
-const JUMPS = [2018, 2019, 2020, 2021, 2022, 2023];
+export const JUMPS = [2018, 2019, 2020, 2021, 2022, 2023];
 interface Sudden {
+  /** Whose pay: Medicaid's, or Medicare's basic price of a stay by the same rule. */
+  payer?: 'medicaid' | 'medicare';
   /** How far pay must move to count, as a logarithm: 0.3 is 35% up or 26% down. */
   least?: number;
   /** Look at Medicaid's pay compared with that of the hospital's other payers. */
@@ -267,16 +270,23 @@ interface Sudden {
  * there, and hospitals where it hardly moved in the same year. Harder cases would show in what
  * everyone pays, and rarely come from one year to the next.
  */
-function sudden(
+export function sudden(
   hospitals: readonly Followed[],
-  { least = 0.3, compared, steady }: Sudden = {},
+  { payer = 'medicaid', least = 0.3, compared, steady }: Sudden = {},
 ): Case[] {
-  const pay = (x: Flows): number => medicaidPays(x) / (compared ? othersPay(x) : 1);
+  const medicare = payer === 'medicare';
+  const perStay = (x: Flows): number => x.medicareBasic / x.medicareStays;
+  const pay = medicare
+    ? perStay
+    : (x: Flows): number => medicaidPays(x) / (compared ? othersPay(x) : 1);
+  const clear = medicare
+    ? (x: Flows): boolean => x.medicareStays > 200 && x.medicareBasic > 0
+    : divided;
   return JUMPS.flatMap((year) => {
     const cases = hospitals.flatMap((h): Case[] => {
       const single = [-2, -1, 0, 1].map((k) => inYear(h, year + k));
       const [a, b] = [yearly(h, [year - 2, year - 1]), yearly(h, [year, year + 1])];
-      if (![...single, a, b].every((x) => usable(x) && divided(x))) return [];
+      if (![...single, a, b].every((x) => usable(x) && clear(x))) return [];
       const [before, last, next, later] = single as [Averages, Averages, Averages, Averages];
       const [earlier, first, lasting] = [
         growth(before, last, pay),
@@ -287,7 +297,11 @@ function sudden(
       const still = Math.abs(first) < 0.12 && Math.abs(lasting) < 0.15;
       if (Math.abs(earlier) > 0.15 || (!jump && !still)) return [];
       const part = a.medicaidIncome / a.spending;
-      const extra = compared ? part * (pay(b) / pay(a) - 1) : extraMoney(a, b);
+      const extra = medicare
+        ? (b.medicareBasic - pay(a) * b.medicareStays) / a.spending
+        : compared
+          ? part * (pay(b) / pay(a) - 1)
+          : extraMoney(a, b);
       return Math.abs(extra) < 0.4 ? [{ h, a, b, push: jump ? extra : 0, year }] : [];
     });
     if (!steady) return cases;
@@ -600,7 +614,7 @@ export interface OverTime {
 }
 
 /** The states left out: Maryland sets prices itself, and D.C. has too few hospitals to compare. */
-const APART = new Set(['MD', 'DC']);
+export const APART: ReadonlySet<string> = new Set(['MD', 'DC']);
 
 /** Everything above for all general hospitals. */
 export function follow(everyone: readonly Followed[]): OverTime {

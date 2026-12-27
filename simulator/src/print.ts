@@ -7,8 +7,11 @@ import type { LeverResult } from './levers.ts';
 import type { FactorResult, RootCause, Why } from './rootcause.ts';
 import type { Range } from './sensitivity.ts';
 import type { ParamRow } from './params.ts';
+import { onRecord, type Raises } from './raises.ts';
+import { REASON_LABEL, REASONS, type Refusals, type Span } from './refuse.ts';
 import type { Reported } from './reported.ts';
 import { SETTER_LABEL } from './setters.ts';
+import type { StateGroup, StatesReport } from './states.ts';
 import type { Shift, ThenAndNow } from './then.ts';
 import type { Trace } from './trace.ts';
 import { COVERAGES, SECTOR_LABEL } from './types.ts';
@@ -638,6 +641,160 @@ function overTimeTables({ prices, money, costs, timing }: OverTime): Table[] {
 export const hospitals = (r: Reported, c: ClaimsReport, o: OverTime): void =>
   show([...hospitalTables(r), ...claimsTables(c), ...overTimeTables(o)]);
 
+function refuseTables(r: Refusals): Table[] {
+  const ofHundred = (x: number): string => `$${(100 * x).toFixed(0)}`;
+  const row = (label: string, x: Span): string[] => [
+    label,
+    ofHundred(x.part),
+    x.low === x.high ? '' : `${ofHundred(x.low)} to ${ofHundred(x.high)}`,
+  ];
+  return [
+    {
+      title: 'Where nobody can say no to a price',
+      intro: `Simulated. Of each $100 spent on hospitals, doctors and drugs for the ${(r.people / 1e6).toFixed(0)} million people with private insurance, ${dollars(r.money / 1e9)} billion a year in all. The rows overlap.`,
+      head: ['Why nobody can, or has no reason to', '>Of each $100', '>Likely range'],
+      rows: [
+        ...REASONS.map((k) => row(REASON_LABEL[k], r.reasons[k])),
+        row('At least one of these', r.any),
+        row('Neither the patient nor the insurer can', r.nobody),
+      ],
+      foot: `${percent(r.atLimit.part, 1)} of these people reach their yearly limit (${percent(r.atLimit.low, 1)} to ${percent(r.atLimit.high, 1)}). A large part of the local hospital care means over 30% of all stays, or a rural area. The range tries 50% without rural areas and 25%, emergencies from 40% to 65% of all stays, and yearly limits from 30% lower to 40% higher.`,
+    },
+    {
+      title: 'What patients keep if they pick a cheaper place',
+      intro:
+        'Of each $100 saved by going to a place that charges a fifth less. The rest stays with the insurer or the employer.',
+      head: ['Care', '>The patient keeps', '>Likely range'],
+      rows: [
+        row(
+          'Care that can be planned: outpatient surgery, scans, tests, procedures',
+          r.keeps.planned,
+        ),
+        row('The same, for patients who stay below their yearly limit', r.keeps.below),
+        row('Hospital stays', r.keeps.stays),
+      ],
+      foot: `In a study of leg scans it was $28 of each $100. The model spreads the deductible evenly over many bills, so it probably shows too little for a single scan. Leaving a hospital out also takes room elsewhere. In metro areas, owners who treat ${percent(r.room.all)} of all hospital patients have more of them than the free beds of all others nearby could take, if a hospital can fill 85% of its beds. For ${percent(r.room.half)} of the patients not even half of their owner's would fit, and for ${percent(r.room.oneInsurer)} not even the part that one large insurer brings.`,
+    },
+  ];
+}
+export const refuse = (r: Refusals): void => show(refuseTables(r));
+
+type Programs = Readonly<Record<string, readonly number[]>>;
+function statesTables(s: StatesReport, raises: Raises, programs: Programs): Table[] {
+  const both = (label: string, f: (g: StateGroup) => string): string[] => [
+    label,
+    f(s.permit),
+    f(s.free),
+  ];
+  const times = (x: number): string => x.toFixed(2);
+  const giveOrTake = ({ change, give }: Change): string[] => [percent(change, 1), percent(give, 1)];
+  const { places, beside, kinds } = raises;
+  const known = onRecord(raises, programs);
+  const levels = ([before, after]: [number, number]): string =>
+    `${percent(before)} to ${percent(after)}`;
+  return [
+    {
+      title: 'States that require a permit for a new hospital, and states that do not',
+      intro: `A permit is called a certificate of need, and the state decides on it. New hospitals are general ones that opened from ${s.from} to ${s.to}, found in their reports to Medicare. Prices come from insurance claims of 2020 to 2022.`,
+      head: ['', '>Permit needed', '>No permit'],
+      rows: [
+        both('States, with D.C.', (g) => `${g.states}`),
+        both('Millions of people', (g) => (g.people / 1e6).toFixed(1)),
+        both('Growth in people, 2010 to 2020', (g) => percent(g.grown, 1)),
+        both('New hospitals', (g) => `${g.opened}`),
+        both('New hospitals per 10 million people', (g) => g.rate.toFixed(1)),
+        both('Beds of the middle new hospital', (g) => `${g.newBeds}`),
+        both('Hospitals per million people', (g) => g.hospitals.toFixed(1)),
+        both('Beds per 1,000 people', (g) => g.beds.toFixed(2)),
+        both('What private plans pay, times Medicare', (g) => times(g.price)),
+        both('The same, from RAND\u2019s published averages by state', (g) => times(g.published)),
+        both('$ that private plans pay per stay', (g) => dollars(g.perStay)),
+        both('Owner\u2019s share of local stays', (g) => percent(g.local)),
+        both('Share of income kept', (g) => percent(g.kept, 1)),
+        both('Spending on the same care, all of these hospitals 100', (g) =>
+          (100 * g.cost).toFixed(0),
+        ),
+      ],
+      foot: `Where a permit is needed, ${Math.abs(s.opened.change).toFixed(1)} fewer hospitals opened per 10 million people (give or take ${s.opened.give.toFixed(1)}), with the growth in people held constant. If permits are handed to states by lot, a difference as large comes up in ${percent(s.chance.opened, 1)} of draws. For prices it comes up in ${percent(s.chance.price)}. ${s.ended.state === 'FL' ? 'Florida' : s.ended.state} dropped its permit in ${s.ended.when}: ${s.ended.before} new hospital before, ${s.ended.after} after.`,
+    },
+    {
+      title: 'New hospitals per 10 million people, counted in other ways',
+      head: ['', '>Permit needed', '>No permit'],
+      rows: s.openings.map((x) => [x.label, x.permit.toFixed(1), x.free.toFixed(1)]),
+    },
+    {
+      title: 'Do private plans pay more where a permit is needed?',
+      intro:
+        'How much higher the price is than in states without a permit. A minus sign means that it is lower.',
+      head: ['Compared', '>Hospitals', '>Price', '>Give or take'],
+      rows: [
+        ...s.prices.map((x) => [x.label, x.hospitals.toLocaleString('en-US'), ...giveOrTake(x)]),
+      ],
+      foot: `Between hospitals alike in one region, the owner's share of local stays is ${plus(Number((100 * s.beside.local.change).toFixed(1)))} points in states with a permit (give or take ${(100 * s.beside.local.give).toFixed(1)}), spending on the same care ${plus(Number((100 * s.beside.cost.change).toFixed(1)))}% (${(100 * s.beside.cost.give).toFixed(1)}), and the share of income kept ${plus(Number((100 * s.beside.kept.change).toFixed(1)))} points (${(100 * s.beside.kept.give).toFixed(1)}). ${s.borders} metro areas have hospitals on both sides of such a border.`,
+    },
+    {
+      title: 'How often a program suddenly pays a hospital far more',
+      intro:
+        'Pay for the same care that rose by over 35% or fell by over 26% from one year to the next and stayed there, 2018 to 2023.',
+      head: ['Program', '>Hospital-years judged', '>Raises', '>Cuts', '>One raise in'],
+      rows: (['medicaid', 'medicare'] as const).map((k) => {
+        const x = raises[k];
+        return [
+          k === 'medicaid' ? 'Medicaid' : 'Medicare, basic price of a stay',
+          x.judged.toLocaleString('en-US'),
+          `${x.raises}`,
+          `${x.cuts}`,
+          `${Math.round(x.judged / x.raises)} hospital-years`,
+        ];
+      }),
+      foot: `The middle raise of Medicaid was ${percent(raises.times - 1)} more for the same care. It took Medicaid's pay from ${levels(beside.raised)} of what others pay. Where nothing jumped, it went from ${levels(beside.same)}. In ${kinds.money} raises only the money grew, in ${kinds.both} money grew and patients became fewer, and in ${kinds.patients} there was hardly more money for far fewer patients. All raises together come to $${billions(raises.money, 1)} billion a year, ${percent(raises.largest)} of it in the thirty largest. ${raises.together} of them came to two or more hospitals of one company in the same state and year.`,
+    },
+    {
+      title: 'Where and when Medicaid\u2019s raises came',
+      intro: `The states and years with the most money. A program of extra pay is on record for ${known.raises} of the ${raises.medicaid.raises} raises and ${percent(known.money / raises.money)} of the money.`,
+      head: [
+        'State',
+        '>Year',
+        '>Raises',
+        '>Hospitals judged',
+        '>$ millions a year',
+        'Program on record',
+      ],
+      rows: places
+        .slice(0, 20)
+        .map((p) => [
+          p.state,
+          `${p.year}`,
+          `${p.raises}`,
+          `${p.judged}`,
+          (p.money / 1e6).toFixed(0),
+          programs[p.state]?.includes(p.year) ? 'yes' : '',
+        ]),
+    },
+    {
+      title: 'Did hospitals end up with more money in all?',
+      intro:
+        'Hospitals of a state taken together. All income is beside that of the states not listed, where 2020 is 100.',
+      head: [
+        'State',
+        '>Medicaid\u2019s part of income, 2018',
+        '>2020',
+        '>2022',
+        '>2023',
+        '>All income, 2022',
+        '>2023',
+      ],
+      rows: Object.entries(raises.states).map(([state, x]) => [
+        state === 'others' ? 'All other states' : state,
+        ...[0, 2, 4, 5].map((k) => percent(x.medicaid[k]!, 1)),
+        ...[4, 5].map((k) => (100 * x.income[k]!).toFixed(0)),
+      ]),
+    },
+  ];
+}
+export const states = (s: StatesReport, raises: Raises, programs: Programs): void =>
+  show(statesTables(s, raises, programs));
+
 const GROUPS: Record<LeverResult['group'], string> = {
   prices: 'Prices of care',
   fees: 'Doctor fees',
@@ -887,7 +1044,10 @@ export function report(r: {
   why: Why;
   hospitals: Reported;
   claims: ClaimsReport;
-  overTime: OverTime;
+  overTime: OverTime & { raises: Raises };
+  refuse: Refusals;
+  states: StatesReport;
+  programs: Programs;
   portraits: Record<string, Trace>;
   levers: LeverResult[];
   ranges: Record<string, Range>;
@@ -903,6 +1063,8 @@ export function report(r: {
     ...hospitalTables(r.hospitals),
     ...claimsTables(r.claims, r.why.dollar.perPoint),
     ...overTimeTables(r.overTime),
+    ...refuseTables(r.refuse),
+    ...statesTables(r.states, r.overTime.raises, r.programs),
     ...leverTables(r.levers, r.ranges, r.evidence),
     ...thenTables(r.then),
     ...Object.values(r.portraits).flatMap(traceTables),

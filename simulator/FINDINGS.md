@@ -26,6 +26,14 @@ small town with patients, workers and money moving through it.
 - **It is partly a market that fails, and mostly not a market.** Only about $12 of each $100 is spent where
   buyers can compare and go elsewhere. Repairing the market in every way at once would save about 4%, a tenth
   of the gap. Rules on prices would save more than twice as much. The government's own prices are high as well.
+- **Private patients and insurers can seldom say no.** Something stands in the way for about $66 of each $100
+  spent on them, most often that the patient has already paid the most the plan can ask. Where a buyer did get the
+  power to walk away, mostly by law, prices were often a quarter to a half lower.
+- **States keep new hospitals out, but that does not show in prices.** Where a new hospital needs a permit, a
+  sixth as many open. Private plans pay about the same there, give or take a tenth.
+- **When Medicaid suddenly pays a hospital more, most of the money is federal.** States decide on these raises. A tax
+  on the hospitals often covers the state's part, and they generally get it back as higher pay. Medicare has one
+  formula for the whole country, so its pay hardly ever jumps.
 - **Everybody pays, and few people can see it.** Households carry nearly all of it in the end, but
   only 11% of that is paid at the counter.
 - **It was cheaper in the 1990s mostly because each service was.** In today's dollars the country
@@ -139,16 +147,13 @@ first year, $51 in the second and $61 in the third (give or take 16, 31 and 41).
 the other way around. Other ways of asking give $46 to $54 for the first two years together. The strictest one,
 which compares Medicaid's pay with that of the hospital's other payers, gives $25, give or take 29.
 
-**Who decides on such a raise, and who pays for it?** Each state decides what Medicaid pays its hospitals,
-within federal rules. It can change its price list, pay lump sums on top, or order Medicaid's private plans to
-pay more. The federal government has to agree and carries most of the cost: in 2023 it paid 69% of all Medicaid
-spending. The state's part often comes from a tax on the hospitals themselves, which they generally get back as
-higher pay
+**Who decides on such a raise, and who pays for it?** Each state decides what Medicaid pays its hospitals, within
+federal rules. It can change its price list, pay lump sums on top, or order Medicaid's private plans to pay more.
+The federal government has to agree and carries most of the cost: in 2023 it paid 69% of all Medicaid spending.
+The state's part often comes from a tax on the hospitals themselves, which they generally get back as higher pay
 ([HHS](https://aspe.hhs.gov/reports/financing-medicaid-through-provider-taxes-hospitals-spillover-effects-employment-based-coverage)).
-In 47 states hospitals pay such a tax
-([KFF](https://www.kff.org/medicaid/5-questions-and-answers-about-medicaid-and-provider-taxes/)). An official
-example shows how it works: the hospitals pay $120 in tax, the federal government adds $120, the hospitals get
-$200 more, and the state keeps $40
+[More on that below](#do-states-raise-prices-to-collect-more-tax). An official example shows how it works: the
+hospitals pay $120 in tax, the federal government adds $120, the hospitals get $200 more, and the state keeps $40
 ([MACPAC](https://www.macpac.gov/wp-content/uploads/2020/01/Health-Care-Related-Taxes-in-Medicaid.pdf)).
 
 Orders to private plans have grown the most, from $43 billion in 2021 to $144 billion in 2025
@@ -160,8 +165,8 @@ government price was copied from the private one. A law of 2025 changes that. Ne
 Medicare's price, or 110% of it in states that did not expand Medicaid. Older ones shrink step by step from 2028
 ([MACPAC](https://www.macpac.gov/wp-content/uploads/2026/09/02_September-Slides-State-Directed-Payments-and-Health-Care-Related-Taxes.pdf)).
 
-The hospitals' reports do not say why Medicaid's pay jumped. Some of it only replaced other money or was booked
-under another name, so the test counts only what raised the hospital's income as a whole.
+Some of the extra pay only replaced other money or was booked under another name, so the test counts only what
+raised the hospital's income as a whole. Where the raises came from is [shown below](#why-medicaids-pay-jumped).
 
 **Extra costs bring in little.** In 2021 and 2022 nurses were scarce. The bill for temporary staff rose from
 $13 billion in 2019 to $40 billion in 2022. Hospitals that needed more of them than their neighbors got back
@@ -196,6 +201,75 @@ So high prices explain high costs better than the other way around. But this is 
 - **Not all hospitals are alike.** After the stock market losses of 2008 the average hospital did not raise
   its prices, but those with market power did
   ([Dranove and others](https://www.nber.org/papers/w18853)).
+
+### Why Medicaid's pay jumped
+
+**The jumps are Medicaid's, not Medicare's.** Medicare has one formula for the whole country, which moves a little
+every year. Each state decides what Medicaid pays, and it can change that from one year to the next. By the same
+rule, with pay for the same care up by over a third or down by over a quarter:
+
+| 2018 to 2023                       | Hospital-years that could be judged | Raises | Cuts | One raise in |
+| ---------------------------------- | ----------------------------------: | -----: | ---: | -----------: |
+| Medicaid                           |                               6,040 |    447 |  164 |           14 |
+| Medicare, its basic price per stay |                              11,703 |     65 |   54 |          180 |
+
+The middle raise was 72% more for the same care. It took Medicaid's pay from 48% to 74% of what others pay. At
+hospitals where nothing jumped it stayed a little over half. So raises tended to go to hospitals that Medicaid had
+paid less than usual, and lifted them above the rest. All together they were worth $8.5 billion a year, almost half
+of it in the thirty largest.
+
+**What was behind them?** The hospitals' reports do not say. But in six states public records show a new or larger
+program of extra pay. Of the 447 raises, 125 came there in the same years, with a third of the money:
+
+| State and years         | Raises | $ millions a year | What changed                                                                                                                                                                                                                                                  | Who pays the state's part                                                                                                                                                                            |
+| ----------------------- | -----: | ----------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Texas, 2018 to 2023     |     69 |             1,006 | Raises by kind of hospital and area, set anew each year ([Texas](https://pfd.hhs.texas.gov/node/5531)). In 2021 they ran from 0% to 172% ([list](https://pfd.hhs.texas.gov/sites/default/files/documents/hospital-svcs/2021/2021-01-uhrip-rate-increase.pdf)) | Local governments. The state itself adds nothing ([rule](https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-353-1306))                                                                |
+| North Carolina, 2021    |     31 |               633 | Yearly lump sums became part of the regular price before private plans took over Medicaid ([approval](https://www.medicaid.gov/medicaid/spa/downloads/NC-21-0004.pdf))                                                                                        | Mostly the hospitals, through a tax and transfers from public ones ([state paper](https://medicaid.ncdhhs.gov/addressing-hospital-supplemental-payments-transition-managed-care/download))           |
+| Kentucky, 2021 and 2022 |      6 |               457 | Extra pay for every stay                                                                                                                                                                                                                                      | The hospitals, through a charge for each stay ([law](https://apps.legislature.ky.gov/law/acts/21RS/documents/0060.pdf))                                                                              |
+| Illinois, 2018 and 2019 |     14 |               302 | New rates from July 2018                                                                                                                                                                                                                                      | In part a new tax on hospital services ([approval](https://www.medicaid.gov/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/IL/IL-18-0005.pdf))                                       |
+| Louisiana, 2023         |      3 |               242 | Medicaid's private plans had to pay hospitals more from July 2022 on                                                                                                                                                                                          | A larger tax on hospitals ([state analysis](https://jlcb.legis.la.gov/Docs/2021/aug/August%202021%20RTC%20SCR%2027%20LA%20Directed%20Paymnet%20Analysis.pdf))                                        |
+| Florida, 2022           |      2 |               219 | The same, from 2021 to 2022 on                                                                                                                                                                                                                                | A local tax on hospitals ([Florida TaxWatch](https://floridataxwatch.org/Research/Full-Library/ArtMID/39591/ArticleID/19046/Addressing-the-Medicaid-Funding-Gap-Through-a-Directed-Payment-Program)) |
+
+- **In North Carolina it was mostly not a raise at all.** The pay jumped at 31 of the 32 hospitals that could be
+  judged, but it was mostly the same money in another form. Medicaid's part of the hospitals' income went from 7%
+  in 2020 to 11% in 2022, while all their income grew no faster than in other states. The state expected no change
+  in its budget
+  ([notice](https://medicaid.ncdhhs.gov/documents/files/spa-21-0004-public-notice-inpatient-3-9-2021/open)).
+- **In Kentucky it was new money.** Medicaid's part went from 17% in 2020 to 21% in 2023, and all income grew 6%
+  more than elsewhere.
+- **Not every jump is money.** In 58 of the 447, Medicaid paid about as much as before for far fewer patients.
+- **For most raises no reason was found.** That goes for the largest group as well, nine raises in California in 2021
+  with $674 million. States with many raises were searched first, and not all states were searched. And a program in
+  the same year is a likely reason, not proof for any one hospital.
+
+### Do states raise prices to collect more tax?
+
+In a way, yes. But the price they raise is Medicaid's, and the prize is federal money. The tax is the tool.
+
+- **How it works.** The state taxes its hospitals and gives the money back as higher Medicaid pay. The federal
+  government then adds its part to every dollar. Louisiana planned a raise of about $900 million a year in 2021. The
+  hospitals were to pay $126 million of it through a larger tax, and nothing more was to come from the state's
+  budget. So of each $100 the federal government would pay $86, the hospitals $14 and the state $0
+  ([state analysis](https://jlcb.legis.la.gov/Docs/2021/aug/August%202021%20RTC%20SCR%2027%20LA%20Directed%20Paymnet%20Analysis.pdf),
+  a plan; the final amounts may differ).
+- **Nearly every state does it.** In 2009, 23 states taxed their hospitals
+  ([HHS](https://aspe.hhs.gov/reports/financing-medicaid-through-provider-taxes-hospitals-spillover-effects-employment-based-coverage)).
+  Now 47 do, and the taxes bring in about $62 billion a year
+  ([KFF](https://www.kff.org/medicaid/5-questions-and-answers-about-medicaid-and-provider-taxes/)).
+- **The hospitals get most of it.** Hospitals, other providers and local governments put up $63 billion of the
+  states' part in 2018. About $47 billion of that went into payments to the same ones. Officials in three of eleven states
+  said they had brought in such taxes to keep or raise pay when budgets were tight
+  ([GAO](https://www.gao.gov/products/gao-21-98)).
+- **Some states keep a part.** North Carolina took $110 million in the first year for its own Medicaid budget, and more
+  since ([law](https://ncleg.gov/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_108A/Article_7B.html)). Kentucky's
+  law only lets the state cover the cost of running the program.
+- **Private plans may pay for part of it.** Where 20 states began to tax their hospitals, employer premiums rose by
+  1.5% to 1.7% more than elsewhere (HHS, same report). There is also a new link. Many states now set Medicaid's pay as
+  a share of what private plans pay, so the higher private prices are, the more federal money a state can draw. Some
+  authors argue that this gives states a reason to accept high private prices. The numbers here cannot show whether
+  it does.
+- **A law of 2025 limits it.** It bans new and higher taxes of this kind. In states that opened Medicaid to
+  more adults, the highest rate falls from 6% to 3.5% of hospitals' income by 2032 (KFF, same page).
 
 ### Is it to make up for Medicare?
 
@@ -552,7 +626,8 @@ A sore throat, a blood test or a mole removal needs little time and little equip
 care have to cost, why does the price not follow, and what would it save to move it to small shops with
 less-trained staff?
 
-![The town with a small quick clinic, marked by a green cross, between the doctors and the pharmacy](docs/town-clinics.png)
+![The town with a small quick clinic, marked by a green cross, between the doctors and the
+pharmacy](docs/town-clinics.png)
 
 _The town after every drugstore gets a quick clinic. It is the small building with the green cross. On
 [the page](explorer/index.html) readers can run such a clinic themselves._
@@ -592,7 +667,7 @@ visit costs $44 or $57 on a full day.
 
 - **Few pick the cheaper place.** On the way to an MRI of the leg, people pass six cheaper places. Their
   doctor names the place, and insurance pays most of the bill
-  ([Chernew et al.](https://nber.org/papers/w24869)). A common blood test costs private plans $8 at an
+  ([Chernew et al.](https://tobin.yale.edu/sites/default/files/2023-02/Physician%20agency%2C%20consumerism%2C%20and%20the%20consumption%20of%20lower-limb%20MRI%20scans.pdf)). A common blood test costs private plans $8 at an
   independent lab and $51 at a hospital
   ([HCCI](https://healthcostinstitute.org/images/pdfs/HCCI%20Lab%20Brief_103124.pdf)).
 - **The cheap way earns less.** At one Midwestern hospital group, freeing a pinched nerve in the wrist cost
@@ -688,11 +763,71 @@ deductible pays a price that the insurer agreed to.
 - **Apart from the last row, spending grew least where buyers can compare:** by 50% per person after inflation,
   against 68% where a government posts the price and 69% where an insurer bargains. This is price and amount
   together.
-- **Insurers bargain, but can seldom walk away.** In nearly half of the metro areas one or two hospital systems
-  have all the stays
-  ([KFF](https://www.kff.org/health-costs/issue-brief/one-or-two-health-systems-controlled-the-entire-market-for-inpatient-hospital-care-in-nearly-half-of-metropolitan-areas-in-2022/)).
+- **Insurers bargain, but can seldom walk away.** The [next part](#where-buyers-cannot-say-no) says why.
 - **Sorting takes judgement.** Dental plans agree on fees with dentists too, for example. Counting them as
   insurers that bargain would bring the $12 down to about $10.
+
+### Where buyers cannot say no
+
+In a shop one person wants a thing, picks it and pays for it. In health care the doctor orders, the patient receives,
+the insurer pays, and workers and taxpayers cover it. Two of them could refuse a price: the patient, by going
+elsewhere, and the insurer, by leaving a hospital or a drug out. The simulator goes through a year of care for all
+175 million people with private insurance and marks the money for which one of them cannot, or has nothing to gain.
+The rows overlap.
+
+| What stands in the way                                                                 | Of each $100 | Likely range |
+| -------------------------------------------------------------------------------------- | -----------: | -----------: |
+| The patient reaches the yearly limit, so a cheaper place saves them nothing in the end |          $49 |   $36 to $63 |
+| One owner has over 30% of the local hospital stays, or it is a rural hospital          |          $21 |   $11 to $24 |
+| Only one company sells the drug                                                        |          $16 |            – |
+| It is an emergency                                                                     |          $10 |    $9 to $12 |
+| **At least one of these**                                                              |      **$66** |   $54 to $75 |
+| **Neither the patient nor the insurer can say no**                                     |      **$23** |   $13 to $30 |
+
+- **The yearly limit does the most.** By law a plan can ask only so much of a patient in a year. Only about 6 in 100
+  people get that far (3 to 11), but half of the money is spent on them. So raising deductibles does not reach the
+  expensive care. The row may be nearer to $41, because the model's patients pay
+  [a little too much](#how-far-to-trust-this).
+- **Few look around before that either.** A study followed 50,409 planned scans of the leg. On the way there, patients
+  passed six cheaper places on average. Had they gone to the cheapest, the patient would have saved $84 and the insurer
+  $220, so $28 of each $100 is the patient's. Fewer than 1 in 100 looked up a price
+  ([Chernew et al.](https://tobin.yale.edu/sites/default/files/2023-02/Physician%20agency%2C%20consumerism%2C%20and%20the%20consumption%20of%20lower-limb%20MRI%20scans.pdf)).
+- **The doctor picks the place.** In the same study, which doctor sent the patient goes with 52% of the differences in
+  price, and what the patient had to pay with less than 1%.
+- **In the model patients keep even less:** $6 of each $100 saved on scans, tests and planned operations, $11 if they
+  stay below their yearly limit, and less than $1 for a hospital stay. For single scans that is probably too little,
+  because the model spreads the deductible evenly over many bills.
+- **How large is too large?** The 30% comes from the rules for mergers. The government presumes that one creating a
+  company with more than that hurts competition, if the market also gets clearly more concentrated
+  ([Merger Guidelines](https://www.justice.gov/atr/media/1329301/dl?inline)). In nearly half of the metro areas one
+  or two hospital systems have all the stays
+  ([KFF](https://www.kff.org/health-costs/issue-brief/one-or-two-health-systems-controlled-the-entire-market-for-inpatient-hospital-care-in-nearly-half-of-metropolitan-areas-in-2022/)).
+- **It is not a lack of beds.** If one large insurer dropped an owner, other hospitals nearby would have room for its
+  members in most places. For only 12% of patients in metro areas they would not. What an insurer cannot do is sell a
+  plan without the hospital that people want.
+- **The row for drugs is an upper end.** An insurer can leave out a brand-name drug if another treats the same illness.
+
+**What happened when a buyer could say no?** Here is what such a buyer paid where another paid $100:
+
+| Buyer                                                | What gives it the power                                                            | It paid                                                                                                                                                                                                                                                                                                                                        |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The veterans' health system, for 399 drugs in 2017   | It buys as one and can leave a drug out. The law also gives it discounts           | $46 where Medicare's drug plans paid $100 ([GAO](https://www.gao.gov/products/gao-21-111))                                                                                                                                                                                                                                                     |
+| Private Medicare plans                               | By law a hospital without a contract gets only Medicare's price                    | $56 for surgery and similar care, $45 for lab tests and emergency visits, $42 for scans, where the same insurer's job plans pay the same hospital $100 ([Healthcare Dive](https://www.healthcaredive.com/news/Trends-in-Price-Ratios-Between-Commercial-Medicare-Advantage-Plans/877785/), on a study in Health Affairs)                       |
+| Medicare, for 15 drugs from 2027 on                  | Since a law of 2022 it may bargain                                                 | $56 ([CMS](https://www.cms.gov/newsroom/press-releases/cms-delivers-savings-seniors-15-major-drugs-cancer-chronic-disease)). For the first ten drugs it was $78 ([CMS](https://www.cms.gov/newsroom/fact-sheets/medicare-drug-price-negotiation-program-negotiated-prices-initial-price-applicability-year-2026))                              |
+| State workers in Massachusetts                       | They switched to a plan that leaves expensive hospitals out, free for three months | About $60. They paid less for care and also used less of it ([Gruber and McKnight](https://ideas.repec.org/p/nbr/nberwo/20462.html))                                                                                                                                                                                                           |
+| Oregon's health plan for teachers and state workers  | Since 2019 it pays hospitals at most twice Medicare's price                        | $75 for outpatient care and $97 for stays. All 24 hospitals stayed ([Milbank](https://www.milbank.org/publications/how-payment-caps-can-reduce-hospital-prices-and-spending-lessons-from-the-oregon-state-employee-plan/))                                                                                                                     |
+| _For comparison: insurers, for doctors nobody chose_ | None. An arbitrator decides since 2022                                             | In 2024 $445 where the insurer usually pays $100, if the doctor or hospital won ([Georgetown University](https://chir.georgetown.edu/the-substantial-costs-of-the-no-surprises-act-arbitration-process/)). They won 85% of cases ([CRS](https://www.everycrsreport.com/files/2025-11-26_R48738_df9dc4ba348d33a63502d40ef932faa1db18e335.html)) |
+
+- **Nearly every time a law made the difference.** Only the plan in Massachusetts did without one.
+- **Private insurers seldom use the power they have.** Of nearly 15,000 pairs of a hospital and an insurer, 8%
+  threatened in public to part between 2021 and 2025, and 2% did
+  ([Healthcare Dive](https://www.healthcaredive.com/news/8-of-hospital-insurer-contract-disputes-go-public-study/883579/),
+  on a study by Brown University).
+- **Employers seldom ask for it.** Of firms with 50 workers or more, 8% offer a plan that leaves many hospitals out.
+  Of those with 5,000 or more it is 17%
+  ([KFF](https://www.kff.org/health-costs/2025-employer-health-benefits-survey/)).
+- **The cases are not all alike.** Some compare two buyers, and others the time before and after. Each buyer differs in
+  more than the power to say no. They show the direction better than the size.
 
 ### The same thing in 1999 and now
 
@@ -741,15 +876,15 @@ explains $232 of the $6,039 gap.
 Price fixing means that sellers agree instead of competing. One seller alone can do the same where buyers cannot
 avoid it. Health care has a long history of both. Some of it is banned, and some of it is how the system works.
 
-| Who                                         | On what                                                           | What came of it                                                                                                                                                                                          |
-| ------------------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The American Medical Association            | To keep doctors away from a prepaid health plan                   | Banned. The Supreme Court upheld the conviction in 1943 ([ruling](https://www.law.cornell.edu/supremecourt/text/317/519))                                                                                |
-| About 1,750 doctors around Phoenix, Arizona | The most they would charge                                        | Banned. The Supreme Court called it price fixing in 1982 ([ruling](https://www.law.cornell.edu/supremecourt/text/457/332))                                                                               |
-| The Blue Cross and Blue Shield insurers     | Not to compete with each other, their customers said              | Settled for $2.67 billion. They deny it ([settlement](https://www.bcbssettlement.com/))                                                                                                                  |
-| Sutter Health, hospitals in California      | Insurers had to take all of its hospitals or none, the state said | Settled for $575 million. Such deals have to stop ([California](https://oag.ca.gov/news/press-releases/attorney-general-bonta-announces-final-approval-575-million-settlement-sutter))                   |
-| Teva and Glenmark, makers of generic drugs  | Prices of common drugs                                            | Banned. They admitted it in 2023 and pay $255 million ([CNBC](https://www.cnbc.com/2023/08/21/teva-glenmark-enter-deferred-prosecution-deal-with-doj-over-price-fixing.html))                            |
-| The AMA's committee, the RUC                | What each service of a doctor is worth                            | Allowed. The government asks for the advice and decides ([AMA](https://www.ama-assn.org/about/rvs-update-committee-ruc/rvs-update-committee-ruc))                                                        |
-| States and their hospitals                  | How much more Medicaid pays, often with a tax on the hospitals    | Allowed, if the federal government agrees ([MACPAC](https://macpac.gov/wp-content/uploads/2024/10/Directed-Payments-in-Medicaid-Managed-Care.pdf)). See [above](#what-comes-first-the-price-or-the-cost) |
+| Who                                         | On what                                                           | What came of it                                                                                                                                                                                              |
+| ------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The American Medical Association            | To keep doctors away from a prepaid health plan                   | Banned. The Supreme Court upheld the conviction in 1943 ([ruling](https://www.law.cornell.edu/supremecourt/text/317/519))                                                                                    |
+| About 1,750 doctors around Phoenix, Arizona | The most they would charge                                        | Banned. The Supreme Court called it price fixing in 1982 ([ruling](https://www.law.cornell.edu/supremecourt/text/457/332))                                                                                   |
+| The Blue Cross and Blue Shield insurers     | Not to compete with each other, their customers said              | Settled for $2.67 billion. They deny it ([settlement](https://www.bcbssettlement.com/))                                                                                                                      |
+| Sutter Health, hospitals in California      | Insurers had to take all of its hospitals or none, the state said | Settled for $575 million. Such deals have to stop ([California](https://oag.ca.gov/news/press-releases/attorney-general-bonta-announces-final-approval-575-million-settlement-sutter))                       |
+| Teva and Glenmark, makers of generic drugs  | Prices of common drugs                                            | Banned. They admitted it in 2023 and pay $255 million ([CNBC](https://www.cnbc.com/2023/08/21/teva-glenmark-enter-deferred-prosecution-deal-with-doj-over-price-fixing.html))                                |
+| The AMA's committee, the RUC                | What each service of a doctor is worth                            | Allowed. The government asks for the advice and decides ([AMA](https://www.ama-assn.org/about/rvs-update-committee-ruc/rvs-update-committee-ruc))                                                            |
+| States and their hospitals                  | How much more Medicaid pays, often with a tax on the hospitals    | Allowed, if the federal government agrees ([MACPAC](https://macpac.gov/wp-content/uploads/2024/10/Directed-Payments-in-Medicaid-Managed-Care.pdf)). See [above](#do-states-raise-prices-to-collect-more-tax) |
 
 **Is the committee a cartel?** It comes close. Sellers meet and work out what their services are worth, and
 specialists' societies name 22 of its 32 members
@@ -766,6 +901,45 @@ in the result
 The courts have not stepped in. Six primary-care doctors in Georgia sued over the committee, and in 2012 a judge
 dismissed the case, because taking part in Medicare is the doctors' own choice
 ([American Medical News](https://amednews.com/2012/05/21/gvra0521.htm)).
+
+### Do permits for new hospitals raise prices?
+
+In 26 states and Washington, D.C., nobody may open a general hospital without a permit from the state, a so-called
+certificate of need. In 21 states nobody has to ask
+([NCSL](https://www.ncsl.org/health/certificate-of-need-state-laws)). In most states with a permit, competitors may
+object. Kentucky denied 16% of requests when nobody did, and 57% when somebody did
+([review of the research](https://docs.iza.org/dp18457.pdf)). So this looks like a rule that protects hospitals from
+competition. Does it raise prices?
+
+|                                                   | Permit needed | No permit |
+| ------------------------------------------------- | ------------: | --------: |
+| Millions of people                                |           154 |       163 |
+| New general hospitals, July 2016 to December 2023 |            12 |        76 |
+| The same per 10 million people                    |           0.8 |       4.7 |
+| Beds of the middle new hospital                   |            26 |        43 |
+| All hospital beds per 1,000 people                |           1.9 |       1.9 |
+| **What private plans pay, times Medicare**        |      **2.47** |  **2.58** |
+| Owner's share of the local stays                  |           36% |       33% |
+| Kept of every $100 that comes in                  |         $3.70 |     $6.70 |
+
+- **Permits do keep new hospitals out.** With the growth in people held constant, 3.7 fewer opened per 10 million
+  people, give or take 2.5. Handing out the permits to states by lot gives as large a difference once in 1,000 draws.
+  It also holds for larger hospitals alone, and for states that grow slowly.
+- **Prices are not higher.** They are 6% lower as they are, and less than 1% lower between similar hospitals in the
+  same region, give or take 11. In eleven metro areas that lie on such a border, they are 5% higher on the side with
+  the permit, give or take 13. Each of these is well within chance.
+- **A difference of up to about a tenth could be missed,** in either direction.
+- **Why so little?** One likely reason is that new hospitals are few and small everywhere. Without a permit, 76 opened
+  in seven and a half years, where about 1,600 stand. Another is that prices are high
+  [even where no owner is large](#why-the-price-is-what-it-is).
+- **When Florida dropped its permit** in July 2019, one general hospital had opened there in the three years before.
+  Seven opened in the four and a half years after.
+- **Others find the same.** A review of the research concludes that permits keep competitors out, and that there is
+  little evidence of higher prices ([Courtemanche and Garuccio](https://docs.iza.org/dp18457.pdf)). It warns that
+  comparing states, as is done here, cannot prove a cause.
+
+So easier entry is not among the repairs below. It would be fair competition, but nothing here says what it would
+save.
 
 ### What if the market worked?
 
@@ -810,7 +984,8 @@ They limit prices, also where insurers are private.
 - **Switzerland:** insurers and hospitals bargain. The canton has to approve the price, and it sets one if they
   cannot agree ([Swiss government](https://www.bag.admin.ch/en/inpatient-tariff-structures)).
 - **The Netherlands:** insurers bargain over part of what hospitals charge. An authority sets a maximum for the
-  rest ([Health Systems Monitor](https://eurohealthobservatory.who.int/monitors/health-systems-monitor/countries-hspm/hspm/netherlands-2016/financing/payment-mechanisms),
+  rest ([Health Systems
+  Monitor](https://eurohealthobservatory.who.int/monitors/health-systems-monitor/countries-hspm/hspm/netherlands-2016/financing/payment-mechanisms),
   as of 2016).
 - **Japan, Germany and France:** many insurers, but one national framework for fees
   ([AJMC](https://ajmc.com/view/how-japan-germany-and-france-control-spending-in-a-fee-for-service-system)).
@@ -834,8 +1009,9 @@ also what works best in the model, where a price to fall back on [does most of t
 
 - **It compares rules and does not prove a cause.** What each repair does comes from studies of small changes in a
   few places. Nobody has seen all of them at once.
-- **Two repairs are missing,** because no usable numbers turned up: easier entry for new hospitals, and patents that
-  end sooner.
+- **Two repairs are missing.** Easier entry for new hospitals [does not show in
+  prices](#do-permits-for-new-hospitals-raise-prices), and for patents that end sooner no usable numbers turned
+  up.
 - **Medicare's prices might follow.** If private prices fell and hospitals spent less, Medicare might pay less too.
   That is not counted.
 
@@ -927,7 +1103,7 @@ by construction. The evidence is what the model gets right before that.
 
 - **Before any scaling,** the simulated bills reach 90% of what private insurers really paid, 92% for
   Medicare and 83% for Medicaid.
-- **25 checks nothing was tuned to:** 10 match within 5%, 11 come within 20%, 4 miss.
+- **28 checks nothing was tuned to:** 11 match within 5%, 12 come within 20%, 5 miss.
 - **1999 as a second test.** Of 12 checks nothing was tuned to, 4 match, 5 are close and 3 miss. Before
   any scaling the simulated bills reach 100% of what private insurers paid, 98% for Medicare and 77% for
   Medicaid.
@@ -954,6 +1130,12 @@ The misses matter, so here they are.
   costs down and lose about 10 points less on Medicare patients. The reports for 2023 show the same, more
   weakly. In the model a low surplus simply means high costs, which gets the sign wrong.
 - **Unpaid hospital care.** $17 billion in the model, $22 to $35 billion in published counts.
+- **What patients pay themselves.** In the model 32% of the members of job plans pay $1,000 or more a year, and
+  claims say 26%
+  ([KFF](https://www.healthsystemtracker.org/chart-collection/how-much-do-people-with-employer-plans-spend-out-of-pocket-on-cost-sharing/)).
+  With smaller payments that fit the claims, $41 of each $100 instead of $49 would go to people at their
+  yearly limit, and $61 instead of $66 to at least one of the [reasons above](#where-buyers-cannot-say-no). Both lie
+  inside the ranges given there.
 - **Oregon.** The model expects smaller growth in hospital stays and larger growth in spending than
   the trial found.
 
@@ -998,9 +1180,9 @@ They do not cover everything that could be wrong.
 
 In order of how much each would teach us:
 
-1. **Look at whole states.** Comparing neighbors cannot show what happens when costs rise at every hospital at
-   once, or when all of them get more money. States that changed taxes, wages or Medicaid's pay on a known
-   date could show it, together with what employers pay for insurance there.
+1. **Follow whole states over time.** Comparing neighbors cannot show what happens when all hospitals of a state get
+   more money at once. The years are now known in which six states raised Medicaid's pay, often with a tax on
+   hospitals. What did hospitals charge private plans afterward, and what became of employer premiums there?
 2. **Read the price lists that hospitals must post.** The law requires them to publish what each insurer
    pays ([the rule](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-E/part-180)). That would
    replace the last large guess about local markets, how strong each insurer is in each place.
@@ -1014,6 +1196,6 @@ In order of how much each would teach us:
    to say no.
 6. **Measure how much care is simple,** from claims by procedure. The 4% that simple care could save rests
    on judgement about this.
-7. **Test easier entry.** Some states require a permit before a hospital opens or grows, and others do not.
-   Comparing them could show what new competitors do to prices, a repair that is missing here.
+7. **Follow prices where a permit ended.** Florida dropped its permit in 2019. The next round of claims could show
+   whether prices near the new hospitals fell.
 8. **Look up the numbers entered from memory,** listed in [MODEL.md](docs/MODEL.md#limits).

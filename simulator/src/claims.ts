@@ -106,7 +106,26 @@ const SHARES = [0, 0.1, 0.25, 0.5, Infinity];
 const sum = <T>(list: readonly T[], f: (x: T) => number): number =>
   list.reduce((s, x) => s + f(x), 0);
 
-type Case = Measured & { h: Hospital; price: number; seen: number };
+export type Case = Measured & { h: Hospital; price: number; seen: number };
+
+/**
+ * General hospitals with a price in claims, their books and their place in the market. Small rural
+ * hospitals are kept apart: Medicare pays them by other rules, so their prices relative to
+ * Medicare's mean something else.
+ */
+export function priceCases(P: Params['markets'], filings: Filings): Case[] {
+  const map = buildMarkets(P, filings, 1, 1);
+  return readRows(P, filings)
+    .map((r, k) => ({ ...r, ...r.f.claim, h: map.hospitals[k]! }))
+    .filter(
+      (r): r is typeof r & Case => r.f.kind === 'g' && isMeasured(r) && r.price !== undefined,
+    );
+}
+/** A price from few patients says little, and a large hospital matters more than a small one. */
+export const trust =
+  (P: Params['markets']) =>
+  (r: Case): number =>
+    (Math.sqrt(r.w.care.private) * r.seen) / (r.seen + P.claims.enough);
 
 export function readClaims(P: Params['markets'], filings: Filings): ClaimsReport {
   const map = buildMarkets(P, filings, 1, 1);
@@ -114,11 +133,7 @@ export function readClaims(P: Params['markets'], filings: Filings): ClaimsReport
   const all = rows.map((r, k) => ({ ...r, h: map.hospitals[k]!, claim: r.f.claim }));
   const listed = all.filter((r) => r.claim);
   const priced = all.filter((r) => r.claim?.price !== undefined);
-  // Small rural hospitals are kept apart: Medicare pays them by other rules, so their prices
-  // relative to Medicare's mean something else.
-  const cases = priced
-    .filter((r) => r.f.kind === 'g' && isMeasured(r))
-    .map((r) => ({ ...r, price: r.claim!.price!, seen: r.claim!.seen! }) as Case);
+  const cases = priceCases(P, filings);
 
   const usual = perUnit(cases, (r) => r.w.cost);
   const group = (list: Case[]): PriceGroup => ({
@@ -139,9 +154,7 @@ export function readClaims(P: Params['markets'], filings: Filings): ClaimsReport
   const sorted = [...cases].sort((a, b) => a.price - b.price);
   const at = (k: number): number => Math.round((k * sorted.length) / 5);
 
-  // A price from few patients says little, and a large hospital matters more than a small one.
-  const weightOf = (r: Case): number =>
-    (Math.sqrt(r.w.care.private) * r.seen) / (r.seen + P.claims.enough);
+  const weightOf = trust(P);
   const state = (r: Case): string => stateOf(r.f);
   const area = (r: Case): number => r.f.area;
   const company = (r: Case): string => r.f.claim!.system ?? r.f.id;

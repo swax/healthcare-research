@@ -57,6 +57,12 @@ const PUBLIC: ReadonlySet<number> = new Set([
 const INFUSED: ReadonlySet<string> = new Set(['opDrugs', 'clinicInfusions']);
 /** Medicare pays clinics the average price that a drug's maker gets, plus 6%. */
 const CLINIC_MARKUP = 1.06;
+/**
+ * The part of the money for hospital or doctor care that goes to the maker of an infused drug, who
+ * sets most of its price, whoever bills for it. `value` is what Medicare would pay.
+ */
+export const makersPart = (item: string, money: number, value: number): number =>
+  INFUSED.has(item) ? Math.min(money, value) / CLINIC_MARKUP : 0;
 
 const zeros = (): Record<Setter, number> =>
   Object.fromEntries(SETTERS.map((s) => [s, 0])) as Record<Setter, number>;
@@ -95,10 +101,7 @@ export function whoSets({ world, outcome, calibration, fit, accounts }: Baseline
         }
         if (item.side === 'drug') amounts[item.kind === 'generic' ? 'compared' : 'patent'] += money;
         else if (item.side === 'hospital' || item.side === 'physician') {
-          // The maker of an infused drug sets most of its price, whoever bills for it.
-          const maker = INFUSED.has(item.id)
-            ? Math.min(money, outcome.value[c * K + item.index]! * share) / CLINIC_MARKUP
-            : 0;
+          const maker = makersPart(item.id, money, outcome.value[c * K + item.index]! * share);
           amounts.patent += maker;
           amounts[deal(c)] += money - maker;
           const listed = (feeScale as Record<string, number>)[item.id] ?? 0;

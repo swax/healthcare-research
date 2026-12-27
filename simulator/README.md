@@ -29,6 +29,12 @@ _The town: 1,000 residents who together look like the country. Open
 - **It is partly a market that fails, and mostly not a market.** Only $12 of each $100 is spent where buyers can
   compare and go elsewhere. Repairing the market in every way at once would close about a tenth of the gap, and
   rules on prices about a quarter.
+- For $66 of each $100 spent on privately insured patients, **something keeps the patient or the insurer from saying
+  no to the price**. Where a buyer got the power to walk away, mostly by law, prices were often a quarter to a half
+  lower.
+- States that require a permit for a new hospital get far fewer of them, but **private plans do not pay more
+  there**. When states suddenly raise Medicaid's pay to hospitals, most of the money is federal, and a tax on the
+  hospitals often covers the state's part.
 - The AMA committee that advises on doctors' fees decides how money is divided among doctors. Replacing
   it would hardly change the total.
 - A quick visit to a nurse practitioner has to cost only about $50. But **easy care brings more patients**, so
@@ -50,8 +56,8 @@ _The town: 1,000 residents who together look like the country. Open
   takes in and what it keeps, beside the others in its area. On a computer with RAND's file it also shows
   what private plans pay the hospital and who owns it.
 - **Below that:** why the US pays more, the same care at four prices, who sets doctors' fees, a small clinic to
-  run yourself, why technology has not made care cheaper, whether it is a market that fails, 34 changes compared,
-  and how far to trust all this.
+  run yourself, why technology has not made care cheaper, whether it is a market that fails, where buyers cannot
+  say no, what states do to hospital prices, 34 changes compared, and how far to trust all this.
 
 ## Running it
 
@@ -64,6 +70,8 @@ npm run sim -- why                 # why the US pays more
 npm run sim -- then                # 1999 beside today
 npm run sim -- levers              # 34 changes, with ranges
 npm run sim -- hospitals           # what real hospitals report and are paid, and what moves first
+npm run sim -- refuse              # where nobody can say no to a price
+npm run sim -- states              # states with and without permits, and Medicaid's raises
 npm run sim -- validate            # the model against published numbers
 npm run sim -- trace senior        # one simulated person's year
 npm run sim -- all                 # everything, saved to results/ and to the page (about a minute and a half)
@@ -73,18 +81,18 @@ Add `--agents 50000` for a faster, rougher run, or `--seed 2` for a different se
 
 ## What is where
 
-| Path                                             | What it holds                                                                                                   |
-| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| [`FINDINGS.md`](FINDINGS.md)                     | what the simulator says and how far to trust it                                                                 |
-| [`docs/MODEL.md`](docs/MODEL.md)                 | how it works, its limits, and how to change it                                                                  |
-| [`results/REPORT.md`](results/REPORT.md)         | every result table (generated)                                                                                  |
-| [`results/PARAMETERS.md`](results/PARAMETERS.md) | every input with its source and how sure it is (generated)                                                      |
-| `params/`                                        | **the inputs to edit**, one JSON file per subject                                                               |
-| `data/`                                          | national accounts, jobs and wages, hospitals' reports and how they changed since 2016, saved correction factors |
-| `src/`                                           | the model                                                                                                       |
-| `explorer/`                                      | the page; `data.js` and `hospitals.js` are generated                                                            |
-| `test/`                                          | tests, run by `npm test` in the main folder                                                                     |
-| `scripts/`                                       | rebuild `data/` from the downloaded CMS and BLS files                                                           |
+| Path                                             | What it holds                                                                                                                  |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| [`FINDINGS.md`](FINDINGS.md)                     | what the simulator says and how far to trust it                                                                                |
+| [`docs/MODEL.md`](docs/MODEL.md)                 | how it works, its limits, and how to change it                                                                                 |
+| [`results/REPORT.md`](results/REPORT.md)         | every result table (generated)                                                                                                 |
+| [`results/PARAMETERS.md`](results/PARAMETERS.md) | every input with its source and how sure it is (generated)                                                                     |
+| `params/`                                        | **the inputs to edit**, one JSON file per subject                                                                              |
+| `data/`                                          | national accounts, jobs and wages, hospitals' reports and how they changed since 2016, new hospitals, saved correction factors |
+| `src/`                                           | the model                                                                                                                      |
+| `explorer/`                                      | the page; `data.js` and `hospitals.js` are generated                                                                           |
+| `test/`                                          | tests, run by `npm test` in the main folder                                                                                    |
+| `scripts/`                                       | rebuild `data/` from the downloaded CMS and BLS files                                                                          |
 
 ## What it is not
 

@@ -1,6 +1,6 @@
 {
  "_generated": "simulator/scripts/derive-over-time.ts",
- "source": "CMS, Hospital Provider Cost Reports, 2015 to 2024. RAND, Prices Paid to Hospitals by Private Health Plans, rounds 3, 4 and 5.1. Averages over many hospitals only.",
+ "source": "CMS, Hospital Provider Cost Reports, 2015 to 2024. RAND, Prices Paid to Hospitals by Private Health Plans, rounds 3, 4 and 5.1. Averages over many hospitals, and raises counted by state from the public reports alone.",
  "claims": {
   "3": {
    "hospitals": 1587,
@@ -569,5 +569,1454 @@
     }
    }
   }
- ]
+ ],
+ "raises": {
+  "medicaid": {
+   "judged": 6040,
+   "raises": 447,
+   "cuts": 164
+  },
+  "medicare": {
+   "judged": 11703,
+   "raises": 65,
+   "cuts": 54
+  },
+  "times": 1.72,
+  "beside": {
+   "raised": [
+    0.479,
+    0.744
+   ],
+   "same": [
+    0.549,
+    0.53
+   ]
+  },
+  "kinds": {
+   "money": 242,
+   "both": 147,
+   "patients": 58
+  },
+  "together": 116,
+  "money": 8470000000,
+  "largest": 0.472,
+  "places": [
+   {
+    "state": "CA",
+    "year": 2021,
+    "judged": 65,
+    "raises": 9,
+    "cuts": 4,
+    "money": 674000000
+   },
+   {
+    "state": "NC",
+    "year": 2021,
+    "judged": 32,
+    "raises": 31,
+    "cuts": 0,
+    "money": 633000000
+   },
+   {
+    "state": "TX",
+    "year": 2023,
+    "judged": 48,
+    "raises": 10,
+    "cuts": 4,
+    "money": 495000000
+   },
+   {
+    "state": "NY",
+    "year": 2022,
+    "judged": 43,
+    "raises": 4,
+    "cuts": 2,
+    "money": 434000000
+   },
+   {
+    "state": "NY",
+    "year": 2023,
+    "judged": 37,
+    "raises": 5,
+    "cuts": 0,
+    "money": 345000000
+   },
+   {
+    "state": "KY",
+    "year": 2021,
+    "judged": 29,
+    "raises": 5,
+    "cuts": 0,
+    "money": 323000000
+   },
+   {
+    "state": "LA",
+    "year": 2023,
+    "judged": 28,
+    "raises": 3,
+    "cuts": 1,
+    "money": 242000000
+   },
+   {
+    "state": "FL",
+    "year": 2022,
+    "judged": 71,
+    "raises": 2,
+    "cuts": 7,
+    "money": 219000000
+   },
+   {
+    "state": "TX",
+    "year": 2020,
+    "judged": 42,
+    "raises": 20,
+    "cuts": 0,
+    "money": 198000000
+   },
+   {
+    "state": "IL",
+    "year": 2019,
+    "judged": 22,
+    "raises": 9,
+    "cuts": 1,
+    "money": 193000000
+   },
+   {
+    "state": "CA",
+    "year": 2020,
+    "judged": 52,
+    "raises": 7,
+    "cuts": 2,
+    "money": 179000000
+   },
+   {
+    "state": "CA",
+    "year": 2018,
+    "judged": 67,
+    "raises": 6,
+    "cuts": 0,
+    "money": 176000000
+   },
+   {
+    "state": "SC",
+    "year": 2021,
+    "judged": 17,
+    "raises": 2,
+    "cuts": 0,
+    "money": 164000000
+   },
+   {
+    "state": "CA",
+    "year": 2023,
+    "judged": 103,
+    "raises": 2,
+    "cuts": 2,
+    "money": 135000000
+   },
+   {
+    "state": "KY",
+    "year": 2022,
+    "judged": 30,
+    "raises": 1,
+    "cuts": 0,
+    "money": 134000000
+   },
+   {
+    "state": "TX",
+    "year": 2022,
+    "judged": 46,
+    "raises": 14,
+    "cuts": 2,
+    "money": 130000000
+   },
+   {
+    "state": "OK",
+    "year": 2023,
+    "judged": 27,
+    "raises": 4,
+    "cuts": 2,
+    "money": 119000000
+   },
+   {
+    "state": "TX",
+    "year": 2021,
+    "judged": 34,
+    "raises": 8,
+    "cuts": 0,
+    "money": 119000000
+   },
+   {
+    "state": "KS",
+    "year": 2022,
+    "judged": 8,
+    "raises": 1,
+    "cuts": 1,
+    "money": 118000000
+   },
+   {
+    "state": "MA",
+    "year": 2022,
+    "judged": 44,
+    "raises": 2,
+    "cuts": 0,
+    "money": 111000000
+   },
+   {
+    "state": "IL",
+    "year": 2018,
+    "judged": 27,
+    "raises": 5,
+    "cuts": 3,
+    "money": 109000000
+   },
+   {
+    "state": "OH",
+    "year": 2020,
+    "judged": 29,
+    "raises": 18,
+    "cuts": 0,
+    "money": 103000000
+   },
+   {
+    "state": "MN",
+    "year": 2023,
+    "judged": 22,
+    "raises": 1,
+    "cuts": 0,
+    "money": 101000000
+   },
+   {
+    "state": "PA",
+    "year": 2020,
+    "judged": 57,
+    "raises": 2,
+    "cuts": 1,
+    "money": 98900000
+   },
+   {
+    "state": "FL",
+    "year": 2019,
+    "judged": 73,
+    "raises": 4,
+    "cuts": 0,
+    "money": 98700000
+   },
+   {
+    "state": "MI",
+    "year": 2023,
+    "judged": 38,
+    "raises": 4,
+    "cuts": 0,
+    "money": 91900000
+   },
+   {
+    "state": "ME",
+    "year": 2022,
+    "judged": 7,
+    "raises": 2,
+    "cuts": 0,
+    "money": 90900000
+   },
+   {
+    "state": "IA",
+    "year": 2023,
+    "judged": 17,
+    "raises": 3,
+    "cuts": 1,
+    "money": 84900000
+   },
+   {
+    "state": "IN",
+    "year": 2019,
+    "judged": 14,
+    "raises": 4,
+    "cuts": 1,
+    "money": 83100000
+   },
+   {
+    "state": "TN",
+    "year": 2020,
+    "judged": 29,
+    "raises": 4,
+    "cuts": 0,
+    "money": 81400000
+   },
+   {
+    "state": "AL",
+    "year": 2020,
+    "judged": 21,
+    "raises": 4,
+    "cuts": 1,
+    "money": 79100000
+   },
+   {
+    "state": "OR",
+    "year": 2022,
+    "judged": 12,
+    "raises": 1,
+    "cuts": 1,
+    "money": 71200000
+   },
+   {
+    "state": "WI",
+    "year": 2020,
+    "judged": 12,
+    "raises": 4,
+    "cuts": 1,
+    "money": 70600000
+   },
+   {
+    "state": "CA",
+    "year": 2022,
+    "judged": 80,
+    "raises": 3,
+    "cuts": 5,
+    "money": 68200000
+   },
+   {
+    "state": "VA",
+    "year": 2023,
+    "judged": 19,
+    "raises": 2,
+    "cuts": 2,
+    "money": 66100000
+   },
+   {
+    "state": "VA",
+    "year": 2021,
+    "judged": 17,
+    "raises": 3,
+    "cuts": 2,
+    "money": 65000000
+   },
+   {
+    "state": "NJ",
+    "year": 2020,
+    "judged": 22,
+    "raises": 4,
+    "cuts": 0,
+    "money": 64600000
+   },
+   {
+    "state": "MO",
+    "year": 2022,
+    "judged": 9,
+    "raises": 5,
+    "cuts": 0,
+    "money": 56300000
+   },
+   {
+    "state": "SC",
+    "year": 2019,
+    "judged": 23,
+    "raises": 2,
+    "cuts": 0,
+    "money": 56000000
+   },
+   {
+    "state": "WI",
+    "year": 2018,
+    "judged": 21,
+    "raises": 6,
+    "cuts": 2,
+    "money": 55600000
+   },
+   {
+    "state": "WV",
+    "year": 2018,
+    "judged": 15,
+    "raises": 2,
+    "cuts": 2,
+    "money": 54300000
+   },
+   {
+    "state": "IL",
+    "year": 2020,
+    "judged": 25,
+    "raises": 7,
+    "cuts": 1,
+    "money": 52500000
+   },
+   {
+    "state": "LA",
+    "year": 2021,
+    "judged": 21,
+    "raises": 2,
+    "cuts": 0,
+    "money": 48100000
+   },
+   {
+    "state": "NJ",
+    "year": 2021,
+    "judged": 27,
+    "raises": 2,
+    "cuts": 1,
+    "money": 47900000
+   },
+   {
+    "state": "IL",
+    "year": 2021,
+    "judged": 27,
+    "raises": 6,
+    "cuts": 2,
+    "money": 46500000
+   },
+   {
+    "state": "TX",
+    "year": 2018,
+    "judged": 37,
+    "raises": 11,
+    "cuts": 3,
+    "money": 45100000
+   },
+   {
+    "state": "MI",
+    "year": 2020,
+    "judged": 25,
+    "raises": 5,
+    "cuts": 0,
+    "money": 43900000
+   },
+   {
+    "state": "LA",
+    "year": 2022,
+    "judged": 25,
+    "raises": 2,
+    "cuts": 1,
+    "money": 43800000
+   },
+   {
+    "state": "IL",
+    "year": 2022,
+    "judged": 32,
+    "raises": 3,
+    "cuts": 3,
+    "money": 43300000
+   },
+   {
+    "state": "IL",
+    "year": 2023,
+    "judged": 32,
+    "raises": 2,
+    "cuts": 3,
+    "money": 42600000
+   },
+   {
+    "state": "IN",
+    "year": 2023,
+    "judged": 29,
+    "raises": 2,
+    "cuts": 1,
+    "money": 42500000
+   },
+   {
+    "state": "GA",
+    "year": 2019,
+    "judged": 27,
+    "raises": 2,
+    "cuts": 0,
+    "money": 40600000
+   },
+   {
+    "state": "IN",
+    "year": 2021,
+    "judged": 19,
+    "raises": 5,
+    "cuts": 1,
+    "money": 39800000
+   },
+   {
+    "state": "GA",
+    "year": 2020,
+    "judged": 26,
+    "raises": 3,
+    "cuts": 2,
+    "money": 39500000
+   },
+   {
+    "state": "GA",
+    "year": 2018,
+    "judged": 51,
+    "raises": 3,
+    "cuts": 0,
+    "money": 38500000
+   },
+   {
+    "state": "OK",
+    "year": 2021,
+    "judged": 31,
+    "raises": 2,
+    "cuts": 1,
+    "money": 36500000
+   },
+   {
+    "state": "AZ",
+    "year": 2020,
+    "judged": 13,
+    "raises": 1,
+    "cuts": 0,
+    "money": 36400000
+   },
+   {
+    "state": "OR",
+    "year": 2021,
+    "judged": 8,
+    "raises": 1,
+    "cuts": 0,
+    "money": 34100000
+   },
+   {
+    "state": "MO",
+    "year": 2021,
+    "judged": 12,
+    "raises": 3,
+    "cuts": 0,
+    "money": 30100000
+   },
+   {
+    "state": "OK",
+    "year": 2019,
+    "judged": 22,
+    "raises": 1,
+    "cuts": 0,
+    "money": 28700000
+   },
+   {
+    "state": "WA",
+    "year": 2020,
+    "judged": 13,
+    "raises": 2,
+    "cuts": 0,
+    "money": 27300000
+   },
+   {
+    "state": "ID",
+    "year": 2022,
+    "judged": 5,
+    "raises": 2,
+    "cuts": 0,
+    "money": 25700000
+   },
+   {
+    "state": "GA",
+    "year": 2022,
+    "judged": 49,
+    "raises": 1,
+    "cuts": 2,
+    "money": 24800000
+   },
+   {
+    "state": "MN",
+    "year": 2021,
+    "judged": 14,
+    "raises": 2,
+    "cuts": 0,
+    "money": 23100000
+   },
+   {
+    "state": "CA",
+    "year": 2019,
+    "judged": 56,
+    "raises": 5,
+    "cuts": 1,
+    "money": 22700000
+   },
+   {
+    "state": "MI",
+    "year": 2021,
+    "judged": 33,
+    "raises": 2,
+    "cuts": 1,
+    "money": 22700000
+   },
+   {
+    "state": "NY",
+    "year": 2021,
+    "judged": 46,
+    "raises": 2,
+    "cuts": 1,
+    "money": 22700000
+   },
+   {
+    "state": "PA",
+    "year": 2023,
+    "judged": 67,
+    "raises": 1,
+    "cuts": 0,
+    "money": 22600000
+   },
+   {
+    "state": "FL",
+    "year": 2020,
+    "judged": 79,
+    "raises": 6,
+    "cuts": 1,
+    "money": 22200000
+   },
+   {
+    "state": "CT",
+    "year": 2018,
+    "judged": 7,
+    "raises": 1,
+    "cuts": 0,
+    "money": 22100000
+   },
+   {
+    "state": "AZ",
+    "year": 2022,
+    "judged": 21,
+    "raises": 1,
+    "cuts": 0,
+    "money": 22000000
+   },
+   {
+    "state": "VA",
+    "year": 2020,
+    "judged": 20,
+    "raises": 1,
+    "cuts": 1,
+    "money": 20800000
+   },
+   {
+    "state": "TN",
+    "year": 2021,
+    "judged": 33,
+    "raises": 2,
+    "cuts": 2,
+    "money": 20100000
+   },
+   {
+    "state": "OK",
+    "year": 2020,
+    "judged": 28,
+    "raises": 3,
+    "cuts": 2,
+    "money": 20000000
+   },
+   {
+    "state": "AZ",
+    "year": 2021,
+    "judged": 20,
+    "raises": 2,
+    "cuts": 0,
+    "money": 19500000
+   },
+   {
+    "state": "OH",
+    "year": 2021,
+    "judged": 22,
+    "raises": 2,
+    "cuts": 0,
+    "money": 19500000
+   },
+   {
+    "state": "TX",
+    "year": 2019,
+    "judged": 23,
+    "raises": 6,
+    "cuts": 0,
+    "money": 18800000
+   },
+   {
+    "state": "PA",
+    "year": 2019,
+    "judged": 72,
+    "raises": 4,
+    "cuts": 1,
+    "money": 18800000
+   },
+   {
+    "state": "GA",
+    "year": 2021,
+    "judged": 40,
+    "raises": 2,
+    "cuts": 1,
+    "money": 18300000
+   },
+   {
+    "state": "MT",
+    "year": 2019,
+    "judged": 5,
+    "raises": 2,
+    "cuts": 0,
+    "money": 18200000
+   },
+   {
+    "state": "AZ",
+    "year": 2023,
+    "judged": 22,
+    "raises": 1,
+    "cuts": 0,
+    "money": 17500000
+   },
+   {
+    "state": "WI",
+    "year": 2023,
+    "judged": 11,
+    "raises": 2,
+    "cuts": 3,
+    "money": 15800000
+   },
+   {
+    "state": "CO",
+    "year": 2020,
+    "judged": 20,
+    "raises": 1,
+    "cuts": 0,
+    "money": 15500000
+   },
+   {
+    "state": "NY",
+    "year": 2018,
+    "judged": 46,
+    "raises": 1,
+    "cuts": 0,
+    "money": 15200000
+   },
+   {
+    "state": "HI",
+    "year": 2021,
+    "judged": 3,
+    "raises": 1,
+    "cuts": 0,
+    "money": 14900000
+   },
+   {
+    "state": "AL",
+    "year": 2023,
+    "judged": 23,
+    "raises": 3,
+    "cuts": 1,
+    "money": 14700000
+   },
+   {
+    "state": "SC",
+    "year": 2020,
+    "judged": 23,
+    "raises": 2,
+    "cuts": 0,
+    "money": 12700000
+   },
+   {
+    "state": "NY",
+    "year": 2019,
+    "judged": 42,
+    "raises": 2,
+    "cuts": 1,
+    "money": 12500000
+   },
+   {
+    "state": "VA",
+    "year": 2022,
+    "judged": 17,
+    "raises": 2,
+    "cuts": 0,
+    "money": 12500000
+   },
+   {
+    "state": "AL",
+    "year": 2019,
+    "judged": 23,
+    "raises": 3,
+    "cuts": 1,
+    "money": 11900000
+   },
+   {
+    "state": "AR",
+    "year": 2020,
+    "judged": 16,
+    "raises": 5,
+    "cuts": 0,
+    "money": 11800000
+   },
+   {
+    "state": "IA",
+    "year": 2020,
+    "judged": 20,
+    "raises": 2,
+    "cuts": 0,
+    "money": 11100000
+   },
+   {
+    "state": "MI",
+    "year": 2018,
+    "judged": 50,
+    "raises": 1,
+    "cuts": 3,
+    "money": 10800000
+   },
+   {
+    "state": "CO",
+    "year": 2018,
+    "judged": 18,
+    "raises": 1,
+    "cuts": 0,
+    "money": 10600000
+   },
+   {
+    "state": "MT",
+    "year": 2023,
+    "judged": 8,
+    "raises": 1,
+    "cuts": 0,
+    "money": 10600000
+   },
+   {
+    "state": "KY",
+    "year": 2020,
+    "judged": 17,
+    "raises": 1,
+    "cuts": 0,
+    "money": 9990000
+   },
+   {
+    "state": "WI",
+    "year": 2019,
+    "judged": 18,
+    "raises": 3,
+    "cuts": 0,
+    "money": 9910000
+   },
+   {
+    "state": "AR",
+    "year": 2019,
+    "judged": 13,
+    "raises": 3,
+    "cuts": 1,
+    "money": 9530000
+   },
+   {
+    "state": "NY",
+    "year": 2020,
+    "judged": 46,
+    "raises": 1,
+    "cuts": 0,
+    "money": 9450000
+   },
+   {
+    "state": "MT",
+    "year": 2020,
+    "judged": 5,
+    "raises": 1,
+    "cuts": 0,
+    "money": 9380000
+   },
+   {
+    "state": "FL",
+    "year": 2021,
+    "judged": 73,
+    "raises": 1,
+    "cuts": 2,
+    "money": 8700000
+   },
+   {
+    "state": "ID",
+    "year": 2018,
+    "judged": 6,
+    "raises": 1,
+    "cuts": 0,
+    "money": 8180000
+   },
+   {
+    "state": "WA",
+    "year": 2021,
+    "judged": 19,
+    "raises": 1,
+    "cuts": 0,
+    "money": 7900000
+   },
+   {
+    "state": "OK",
+    "year": 2022,
+    "judged": 25,
+    "raises": 1,
+    "cuts": 1,
+    "money": 7880000
+   },
+   {
+    "state": "MS",
+    "year": 2022,
+    "judged": 25,
+    "raises": 1,
+    "cuts": 0,
+    "money": 7860000
+   },
+   {
+    "state": "LA",
+    "year": 2019,
+    "judged": 20,
+    "raises": 4,
+    "cuts": 0,
+    "money": 7810000
+   },
+   {
+    "state": "RI",
+    "year": 2018,
+    "judged": 7,
+    "raises": 1,
+    "cuts": 0,
+    "money": 7240000
+   },
+   {
+    "state": "MI",
+    "year": 2022,
+    "judged": 40,
+    "raises": 1,
+    "cuts": 1,
+    "money": 6990000
+   },
+   {
+    "state": "ME",
+    "year": 2018,
+    "judged": 6,
+    "raises": 1,
+    "cuts": 0,
+    "money": 6970000
+   },
+   {
+    "state": "NM",
+    "year": 2020,
+    "judged": 8,
+    "raises": 2,
+    "cuts": 0,
+    "money": 6830000
+   },
+   {
+    "state": "AR",
+    "year": 2018,
+    "judged": 15,
+    "raises": 1,
+    "cuts": 0,
+    "money": 6690000
+   },
+   {
+    "state": "WI",
+    "year": 2021,
+    "judged": 14,
+    "raises": 1,
+    "cuts": 1,
+    "money": 6310000
+   },
+   {
+    "state": "NC",
+    "year": 2018,
+    "judged": 41,
+    "raises": 1,
+    "cuts": 0,
+    "money": 6130000
+   },
+   {
+    "state": "IN",
+    "year": 2022,
+    "judged": 24,
+    "raises": 1,
+    "cuts": 1,
+    "money": 6110000
+   },
+   {
+    "state": "MS",
+    "year": 2020,
+    "judged": 21,
+    "raises": 1,
+    "cuts": 0,
+    "money": 6110000
+   },
+   {
+    "state": "NC",
+    "year": 2020,
+    "judged": 4,
+    "raises": 2,
+    "cuts": 1,
+    "money": 5500000
+   },
+   {
+    "state": "CT",
+    "year": 2019,
+    "judged": 9,
+    "raises": 1,
+    "cuts": 0,
+    "money": 5450000
+   },
+   {
+    "state": "GA",
+    "year": 2023,
+    "judged": 44,
+    "raises": 1,
+    "cuts": 1,
+    "money": 5100000
+   },
+   {
+    "state": "MS",
+    "year": 2023,
+    "judged": 18,
+    "raises": 1,
+    "cuts": 1,
+    "money": 4950000
+   },
+   {
+    "state": "FL",
+    "year": 2023,
+    "judged": 62,
+    "raises": 1,
+    "cuts": 3,
+    "money": 4640000
+   },
+   {
+    "state": "NM",
+    "year": 2021,
+    "judged": 6,
+    "raises": 1,
+    "cuts": 0,
+    "money": 4280000
+   },
+   {
+    "state": "MN",
+    "year": 2018,
+    "judged": 28,
+    "raises": 1,
+    "cuts": 1,
+    "money": 4220000
+   },
+   {
+    "state": "MS",
+    "year": 2019,
+    "judged": 24,
+    "raises": 1,
+    "cuts": 1,
+    "money": 4050000
+   },
+   {
+    "state": "ME",
+    "year": 2023,
+    "judged": 5,
+    "raises": 1,
+    "cuts": 1,
+    "money": 3830000
+   },
+   {
+    "state": "ME",
+    "year": 2021,
+    "judged": 6,
+    "raises": 1,
+    "cuts": 0,
+    "money": 3700000
+   },
+   {
+    "state": "KS",
+    "year": 2023,
+    "judged": 11,
+    "raises": 2,
+    "cuts": 1,
+    "money": 3590000
+   },
+   {
+    "state": "PA",
+    "year": 2021,
+    "judged": 69,
+    "raises": 2,
+    "cuts": 3,
+    "money": 3500000
+   },
+   {
+    "state": "WA",
+    "year": 2019,
+    "judged": 20,
+    "raises": 1,
+    "cuts": 0,
+    "money": 3370000
+   },
+   {
+    "state": "WA",
+    "year": 2018,
+    "judged": 22,
+    "raises": 1,
+    "cuts": 0,
+    "money": 3350000
+   },
+   {
+    "state": "OH",
+    "year": 2018,
+    "judged": 67,
+    "raises": 2,
+    "cuts": 0,
+    "money": 3220000
+   },
+   {
+    "state": "MO",
+    "year": 2020,
+    "judged": 25,
+    "raises": 1,
+    "cuts": 2,
+    "money": 3180000
+   },
+   {
+    "state": "KY",
+    "year": 2018,
+    "judged": 38,
+    "raises": 1,
+    "cuts": 2,
+    "money": 3120000
+   },
+   {
+    "state": "SC",
+    "year": 2022,
+    "judged": 20,
+    "raises": 1,
+    "cuts": 1,
+    "money": 2970000
+   },
+   {
+    "state": "SD",
+    "year": 2023,
+    "judged": 8,
+    "raises": 1,
+    "cuts": 0,
+    "money": 2920000
+   },
+   {
+    "state": "UT",
+    "year": 2018,
+    "judged": 13,
+    "raises": 1,
+    "cuts": 0,
+    "money": 2750000
+   },
+   {
+    "state": "UT",
+    "year": 2023,
+    "judged": 13,
+    "raises": 1,
+    "cuts": 0,
+    "money": 2640000
+   },
+   {
+    "state": "NV",
+    "year": 2021,
+    "judged": 9,
+    "raises": 1,
+    "cuts": 0,
+    "money": 2640000
+   },
+   {
+    "state": "VA",
+    "year": 2019,
+    "judged": 25,
+    "raises": 1,
+    "cuts": 0,
+    "money": 2590000
+   },
+   {
+    "state": "PA",
+    "year": 2018,
+    "judged": 78,
+    "raises": 1,
+    "cuts": 2,
+    "money": 2440000
+   },
+   {
+    "state": "TN",
+    "year": 2018,
+    "judged": 39,
+    "raises": 1,
+    "cuts": 2,
+    "money": 2420000
+   },
+   {
+    "state": "OH",
+    "year": 2022,
+    "judged": 60,
+    "raises": 1,
+    "cuts": 1,
+    "money": 2340000
+   },
+   {
+    "state": "WV",
+    "year": 2021,
+    "judged": 5,
+    "raises": 1,
+    "cuts": 0,
+    "money": 2120000
+   },
+   {
+    "state": "OH",
+    "year": 2019,
+    "judged": 29,
+    "raises": 1,
+    "cuts": 1,
+    "money": 2090000
+   },
+   {
+    "state": "OK",
+    "year": 2018,
+    "judged": 30,
+    "raises": 1,
+    "cuts": 1,
+    "money": 1890000
+   },
+   {
+    "state": "VA",
+    "year": 2018,
+    "judged": 33,
+    "raises": 1,
+    "cuts": 0,
+    "money": 1750000
+   },
+   {
+    "state": "NH",
+    "year": 2018,
+    "judged": 7,
+    "raises": 1,
+    "cuts": 0,
+    "money": 1720000
+   },
+   {
+    "state": "NE",
+    "year": 2021,
+    "judged": 8,
+    "raises": 1,
+    "cuts": 0,
+    "money": 1670000
+   },
+   {
+    "state": "TN",
+    "year": 2022,
+    "judged": 34,
+    "raises": 1,
+    "cuts": 1,
+    "money": 1600000
+   },
+   {
+    "state": "KS",
+    "year": 2021,
+    "judged": 9,
+    "raises": 2,
+    "cuts": 1,
+    "money": 1550000
+   },
+   {
+    "state": "AR",
+    "year": 2021,
+    "judged": 12,
+    "raises": 1,
+    "cuts": 1,
+    "money": 1440000
+   },
+   {
+    "state": "IA",
+    "year": 2019,
+    "judged": 16,
+    "raises": 1,
+    "cuts": 0,
+    "money": 1040000
+   },
+   {
+    "state": "IN",
+    "year": 2020,
+    "judged": 12,
+    "raises": 1,
+    "cuts": 1,
+    "money": 945000
+   },
+   {
+    "state": "WY",
+    "year": 2020,
+    "judged": 5,
+    "raises": 1,
+    "cuts": 0,
+    "money": 827000
+   },
+   {
+    "state": "MS",
+    "year": 2018,
+    "judged": 23,
+    "raises": 1,
+    "cuts": 0,
+    "money": 774000
+   },
+   {
+    "state": "WV",
+    "year": 2022,
+    "judged": 10,
+    "raises": 1,
+    "cuts": 0,
+    "money": 717000
+   },
+   {
+    "state": "AL",
+    "year": 2021,
+    "judged": 15,
+    "raises": 1,
+    "cuts": 0,
+    "money": 713000
+   },
+   {
+    "state": "TN",
+    "year": 2019,
+    "judged": 35,
+    "raises": 1,
+    "cuts": 0,
+    "money": 690000
+   },
+   {
+    "state": "NE",
+    "year": 2023,
+    "judged": 12,
+    "raises": 1,
+    "cuts": 0,
+    "money": 391000
+   },
+   {
+    "state": "KS",
+    "year": 2018,
+    "judged": 13,
+    "raises": 1,
+    "cuts": 0,
+    "money": 287000
+   },
+   {
+    "state": "LA",
+    "year": 2020,
+    "judged": 15,
+    "raises": 1,
+    "cuts": 0,
+    "money": 127000
+   },
+   {
+    "state": "LA",
+    "year": 2018,
+    "judged": 19,
+    "raises": 1,
+    "cuts": 0,
+    "money": 26600
+   }
+  ],
+  "states": {
+   "NC": {
+    "medicaid": [
+     0.0705,
+     0.0728,
+     0.0717,
+     0.0909,
+     0.113,
+     0.113
+    ],
+    "income": [
+     0.991,
+     0.992,
+     1,
+     0.999,
+     0.998,
+     1.07
+    ]
+   },
+   "KY": {
+    "medicaid": [
+     0.172,
+     0.17,
+     0.174,
+     0.188,
+     0.215,
+     0.212
+    ],
+    "income": [
+     0.965,
+     0.963,
+     1,
+     1.03,
+     1.03,
+     1.06
+    ]
+   },
+   "TX": {
+    "medicaid": [
+     0.0782,
+     0.0805,
+     0.0815,
+     0.0854,
+     0.0931,
+     0.0902
+    ],
+    "income": [
+     0.941,
+     0.954,
+     1,
+     1.02,
+     1.03,
+     1.05
+    ]
+   },
+   "IL": {
+    "medicaid": [
+     0.117,
+     0.12,
+     0.128,
+     0.134,
+     0.136,
+     0.142
+    ],
+    "income": [
+     1.04,
+     0.999,
+     1,
+     0.997,
+     0.993,
+     0.982
+    ]
+   },
+   "FL": {
+    "medicaid": [
+     0.0699,
+     0.0653,
+     0.0621,
+     0.055,
+     0.0562,
+     0.0521
+    ],
+    "income": [
+     0.982,
+     0.981,
+     1,
+     1.03,
+     1.03,
+     1.06
+    ]
+   },
+   "LA": {
+    "medicaid": [
+     0.164,
+     0.16,
+     0.152,
+     0.177,
+     0.171,
+     0.157
+    ],
+    "income": [
+     1,
+     0.993,
+     1,
+     0.983,
+     0.98,
+     1.04
+    ]
+   },
+   "others": {
+    "medicaid": [
+     0.116,
+     0.115,
+     0.117,
+     0.122,
+     0.124,
+     0.123
+    ],
+    "income": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  }
+ }
 }

@@ -64,6 +64,18 @@ export function readCostReports(year: number): CostReport[] {
     });
 }
 
+/** Where two reports cover the same days, the longer one counts, or else the later one. */
+export function withoutOverlap<T extends { from: number; to: number }>(
+  reports: readonly T[],
+  numberOf: (r: T) => number,
+): T[] {
+  const kept: T[] = [];
+  const length = (r: T): number => r.to - r.from;
+  for (const r of [...reports].sort((a, b) => length(b) - length(a) || numberOf(b) - numberOf(a)))
+    if (!kept.some((k) => r.from <= k.to - 5 && r.to >= k.from + 5)) kept.push(r);
+  return kept.sort((a, b) => a.from - b.from);
+}
+
 export type Row = Record<string, string>;
 
 const wordsOf = (cell: ExcelJS.Cell): string => {

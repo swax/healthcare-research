@@ -86,7 +86,12 @@ const RESPONSIVE = new Set(['service', 'generic', 'brand', 'skilled', 'homeHealt
 const YES_OR_NO = new Set(['nursing', 'community', 'homeAide']);
 
 /** Care that can be planned, so that patients could compare prices first. */
-const SHOPPABLE = new Set(['opSurgery', 'opTests', 'procedures', 'tests']);
+export const SHOPPABLE: ReadonlySet<string> = new Set([
+  'opSurgery',
+  'opTests',
+  'procedures',
+  'tests',
+]);
 
 /** Visits that nurses and pharmacists can take over. */
 export const SHARED_VISITS: ReadonlySet<string> = new Set(['primaryVisit', 'specialistVisit']);
@@ -130,6 +135,26 @@ export function afterSavings(
   return { needed: 1 - billing - premiums, price: 1 - passed * billing - premiums };
 }
 
+/** A year of bills under a private plan, before they are divided. */
+export interface Bill {
+  /** Flat charges at the counter, $. */
+  copays: number;
+  /** All that counts toward the deductible and the percentage after it, $. */
+  pool: number;
+  /** What is left of the deductible and of the yearly limit, $. Relatives may have used up some. */
+  deductible: number;
+  limit: number;
+  /** The patient's part once the deductible is used up. */
+  coinsurance: number;
+}
+/** The patient's part of what counts toward the deductible, before any yearly limit. */
+const sharedOf = (b: Bill, pool: number): number => {
+  const first = Math.min(pool, b.deductible);
+  return first + b.coinsurance * (pool - first);
+};
+/** What a patient would have to pay for a year if the plan had no yearly limit. */
+export const owedOn = (b: Bill): number => b.copays + sharedOf(b, b.pool);
+
 /** What moves to quick clinics. The lists have one entry per kind of care. */
 interface Clinics {
   /** Position of the clinics themselves in the list of care. */
@@ -157,6 +182,8 @@ export class YearSimulator {
   readonly pay: Float64Array;
   /** Cost of care nobody paid for, $. */
   readonly unpaid: Float64Array;
+  /** The same person's year of bills, if they have private insurance. */
+  readonly bill: Bill = { copays: 0, pool: 0, deductible: 0, limit: 0, coinsurance: 0 };
 
   #units: Float64Array;
   #params: Params;
@@ -533,12 +560,13 @@ export class YearSimulator {
       deductible,
       Math.max(0, 2 * deductible - this.#familyDeductible[holder]!),
     );
-    const first = Math.min(pool, dedLeft);
-    const shared = first + plan.coinsurance * (pool - first);
     const limit = Math.min(max, Math.max(0, 2 * max - this.#familyPaid[holder]!));
+    Object.assign(this.bill, { copays, pool, deductible: dedLeft, limit });
+    this.bill.coinsurance = plan.coinsurance;
+    const shared = sharedOf(this.bill, pool);
     const owed = copays + shared;
     const paid = Math.min(owed, limit);
-    this.#familyDeductible[holder]! += first;
+    this.#familyDeductible[holder]! += Math.min(pool, dedLeft);
     this.#familyPaid[holder]! += paid;
     const scale = owed > 0 ? paid / owed : 0;
     for (const k of this.touched) {
@@ -547,6 +575,19 @@ export class YearSimulator {
       this.#add(k, PAY.oop, oop);
       this.#add(k, PAY.phi, this.#gross[k]! - oop);
     }
+  }
+
+  /**
+   * What the last person simulated, if privately insured, would have kept of each dollar saved on
+   * service k by going to a place that charges this much less. The plan keeps the rest. `limits` is
+   * how high yearly limits are, relative to the model's.
+   */
+  patientKeeps(k: number, cheaper: number, limits = 1): number {
+    const { bill } = this;
+    const paid = (pool: number): number =>
+      Math.min(limits * bill.limit, bill.copays + sharedOf(bill, pool));
+    const saved = paid(bill.pool) - paid(bill.pool - cheaper * this.#pooled[k]!);
+    return saved / (cheaper * this.#gross[k]!);
   }
 
   #payMedicare(i: number): void {

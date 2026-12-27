@@ -1,0 +1,125 @@
+{
+ "from": "2016-07",
+ "to": "2023-12",
+ "permit": {
+  "states": 27,
+  "people": 153549020,
+  "grown": 0.0583579,
+  "opened": 12,
+  "rate": 0.781509,
+  "newBeds": 26,
+  "hospitals": 9.01341,
+  "beds": 1.90912,
+  "priced": 1148,
+  "price": 2.47303,
+  "perStay": 27985.5,
+  "published": 2.59933,
+  "local": 0.356795,
+  "kept": 0.0367731,
+  "cost": 1.01219
+ },
+ "free": {
+  "states": 21,
+  "people": 163195435,
+  "grown": 0.0881745,
+  "opened": 76,
+  "rate": 4.65699,
+  "newBeds": 43,
+  "hospitals": 9.64488,
+  "beds": 1.90741,
+  "priced": 1185,
+  "price": 2.58353,
+  "perStay": 27425.5,
+  "published": 2.79652,
+  "local": 0.32851,
+  "kept": 0.0669654,
+  "cost": 0.987383
+ },
+ "openings": [
+  {
+   "label": "With at least 25 beds",
+   "permit": 0.45588,
+   "free": 3.43147
+  },
+  {
+   "label": "With at least 100 beds",
+   "permit": 0,
+   "free": 0.919143
+  },
+  {
+   "label": "States that grew by more than 7% in ten years",
+   "permit": 0.960555,
+   "free": 5.71965
+  },
+  {
+   "label": "States that grew by less",
+   "permit": 0.658725,
+   "free": 3.7877
+  },
+  {
+   "label": "Indiana and Nebraska counted as states with a permit",
+   "permit": 0.985853,
+   "free": 4.66175
+  },
+  {
+   "label": "Without Florida, whose permit ended in 2019",
+   "permit": 0.781509,
+   "free": 4.80032
+  }
+ ],
+ "opened": {
+  "change": -3.69046,
+  "give": 2.49233
+ },
+ "prices": [
+  {
+   "label": "As they are",
+   "hospitals": 2333,
+   "change": -0.057135,
+   "give": 0.112216
+  },
+  {
+   "label": "Hospitals alike in size, owner, teaching, patients and place",
+   "hospitals": 2333,
+   "change": -0.0366016,
+   "give": 0.115826
+  },
+  {
+   "label": "The same, compared within the four regions of the country",
+   "hospitals": 2333,
+   "change": -0.00458115,
+   "give": 0.111838
+  },
+  {
+   "label": "In the same metro area, on two sides of a state border",
+   "hospitals": 215,
+   "change": 0.0485842,
+   "give": 0.131374
+  }
+ ],
+ "beside": {
+  "local": {
+   "change": 0.0169479,
+   "give": 0.0220126
+  },
+  "cost": {
+   "change": 0.0121543,
+   "give": 0.0386885
+  },
+  "kept": {
+   "change": -0.0142365,
+   "give": 0.0207109
+  }
+ },
+ "borders": 11,
+ "chance": {
+  "opened": 0.001,
+  "price": 0.97
+ },
+ "ended": {
+  "state": "FL",
+  "when": "2019-07",
+  "before": 1,
+  "after": 7
+ }
+}

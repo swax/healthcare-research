@@ -256,11 +256,19 @@ test('published reports describe the same years', () => {
   assert.ok(ratio(4) < ratio(3) && ratio(4) < ratio(5), say(claims));
 });
 
-test('only averages over many hospitals are saved', () => {
+test('nothing is saved by hospital, only averages, and raises by state', () => {
   const lists = (x: unknown): unknown[][] =>
     typeof x !== 'object' || x === null
       ? []
       : [...(Array.isArray(x) ? [x as unknown[]] : []), ...Object.values(x).flatMap(lists)];
-  for (const list of lists(overTime)) assert.ok(list.length <= 10);
+  const { places, ...raises } = overTime.raises;
+  for (const list of lists({ ...overTime, raises })) assert.ok(list.length <= 10);
   assert.doesNotMatch(JSON.stringify(overTime), /"\d{6}"/);
+  // The one long list has a row for each state and year. It comes from public reports, not from RAND.
+  const columns = ['cuts', 'judged', 'money', 'raises', 'state', 'year'];
+  for (const p of places) {
+    assert.deepEqual(Object.keys(p).sort(), columns);
+    assert.match(p.state, /^[A-Z]{2}$/);
+  }
+  assert.equal(new Set(places.map((p) => `${p.state} ${p.year}`)).size, places.length);
 });

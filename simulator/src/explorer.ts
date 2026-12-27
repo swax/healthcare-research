@@ -22,9 +22,12 @@ import { labelOf } from './labels.ts';
 import type { LeverResult, Study } from './levers.ts';
 import { evidence, overTime } from './load.ts';
 import type { Params } from './params.ts';
+import { type Judged, onRecord, type Raises } from './raises.ts';
+import type { Refusals } from './refuse.ts';
 import type { Reported } from './reported.ts';
 import type { Why } from './rootcause.ts';
 import type { Range } from './sensitivity.ts';
+import type { StatesReport } from './states.ts';
 import { INCOME_BANDS, spendAt } from './simulate.ts';
 import type { EarlierYear, ThenAndNow } from './then.ts';
 import { type CareChange, repriced, type Town } from './town.ts';
@@ -55,6 +58,8 @@ export interface Parts {
   why: Why;
   hospitals: Reported;
   claims: ClaimsReport;
+  states: StatesReport;
+  refuse: Refusals;
   portraits: Record<string, Trace>;
   portraitLabels: readonly { id: string; label: string }[];
   validation: Validation;
@@ -96,6 +101,17 @@ export interface Pack {
   };
   /** Published cases in which sellers agreed on prices, and what competition does to drug prices. */
   market: Record<string, number[]>;
+  /** Where nobody can say no to a price, and what happened where somebody could. */
+  refuse: Refusals & { facts: Record<string, number[]> };
+  /** States with and without a permit for new hospitals, and taxes on hospitals. */
+  states: StatesReport & { facts: Record<string, number[]> };
+  /** What was behind Medicaid's raises. The programs on record are listed by state. */
+  raises: Pick<
+    Raises,
+    'medicaid' | 'medicare' | 'times' | 'beside' | 'kinds' | 'money' | 'states'
+  > & {
+    known: { raises: number; money: number; byState: Record<string, Judged & { money: number }> };
+  };
   portraits: unknown[];
   checks: Check[];
   closure: Validation['closure'];
@@ -416,6 +432,9 @@ export function pack(parts: Parts): Pack {
       facts: facts(evidence.overTime),
     },
     market: facts(evidence.market),
+    refuse: { ...parts.refuse, facts: facts(evidence.refuse) },
+    states: { ...parts.states, facts: facts(evidence.states) },
+    raises: raisesPack(overTime.raises, base.world.params.states.programs),
     portraits: parts.portraitLabels.map(({ id, label }) => {
       const t = parts.portraits[id]!;
       const { age, sex, conditions, income, poverty, coverage, plan, total, outOfPocket } = t;
@@ -446,6 +465,14 @@ export function pack(parts: Parts): Pack {
     nodes: withParents(nodes).map((path) => [path, ...labelOf(path)]),
     ...(parts.then ? { then: packYear(parts.then) } : {}),
   };
+}
+
+function raisesPack(
+  { medicaid, medicare, times, beside, kinds, money, states }: Raises,
+  programs: Params['states']['programs'],
+): Pack['raises'] {
+  const known = onRecord(overTime.raises, programs);
+  return { medicaid, medicare, times, beside, kinds, money, states, known };
 }
 
 const facts = (list: Record<string, { v: number[] }>): Record<string, number[]> =>

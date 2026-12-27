@@ -1,0 +1,642 @@
+{
+  "_generated": "simulator/scripts/derive-openings.ts",
+  "source": "CMS, Hospital Provider Cost Reports, 2015 to 2024",
+  "from": "2016-07",
+  "to": "2023-12",
+  "hospitals": [
+    {
+      "name": "ST. VINCENTS CHILTON",
+      "city": "Clanton",
+      "state": "AL",
+      "beds": 26,
+      "opened": "2016-12"
+    },
+    {
+      "name": "THOMASVILLE REGIONAL MEDICAL CENTER",
+      "city": "Thomasville",
+      "state": "AL",
+      "beds": 29,
+      "opened": "2020-03"
+    },
+    { "name": "EAMC-LANIER", "city": "Valley", "state": "AL", "beds": 12, "opened": "2020-10" },
+    { "name": "BHMC-CONWAY", "city": "Conway", "state": "AR", "beds": 106, "opened": "2016-10" },
+    {
+      "name": "BMH-CRITTENDEN",
+      "city": "West Memphis",
+      "state": "AR",
+      "beds": 11,
+      "opened": "2019-02"
+    },
+    {
+      "name": "ENCORE MEDICAL CENTER",
+      "city": "Bryant",
+      "state": "AR",
+      "beds": 33,
+      "opened": "2021-02"
+    },
+    {
+      "name": "UNITY HEALTH - NEWPORT",
+      "city": "Newport",
+      "state": "AR",
+      "beds": 24,
+      "opened": "2021-11"
+    },
+    {
+      "name": "SEVIER COUNTY MEDICAL CENTER",
+      "city": "De Queen",
+      "state": "AR",
+      "beds": 15,
+      "opened": "2023-04"
+    },
+    {
+      "name": "UNITY HEALTH - JACKSONVILLE",
+      "city": "Jacksonville",
+      "state": "AR",
+      "beds": 29,
+      "opened": "2023-06"
+    },
+    {
+      "name": "WESTERN REGIONAL MEDICAL CENTER",
+      "city": "Goodyear",
+      "state": "AZ",
+      "beds": 38,
+      "opened": "2018-07"
+    },
+    {
+      "name": "ARIZONA GENERAL HOSPITAL",
+      "city": "Mesa",
+      "state": "AZ",
+      "beds": 50,
+      "opened": "2019-01"
+    },
+    {
+      "name": "HONORHEALTH SONORAN CROSSING MED CTR",
+      "city": "Phoenix",
+      "state": "AZ",
+      "beds": 79,
+      "opened": "2020-10"
+    },
+    {
+      "name": "BANNER OCOTILLO MEDICAL CENTER",
+      "city": "Chandler",
+      "state": "AZ",
+      "beds": 94,
+      "opened": "2020-11"
+    },
+    {
+      "name": "NORTHWEST MEDICAL CENTER SAHUARITA",
+      "city": "Sahuarita",
+      "state": "AZ",
+      "beds": 62,
+      "opened": "2021-01"
+    },
+    {
+      "name": "MARICOPA COMMUNITY HOSPITAL",
+      "city": "Maricopa",
+      "state": "AZ",
+      "beds": 9,
+      "opened": "2022-06"
+    },
+    {
+      "name": "EAST VALLEY ER AND HOSPITAL",
+      "city": "Gilbert",
+      "state": "AZ",
+      "beds": 14,
+      "opened": "2022-10"
+    },
+    {
+      "name": "YUMA COMMUNITY HOSPITAL",
+      "city": "Yuma",
+      "state": "AZ",
+      "beds": 9,
+      "opened": "2023-01"
+    },
+    {
+      "name": "COLUSA MEDICAL CENTER",
+      "city": "Colusa",
+      "state": "CA",
+      "beds": 42,
+      "opened": "2018-03"
+    },
+    {
+      "name": "COMMUNITY HOSPITAL LONG BEACH",
+      "city": "Long Beach",
+      "state": "CA",
+      "beds": 40,
+      "opened": "2021-03"
+    },
+    {
+      "name": "KFH - SAN MARCOS",
+      "city": "San Marcos",
+      "state": "CA",
+      "beds": 168,
+      "opened": "2023-10"
+    },
+    {
+      "name": "SCL HEALTH COMMUNITY HOSPITAL - WEST",
+      "city": "Northglenn",
+      "state": "CO",
+      "beds": 16,
+      "opened": "2016-12"
+    },
+    {
+      "name": "UCHEALTH LONGS PEAK HOSPITAL",
+      "city": "Longmont",
+      "state": "CO",
+      "beds": 83,
+      "opened": "2017-10"
+    },
+    {
+      "name": "UCHEALTH BROOMFIELD HOSPITAL",
+      "city": "Broomfield",
+      "state": "CO",
+      "beds": 20,
+      "opened": "2018-04"
+    },
+    {
+      "name": "UCHEALTH HIGHLANDS RANCH HOSPITAL",
+      "city": "Highlands Ranch",
+      "state": "CO",
+      "beds": 139,
+      "opened": "2019-07"
+    },
+    {
+      "name": "UCHEALTH GREELEY HOSPITAL",
+      "city": "Greeley",
+      "state": "CO",
+      "beds": 88,
+      "opened": "2019-07"
+    },
+    {
+      "name": "ST. FRANCIS HOSPITAL - INTERQUEST",
+      "city": "Colorado Springs",
+      "state": "CO",
+      "beds": 48,
+      "opened": "2023-10"
+    },
+    {
+      "name": "OVIEDO MEDICAL CENTER",
+      "city": "Oviedo",
+      "state": "FL",
+      "beds": 64,
+      "opened": "2017-02"
+    },
+    {
+      "name": "MEDICAL CENTER OF DELTONA",
+      "city": "Deltona",
+      "state": "FL",
+      "beds": 43,
+      "opened": "2020-02"
+    },
+    {
+      "name": "UCF LAKE NONA HOSPITAL",
+      "city": "Orlando",
+      "state": "FL",
+      "beds": 64,
+      "opened": "2021-04"
+    },
+    {
+      "name": "SARASOTA MEMORIAL HOSPITAL VENICE",
+      "city": "North Venice",
+      "state": "FL",
+      "beds": 178,
+      "opened": "2021-11"
+    },
+    {
+      "name": "HCA FLORIDA UNIVERSITY HOSPITAL",
+      "city": "Davie",
+      "state": "FL",
+      "beds": 155,
+      "opened": "2021-12"
+    },
+    {
+      "name": "ASCENSION ST. VINCENTS ST. JOHNS COU",
+      "city": "St. Johns",
+      "state": "FL",
+      "beds": 56,
+      "opened": "2022-08"
+    },
+    {
+      "name": "BAYCARE HOSPITAL WESLEY CHAPEL",
+      "city": "Wesley Chapel",
+      "state": "FL",
+      "beds": 86,
+      "opened": "2023-04"
+    },
+    {
+      "name": "ADVENTHEALTH PALM COAST PARKWAY",
+      "city": "Palm Coast",
+      "state": "FL",
+      "beds": 100,
+      "opened": "2023-08"
+    },
+    {
+      "name": "NORTHSIDE HOSPITAL - DULUTH",
+      "city": "Duluth",
+      "state": "GA",
+      "beds": 94,
+      "opened": "2021-07"
+    },
+    {
+      "name": "ST. LUKES NAMPA MEDICAL CENTER",
+      "city": "Nampa",
+      "state": "ID",
+      "beds": 87,
+      "opened": "2017-12"
+    },
+    {
+      "name": "SAINT ALPHONSUS NEIGHBORDHOOD HOSP",
+      "city": "Nampa",
+      "state": "ID",
+      "beds": 8,
+      "opened": "2018-01"
+    },
+    {
+      "name": "GROVE CREEK MEDICAL CENTER",
+      "city": "Blackfoot",
+      "state": "ID",
+      "beds": 8,
+      "opened": "2019-04"
+    },
+    {
+      "name": "IDAHO FALLS COMMUNITY HOSPITAL",
+      "city": "Idaho Falls",
+      "state": "ID",
+      "beds": 88,
+      "opened": "2019-12"
+    },
+    {
+      "name": "MERCY CRYSTAL LAKE HOSP AND MED CTR",
+      "city": "Crystal Lake",
+      "state": "IL",
+      "beds": 13,
+      "opened": "2023-07"
+    },
+    {
+      "name": "INDIANA NEIGHBORHOOD HOSPITAL LLC",
+      "city": "Avon",
+      "state": "IN",
+      "beds": 20,
+      "opened": "2018-08"
+    },
+    {
+      "name": "FRANCISCAN BEACON HOSPITAL",
+      "city": "Laporte",
+      "state": "IN",
+      "beds": 8,
+      "opened": "2021-03"
+    },
+    {
+      "name": "FRANCISCAN HEALTH ORTHOPEDIC CARMEL",
+      "city": "Carmel",
+      "state": "IN",
+      "beds": 20,
+      "opened": "2022-05"
+    },
+    {
+      "name": "ROCK REGIONAL HOSPITAL",
+      "city": "Derby",
+      "state": "KS",
+      "beds": 31,
+      "opened": "2019-07"
+    },
+    {
+      "name": "ADVENTHEALTH SOUTH OVERLAND PARK",
+      "city": "Overland Park",
+      "state": "KS",
+      "beds": 41,
+      "opened": "2021-10"
+    },
+    {
+      "name": "THE GENERAL",
+      "city": "Baton Rouge",
+      "state": "LA",
+      "beds": 169,
+      "opened": "2020-04"
+    },
+    {
+      "name": "OCHSNER LSU HEALTH - ST MARY MED CTR",
+      "city": "Shreveport",
+      "state": "LA",
+      "beds": 109,
+      "opened": "2020-04"
+    },
+    {
+      "name": "ACADIAN MEDICAL CENTER",
+      "city": "Eunice",
+      "state": "LA",
+      "beds": 49,
+      "opened": "2020-05"
+    },
+    {
+      "name": "HIGHLAND HILLS MEDICAL CENTER",
+      "city": "Senatobia",
+      "state": "MS",
+      "beds": 15,
+      "opened": "2021-10"
+    },
+    {
+      "name": "NOVANT HEALTH MINT HILL MEDICAL CTR",
+      "city": "Charlotte",
+      "state": "NC",
+      "beds": 36,
+      "opened": "2018-10"
+    },
+    {
+      "name": "GRAND ISLAND REGIONAL MEDICAL CENTER",
+      "city": "Grand Island",
+      "state": "NE",
+      "beds": 60,
+      "opened": "2020-06"
+    },
+    {
+      "name": "SANTA FE MEDICAL CENTER",
+      "city": "Santa Fe",
+      "state": "NM",
+      "beds": 36,
+      "opened": "2018-10"
+    },
+    {
+      "name": "THREE CROSSES REGIONAL HOSPITAL",
+      "city": "Las Cruces",
+      "state": "NM",
+      "beds": 46,
+      "opened": "2020-12"
+    },
+    {
+      "name": "HENDERSON HOSPITAL",
+      "city": "Henderson",
+      "state": "NV",
+      "beds": 300,
+      "opened": "2016-11"
+    },
+    {
+      "name": "DIGINTY HEALTH ST ROSE DOMINICAN",
+      "city": "North Las Vegas",
+      "state": "NV",
+      "beds": 32,
+      "opened": "2017-10"
+    },
+    {
+      "name": "CLEVELAND CLINIC AVON HOSPITAL",
+      "city": "Avon",
+      "state": "OH",
+      "beds": 126,
+      "opened": "2016-12"
+    },
+    {
+      "name": "AVITA ONTARIO HOSPITAL",
+      "city": "Ontario",
+      "state": "OH",
+      "beds": 49,
+      "opened": "2017-03"
+    },
+    {
+      "name": "LAKE HEALTH BEACHWOOD MEDICAL CENTER",
+      "city": "Beachwood",
+      "state": "OH",
+      "beds": 24,
+      "opened": "2019-07"
+    },
+    {
+      "name": "KETTERING HEALTH TROY",
+      "city": "Troy",
+      "state": "OH",
+      "beds": 28,
+      "opened": "2019-08"
+    },
+    {
+      "name": "INTEGRIS COMMUNITY HOSPITAL",
+      "city": "Oklahoma City",
+      "state": "OK",
+      "beds": 32,
+      "opened": "2019-05"
+    },
+    {
+      "name": "SOUTHERN PLAINS MED CTR OF GARVIN CO",
+      "city": "Pauls Valley",
+      "state": "OK",
+      "beds": 43,
+      "opened": "2021-08"
+    },
+    {
+      "name": "CREEK NATION HOSPITAL COUNCIL OAK",
+      "city": "Tulsa",
+      "state": "OK",
+      "beds": 40,
+      "opened": "2023-01"
+    },
+    {
+      "name": "ST. LUKES HOSPITAL - MONROE CAMPUS",
+      "city": "Stroudburg",
+      "state": "PA",
+      "beds": 134,
+      "opened": "2016-10"
+    },
+    {
+      "name": "GEISINGER STLUKES",
+      "city": "Orwigsburg",
+      "state": "PA",
+      "beds": 64,
+      "opened": "2019-12"
+    },
+    {
+      "name": "AHN HEMPFIELD NEIGHBORHOOD HOSPITAL",
+      "city": "Greensburg",
+      "state": "PA",
+      "beds": 40,
+      "opened": "2020-06"
+    },
+    {
+      "name": "AHN WEXFORD HOSPITAL",
+      "city": "Wexford",
+      "state": "PA",
+      "beds": 144,
+      "opened": "2021-12"
+    },
+    {
+      "name": "HAMPDEN MEDICAL CENTER",
+      "city": "Enola",
+      "state": "PA",
+      "beds": 110,
+      "opened": "2022-01"
+    },
+    {
+      "name": "GEISINGER MEDICAL CENTER MUNCY",
+      "city": "Muncy",
+      "state": "PA",
+      "beds": 20,
+      "opened": "2022-02"
+    },
+    {
+      "name": "POCONO MEDICAL CENTER DICKSON CITY",
+      "city": "Dickson City",
+      "state": "PA",
+      "beds": 40,
+      "opened": "2022-07"
+    },
+    {
+      "name": "LANCASTER MEDICAL CENTER",
+      "city": "Lancaster",
+      "state": "PA",
+      "beds": 127,
+      "opened": "2022-12"
+    },
+    {
+      "name": "ROPER ST. FRANCIS HOSPITAL-BERKELEY",
+      "city": "Summerville",
+      "state": "SC",
+      "beds": 46,
+      "opened": "2019-11"
+    },
+    {
+      "name": "MEDICAL UNIVERSITY HOSPITAL AUTHORIT",
+      "city": "Cades",
+      "state": "SC",
+      "beds": 25,
+      "opened": "2023-02"
+    },
+    {
+      "name": "PINE RIDGE HOSPITAL",
+      "city": "Pine Ridge",
+      "state": "SD",
+      "beds": 45,
+      "opened": "2020-06"
+    },
+    {
+      "name": "HAYWOOD COUNTY COMMUNITY HOSPITAL",
+      "city": "Brownsville",
+      "state": "TN",
+      "beds": 9,
+      "opened": "2023-01"
+    },
+    {
+      "name": "HOSPITALS OF PROV TRANSMOUNTAIN CAMP",
+      "city": "El Paso",
+      "state": "TX",
+      "beds": 108,
+      "opened": "2017-02"
+    },
+    {
+      "name": "PSG MIDCITIES MEDICAL CENTER LLC",
+      "city": "Hurst",
+      "state": "TX",
+      "beds": 23,
+      "opened": "2017-06"
+    },
+    {
+      "name": "HOUSTON METHODIST THE WOODLANDS",
+      "city": "The Woodlands",
+      "state": "TX",
+      "beds": 292,
+      "opened": "2017-07"
+    },
+    {
+      "name": "THE HOSPITALS OF PROV HORIZON CITY",
+      "city": "Horizon City",
+      "state": "TX",
+      "beds": 16,
+      "opened": "2017-11"
+    },
+    {
+      "name": "BAYLOR SCOTT & WHITE PFLUGERVILLE",
+      "city": "Pflugerville",
+      "state": "TX",
+      "beds": 25,
+      "opened": "2019-01"
+    },
+    {
+      "name": "METHODIST SOUTHLAKE MEDICAL CENTER",
+      "city": "Southlake",
+      "state": "TX",
+      "beds": 22,
+      "opened": "2019-11"
+    },
+    {
+      "name": "BAYLOR SCOTT & WHITE - BUDA",
+      "city": "Buda",
+      "state": "TX",
+      "beds": 15,
+      "opened": "2019-11"
+    },
+    {
+      "name": "TEXAS HEALTH HOSPITAL FRISCO",
+      "city": "Frisco",
+      "state": "TX",
+      "beds": 90,
+      "opened": "2020-03"
+    },
+    {
+      "name": "NORTH HOUSTON SURGICAL HOSPITAL",
+      "city": "Spring",
+      "state": "TX",
+      "beds": 56,
+      "opened": "2020-09"
+    },
+    {
+      "name": "METHODIST MIDLOTHIAN MEDICAL CENTER",
+      "city": "Midlothian",
+      "state": "TX",
+      "beds": 62,
+      "opened": "2021-03"
+    },
+    { "name": "CAPROCK HOSPITAL", "city": "Bryan", "state": "TX", "beds": 10, "opened": "2021-10" },
+    {
+      "name": "TRINITY REGIONAL HOSPITAL SACHSE",
+      "city": "Sachse",
+      "state": "TX",
+      "beds": 32,
+      "opened": "2022-01"
+    },
+    { "name": "LAYTON HOSPITAL", "city": "Layton", "state": "UT", "beds": 37, "opened": "2018-11" },
+    {
+      "name": "SPANISH FORK HOSPITAL",
+      "city": "Spanish Fork",
+      "state": "UT",
+      "beds": 28,
+      "opened": "2021-06"
+    },
+    {
+      "name": "MULTICARE COVINGTON MEDICAL CENTER",
+      "city": "Covington",
+      "state": "WA",
+      "beds": 48,
+      "opened": "2018-06"
+    },
+    {
+      "name": "MARSHFIELD MEDICAL CENTER-EAU CLAIRE",
+      "city": "Eau Claire",
+      "state": "WI",
+      "beds": 56,
+      "opened": "2018-12"
+    },
+    {
+      "name": "MARSHFIELD MEDICAL CENTER-MINOCQUA",
+      "city": "Minocqua",
+      "state": "WI",
+      "beds": 31,
+      "opened": "2020-06"
+    },
+    {
+      "name": "FROEDTERT HLTH NEIGHORHOOD HOSP LLC",
+      "city": "New Berlin",
+      "state": "WI",
+      "beds": 16,
+      "opened": "2020-12"
+    },
+    {
+      "name": "ASCENSION WISCONSIN EMERUS MENOMONEE",
+      "city": "Menomonee Falls",
+      "state": "WI",
+      "beds": 24,
+      "opened": "2021-12"
+    },
+    {
+      "name": "MON HEALTH MARION NEIGHBORHOOD HOSPI",
+      "city": "White Hall",
+      "state": "WV",
+      "beds": 10,
+      "opened": "2022-04"
+    }
+  ]
+}

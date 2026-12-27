@@ -187,6 +187,52 @@
     }
   },
 
+  "refuse": {
+    "_about": "Where a buyer cannot say no to a price, or has no reason to. Used only to sort the money spent on people with private insurance, see src/refuse.ts.",
+    "limitReach": {
+      "v": 1,
+      "lo": 0.7,
+      "hi": 1.4,
+      "u": "real yearly limits on what patients pay, relative to those of the model's plans",
+      "s": "high-payers",
+      "c": "assumption",
+      "n": "Nobody publishes how much of the money belongs to people at their limit. With the limits as they are, 14% of people with a job plan pay over $2,400 a year in the model, against 12% in claims, and 32% pay $1,000 or more, against 26%, see src/validate.ts. In claims the costliest tenth pays a little more than in the model, which points to somewhat higher limits."
+    },
+    "emergencyStays": {
+      "v": 0.5,
+      "lo": 0.4,
+      "hi": 0.65,
+      "u": "share of private patients' hospital stays, births aside, that begin in an emergency room",
+      "s": "cdc-emergency",
+      "c": "estimate",
+      "n": "For all patients it is about 57% with births and 65% without: 17.8 million people were admitted from an emergency room in 2022, and hospitals report 31 million stays. Private patients are younger and have more planned operations."
+    },
+    "largeShare": {
+      "v": 0.3,
+      "lo": 0.25,
+      "hi": 0.5,
+      "u": "share of an area's hospital stays from which an owner counts as hard to leave out",
+      "s": "merger-guidelines",
+      "c": "assumption",
+      "n": "US authorities presume that a merger harms competition if it creates a firm with over 30% of its market."
+    },
+    "fullBeds": {
+      "v": 0.85,
+      "lo": 0.75,
+      "hi": 0.95,
+      "u": "share of its beds that a hospital can fill on an average day",
+      "s": "model",
+      "c": "assumption"
+    },
+    "oneInsurer": {
+      "v": 0.15,
+      "u": "share of a hospital's patients that a large insurer typically brings",
+      "s": "ama-insurers",
+      "c": "estimate",
+      "n": "Private patients get about a third of all hospital care, and the largest insurer of an area has nearly half of them."
+    }
+  },
+
   "insurers": {
     "v": [
       {

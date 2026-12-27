@@ -158,6 +158,197 @@ globalThis.Sections = (() => {
     };
   }
 
+  /** What keeps private patients and insurers from refusing a price, and what it is worth to them. */
+  function refuse() {
+    const { any, atLimit, facts, nobody, reasons } = sim.refuse;
+    const WHY = {
+      limit: [
+        'The patient has reached the yearly limit',
+        `A plan can ask only so much of a patient in a year. After that a cheaper hospital saves the patient nothing. Only about ${Math.round(100 * atLimit.part)} in 100 people get that far, but half of the money is spent on them.`,
+      ],
+      owner: [
+        'One owner has much of the local hospital care',
+        'It has over 30% of the hospital stays in the area, or it is a rural hospital. Few would buy a plan without it.',
+      ],
+      maker: [
+        'Only one company sells the drug',
+        'Brand-name drugs under patent. An insurer can leave one out only if another drug treats the same illness.',
+      ],
+      emergency: [
+        'It is an emergency',
+        'Nobody compares prices in an ambulance. About half of all hospital stays are counted here too.',
+      ],
+    };
+    $('no-choice').append(
+      ...Object.entries(WHY).map(([id, [label, note]]) => {
+        const { part, low, high } = reasons[id];
+        const likely = low < high ? `likely ${usd(100 * low)} to ${usd(100 * high)}` : '';
+        return dotRow(label, note, usd(100 * part), likely, pebbles(100 * part));
+      }),
+    );
+
+    /** What was paid instead of $100. The rest of the $100 was saved. */
+    const instead = (label, note, paid, more, about = '') => {
+      const dots = pebbles(Math.max(100, 100 * paid));
+      for (const dot of [...dots.children].slice(Math.round(100 * paid))) dot.className = 'no';
+      return dotRow(label, note, about + usd(100 * paid), more, dots);
+    };
+    const { awards, awardsWon, firstTen, narrowSaved, nextFifteen, oregonCap } = facts;
+    const [surgery, , scans] = facts.sameInsurer;
+    $('could-refuse').append(
+      instead(
+        'The veterans\u2019 health system buys drugs',
+        'It buys as one and can leave a drug out. This is what it paid in 2017 for what cost Medicare\u2019s drug plans $100. Part of the discount is set by law.',
+        1 - facts.veteransDrugs[0],
+        `${facts.veteransDrugs[1]} drugs`,
+      ),
+      instead(
+        'The same insurer bargains for its Medicare plans',
+        'Its job plans pay the same hospitals $100. A hospital that turns a private Medicare plan down gets only Medicare\u2019s price for these patients, by law. So the plan can walk away.',
+        1 / surgery,
+        `for surgery and similar care, ${usd(100 / scans)} for scans`,
+      ),
+      instead(
+        'Medicare bargains for drugs',
+        `It may do so since a law of 2022. These are its prices for 15 drugs from 2027 on. For the first ten it saved ${pct(firstTen[0])}.`,
+        1 - nextFifteen[0],
+        '15 drugs',
+      ),
+      instead(
+        'Workers pick a plan without the expensive hospitals',
+        `Massachusetts let its state workers have such a plan free for three months. ${pct(narrowSaved[0])} switched. They used less specialist and hospital care and paid less for it.`,
+        1 - narrowSaved[1],
+        'for all their care',
+        'about ',
+      ),
+      instead(
+        'Oregon sets a limit',
+        `The health plan of its teachers and state workers pays hospitals at most twice Medicare\u2019s price since 2019. All ${oregonCap[3]} hospitals stayed.`,
+        1 - oregonCap[0],
+        `for outpatient care, ${usd(100 * (1 - oregonCap[1]))} for stays`,
+      ),
+      instead(
+        'For comparison: the insurer has to pay',
+        `Emergency doctors and others whom the patient did not choose. Since 2022 an arbitrator decides what they get. Doctors and hospitals won ${pct(awardsWon[0])} of these cases in 2024. The middle award was this much where the insurer usually pays $100.`,
+        awards[1],
+        'if the doctor or hospital won',
+      ),
+    );
+    const [patientSaves, insurerSaves] = facts.scanShopping;
+    return {
+      anyReason: usd(100 * any.part),
+      nobodyCan: usd(100 * nobody.part),
+      patientKeeps: usd((100 * patientSaves) / (patientSaves + insurerSaves)),
+      parted: pct(facts.contractsEnded[2]),
+      narrowOffered: pct(facts.narrowOffered[0]),
+    };
+  }
+
+  /** States with and without permits for new hospitals, and what they do with Medicaid's pay. */
+  function states() {
+    const { facts, free, permit, prices } = sim.states;
+    const { known, medicaid, medicare } = sim.raises;
+    $('opened').append(
+      ...[
+        ['Where a permit is needed', permit],
+        ['Where none is needed', free],
+      ].map(([label, g]) =>
+        el(
+          'div',
+          { class: 'price' },
+          el('span', {}, `${label} `, el('small', {}, `${comma(g.people / 1e6)} million people`)),
+          el('b', {}, String(g.opened)),
+          pebbles(g.opened, 'big'),
+        ),
+      ),
+    );
+    meters('permit-prices', 1, [
+      ['Where a permit is needed', permit.price, usd(100 * permit.price)],
+      ['Where none is needed', free.price, usd(100 * free.price)],
+    ]);
+    const odds = ({ judged, raises }) => (1000 * raises) / judged;
+    $('raise-odds').append(
+      ...[
+        [
+          'Medicaid',
+          'Each state decides what it pays, within federal rules. A new program can raise it from one year to the next.',
+          medicaid,
+        ],
+        [
+          'Medicare',
+          'One formula for the whole country, which moves a little every year.',
+          medicare,
+        ],
+      ].map(([label, note, x]) =>
+        dotRow(label, note, comma(odds(x)), 'of 1,000 hospitals', pebbles(odds(x))),
+      ),
+    );
+    const PROGRAMS = {
+      NC: [
+        'North Carolina, 2021',
+        'Yearly lump sums became part of the regular price. Mostly the same money in another form',
+        'Mostly hospitals, through a tax and transfers',
+      ],
+      KY: [
+        'Kentucky, 2021 and 2022',
+        'Extra pay for every stay',
+        'Hospitals, through a charge for each stay',
+      ],
+      TX: [
+        'Texas, 2018 to 2023',
+        'Raises for whole groups of hospitals, set anew each year',
+        'Local governments',
+      ],
+      IL: ['Illinois, 2018 and 2019', 'New rates', 'In part a new tax on hospital services'],
+      FL: [
+        'Florida, 2022',
+        'Medicaid\u2019s private plans had to pay hospitals more',
+        'A local tax on hospitals',
+      ],
+      LA: [
+        'Louisiana, 2023',
+        'Medicaid\u2019s private plans had to pay hospitals more',
+        'A larger tax on hospitals',
+      ],
+    };
+    fillTable(
+      'raise-programs',
+      Object.entries(PROGRAMS)
+        .sort(([a], [b]) => known.byState[b].money - known.byState[a].money)
+        .map(([id, row]) => [
+          ...row,
+          comma(known.byState[id].raises),
+          comma(known.byState[id].money / 1e6),
+        ]),
+    );
+    const [raise, own] = facts.louisiana;
+    const part = Math.round((100 * own) / raise);
+    $('raise-payers').append(
+      ...[
+        ['The federal government', 100 - part],
+        ['The hospitals themselves, through a larger tax', part],
+        ['The state\u2019s own budget', 0],
+      ].map(([label, n]) =>
+        el('div', { class: 'price' }, el('span', {}, label), el('b', {}, usd(n)), pebbles(n)),
+      ),
+    );
+    const alike = prices.find((x) => x.label.includes('regions'));
+    return {
+      permitStates: String(permit.states - 1),
+      freeStates: String(free.states),
+      permitPrice: Math.abs(alike.change) < 0.01 ? 'under 1%' : pct(alike.change),
+      permitGive: pct(alike.give),
+      newBeds: String(free.newBeds),
+      knownRaises: comma(known.raises),
+      taxingThen: String(facts.largestTaxes[0]),
+      taxingNow: String(facts.largestTaxes[1]),
+      hospitalTaxes: `$${Math.round(facts.taxesNow[0])} billion`,
+      stateKeeps: `$${facts.stateKeeps[0]} million`,
+      taxLimit: pct(facts.taxLimit[0]),
+      taxLimitLater: pct(facts.taxLimit[1], 1),
+    };
+  }
+
   function fill(page) {
     const gap = sim.why.gap;
     const heldOut = (checks) => checks.filter((c) => c.kind === 'held out');
@@ -200,6 +391,8 @@ globalThis.Sections = (() => {
       slowTo: String(shift.together[1]),
       ...sinceThen(sim.overTime),
       ...market(gap),
+      ...refuse(),
+      ...states(),
       ...Clinic.numbers(sim.clinic),
     };
     for (const node of document.querySelectorAll('[data-n]'))

@@ -655,8 +655,8 @@
     "year": 2023
   },
   "mri-shopping": {
-    "title": "Chernew and others, Are Health Care Services Shoppable? Evidence from the Consumption of Lower-Limb MRI Scans (NBER 24869)",
-    "url": "https://nber.org/papers/w24869",
+    "title": "Chernew and others, Physician agency, consumerism, and the consumption of lower-limb MRI scans (Journal of Health Economics, 2021)",
+    "url": "https://tobin.yale.edu/sites/default/files/2023-02/Physician%20agency%2C%20consumerism%2C%20and%20the%20consumption%20of%20lower-limb%20MRI%20scans.pdf",
     "year": 2013
   },
   "carpal-tunnel": {
@@ -693,6 +693,123 @@
     "title": "Krogsbøll and others, General health checks in adults for reducing morbidity and mortality from disease (Cochrane, 2019)",
     "url": "https://www.cochrane.org/CD009009",
     "year": 2019
+  },
+  "ncsl-permits": {
+    "title": "National Conference of State Legislatures, Certificate of Need State Laws (April 2025)",
+    "url": "https://www.ncsl.org/health/certificate-of-need-state-laws"
+  },
+  "cicero-permits": {
+    "title": "Cicero Institute, 50-State CON Rankings Report (December 2024; it argues against these laws, used for facts only)",
+    "url": "https://ciceroinstitute.org/wp-content/uploads/2024/12/50-State-CON-Rankings-Report-12-5-2024.pdf"
+  },
+  "permit-review": {
+    "title": "Courtemanche and Garuccio, review of research on certificate-of-need laws (IZA Discussion Paper 18457, March 2026)",
+    "url": "https://docs.iza.org/dp18457.pdf"
+  },
+  "census-2020": {
+    "title": "US Census Bureau, 2020 census: people by state in 2010 and 2020",
+    "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-tableE.pdf"
+  },
+  "census-regions": {
+    "title": "US Census Bureau, Census Regions and Divisions of the United States",
+    "url": "https://www2.census.gov/geo/pdfs/maps-data/maps/reference/us_regdiv.pdf"
+  },
+  "nc-plan-change": {
+    "title": "Centers for Medicare & Medicaid Services, approval of North Carolina’s plan change 21-0004 for hospital stays (effective July 1, 2021)",
+    "url": "https://www.medicaid.gov/medicaid/spa/downloads/NC-21-0004.pdf"
+  },
+  "nc-hospital-tax": {
+    "title": "North Carolina General Statutes, chapter 108A, article 7B: Hospital Assessment Act",
+    "url": "https://ncleg.gov/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_108A/Article_7B.html"
+  },
+  "ky-act": {
+    "title": "Kentucky General Assembly, House Bill 183: hospital rate improvement programs (signed March 22, 2021)",
+    "url": "https://apps.legislature.ky.gov/law/acts/21RS/documents/0060.pdf"
+  },
+  "tx-programs": {
+    "title": "Texas Health and Human Services, hospital rate increase programs in Medicaid managed care (UHRIP and CHIRP)",
+    "url": "https://pfd.hhs.texas.gov/node/5531"
+  },
+  "il-plan-change": {
+    "title": "Centers for Medicare & Medicaid Services, approval of Illinois’s plan change 18-0005 for hospital stays (June 20, 2018)",
+    "url": "https://www.medicaid.gov/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/IL/IL-18-0005.pdf"
+  },
+  "fl-taxwatch": {
+    "title": "Florida TaxWatch, Addressing the Medicaid Funding Gap Through a Directed Payment Program (May 2021)",
+    "url": "https://floridataxwatch.org/Research/Full-Library/ArtMID/39591/ArticleID/19046/Addressing-the-Medicaid-Funding-Gap-Through-a-Directed-Payment-Program"
+  },
+  "la-analysis": {
+    "title": "Louisiana Department of Health and Milliman, Louisiana Directed Payment Options Analysis (July 2021)",
+    "url": "https://jlcb.legis.la.gov/Docs/2021/aug/August%202021%20RTC%20SCR%2027%20LA%20Directed%20Paymnet%20Analysis.pdf"
+  },
+  "gao-funding": {
+    "title": "US Government Accountability Office, Medicaid: CMS Needs More Information on States’ Financing and Payment Arrangements to Improve Oversight (GAO-21-98, December 2020)",
+    "url": "https://www.gao.gov/products/gao-21-98"
+  },
+  "kff-taxes": {
+    "title": "KFF, 5 Questions and Answers About Medicaid and Provider Taxes (August 2026)",
+    "url": "https://www.kff.org/medicaid/5-questions-and-answers-about-medicaid-and-provider-taxes/"
+  },
+  "merger-guidelines": {
+    "title": "US Department of Justice and Federal Trade Commission, Merger Guidelines (December 2023), guideline 1",
+    "url": "https://www.justice.gov/atr/media/1329301/dl?inline"
+  },
+  "cdc-emergency": {
+    "title": "CDC FastStats, Emergency Department Visits (2022)",
+    "url": "https://www.cdc.gov/nchs/fastats/emergency-department.htm"
+  },
+  "claims-spread": {
+    "title": "Duffy and others, Beyond Average Spending: Distributional and Seasonal Commercial Insurance Trends, 2012-2021 (AJMC, 2024)",
+    "url": "https://ajmc.com/view/beyond-average-spending-distributional-and-seasonal-commercial-insurance-trends-2012-2021"
+  },
+  "high-payers": {
+    "title": "Peterson-KFF Health System Tracker, What do we know about people with high out-of-pocket health spending? (claims of 2018)",
+    "url": "https://www.healthsystemtracker.org/spending/know-people-high-pocket-spending/"
+  },
+  "kff-cost-sharing": {
+    "title": "Peterson-KFF Health System Tracker, How much do people with employer plans spend out-of-pocket on cost-sharing? (claims of 2023)",
+    "url": "https://www.healthsystemtracker.org/chart-collection/how-much-do-people-with-employer-plans-spend-out-of-pocket-on-cost-sharing/",
+    "year": 2023
+  },
+  "veterans-drugs": {
+    "title": "US Government Accountability Office, Prescription Drugs: Department of Veterans Affairs Paid About Half as Much as Medicare Part D for Selected Drugs in 2017 (GAO-21-111)",
+    "url": "https://www.gao.gov/products/gao-21-111"
+  },
+  "first-ten-drugs": {
+    "title": "Centers for Medicare & Medicaid Services, Medicare Drug Price Negotiation Program: Negotiated Prices for 2026 (August 2024)",
+    "url": "https://www.cms.gov/newsroom/fact-sheets/medicare-drug-price-negotiation-program-negotiated-prices-initial-price-applicability-year-2026"
+  },
+  "next-fifteen-drugs": {
+    "title": "Centers for Medicare & Medicaid Services, savings on 15 more drugs from 2027 on (November 2025)",
+    "url": "https://www.cms.gov/newsroom/press-releases/cms-delivers-savings-seniors-15-major-drugs-cancer-chronic-disease"
+  },
+  "same-insurer": {
+    "title": "Healthcare Dive on price ratios between job plans and private Medicare plans of the same insurer at the same hospital (2026; a study in Health Affairs)",
+    "url": "https://www.healthcaredive.com/news/Trends-in-Price-Ratios-Between-Commercial-Medicare-Advantage-Plans/877785/"
+  },
+  "oregon-cap": {
+    "title": "Murray, Whaley, Fuse Brown and Ryan, How Payment Caps Can Reduce Hospital Prices and Spending: Lessons from the Oregon State Employee Plan (Milbank Memorial Fund, July 2024)",
+    "url": "https://www.milbank.org/publications/how-payment-caps-can-reduce-hospital-prices-and-spending-lessons-from-the-oregon-state-employee-plan/"
+  },
+  "contract-disputes": {
+    "title": "Healthcare Dive on public disputes between hospitals and insurers (September 2026; a study by Brown University in Health Affairs)",
+    "url": "https://www.healthcaredive.com/news/8-of-hospital-insurer-contract-disputes-go-public-study/883579/"
+  },
+  "arbitration": {
+    "title": "Hoadley and Watts, The Substantial Costs of the No Surprises Act Arbitration Process (Georgetown University, September 2025)",
+    "url": "https://chir.georgetown.edu/the-substantial-costs-of-the-no-surprises-act-arbitration-process/"
+  },
+  "arbitration-count": {
+    "title": "Congressional Research Service, report R48738 on arbitration under the No Surprises Act (November 2025)",
+    "url": "https://www.everycrsreport.com/files/2025-11-26_R48738_df9dc4ba348d33a63502d40ef932faa1db18e335.html"
+  },
+  "kff-ehbs-25": {
+    "title": "KFF, 2025 Employer Health Benefits Survey",
+    "url": "https://www.kff.org/health-costs/2025-employer-health-benefits-survey/"
+  },
+  "narrow-plans": {
+    "title": "Gruber and McKnight, Controlling Health Care Costs Through Limited Network Insurance Plans: Evidence from Massachusetts State Employees (2014)",
+    "url": "https://ideas.repec.org/p/nbr/nberwo/20462.html"
   },
   "model": {
     "title": "Modelling choice made for this simulator; see simulator/docs/MODEL.md",

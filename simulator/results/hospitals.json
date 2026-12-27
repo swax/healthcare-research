@@ -1,0 +1,365 @@
+{
+ "hospitals": 4516,
+ "metros": 385,
+ "rural": 510,
+ "beds": 675188,
+ "stays": 30.9511,
+ "revenue": 1352.02,
+ "spending": 1398,
+ "comparisons": [
+  {
+   "id": "owner",
+   "title": "Kind of hospital",
+   "groups": [
+    {
+     "label": "Nonprofit",
+     "hospitals": 1957,
+     "kept": 0.0427566,
+     "losing": 0.391415,
+     "cost": 0.999107
+    },
+    {
+     "label": "For-profit",
+     "hospitals": 695,
+     "kept": 0.149589,
+     "losing": 0.315108,
+     "cost": 0.837335
+    },
+    {
+     "label": "Government",
+     "hospitals": 421,
+     "kept": 0.0300298,
+     "losing": 0.546318,
+     "cost": 1.12935
+    },
+    {
+     "label": "Small rural hospitals, any owner",
+     "hospitals": 1354,
+     "kept": 0.0571056,
+     "losing": 0.404727
+    },
+    {
+     "label": "Children's hospitals, any owner",
+     "hospitals": 63,
+     "kept": 0.087386,
+     "losing": 0.222222
+    },
+    {
+     "label": "All hospitals",
+     "hospitals": 4490,
+     "kept": 0.0528506,
+     "losing": 0.395768,
+     "cost": 1
+    }
+   ]
+  },
+  {
+   "id": "medicaid",
+   "title": "Share of care given to people on Medicaid",
+   "groups": [
+    {
+     "label": "About 7%",
+     "hospitals": 615,
+     "kept": 0.0752153,
+     "losing": 0.286179,
+     "cost": 0.969591
+    },
+    {
+     "label": "About 12%",
+     "hospitals": 614,
+     "kept": 0.0658193,
+     "losing": 0.374593,
+     "cost": 0.956503
+    },
+    {
+     "label": "About 16%",
+     "hospitals": 615,
+     "kept": 0.0602402,
+     "losing": 0.370732,
+     "cost": 1.01355
+    },
+    {
+     "label": "About 19%",
+     "hospitals": 614,
+     "kept": 0.0494812,
+     "losing": 0.40228,
+     "cost": 1.00145
+    },
+    {
+     "label": "About 30%",
+     "hospitals": 615,
+     "kept": 0.00952308,
+     "losing": 0.543089,
+     "cost": 1.05809
+    }
+   ]
+  },
+  {
+   "id": "medicare",
+   "title": "Share of care given to people on Medicare",
+   "groups": [
+    {
+     "label": "About 27%",
+     "hospitals": 615,
+     "kept": 0.0458612,
+     "losing": 0.4,
+     "cost": 1.01511
+    },
+    {
+     "label": "About 39%",
+     "hospitals": 614,
+     "kept": 0.0515508,
+     "losing": 0.355049,
+     "cost": 0.994299
+    },
+    {
+     "label": "About 47%",
+     "hospitals": 615,
+     "kept": 0.0517543,
+     "losing": 0.37561,
+     "cost": 0.987907
+    },
+    {
+     "label": "About 54%",
+     "hospitals": 614,
+     "kept": 0.0509963,
+     "losing": 0.407166,
+     "cost": 0.992986
+    },
+    {
+     "label": "About 66%",
+     "hospitals": 615,
+     "kept": 0.0588129,
+     "losing": 0.439024,
+     "cost": 1.01223
+    }
+   ]
+  },
+  {
+   "id": "local",
+   "title": "Share of the beds in its metro area",
+   "groups": [
+    {
+     "label": "About 1%",
+     "hospitals": 475,
+     "kept": 0.0194436,
+     "losing": 0.48,
+     "cost": 1.02546
+    },
+    {
+     "label": "About 2%",
+     "hospitals": 474,
+     "kept": 0.0376959,
+     "losing": 0.381857,
+     "cost": 0.981302
+    },
+    {
+     "label": "About 4%",
+     "hospitals": 475,
+     "kept": 0.05416,
+     "losing": 0.343158,
+     "cost": 0.993029
+    },
+    {
+     "label": "About 13%",
+     "hospitals": 474,
+     "kept": 0.0514547,
+     "losing": 0.331224,
+     "cost": 1.01981
+    },
+    {
+     "label": "About 49%",
+     "hospitals": 475,
+     "kept": 0.067121,
+     "losing": 0.307368,
+     "cost": 0.994064
+    }
+   ]
+  },
+  {
+   "id": "beds",
+   "title": "Size",
+   "groups": [
+    {
+     "label": "About 32 beds",
+     "hospitals": 615,
+     "kept": 0.0384085,
+     "losing": 0.469919,
+     "cost": 1.00225
+    },
+    {
+     "label": "About 74 beds",
+     "hospitals": 614,
+     "kept": 0.046225,
+     "losing": 0.418567,
+     "cost": 0.970388
+    },
+    {
+     "label": "About 137 beds",
+     "hospitals": 615,
+     "kept": 0.0392046,
+     "losing": 0.413008,
+     "cost": 0.947806
+    },
+    {
+     "label": "About 237 beds",
+     "hospitals": 614,
+     "kept": 0.0532396,
+     "losing": 0.361564,
+     "cost": 0.947439
+    },
+    {
+     "label": "About 448 beds",
+     "hospitals": 615,
+     "kept": 0.0535826,
+     "losing": 0.313821,
+     "cost": 1.03447
+    }
+   ]
+  },
+  {
+   "id": "teaching",
+   "title": "Doctors in training",
+   "groups": [
+    {
+     "label": "None",
+     "hospitals": 1743,
+     "kept": 0.0588857,
+     "losing": 0.408491,
+     "cost": 0.965843
+    },
+    {
+     "label": "Up to one for every two beds",
+     "hospitals": 1130,
+     "kept": 0.062834,
+     "losing": 0.353982,
+     "cost": 0.96832
+    },
+    {
+     "label": "More",
+     "hospitals": 200,
+     "kept": 0.0203967,
+     "losing": 0.515,
+     "cost": 1.11307
+    }
+   ]
+  },
+  {
+   "id": "pressure",
+   "title": "Kept of the income from everyone but traditional Medicare",
+   "groups": [
+    {
+     "label": "1% or less",
+     "hospitals": 785,
+     "kept": -0.102971,
+     "losing": 0.946497,
+     "cost": 0.960967
+    },
+    {
+     "label": "More than 5%",
+     "hospitals": 1744,
+     "kept": 0.10497,
+     "losing": 0.0951835,
+     "cost": 1.01421
+    }
+   ]
+  }
+ ],
+ "states": {
+  "groups": [
+   {
+    "label": "Lowest third",
+    "states": 17,
+    "price": 2.14588,
+    "cost": 0.958931,
+    "kept": 0.04153,
+    "medicare": 0.447773,
+    "public": 0.604492,
+    "local": 0.316579,
+    "forProfit": 0.105779
+   },
+   {
+    "label": "Middle third",
+    "states": 16,
+    "price": 2.54875,
+    "cost": 1.04359,
+    "kept": 0.0450888,
+    "medicare": 0.423062,
+    "public": 0.586161,
+    "local": 0.340425,
+    "forProfit": 0.133472
+   },
+   {
+    "label": "Highest third",
+    "states": 17,
+    "price": 3.03118,
+    "cost": 1.07639,
+    "kept": 0.0706426,
+    "medicare": 0.437248,
+    "public": 0.608406,
+    "local": 0.329483,
+    "forProfit": 0.111812
+   }
+  ],
+  "follows": {
+   "cost": 0.444619,
+   "kept": 0.331827,
+   "medicare": -0.095238,
+   "public": 0.0433507,
+   "local": 0.0353542,
+   "forProfit": 0.035049
+  },
+  "explained": 0.29392,
+  "slopes": {
+   "cost": 0.587555,
+   "kept": 1.04021
+  }
+ },
+ "extraSpent": [
+  {
+   "label": "Nonprofit",
+   "low": 0.574541,
+   "high": 0.721589
+  },
+  {
+   "label": "For-profit",
+   "low": 0.336799,
+   "high": 0.581618
+  },
+  {
+   "label": "Government",
+   "low": 0.5512,
+   "high": 0.708541
+  }
+ ],
+ "privatePrice": {
+  "middle": 2.13267,
+  "readings": [
+   {
+    "label": "How big other patients' stays are",
+    "low": 1.82924,
+    "high": 2.5987
+   },
+   {
+    "label": "How much outpatient care counts",
+    "low": 1.76569,
+    "high": 2.48293
+   },
+   {
+    "label": "Medicare's part of outpatient care",
+    "low": 2.03182,
+    "high": 2.34516
+   },
+   {
+    "label": "How much income belongs to employed doctors",
+    "low": 1.80996,
+    "high": 2.36821
+   },
+   {
+    "label": "How much unpaid care went to uninsured people",
+    "low": 2.09683,
+    "high": 2.18732
+   }
+  ]
+ }
+}

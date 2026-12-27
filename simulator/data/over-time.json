@@ -1,0 +1,557 @@
+{
+ "_generated": "simulator/scripts/derive-over-time.ts",
+ "source": "CMS, Hospital Provider Cost Reports, 2015 to 2024. RAND, Prices Paid to Hospitals by Private Health Plans, rounds 3, 4 and 5.1. Averages over many hospitals only.",
+ "claims": {
+  "3": {
+   "hospitals": 1587,
+   "paid": 26200,
+   "medicare": 11300
+  },
+  "4": {
+   "hospitals": 3546,
+   "paid": 65100,
+   "medicare": 28700
+  },
+  "5": {
+   "hospitals": 2917,
+   "paid": 80000,
+   "medicare": 32400
+  }
+ },
+ "years": [
+  {
+   "year": 2016,
+   "spending": 865,
+   "temporary": 11.3
+  },
+  {
+   "year": 2017,
+   "spending": 904,
+   "temporary": 11.7
+  },
+  {
+   "year": 2018,
+   "spending": 948,
+   "temporary": 11.9
+  },
+  {
+   "year": 2019,
+   "spending": 979,
+   "temporary": 12.5
+  },
+  {
+   "year": 2020,
+   "spending": 1020,
+   "temporary": 14.7
+  },
+  {
+   "year": 2021,
+   "spending": 1120,
+   "temporary": 27.2
+  },
+  {
+   "year": 2022,
+   "spending": 1200,
+   "temporary": 40.1
+  },
+  {
+   "year": 2023,
+   "spending": 1280,
+   "temporary": 33.6
+  },
+  {
+   "year": 2024,
+   "spending": 1310,
+   "temporary": 24.3
+  }
+ ],
+ "prices": {
+  "places": {
+   "hospitals": 684,
+   "alike": 0.805,
+   "stillHigh": 0.942
+  },
+  "books": {
+   "level": {
+    "change": 2.07,
+    "give": 0.731
+   },
+   "rise": {
+    "change": 0.462,
+    "give": 0.598
+   }
+  },
+  "afterCosts": [
+   {
+    "label": "Spending, from 2016 and 2017 to 2018 and 2019",
+    "change": -0.244,
+    "give": 1.01,
+    "hospitals": 1818
+   },
+   {
+    "label": "Spending in the years of the claims, to 2021 and 2022",
+    "change": 0.00597,
+    "give": 0.771,
+    "hospitals": 1815
+   },
+   {
+    "label": "Pay for staff instead of all spending",
+    "change": 1.02,
+    "give": 1.03,
+    "hospitals": 1818
+   },
+   {
+    "label": "The price of outpatient services",
+    "change": 0.691,
+    "give": 1.37,
+    "hospitals": 1785
+   },
+   {
+    "label": "The price of a stay",
+    "change": -0.545,
+    "give": 1.37,
+    "hospitals": 1592
+   }
+  ],
+  "ifExpensive": {
+   "change": -0.645,
+   "give": 0.287,
+   "hospitals": 1820
+  },
+  "afterStaff": {
+   "change": 0.117,
+   "give": 0.314,
+   "hospitals": 1815
+  },
+  "afterMoney": {
+   "change": -0.145,
+   "give": 0.224,
+   "hospitals": 1797
+  }
+ },
+ "money": {
+  "owners": {
+   "all": {
+    "cases": 6040,
+    "income": {
+     "change": 0.572,
+     "give": 0.207
+    },
+    "spending": {
+     "change": 0.291,
+     "give": 0.163
+    },
+    "payroll": {
+     "change": 0.149,
+     "give": 0.176
+    },
+    "passed": {
+     "change": 0.508,
+     "give": 0.242
+    },
+    "jumps": 611
+   },
+   "n": {
+    "cases": 4052,
+    "income": {
+     "change": 0.564,
+     "give": 0.214
+    },
+    "spending": {
+     "change": 0.324,
+     "give": 0.172
+    },
+    "payroll": {
+     "change": 0.135,
+     "give": 0.224
+    },
+    "passed": {
+     "change": 0.575,
+     "give": 0.285
+    },
+    "jumps": 387
+   },
+   "f": {
+    "cases": 1243,
+    "income": {
+     "change": 0.523,
+     "give": 0.319
+    },
+    "spending": {
+     "change": 0.183,
+     "give": 0.383
+    },
+    "payroll": {
+     "change": 0.13,
+     "give": 0.255
+    },
+    "passed": {
+     "change": 0.349,
+     "give": 0.615
+    },
+    "jumps": 132
+   },
+   "g": {
+    "cases": 745,
+    "income": {
+     "change": 0.48,
+     "give": 0.711
+    },
+    "spending": {
+     "change": 0.0946,
+     "give": 0.352
+    },
+    "payroll": {
+     "change": 0.149,
+     "give": 0.384
+    },
+    "passed": {
+     "change": 0.197,
+     "give": 0.55
+    },
+    "jumps": 92
+   }
+  },
+  "path": [
+   {
+    "when": -2,
+    "income": {
+     "change": 0.294,
+     "give": 0.34
+    },
+    "spending": {
+     "change": -0.0069,
+     "give": 0.325
+    }
+   },
+   {
+    "when": -1,
+    "income": {
+     "change": 0.062,
+     "give": 0.262
+    },
+    "spending": {
+     "change": -0.0387,
+     "give": 0.185
+    }
+   },
+   {
+    "when": 0,
+    "income": {
+     "change": 0,
+     "give": 0
+    },
+    "spending": {
+     "change": 0,
+     "give": 0
+    }
+   },
+   {
+    "when": 1,
+    "income": {
+     "change": 0.825,
+     "give": 0.268
+    },
+    "spending": {
+     "change": 0.31,
+     "give": 0.162
+    }
+   },
+   {
+    "when": 2,
+    "income": {
+     "change": 1.07,
+     "give": 0.388
+    },
+    "spending": {
+     "change": 0.514,
+     "give": 0.305
+    }
+   },
+   {
+    "when": 3,
+    "income": {
+     "change": 1.01,
+     "give": 0.464
+    },
+    "spending": {
+     "change": 0.613,
+     "give": 0.405
+    }
+   }
+  ],
+  "otherwise": [
+   {
+    "label": "Smaller jumps as well, from a fifth up",
+    "change": 0.475,
+    "give": 0.163
+   },
+   {
+    "label": "Only where other payers paid as usual",
+    "change": 0.536,
+    "give": 0.261
+   },
+   {
+    "label": "Jumps compared with the other payers",
+    "change": 0.246,
+    "give": 0.287
+   },
+   {
+    "label": "Larger hospitals count more",
+    "change": 0.457,
+    "give": 0.24
+   },
+   {
+    "label": "All changes to 2023 and 2024, small ones too (less reliable)",
+    "change": 0.544,
+    "give": 0.19
+   }
+  ],
+  "withoutOneState": [
+   0.477,
+   0.574
+  ]
+ },
+ "costs": {
+  "owners": {
+   "all": {
+    "cases": 2890,
+    "income": {
+     "change": 0.227,
+     "give": 0.267
+    },
+    "spending": {
+     "change": 0.956,
+     "give": 0.232
+    },
+    "payroll": {
+     "change": 2.3,
+     "give": 0.459
+    },
+    "passed": {
+     "change": 0.238,
+     "give": 0.277
+    }
+   },
+   "n": {
+    "cases": 1829,
+    "income": {
+     "change": 0.261,
+     "give": 0.264
+    },
+    "spending": {
+     "change": 0.813,
+     "give": 0.247
+    },
+    "payroll": {
+     "change": 1.92,
+     "give": 0.252
+    },
+    "passed": {
+     "change": 0.321,
+     "give": 0.28
+    }
+   },
+   "f": {
+    "cases": 654,
+    "income": {
+     "change": -0.523,
+     "give": 0.52
+    },
+    "spending": {
+     "change": 0.687,
+     "give": 0.334
+    },
+    "payroll": {
+     "change": 2.74,
+     "give": 0.359
+    },
+    "passed": {
+     "change": -0.761,
+     "give": 1.02
+    }
+   },
+   "g": {
+    "cases": 407,
+    "income": {
+     "change": 0.151,
+     "give": 0.626
+    },
+    "spending": {
+     "change": 0.8,
+     "give": 0.359
+    },
+    "payroll": {
+     "change": 1.87,
+     "give": 0.342
+    },
+    "passed": {
+     "change": 0.189,
+     "give": 0.744
+    }
+   }
+  },
+  "path": [
+   {
+    "when": 2016,
+    "income": {
+     "change": 0.0401,
+     "give": 0.152
+    },
+    "spending": {
+     "change": 0.0501,
+     "give": 0.206
+    }
+   },
+   {
+    "when": 2017,
+    "income": {
+     "change": -0.0265,
+     "give": 0.092
+    },
+    "spending": {
+     "change": -0.0155,
+     "give": 0.116
+    }
+   },
+   {
+    "when": 2018,
+    "income": {
+     "change": 0,
+     "give": 0
+    },
+    "spending": {
+     "change": 0,
+     "give": 0
+    }
+   },
+   {
+    "when": 2019,
+    "income": {
+     "change": 0.105,
+     "give": 0.132
+    },
+    "spending": {
+     "change": 0.2,
+     "give": 0.129
+    }
+   },
+   {
+    "when": 2020,
+    "income": {
+     "change": 0.204,
+     "give": 0.261
+    },
+    "spending": {
+     "change": 0.646,
+     "give": 0.192
+    }
+   },
+   {
+    "when": 2021,
+    "income": {
+     "change": 0.238,
+     "give": 0.279
+    },
+    "spending": {
+     "change": 1,
+     "give": 0.242
+    }
+   },
+   {
+    "when": 2022,
+    "income": {
+     "change": 0.155,
+     "give": 0.25
+    },
+    "spending": {
+     "change": 0.959,
+     "give": 0.396
+    }
+   },
+   {
+    "when": 2023,
+    "income": {
+     "change": 0.124,
+     "give": 0.271
+    },
+    "spending": {
+     "change": 0.755,
+     "give": 0.48
+    }
+   }
+  ],
+  "otherwise": [
+   {
+    "label": "Two years later",
+    "change": 0.164,
+    "give": 0.38
+   },
+   {
+    "label": "Only as a larger part of all pay for staff",
+    "change": -0.122,
+    "give": 0.45
+   },
+   {
+    "label": "Larger hospitals count more",
+    "change": 0.194,
+    "give": 0.412
+   },
+   {
+    "label": "Whole areas instead of single hospitals",
+    "change": 0.229,
+    "give": 0.592
+   }
+  ]
+ },
+ "timing": [
+  {
+   "years": 2,
+   "cases": 11176,
+   "afterIncome": {
+    "income": {
+     "change": -0.0926,
+     "give": 0.0396
+    },
+    "spending": {
+     "change": 0.0587,
+     "give": 0.0357
+    }
+   },
+   "afterSpending": {
+    "income": {
+     "change": 0.117,
+     "give": 0.0355
+    },
+    "spending": {
+     "change": 0.00281,
+     "give": 0.0506
+    }
+   }
+  },
+  {
+   "years": 4,
+   "cases": 5492,
+   "afterIncome": {
+    "income": {
+     "change": -0.0774,
+     "give": 0.0779
+    },
+    "spending": {
+     "change": 0.0719,
+     "give": 0.0667
+    }
+   },
+   "afterSpending": {
+    "income": {
+     "change": 0.2,
+     "give": 0.0783
+    },
+    "spending": {
+     "change": 0.0768,
+     "give": 0.0958
+    }
+   }
+  }
+ ]
+}

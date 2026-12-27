@@ -1,0 +1,314 @@
+{
+  "_about": "Who is covered by what, and what the coverage makes them pay.",
+
+  "targets": {
+    "employer": {
+      "v": 157500000,
+      "u": "people with an employer plan as their main coverage",
+      "s": "kff-coverage",
+      "c": "estimate",
+      "n": "About 155M under 65 plus 2.5M at 65+ still working."
+    },
+    "medicaid": {
+      "v": 61000000,
+      "u": "people on Medicaid without Medicare, average month",
+      "s": "kff-coverage",
+      "c": "estimate",
+      "n": "Below the administrative count (92.2M including 12.5M also on Medicare) because surveys and overlapping enrolment differ. This gap is one of the largest uncertainties in the population data."
+    },
+    "chip": { "v": 7000000, "u": "children on CHIP", "s": "nhe", "c": "estimate" },
+    "nongroup": {
+      "v": 17500000,
+      "u": "people buying their own plan",
+      "s": "kff-coverage",
+      "c": "estimate"
+    },
+    "military": {
+      "v": 5000000,
+      "u": "people under 65 whose main coverage is TRICARE",
+      "s": "kff-coverage",
+      "c": "estimate"
+    },
+    "medicare": { "v": 65200000, "u": "people on Medicare", "s": "nhe", "c": "reported" },
+    "medicareUnder65": {
+      "v": 7500000,
+      "u": "of whom under 65 (disability or kidney failure)",
+      "s": "kff-ma",
+      "c": "estimate"
+    },
+    "dual": {
+      "v": 12500000,
+      "u": "people on both Medicare and Medicaid",
+      "s": "kff-ma",
+      "c": "estimate"
+    }
+  },
+  "signUpEffect": {
+    "v": 0.9,
+    "u": "effect of readiness to seek care on the log odds of signing up for Medicaid or a self-bought plan",
+    "s": "oregon",
+    "c": "assumption",
+    "n": "Explains part of why insured people use more care: some of the gap is who signs up, not what insurance does."
+  },
+  "medicaidRules": {
+    "v": {
+      "child": { "limit": 3, "usual": 1.9 },
+      "birth": { "limit": 3, "usual": 1.2 },
+      "parent": { "limit": 2.2, "usual": 1.2 },
+      "otherAdult": { "limit": 2.2, "usual": 1.2 }
+    },
+    "u": "household income as a multiple of the poverty line: the most anyone can have and still be on Medicaid, and the level around which membership falls off",
+    "s": "model",
+    "c": "assumption",
+    "n": "Decides who is inside the program, not how many. There is no limit for people with a disability."
+  },
+  "nongroupPull": {
+    "v": [0.4, 0, 1.3],
+    "u": "readiness to buy a plan of one's own, on the log odds: income under 2.5, 2.5 to 4, and over 4 times the poverty line",
+    "s": "model",
+    "c": "assumption",
+    "n": "Subsidies draw in the first group, self-employment the last."
+  },
+  "medicareAdvantageShare": {
+    "v": 0.49,
+    "u": "share of all Medicare members in a private Medicare Advantage plan",
+    "s": "kff-ma",
+    "c": "reported",
+    "n": "51% of those with both Part A and Part B."
+  },
+  "medicareSupplement": {
+    "v": [0.52, 0.33, 0.15],
+    "u": "traditional-Medicare members not on Medicaid: Medigap, retiree plan, no supplement",
+    "s": "kff-ma",
+    "c": "estimate"
+  },
+
+  "firmSizes": {
+    "v": [25, 100, 500, 2500, 35000],
+    "u": "typical employees in each firm-size class",
+    "s": "kff-ehbs",
+    "c": "estimate"
+  },
+  "coveredWorkersBySize": {
+    "v": [0.15, 0.14, 0.14, 0.17, 0.4],
+    "u": "share of covered workers per class",
+    "s": "kff-ehbs",
+    "c": "estimate"
+  },
+  "selfInsuredBySize": {
+    "v": [0.12, 0.25, 0.58, 0.86, 0.94],
+    "u": "share of covered workers in self-insured plans per class",
+    "s": "kff-ehbs",
+    "c": "estimate",
+    "n": "Averages to about 65%."
+  },
+  "deductibleBySize": {
+    "v": [2650, 2350, 1950, 1600, 1400],
+    "u": "$ single-coverage deductible, typical plan per class",
+    "s": "kff-ehbs",
+    "c": "estimate",
+    "n": "KFF 2023: $1,735 average, $2,434 small firms, $1,478 large."
+  },
+  "deductibleSpread": {
+    "v": 0.55,
+    "u": "standard deviation of log deductible across firms",
+    "s": "model",
+    "c": "assumption"
+  },
+  "deductibleFloor": {
+    "v": 150,
+    "u": "$ lowest deductible of an employer plan",
+    "s": "model",
+    "c": "assumption"
+  },
+  "outOfPocketMax": {
+    "v": 4350,
+    "u": "$ single coverage; a family limit is twice this",
+    "s": "kff-ehbs",
+    "c": "estimate"
+  },
+  "coinsurance": {
+    "v": 0.19,
+    "u": "member share after the deductible",
+    "s": "kff-ehbs",
+    "c": "estimate"
+  },
+  "sharedBills": {
+    "v": 0.24,
+    "u": "share of hospital and test bills that run through the deductible and coinsurance in an ordinary plan",
+    "s": "hcci",
+    "c": "calibrated",
+    "n": "Set so employer-plan members pay about $923 a year (HCCI 2023). Applying published deductibles to every bill would roughly double that: many plans exempt some services or charge a small flat fee."
+  },
+  "copayShare": {
+    "v": 0.045,
+    "u": "flat copays as a share of all bills in an ordinary plan",
+    "s": "hcci",
+    "c": "estimate",
+    "n": "Used only for what members expect to pay, which drives how much care they use."
+  },
+  "typicalYear": {
+    "v": { "mean": 6300, "cv": 3 },
+    "u": "$ of care a privately insured person uses in a year: the average, and the spread relative to it",
+    "s": "hcci",
+    "c": "estimate",
+    "n": "Turns a plan's terms into the share of the bill its members expect to pay."
+  },
+  "copays": {
+    "primaryVisit": { "v": 26, "u": "$", "s": "kff-ehbs", "c": "estimate" },
+    "specialistVisit": { "v": 44, "u": "$", "s": "kff-ehbs", "c": "estimate" },
+    "emergency": { "v": 150, "u": "$ added to the usual sharing", "s": "model", "c": "estimate" },
+    "genericDrug": { "v": 7, "u": "$ per 30-day fill", "s": "kff-ehbs", "c": "estimate" },
+    "brandDrug": { "v": 36, "u": "$ per 30-day fill", "s": "kff-ehbs", "c": "estimate" },
+    "specialtyDrug": { "v": 90, "u": "$ per 30-day fill", "s": "kff-ehbs", "c": "estimate" }
+  },
+  "highDeductibleShare": {
+    "v": 0.29,
+    "u": "share of covered workers in a plan where everything except prevention hits the deductible first",
+    "s": "kff-ehbs",
+    "c": "estimate"
+  },
+  "preventiveShare": {
+    "v": 0.3,
+    "u": "share of primary-care spending that must be free to the member",
+    "s": "model",
+    "c": "estimate"
+  },
+  "nongroupDeductible": {
+    "v": 4200,
+    "u": "$ typical, before income-based reductions",
+    "s": "model",
+    "c": "estimate"
+  },
+  "nongroupReducedBelow": {
+    "v": 2.5,
+    "u": "income, as a multiple of the poverty line, under which a plan of one's own comes with lower cost sharing",
+    "s": "model",
+    "c": "estimate"
+  },
+  "nongroupReducedDeductible": {
+    "v": 700,
+    "u": "$ typical under that income (cost-sharing reductions)",
+    "s": "model",
+    "c": "estimate"
+  },
+  "nongroupOutOfPocketMax": { "v": 7500, "u": "$ single", "s": "model", "c": "estimate" },
+
+  "medicarePartADeductible": {
+    "v": 1600,
+    "u": "$ per hospital episode, 2023",
+    "s": "medpac-hosp",
+    "c": "reported"
+  },
+  "medicarePartBDeductible": {
+    "v": 226,
+    "u": "$ per year, 2023",
+    "s": "medpac-hosp",
+    "c": "reported"
+  },
+  "medicareCoinsurance": {
+    "v": 0.2,
+    "u": "member share of physician and outpatient bills",
+    "s": "medpac-hosp",
+    "c": "reported"
+  },
+  "medicareExpectedShare": {
+    "v": { "none": 0.16, "medigap": 0.03, "retiree": 0.06, "medicaid": 0.005 },
+    "u": "share of the bill traditional-Medicare members expect to pay, by second coverage",
+    "s": "medpac-hosp",
+    "c": "estimate"
+  },
+  "supplementPays": {
+    "v": { "medigap": 0.95, "retiree": 0.75, "medicaid": 0.5 },
+    "u": "share of Medicare cost sharing picked up by the second coverage",
+    "s": "macpac",
+    "c": "estimate",
+    "n": "Many states pay providers less than the full cost sharing for people on both programs; the rest is written off."
+  },
+  "skilledSharing": {
+    "v": 0.12,
+    "u": "patient share of short skilled-nursing stays",
+    "s": "medpac-hosp",
+    "c": "estimate"
+  },
+  "privateNursingInsurance": {
+    "v": 0.2,
+    "u": "share of private-pay nursing home bills covered by long-term-care insurance",
+    "s": "nhe",
+    "c": "calibrated"
+  },
+  "privateHomeCareInsurance": {
+    "v": 0.35,
+    "u": "share of privately hired home care covered by insurance",
+    "s": "nhe",
+    "c": "calibrated"
+  },
+  "medicareAdvantageInsurers": {
+    "v": [0.14, 0.29, 0.11, 0.02, 0.06, 0.38],
+    "u": "Medicare Advantage enrolment by insurer, same order as the insurer list; the last group includes Humana (18%)",
+    "s": "kff-ma",
+    "c": "estimate"
+  },
+  "medicareAdvantageSharing": {
+    "v": 0.085,
+    "u": "average member share of Medicare Advantage medical bills",
+    "s": "medpac-ma",
+    "c": "estimate"
+  },
+  "medicareAdvantageMax": {
+    "v": 5000,
+    "u": "$ typical in-network out-of-pocket limit",
+    "s": "kff-ma",
+    "c": "estimate"
+  },
+  "partDSharing": {
+    "v": 0.115,
+    "u": "average member share of net drug spending",
+    "s": "nhe",
+    "c": "calibrated"
+  },
+  "partDMax": {
+    "v": 3300,
+    "u": "$ typical annual drug out-of-pocket, 2023 rules",
+    "s": "model",
+    "c": "estimate"
+  },
+  "medicareDrugPlan": {
+    "v": true,
+    "u": "whether Medicare pays for prescription drugs",
+    "s": "nhe",
+    "c": "reported",
+    "n": "It has since 2006."
+  },
+  "otherDrugCover": {
+    "v": { "none": 0, "medigap": 0.1, "retiree": 0.75, "medicaid": 1 },
+    "u": "share of the drug bills of traditional-Medicare members paid by their second coverage when Medicare pays for none",
+    "s": "model",
+    "c": "estimate",
+    "n": "Used only for years before 2006."
+  },
+  "medicaidSharing": { "v": 0.006, "u": "average member share", "s": "nhe", "c": "estimate" },
+  "militarySharing": { "v": 0.03, "u": "average member share", "s": "nhe", "c": "estimate" },
+
+  "uninsuredPays": {
+    "hospital": {
+      "v": 0.18,
+      "u": "share of the commercial price that uninsured patients end up paying",
+      "s": "model",
+      "c": "estimate",
+      "n": "The rest is charity care and bad debt."
+    },
+    "physician": {
+      "v": 0.55,
+      "u": "share of the commercial price paid",
+      "s": "model",
+      "c": "estimate"
+    },
+    "drugs": {
+      "v": 0.9,
+      "u": "share of the list price paid (mostly generics)",
+      "s": "model",
+      "c": "estimate"
+    }
+  }
+}

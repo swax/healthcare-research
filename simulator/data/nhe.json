@@ -1,0 +1,337 @@
+{
+  "_generated": "by simulator/scripts/derive-nhe.ts from the CMS NHE 2024 release. Do not hand-edit.",
+  "source": "nhe",
+  "unit": "$ millions",
+  "totals": {
+    "nhe": {
+      "1999": 1272521,
+      "2023": 4925324
+    },
+    "publicHealth": {
+      "1999": 40731,
+      "2023": 157993
+    },
+    "research": {
+      "1999": 23365,
+      "2023": 71488
+    },
+    "structures": {
+      "1999": 61041,
+      "2023": 161961
+    }
+  },
+  "matrix": {
+    "1999": {
+      "phc": {
+        "total": 1078505,
+        "oop": 184280,
+        "phi": 357258,
+        "medicare": 206035,
+        "medicaid": 171276,
+        "chip": 1489,
+        "dod": 12330,
+        "va": 17436,
+        "other": 128401
+      },
+      "hospital": {
+        "total": 393630,
+        "oop": 12639,
+        "phi": 126433,
+        "medicare": 120825,
+        "medicaid": 66591,
+        "chip": 465,
+        "dod": 7434,
+        "va": 13361,
+        "other": 45882
+      },
+      "physician": {
+        "total": 269105,
+        "oop": 29709,
+        "phi": 121193,
+        "medicare": 54543,
+        "medicaid": 17549,
+        "chip": 494,
+        "dod": 4101,
+        "va": 1092,
+        "other": 40424
+      },
+      "dental": {
+        "total": 57300,
+        "oop": 25644,
+        "phi": 27836,
+        "medicare": 82,
+        "medicaid": 2188,
+        "chip": 146,
+        "dod": 323,
+        "va": 10,
+        "other": 1070
+      },
+      "otherProf": {
+        "total": 34614,
+        "oop": 10138,
+        "phi": 11918,
+        "medicare": 4483,
+        "medicaid": 1428,
+        "chip": 42,
+        "dod": 0,
+        "va": 0,
+        "other": 6605
+      },
+      "homeHealth": {
+        "total": 32756,
+        "oop": 6786,
+        "phi": 8416,
+        "medicare": 8292,
+        "medicaid": 5791,
+        "chip": 5,
+        "dod": 0,
+        "va": 96,
+        "other": 3370
+      },
+      "nondurable": {
+        "total": 24139,
+        "oop": 22812,
+        "phi": 0,
+        "medicare": 1327,
+        "medicaid": 0,
+        "chip": 0,
+        "dod": 0,
+        "va": 0,
+        "other": 0
+      },
+      "rx": {
+        "total": 105294,
+        "oop": 34937,
+        "phi": 47375,
+        "medicare": 1407,
+        "medicaid": 16756,
+        "chip": 173,
+        "dod": 471,
+        "va": 866,
+        "other": 3308
+      },
+      "dme": {
+        "total": 22157,
+        "oop": 13112,
+        "phi": 2971,
+        "medicare": 3880,
+        "medicaid": 1616,
+        "chip": 30,
+        "dod": 0,
+        "va": 0,
+        "other": 547
+      },
+      "nursing": {
+        "total": 80605,
+        "oop": 25848,
+        "phi": 7406,
+        "medicare": 9541,
+        "medicaid": 29129,
+        "chip": 14,
+        "dod": 0,
+        "va": 1766,
+        "other": 6901
+      },
+      "otherCare": {
+        "total": 58905,
+        "oop": 2654,
+        "phi": 3710,
+        "medicare": 1655,
+        "medicaid": 30226,
+        "chip": 120,
+        "dod": 0,
+        "va": 245,
+        "other": 20295
+      },
+      "stateAdmin": {
+        "total": 4652,
+        "oop": 0,
+        "phi": 0,
+        "medicare": 0,
+        "medicaid": 4244,
+        "chip": 41,
+        "dod": 0,
+        "va": 0,
+        "other": 366
+      },
+      "federalAdmin": {
+        "total": 9819,
+        "oop": 0,
+        "phi": 0,
+        "medicare": 3671,
+        "medicaid": 5399,
+        "chip": 101,
+        "dod": 325,
+        "va": 73,
+        "other": 249
+      },
+      "netCost": {
+        "total": 54409,
+        "oop": 0,
+        "phi": 40057,
+        "medicare": 3467,
+        "medicaid": 2547,
+        "chip": 91,
+        "dod": 0,
+        "va": 0,
+        "other": 8248
+      }
+    },
+    "2023": {
+      "phc": {
+        "total": 4162831,
+        "oop": 525424,
+        "phi": 1342119,
+        "medicare": 962684,
+        "medicaid": 784153,
+        "chip": 20162,
+        "dod": 45217,
+        "va": 117546,
+        "other": 365526
+      },
+      "hospital": {
+        "total": 1501149,
+        "oop": 36824,
+        "phi": 506090,
+        "medicare": 411430,
+        "medicaid": 293830,
+        "chip": 5898,
+        "dod": 17828,
+        "va": 78257,
+        "other": 150991
+      },
+      "physician": {
+        "total": 1026887,
+        "oop": 87278,
+        "phi": 460950,
+        "medicare": 232886,
+        "medicaid": 107966,
+        "chip": 5042,
+        "dod": 19315,
+        "va": 22073,
+        "other": 91377
+      },
+      "dental": {
+        "total": 177456,
+        "oop": 68558,
+        "phi": 74566,
+        "medicare": 10498,
+        "medicaid": 14420,
+        "chip": 3026,
+        "dod": 1730,
+        "va": 1140,
+        "other": 3519
+      },
+      "otherProf": {
+        "total": 166912,
+        "oop": 40539,
+        "phi": 51739,
+        "medicare": 42550,
+        "medicaid": 15398,
+        "chip": 616,
+        "dod": 0,
+        "va": 0,
+        "other": 16069
+      },
+      "homeHealth": {
+        "total": 153627,
+        "oop": 27435,
+        "phi": 33236,
+        "medicare": 51814,
+        "medicaid": 34048,
+        "chip": 74,
+        "dod": 0,
+        "va": 1535,
+        "other": 5483
+      },
+      "nondurable": {
+        "total": 123258,
+        "oop": 118784,
+        "phi": 0,
+        "medicare": 4474,
+        "medicaid": 0,
+        "chip": 0,
+        "dod": 0,
+        "va": 0,
+        "other": 0
+      },
+      "rx": {
+        "total": 432946,
+        "oop": 55491,
+        "phi": 160250,
+        "medicare": 144181,
+        "medicaid": 51802,
+        "chip": 2905,
+        "dod": 6344,
+        "va": 5959,
+        "other": 6013
+      },
+      "dme": {
+        "total": 81935,
+        "oop": 34700,
+        "phi": 18175,
+        "medicare": 16345,
+        "medicaid": 11211,
+        "chip": 236,
+        "dod": 0,
+        "va": 0,
+        "other": 1268
+      },
+      "nursing": {
+        "total": 204954,
+        "oop": 45761,
+        "phi": 18095,
+        "medicare": 43990,
+        "medicaid": 72049,
+        "chip": 17,
+        "dod": 0,
+        "va": 7450,
+        "other": 17592
+      },
+      "otherCare": {
+        "total": 293708,
+        "oop": 10054,
+        "phi": 19018,
+        "medicare": 4515,
+        "medicaid": 183427,
+        "chip": 2348,
+        "dod": 0,
+        "va": 1132,
+        "other": 73214
+      },
+      "stateAdmin": {
+        "total": 15564,
+        "oop": 0,
+        "phi": 0,
+        "medicare": 0,
+        "medicaid": 13162,
+        "chip": 632,
+        "dod": 0,
+        "va": 0,
+        "other": 1769
+      },
+      "federalAdmin": {
+        "total": 42106,
+        "oop": 0,
+        "phi": 0,
+        "medicare": 13957,
+        "medicaid": 20308,
+        "chip": 1742,
+        "dod": 2763,
+        "va": 2068,
+        "other": 1269
+      },
+      "netCost": {
+        "total": 313381,
+        "oop": 0,
+        "phi": 169055,
+        "medicare": 60634,
+        "medicaid": 56058,
+        "chip": 2080,
+        "dod": 0,
+        "va": 0,
+        "other": 25554
+      }
+    }
+  }
+}

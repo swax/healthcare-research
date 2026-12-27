@@ -1,0 +1,212 @@
+{
+  "_about": "What the same system parameters look like in comparable wealthy countries (Australia, Austria, Belgium, Canada, France, Germany, Japan, Netherlands, Sweden, Switzerland, UK). Used to ask how much of the US gap each difference explains. lo and hi bound the uncertainty runs.",
+
+  "usPerPerson": {
+    "v": 13432,
+    "u": "$ per person without research and construction, 2023",
+    "s": "ps-use",
+    "c": "reported",
+    "n": "Published in September 2025. The same authors' edition of March 2026 implies $13,890 for 2023, which matches the accounts used here without research and construction ($13,881). The older figure is kept because the average for similar countries comes from the same edition."
+  },
+  "peerPerPerson": {
+    "v": 7393,
+    "u": "$ per person at purchasing power parity, average of 11 countries, 2023",
+    "s": "ps-use",
+    "c": "reported"
+  },
+  "gapShares": {
+    "v": {
+      "care": [7500, 2969],
+      "drugsAndGoods": [1635, 944],
+      "administration": [925, 245],
+      "prevention": [589, 426],
+      "total": [12197, 6514]
+    },
+    "u": "$ per person, US and peer average, 2021. What is left of the total is long-term care and other services",
+    "s": "ps-peers",
+    "c": "reported"
+  },
+
+  "publicHospitalPrice": {
+    "v": 0.66,
+    "lo": 0.55,
+    "hi": 0.8,
+    "u": "peer public price for the same hospital service relative to US Medicare",
+    "s": "ps-use",
+    "c": "estimate",
+    "n": "2022: heart bypass 0.56, hip replacement 0.62, angioplasty 0.34, outpatient MRI and CT near 1.0. Blended by judgement."
+  },
+  "physicianPrice": {
+    "v": 0.6,
+    "lo": 0.5,
+    "hi": 0.75,
+    "u": "peer physician fees relative to US Medicare",
+    "s": "md-pay-abroad",
+    "c": "estimate"
+  },
+  "physicianPay": {
+    "v": 0.48,
+    "lo": 0.4,
+    "hi": 0.6,
+    "u": "peer physician income relative to US",
+    "s": "md-pay-abroad",
+    "c": "reported",
+    "n": "US incomes are more than twice those in Canada, the Netherlands and Sweden."
+  },
+  "nursePay": {
+    "v": 0.72,
+    "lo": 0.6,
+    "hi": 0.85,
+    "u": "peer hospital nurse pay relative to US at purchasing power parity",
+    "s": "oecd-nurses",
+    "c": "estimate",
+    "n": "2023: Canada 0.72, Switzerland 0.72, Netherlands 0.85."
+  },
+  "otherPay": {
+    "v": 0.76,
+    "lo": 0.65,
+    "hi": 0.88,
+    "u": "peer pay for other health workers relative to US",
+    "s": "oecd-nurses",
+    "c": "assumption"
+  },
+  "generalWages": {
+    "v": 0.74,
+    "lo": 0.68,
+    "hi": 0.82,
+    "u": "peer average wage across the whole economy relative to US at purchasing power parity",
+    "s": "oecd-nurses",
+    "c": "estimate",
+    "n": "From the ratio of nurse pay to average wages in the same source."
+  },
+  "brandDrugPrice": {
+    "v": 0.325,
+    "lo": 0.27,
+    "hi": 0.4,
+    "u": "peer price relative to US net price, branded drugs",
+    "s": "rand-drugs",
+    "c": "reported"
+  },
+  "genericDrugPrice": {
+    "v": 1.49,
+    "lo": 1.2,
+    "hi": 1.7,
+    "u": "peer price relative to US, generics",
+    "s": "rand-drugs",
+    "c": "reported"
+  },
+  "payerAdmin": {
+    "v": 278,
+    "lo": 204,
+    "hi": 375,
+    "u": "$ per person, insurance and government administration, 2023",
+    "s": "ps-peers",
+    "c": "estimate",
+    "n": "$245 in 2021, moved to 2023 with total peer spending."
+  },
+  "hospitalAdminShare": {
+    "v": 0.15,
+    "lo": 0.12,
+    "hi": 0.2,
+    "u": "administration as a share of hospital cost",
+    "s": "himmelstein14",
+    "c": "reported",
+    "n": "Canada 12.4%, England 15.5%, Netherlands 19.8%, United States 25.3%."
+  },
+  "billingRatio": {
+    "v": 0.3,
+    "lo": 0.19,
+    "hi": 0.5,
+    "u": "billing cost per encounter relative to US",
+    "s": "himmelstein",
+    "c": "estimate",
+    "n": "Canadian physicians: $87 per person against $465."
+  },
+  "suppliesPrice": {
+    "v": 0.7,
+    "lo": 0.55,
+    "hi": 0.9,
+    "u": "price of devices, supplies and hospital drugs relative to US",
+    "s": "rand-drugs",
+    "c": "assumption"
+  },
+
+  "hospitalVolume": {
+    "v": 1.2,
+    "lo": 1.05,
+    "hi": 1.4,
+    "u": "hospital inpatient resources per person relative to US",
+    "s": "ps-use",
+    "c": "estimate",
+    "n": "Peers admit 1.57 times as many people and keep them longer (9.7 days against 6.5), but the extra admissions are milder."
+  },
+  "outpatientVolume": {
+    "v": 0.7,
+    "lo": 0.55,
+    "hi": 0.9,
+    "u": "outpatient surgery, imaging and infusions per person relative to US",
+    "s": "ps-use",
+    "c": "assumption",
+    "n": "The US does more scans, bypasses and outpatient procedures; no single source covers the whole mix."
+  },
+  "visitVolume": {
+    "v": 1.2,
+    "lo": 1.0,
+    "hi": 1.5,
+    "u": "physician visit resources per person relative to US",
+    "s": "ps-use",
+    "c": "estimate",
+    "n": "About twice as many visits, but shorter ones."
+  },
+  "drugVolume": {
+    "v": 1.0,
+    "lo": 0.85,
+    "hi": 1.15,
+    "u": "prescriptions per person relative to US",
+    "s": "rand-drugs",
+    "c": "assumption"
+  },
+  "longTermSpending": {
+    "v": 1.25,
+    "lo": 1.05,
+    "hi": 1.45,
+    "u": "spending per person on long-term care and other remaining services relative to US",
+    "s": "ps-peers",
+    "c": "estimate",
+    "n": "What is left of each total after hospital, outpatient, drugs, administration and prevention: $1,548 in the US, $1,930 in peers (2021)."
+  },
+  "providerSurplus": {
+    "v": 0.01,
+    "lo": 0.0,
+    "hi": 0.025,
+    "u": "share of provider revenue kept as surplus",
+    "s": "model",
+    "c": "assumption"
+  },
+  "erVolume": {
+    "v": 1.0,
+    "lo": 0.8,
+    "hi": 1.2,
+    "u": "emergency, birth and mental-health care per person relative to US",
+    "s": "model",
+    "c": "assumption"
+  },
+
+  "gdpPerPersonRatio": {
+    "v": 1.2,
+    "lo": 1.15,
+    "hi": 1.45,
+    "u": "US income per person relative to peers",
+    "s": "ps-use",
+    "c": "estimate",
+    "n": "Implied by the source's own figures: ($13,432 / 16.7% of GDP) / ($7,393 / 11.0% of GDP) = 1.20. The upper bound reflects household consumption instead of GDP, where the US lead is larger."
+  },
+  "incomeElasticity": {
+    "v": 1.2,
+    "lo": 1.0,
+    "hi": 1.6,
+    "u": "percent more health spending per percent more income across countries",
+    "s": "model",
+    "c": "assumption"
+  }
+}

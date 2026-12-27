@@ -1,0 +1,662 @@
+{
+  "nhe": {
+    "title": "CMS National Health Expenditure Accounts, NHE by type of service and source of funds, 1960-2024",
+    "url": "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical",
+    "year": 2023
+  },
+  "nhe-fact": {
+    "title": "CMS, NHE fact sheet (spending by type of sponsor, 2025)",
+    "url": "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/nhe-fact-sheet",
+    "year": 2025
+  },
+  "kff-medicare": {
+    "title": "KFF, What to Know about Medicare Spending and Financing (2021 revenue shares)",
+    "url": "https://www.kff.org/medicare/issue-brief/what-to-know-about-medicare-spending-and-financing/",
+    "year": 2021
+  },
+  "census-pop": {
+    "title": "US Census Bureau, Vintage 2023 population estimates by age and sex (rounded; entered from memory, cross-checked against CDC BRFSS denominators)",
+    "url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-national-detail.html",
+    "year": 2023
+  },
+  "kff-fpl": {
+    "title": "KFF State Health Facts, distribution of population by federal poverty level (rounded; entered from memory)",
+    "url": "https://www.kff.org/other/state-indicator/distribution-by-fpl/",
+    "year": 2023
+  },
+  "hhs-poverty": {
+    "title": "HHS 2023 poverty guidelines",
+    "url": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines",
+    "year": 2023
+  },
+  "cdc-mcc": {
+    "title": "Watson et al., Trends in Multiple Chronic Conditions Among US Adults, By Life Stage, BRFSS 2013-2023, Prev Chronic Dis 2025;22:240539",
+    "url": "https://www.cdc.gov/pcd/issues/2025/24_0539.htm",
+    "year": 2023
+  },
+  "hcci": {
+    "title": "Health Care Cost Institute, 2023 Health Care Cost and Utilization Report and national estimates file",
+    "url": "https://healthcostinstitute.org/hccur/",
+    "year": 2023
+  },
+  "hcup246": {
+    "title": "AHRQ HCUP Statistical Brief 246, Overview of US Hospital Stays in 2016",
+    "url": "https://hcup-us.ahrq.gov/reports/statbriefs/sb246-Geographic-Variation-Hospital-Stays.jsp",
+    "year": 2016
+  },
+  "nchs-ed": {
+    "title": "NCHS Data Brief 503, Emergency Department Visit Rates 2022",
+    "url": "https://www.cdc.gov/nchs/products/databriefs/db503.htm",
+    "year": 2022
+  },
+  "hus-visits": {
+    "title": "CDC, Health, United States 2019, table 30: health care visits in the past 12 months (2018)",
+    "url": "https://www.cdc.gov/nchs/data/hus/2019/030-508.pdf",
+    "year": 2018
+  },
+  "hus-stays": {
+    "title": "CDC, Health, United States 2019, table 40: persons with hospital stays (2018)",
+    "url": "https://www.cdc.gov/nchs/data/hus/2019/040-508.pdf",
+    "year": 2018
+  },
+  "ahrq-ed": {
+    "title": "AHRQ, Characteristics of Frequent Users of Three Hospital Emergency Departments (review of published studies)",
+    "url": "https://www.ahrq.gov/patient-safety/settings/emergency-dept/frequent-use.html",
+    "year": 2017
+  },
+  "nchs-office": {
+    "title": "NCHS Data Brief 408, Characteristics of Office-based Physician Visits 2018",
+    "url": "https://www.cdc.gov/nchs/products/databriefs/db408.htm",
+    "year": 2018
+  },
+  "medpac-hosp": {
+    "title": "MedPAC March 2025 Report to the Congress, chapter 3 (hospital inpatient and outpatient services)",
+    "url": "https://www.medpac.gov/document/chapter-3-hospital-inpatient-and-outpatient-services-march-2025-report/",
+    "year": 2023
+  },
+  "cms-hcris": {
+    "title": "CMS, Hospital Provider Cost Report, 2015 to 2024: what every hospital reports about its patients, income and spending",
+    "url": "https://data.cms.gov/provider-compliance/cost-report/hospital-provider-cost-report",
+    "year": 2023
+  },
+  "cms-enrollment": {
+    "title": "CMS, Medicare Monthly Enrollment, yearly averages by state",
+    "url": "https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/medicare-monthly-enrollment",
+    "year": 2023
+  },
+  "medpac-ma": {
+    "title": "MedPAC March 2025 Report to the Congress, chapter 11 (Medicare Advantage status report)",
+    "url": "https://www.medpac.gov/document/chapter-11-the-medicare-advantage-program-status-report-march-2025-report/",
+    "year": 2025
+  },
+  "rand3": {
+    "title": "RAND, Nationwide Evaluation of Health Care Prices Paid by Private Health Plans, round 3 (insurance claims of 2016 to 2018), with its supplemental material",
+    "url": "https://www.rand.org/pubs/research_reports/RR4394.html",
+    "year": 2018
+  },
+  "rand4": {
+    "title": "RAND, Prices Paid to Hospitals by Private Health Plans, round 4 (insurance claims of 2018 to 2020), with its supplemental material",
+    "url": "https://www.rand.org/pubs/research_reports/RRA1144-1.html",
+    "year": 2020
+  },
+  "aspe-directed": {
+    "title": "Mulligan, Volkov and others, An Overview of State-Directed Payments and Medicaid Provider Taxes (HHS, September 2026)",
+    "url": "https://aspe.hhs.gov/sites/default/files/documents/9c1230f7f2cac6000a60fd5ed8e8849c/State-Directed-Payments-Report.pdf",
+    "year": 2025
+  },
+  "aspe-taxes": {
+    "title": "Volkov, Mulligan and Bai, Financing Medicaid through Provider Taxes on Hospitals: Spillover Effects on Employment-Based Coverage Premiums (HHS, October 2026)",
+    "url": "https://aspe.hhs.gov/reports/financing-medicaid-through-provider-taxes-hospitals-spillover-effects-employment-based-coverage",
+    "year": 2019
+  },
+  "rand51": {
+    "title": "RAND, Prices Paid to Hospitals by Private Health Plans, round 5.1 (insurance claims of 2020 to 2022), with its supplemental material",
+    "url": "https://www.rand.org/pubs/research_reports/RRA1144-2-v2.html",
+    "year": 2022
+  },
+  "cbo-prices": {
+    "title": "CBO, The Prices That Commercial Health Insurers and Medicare Pay for Hospitals' and Physicians' Services (January 2022)",
+    "url": "https://www.cbo.gov/publication/57422",
+    "year": 2022
+  },
+  "cbo-approaches": {
+    "title": "CBO, Policy Approaches to Reduce What Commercial Insurers Pay for Hospitals' and Physicians' Services (September 2022)",
+    "url": "https://www.cbo.gov/publication/58222",
+    "year": 2022
+  },
+  "reference-price": {
+    "title": "White and Eguchi, Reference Pricing: A Small Piece of the Health Care Price and Quality Puzzle (National Institute for Health Care Reform, 2014)",
+    "url": "https://nihcr.org/wp-content/uploads/2016/07/Research_Brief_No._18.pdf",
+    "year": 2014
+  },
+  "lab-reference": {
+    "title": "Robinson, Whaley and Brown, Association of Reference Pricing for Diagnostic Laboratory Testing With Changes in Patient Choices, Prices, and Total Spending (JAMA Internal Medicine, 2016)",
+    "url": "https://ajmc.com/view/patient-access-to-reference-pricing-prompts-choice-of-lower-cost-testing-laboratories-cost-savings",
+    "year": 2016
+  },
+  "medpac-fees-23": {
+    "title": "MedPAC Data Book, July 2025, chart 7-2 (physician fee schedule spending by type of service, 2023)",
+    "url": "https://www.medpac.gov/wp-content/uploads/2025/07/July2025_MedPAC_DataBook_Sec7_SEC.pdf",
+    "year": 2023
+  },
+  "medpac-visits-18": {
+    "title": "MedPAC June 2018 Report to the Congress, chapter 3 (rebalancing Medicare’s physician fee schedule toward visits)",
+    "url": "https://www.medpac.gov/wp-content/uploads/import_data/scrape_files/docs/default-source/reports/jun18_ch3_medpacreport_sec.pdf",
+    "year": 2018
+  },
+  "fees-private": {
+    "title": "Clemens and Gottlieb, In the Shadow of a Giant: Medicare’s Influence on Private Physician Payments (Journal of Political Economy, 2017)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5509075",
+    "year": 2017
+  },
+  "fees-volume": {
+    "title": "Clemens and Gottlieb, Do Physicians’ Financial Incentives Affect Medical Treatment and Patient Health? (American Economic Review, 2014)",
+    "url": "https://ideas.repec.org/a/aea/aecrev/v104y2014i4p1320-49.html",
+    "year": 2014
+  },
+  "ruc-accepted": {
+    "title": "Laugesen, Wada and Chen, In Setting Doctors’ Medicare Fees, CMS Almost Always Accepts the Relative Value Update Panel’s Advice on Work Values (Health Affairs, 2012)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5590651",
+    "year": 2010
+  },
+  "cms-bidding": {
+    "title": "CMS fact sheet on competitive bidding for medical equipment (2013)",
+    "url": "https://www.cms.gov/newsroom/fact-sheets/expansion-competitive-bidding-program-will-increase-competition-maintain-quality-and-save-medicare",
+    "year": 2013
+  },
+  "ama-graduates-99": {
+    "title": "American Medical Association policy H-305.935 on residency funding, adopted 1999 (copy kept by the University of North Carolina)",
+    "url": "https://fbaum.unc.edu/lobby/011_Grad_Med/Organizational_Statements/American_Medical_Association/AMA_H.305.935_Policy_Options_for_Support_of_GME.htm",
+    "year": 1999
+  },
+  "cbo-caps26": {
+    "title": "CBO, presentation on capping commercial hospital prices (November 2026), read through secondary coverage",
+    "url": "https://www.cbo.gov/system/files/2026-11/62882-Price-Caps.pdf",
+    "year": 2026
+  },
+  "cbo-sp": {
+    "title": "CBO Working Paper 2020-08, How CBO Analyzes the Costs of Proposals for Single-Payer Health Care Systems",
+    "url": "https://www.cbo.gov/publication/56811",
+    "year": 2020
+  },
+  "cooper19": {
+    "title": "Cooper, Craig, Gaynor, Van Reenen, The Price Ain't Right? Hospital Prices and Health Spending on the Privately Insured, QJE 2019",
+    "url": "https://www.nber.org/papers/w21815",
+    "year": 2011
+  },
+  "craig-aso": {
+    "title": "Craig, Ericson, Starc, How Important Is Price Variation Between Health Insurers?",
+    "url": "https://www.nber.org/papers/w25190",
+    "year": 2018
+  },
+  "ma-prices": {
+    "title": "Brookings, Do Medicare Advantage plans still pay hospitals prices close to traditional Medicare's? (2026); Baker et al., Health Affairs 2016",
+    "url": "https://www.brookings.edu/articles/do-medicare-advantage-plans-still-pay-hospitals-prices-close-to-traditional-medicares/",
+    "year": 2025
+  },
+  "macpac": {
+    "title": "MACPAC, Medicaid hospital payment: comparison across states and to Medicare (2017), updated December 2026",
+    "url": "https://www.macpac.gov/publication/medicaid-hospital-payment-a-comparison-across-states-and-to-medicare/",
+    "year": 2022
+  },
+  "macpac-dsh": {
+    "title": "MACPAC, March 2024 Report to Congress, chapter 3: Annual Analysis of Medicaid DSH Allotments (fiscal 2021 hospital cost reports)",
+    "url": "https://www.macpac.gov/wp-content/uploads/2024/03/Chapter-3-Annual-Analysis-of-Medicaid-Disproportionate-Share-Hospital-Allotments-to-States.pdf",
+    "year": 2021
+  },
+  "kff-feeindex": {
+    "title": "KFF, Medicaid-to-Medicare Fee Index",
+    "url": "https://www.kff.org/medicaid/state-indicator/medicaid-to-medicare-fee-index/",
+    "year": 2019
+  },
+  "kff-ehbs": {
+    "title": "KFF Employer Health Benefits Survey 2023",
+    "url": "https://www.kff.org/health-costs/2023-employer-health-benefits-survey/",
+    "year": 2023
+  },
+  "kff-markets": {
+    "title": "KFF, One or Two Health Systems Controlled the Entire Market for Inpatient Hospital Care in Nearly Half of Metropolitan Areas",
+    "url": "https://www.kff.org/health-costs/one-or-two-health-systems-controlled-the-entire-market-for-inpatient-hospital-care-in-nearly-half-of-metropolitan-areas-in-2022/",
+    "year": 2024
+  },
+  "ama-insurers": {
+    "title": "AMA, Competition in Health Insurance: A Comprehensive Study of US Markets",
+    "url": "https://www.ama-assn.org/system/files/competition-health-insurance-us-markets.pdf",
+    "year": 2024
+  },
+  "kff-ma": {
+    "title": "KFF, Medicare Advantage in 2023: Enrollment Update and Key Trends",
+    "url": "https://kff.org/medicare/issue-brief/medicare-advantage-in-2023-enrollment-update-and-key-trends/",
+    "year": 2023
+  },
+  "kff-coverage": {
+    "title": "KFF, Health Policy 101: The Uninsured Population and Health Coverage; coverage counts under 65 cross-checked against CBO's 2023 baseline (from memory)",
+    "url": "https://www.kff.org/uninsured/health-policy-101-the-uninsured-population-and-health-coverage/",
+    "year": 2024
+  },
+  "kff-nursing": {
+    "title": "KFF, 5 Key Facts About Nursing Facilities and Medicaid; A Look at Nursing Facility Characteristics in 2025",
+    "url": "https://www.kff.org/medicaid/5-key-facts-about-nursing-facilities-and-medicaid/",
+    "year": 2024
+  },
+  "meps-concentration": {
+    "title": "Peterson-KFF Health System Tracker, How do health expenditures vary across the population? (MEPS 2023)",
+    "url": "https://www.healthsystemtracker.org/chart-collection/health-expenditures-vary-across-population-2/",
+    "year": 2023
+  },
+  "cms-age": {
+    "title": "CMS National Health Expenditure Accounts, age and sex tables (2020)",
+    "url": "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/age-and-sex",
+    "year": 2020
+  },
+  "rand-hie": {
+    "title": "Aron-Dine, Einav, Finkelstein, The RAND Health Insurance Experiment, Three Decades Later",
+    "url": "https://www.nber.org/papers/w18642",
+    "year": 2013
+  },
+  "oregon": {
+    "title": "NBER, Oregon Health Insurance Experiment",
+    "url": "https://www.nber.org/programs-projects/projects-and-centers/oregon-health-insurance-experiment",
+    "year": 2012
+  },
+  "kowalski": {
+    "title": "Kowalski, Reconciling Seemingly Contradictory Results from the Oregon Health Insurance Experiment and the Massachusetts Health Reform (REStat 2023)",
+    "url": "https://www.nber.org/papers/w24647",
+    "year": 2023
+  },
+  "cost-shift-review": {
+    "title": "Baker, Does Shift Happen? Key Concepts and Evidence in the Hospital Cost-Shifting Debate (California Health Care Foundation, 2025)",
+    "url": "https://www.chcf.org/resource/does-shift-happen-key-concepts-and-evidence-in-the-hospital-cost-shifting-debate/",
+    "year": 2025
+  },
+  "frakt11": {
+    "title": "Frakt, How Much Do Hospitals Cost Shift? A Review of the Evidence (Milbank Quarterly, 2011)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3160596",
+    "year": 2011
+  },
+  "naic-23": {
+    "title": "NAIC, U.S. Health Insurance Industry Analysis Report, 2023 annual results (table 2, operations by line of business)",
+    "url": "https://content.naic.org/sites/default/files/topics-industry-snapshot-analysis-reports-2023-annual-report-health.pdf",
+    "year": 2023
+  },
+  "white-wu": {
+    "title": "White and Wu, How Do Hospitals Cope with Sustained Slow Growth in Medicare Prices?, HSR 2014",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3922464",
+    "year": 2014
+  },
+  "himmelstein": {
+    "title": "Himmelstein, Campbell, Woolhandler, Health Care Administrative Costs in the United States and Canada, 2017, Annals 2020",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31905376/",
+    "year": 2017
+  },
+  "himmelstein14": {
+    "title": "Himmelstein et al., A Comparison of Hospital Administrative Costs in Eight Nations, Health Affairs 2014",
+    "url": "https://researchonline.lse.ac.uk/id/eprint/59471",
+    "year": 2011
+  },
+  "tseng": {
+    "title": "Tseng et al., Administrative Costs Associated With Physician Billing and Insurance-Related Activities, JAMA 2018",
+    "url": "https://jamanetwork.com/journals/jama/article-abstract/2673148",
+    "year": 2017
+  },
+  "jiwani": {
+    "title": "Jiwani et al., Billing and insurance-related administrative costs in United States' health care, BMC HSR 2014 (shares entered from memory)",
+    "url": "https://bmchealthservres.biomedcentral.com/articles/10.1186/s12913-014-0556-7",
+    "year": 2012
+  },
+  "bls-oews": {
+    "title": "BLS Occupational Employment and Wage Statistics, May 2023, national industry-specific estimates",
+    "url": "https://www.bls.gov/oes/2023/may/oes_nat.htm",
+    "year": 2023
+  },
+  "gottlieb": {
+    "title": "Gottlieb, Polyakova, Rinz, Shiplett, Udalova, Who Values Human Capitalists' Human Capital? The Earnings and Labor Supply of US Physicians (QJE 2025)",
+    "url": "https://www.nber.org/papers/w31469",
+    "year": 2017
+  },
+  "md-pay-abroad": {
+    "title": "NBER Working Paper 34956 (2026), international comparison of physician incomes (abstract)",
+    "url": "https://www.nber.org/papers/w34956",
+    "year": 2026
+  },
+  "oecd-nurses": {
+    "title": "OECD Health at a Glance 2025, remuneration of nurses, with country profiles from World Health Systems Facts",
+    "url": "https://healthsystemsfacts.org/the-us-health-system/us-medical-personnel/",
+    "year": 2023
+  },
+  "ps-peers": {
+    "title": "Peterson-KFF Health System Tracker, What drives health spending in the US compared to other countries? (2021 data)",
+    "url": "https://www.healthsystemtracker.org/brief/what-drives-health-spending-in-the-u-s-compared-to-other-countries/",
+    "year": 2021
+  },
+  "ps-use": {
+    "title": "Peterson-KFF Health System Tracker, How do healthcare prices and use in the US compare to other countries?",
+    "url": "https://www.healthsystemtracker.org/chart-collection/how-do-healthcare-prices-and-use-in-the-u-s-compare-to-other-countries/",
+    "year": 2022
+  },
+  "rand-drugs": {
+    "title": "RAND, International Prescription Drug Price Comparisons (2022 data; net-price adjustment entered from memory)",
+    "url": "https://www.rand.org/pubs/research_reports/RRA788-3.html",
+    "year": 2022
+  },
+  "shrank": {
+    "title": "Shrank, Rogstad, Parekh, Waste in the US Health Care System, JAMA 2019",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31589283/",
+    "year": 2019
+  },
+  "crfb-site": {
+    "title": "Committee for a Responsible Federal Budget, Moving to site neutrality in commercial insurance; Equalizing Medicare payments regardless of site of care",
+    "url": "https://www.crfb.org/papers/moving-site-neutrality-commercial-insurance",
+    "year": 2023
+  },
+  "chir": {
+    "title": "Georgetown CHIR, estimates of hospital price cap savings",
+    "url": "https://chir.georgetown.edu/three-part-strategy/",
+    "year": 2024
+  },
+  "iqvia": {
+    "title": "IQVIA Institute, US medicines spending 2023; Drug Channels gross-to-net estimates",
+    "url": "https://www.iqvia.com/newsroom/2024/05/us-medicines-spending-grew-in-2023-as-greater-access-offset",
+    "year": 2023
+  },
+  "tax-exclusion": {
+    "title": "Tax Policy Center and Treasury estimates of the employer health insurance exclusion",
+    "url": "https://taxpolicycenter.org/briefing-book/what-tax-provisions-subsidize-cost-health-care",
+    "year": 2023
+  },
+  "repo": {
+    "title": "This repository: data/graph.json and data/sheets (2023 flow-of-funds model)",
+    "url": "../../data/graph.json",
+    "year": 2023
+  },
+  "census-99": {
+    "title": "US Census Bureau, resident population by age and sex, July 1, 1999",
+    "url": "https://www2.census.gov/programs-surveys/popest/tables/1990-2000/national/totals/nat-agesex.txt",
+    "year": 1999
+  },
+  "births-99": {
+    "title": "CDC National Vital Statistics Reports 49-1, Births: Final Data for 1999",
+    "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr49/nvsr49_01.pdf",
+    "year": 1999
+  },
+  "bls-work-99": {
+    "title": "BLS Current Population Survey, employment by age, 1999 averages",
+    "url": "https://www.bls.gov/cps/aa1999/AAT3.TXT",
+    "year": 1999
+  },
+  "poverty-line-99": {
+    "title": "HHS, earlier poverty guidelines (1999)",
+    "url": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/prior-hhs-poverty-guidelines-federal-register-references",
+    "year": 1999
+  },
+  "census-poverty-99": {
+    "title": "US Census Bureau, Poverty in the United States: 1999 (P60-210)",
+    "url": "https://www.census.gov/library/publications/2000/demo/p60-210.html",
+    "year": 1999
+  },
+  "census-cover-99": {
+    "title": "US Census Bureau, Health Insurance Coverage: 1999 (P60-211), with the later revision of the series",
+    "url": "https://www.census.gov/library/publications/2000/demo/p60-211.html",
+    "year": 1999
+  },
+  "medicaid-99": {
+    "title": "HHS ASPE, Using MSIS Data to Analyze Medicaid Eligibility and Managed Care Enrollment Patterns in 1999",
+    "url": "https://aspe.hhs.gov/reports/using-msis-data-analyze-medicaid-eligibility-managed-care-enrollment-patterns-1999-0",
+    "year": 1999
+  },
+  "medicare-second-99": {
+    "title": "Federal Reserve FEDS paper 2007-19, second coverage of Medicare members",
+    "url": "https://www.federalreserve.gov/pubs/feds/2007/200719/index.html",
+    "year": 1999
+  },
+  "trustees-hi-99": {
+    "title": "Medicare Hospital Insurance Trustees, annual report 2000",
+    "url": "https://cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/reportstrustfunds/downloads/tr2000hi.pdf",
+    "year": 1999
+  },
+  "trustees-smi-99": {
+    "title": "Medicare Supplementary Medical Insurance Trustees, annual report 2000",
+    "url": "https://cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/reportstrustfunds/downloads/tr2000smi.pdf",
+    "year": 1999
+  },
+  "kff-ehbs-99": {
+    "title": "KFF and HRET, Employer Health Benefits 1999 Annual Survey",
+    "url": "https://www.kff.org/wp-content/uploads/2013/04/the-1999-employer-health-benefits-annual-survey.pdf",
+    "year": 1999
+  },
+  "cdc-obesity-99": {
+    "title": "CDC, obesity and diabetes among US adults, 1999 and 2000",
+    "url": "https://archive.cdc.gov/www_cdc_gov/media/pressrel/r010911.htm",
+    "year": 1999
+  },
+  "stays-99": {
+    "title": "CDC, National Hospital Discharge Survey 1999",
+    "url": "https://www.cdc.gov/nchs/data/ad/ad319.pdf",
+    "year": 1999
+  },
+  "office-99": {
+    "title": "CDC, National Ambulatory Medical Care Survey 1999",
+    "url": "https://www.cdc.gov/nchs/data/ad/ad322.pdf",
+    "year": 1999
+  },
+  "emergency-99": {
+    "title": "CDC, National Hospital Ambulatory Medical Care Survey 1999, emergency department summary",
+    "url": "https://www.cdc.gov/nchs/data/ad/ad320.pdf",
+    "year": 1999
+  },
+  "nursing-99": {
+    "title": "CDC, National Nursing Home Survey 1999",
+    "url": "https://www.cdc.gov/nchs/data/series/sr_13/sr13_152.pdf",
+    "year": 1999
+  },
+  "aha-costs": {
+    "title": "American Hospital Association chartbook, table 4.4: payments relative to cost, by payer, 1995-2016",
+    "url": "https://www.aha.org/system/files/2018-05/2018-chartbook-table-4-4.pdf",
+    "year": 1999
+  },
+  "medpac-02": {
+    "title": "MedPAC March 2002 Report to the Congress, appendix B (hospital margins, 1990-1999)",
+    "url": "https://www.medpac.gov/wp-content/uploads/import_data/scrape_files/docs/default-source/reports/Mar02_AppB.pdf",
+    "year": 1999
+  },
+  "doctor-fees-99": {
+    "title": "Direct Research for MedPAC, Medicare physician payment rates compared to rates paid by the average private insurer, 1999-2001",
+    "url": "https://www.medpac.gov/wp-content/uploads/./import_data/scrape_files/docs/default-source/contractor-reports/Aug03_PhysPayRates-cont-Rpt.pdf",
+    "year": 1999
+  },
+  "medicaid-fees-98": {
+    "title": "Zuckerman et al., Changes in Medicaid Physician Fees, 1998-2003, Health Affairs 2004",
+    "url": "https://www.healthaffairs.org/doi/abs/10.1377/hlthaff.W4.374",
+    "year": 1998
+  },
+  "drugs-99": {
+    "title": "KFF, Prescription Drug Trends (September 2000)",
+    "url": "https://www.kff.org/wp-content/uploads/2000/09/3065-fs-prescription-drug-trends.pdf",
+    "year": 1999
+  },
+  "jobs-99": {
+    "title": "BLS Current Employment Statistics through FRED: hospital jobs (doctors' offices, outpatient centers, home health and nursing homes are the neighboring series)",
+    "url": "https://fred.stlouisfed.org/series/CES6562200001",
+    "year": 1999
+  },
+  "pay-99": {
+    "title": "BLS Occupational Employment Statistics 1999: health practitioners",
+    "url": "https://webarchive.library.unt.edu/web/20090510025203/http://www.bls.gov/oes/1999/oes_29He.htm",
+    "year": 1999
+  },
+  "cpi": {
+    "title": "Minneapolis Fed, consumer price index, annual averages (BLS)",
+    "url": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-",
+    "year": 2023
+  },
+  "bls-doctor": {
+    "title": "BLS, Occupational Employment and Wages, May 2023: family medicine physicians",
+    "url": "https://www.bls.gov/oes/2023/may/oes291215.htm",
+    "year": 2023
+  },
+  "bls-nurse": {
+    "title": "BLS, Occupational Employment and Wages, May 2023: nurse practitioners",
+    "url": "https://www.bls.gov/oes/2023/may/oes291171.htm",
+    "year": 2023
+  },
+  "bls-assistant": {
+    "title": "BLS, Occupational Employment and Wages, May 2023: medical assistants",
+    "url": "https://www.bls.gov/oes/2023/may/oes319092.htm",
+    "year": 2023
+  },
+  "visit-cost": {
+    "title": "Sebring and others, Optimizing Value: A Time-Driven Activity-Based Costing and Workflow Study in Three Different Primary Care Models (University of Virginia and Harvard Business School, poster, 2017)",
+    "url": "https://hit.healthsystem.virginia.edu/sites/hit/assets/File/Departments/PMO/OSE/STFM%202017%20Draft.pdf",
+    "year": 2016
+  },
+  "hcci-labs": {
+    "title": "Health Care Cost Institute, prices of common lab tests at independent labs, offices and hospitals, 2012-2022 (brief, October 2024)",
+    "url": "https://healthcostinstitute.org/images/pdfs/HCCI%20Lab%20Brief_103124.pdf",
+    "year": 2022
+  },
+  "hcci-sites": {
+    "title": "Health Care Cost Institute, Prices in Hospital Outpatient Departments are Consistently Higher than Physician Offices among Site-Neutral Services (2025)",
+    "url": "https://healthcostinstitute.org/all-hcci-reports/trends-in-utilization-and-prices-for-site-neutral-services-in-hospital-outpatient-and-physician-office-settings/",
+    "year": 2022
+  },
+  "hcci-checkups": {
+    "title": "Health Care Cost Institute, Spending on Preventive Services (2022)",
+    "url": "https://healthcostinstitute.org/all-hcci-reports/spending-on-preventive-services-represents-a-small-fraction-of-total-health-care-spending-but-costs-to-individuals-could-be-high-without-aca-protection/",
+    "year": 2019
+  },
+  "clinic-costs": {
+    "title": "Mehrotra and others, Comparing Costs and Quality of Care at Retail Clinics With That of Other Medical Settings for 3 Common Illnesses (Annals of Internal Medicine, 2009)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19721020/",
+    "year": 2006
+  },
+  "clinic-problems": {
+    "title": "Mehrotra and others, Retail Clinics, Primary Care Physicians, and Emergency Departments: A Comparison of Patients’ Visits (Health Affairs, 2008)",
+    "url": "https://www.rand.org/pubs/external_publications/EP20080913.html",
+    "year": 2006
+  },
+  "clinic-new-use": {
+    "title": "Ashwood and others, Retail Clinic Visits for Low-Acuity Conditions Increase Utilization and Spending (Health Affairs, 2016)",
+    "url": "https://www.rand.org/news/press/2016/03/07.html",
+    "year": 2012
+  },
+  "clinic-states": {
+    "title": "Spetz and others, Scope-of-Practice Laws for Nurse Practitioners Limit Cost Savings That Can Be Achieved in Retail Clinics (Health Affairs, 2013)",
+    "url": "https://www.healthaffairs.org/doi/10.1377/hlthaff.2013.0544",
+    "year": 2007
+  },
+  "clinic-count": {
+    "title": "Journal of Urgent Care Medicine, Retail Clinics Shrink by 33% (2026)",
+    "url": "https://www.jucm.com/retail-clinics-shrink-by-33/",
+    "year": 2026
+  },
+  "clinic-patients": {
+    "title": "American Medical News on retail clinics (March 2010)",
+    "url": "https://amednews.com/article/20100301/business/303019953/4/",
+    "year": 2010
+  },
+  "walmart-close": {
+    "title": "CNBC, Walmart to shut its health centers and virtual care (April 30, 2024)",
+    "url": "https://www.cnbc.com/2024/04/30/walmart-to-shutter-health-centers-virtual-care-service.html",
+    "year": 2024
+  },
+  "telehealth-new-use": {
+    "title": "Ashwood and others, Direct-To-Consumer Telehealth May Increase Access To Care But Does Not Decrease Spending (Health Affairs, 2017)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28264950/",
+    "year": 2013
+  },
+  "urgent-care": {
+    "title": "Wang, Mehrotra and Friedman, Urgent Care Centers Deter Some Emergency Department Visits But, On Net, Increase Spending (Health Affairs, 2021)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33819095/",
+    "year": 2019
+  },
+  "emergency-simple": {
+    "title": "Weinick, Burns and Mehrotra, Many Emergency Department Visits Could Be Managed at Urgent Care Centers and Retail Clinics (Health Affairs, 2010)",
+    "url": "https://www.rand.org/news/press/2010/09/07.html",
+    "year": 2006
+  },
+  "rand-ma": {
+    "title": "Eibner and others, Controlling Health Care Spending in Massachusetts: An Analysis of Options (RAND, 2009)",
+    "url": "https://www.rand.org/content/dam/rand/pubs/research_briefs/2009/RAND_RB9464-1.pdf",
+    "year": 2009
+  },
+  "rand-roles": {
+    "title": "Cost of care provided by advanced practice nurses: summary of RAND’s figures for Massachusetts (Campaign for Action)",
+    "url": "https://campaignforaction.org/wp-content/uploads/2016/05/Cost-of-Care-Provided-by-Advanced-Practice-Registered-Nurses.pdf",
+    "year": 2009
+  },
+  "altschuler": {
+    "title": "Altschuler and others, Estimating a Reasonable Patient Panel Size for Primary Care Physicians With Team-Based Task Delegation (Annals of Family Medicine, 2012)",
+    "url": "https://www.annfammed.org/content/10/5/396",
+    "year": 2012
+  },
+  "nurse-share": {
+    "title": "Harvard Medical School, Fourth of US Health Visits Now Delivered by Non-Physicians (2023)",
+    "url": "https://hms.harvard.edu/news/fourth-us-health-visits-now-delivered-non-physicians",
+    "year": 2019
+  },
+  "nurse-states": {
+    "title": "American Association of Nurse Practitioners, state practice environment",
+    "url": "https://storage.aanp.org/www/documents/research/TIP_snapshot.pdf",
+    "year": 2025
+  },
+  "nurse-prices": {
+    "title": "Kleiner and others, Relaxing Occupational Licensing Requirements: Analyzing Wages and Prices for a Medical Service (NBER 19906)",
+    "url": "https://www.nber.org/papers/w19906",
+    "year": 2014
+  },
+  "cochrane-nurses": {
+    "title": "Laurant and others, Nurses as substitutes for doctors in primary care (Cochrane, 2018)",
+    "url": "https://www.cochrane.org/CD001271",
+    "year": 2018
+  },
+  "pharmacist-care": {
+    "title": "Akers and others on care by pharmacists in Washington State (2024; paid for in part by the chain drugstores’ foundation)",
+    "url": "https://sciencedaily.com/releases/2024/05/240528115023.htm",
+    "year": 2023
+  },
+  "mri-shopping": {
+    "title": "Chernew and others, Are Health Care Services Shoppable? Evidence from the Consumption of Lower-Limb MRI Scans (NBER 24869)",
+    "url": "https://nber.org/papers/w24869",
+    "year": 2013
+  },
+  "carpal-tunnel": {
+    "title": "Hurley and others on cost and revenue of carpal tunnel release in a procedure room and an operating room (2026)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41873342/",
+    "year": 2020
+  },
+  "ai-savings": {
+    "title": "Sahni and others, The Potential Impact of Artificial Intelligence on Healthcare Spending (NBER 30857)",
+    "url": "https://www.nber.org/papers/w30857",
+    "year": 2019
+  },
+  "ai-notes": {
+    "title": "Healthcare Dive on a study of AI scribes, doctors’ productivity and revenue",
+    "url": "https://www.healthcaredive.com/news/Study-AI-scribes-boost-physician-productivity-increase-revenue/879731/",
+    "year": 2025
+  },
+  "gallbladder": {
+    "title": "Legorreta and others, Increased Cholecystectomy Rate After the Introduction of Laparoscopic Cholecystectomy (JAMA 1993;270:1429-32; figures from the abstract)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=Increased+cholecystectomy+rate+after+the+introduction+of+laparoscopic+cholecystectomy",
+    "year": 1992
+  },
+  "lasik": {
+    "title": "HumanProgress on the price of laser eye surgery, 1998-2023",
+    "url": "https://humanprogress.org/vision-abundance-doubles/",
+    "year": 2023
+  },
+  "nurses-emergency": {
+    "title": "Chan and Chen, The Productivity of Professions: Evidence from the Emergency Department (NBER 30608)",
+    "url": "https://www.nber.org/papers/w30608",
+    "year": 2022
+  },
+  "health-checks": {
+    "title": "Krogsbøll and others, General health checks in adults for reducing morbidity and mortality from disease (Cochrane, 2019)",
+    "url": "https://www.cochrane.org/CD009009",
+    "year": 2019
+  },
+  "model": {
+    "title": "Modelling choice made for this simulator; see simulator/docs/MODEL.md",
+    "url": "../docs/MODEL.md",
+    "year": 2026
+  }
+}

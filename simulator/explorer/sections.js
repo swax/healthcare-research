@@ -1,0 +1,462 @@
+// Everything below the town: reasons, prices, levers, checks and sources.
+globalThis.Sections = (() => {
+  const { Clinic, Dots, HOSPITALS, UI } = globalThis;
+  const { $, bn, comma, dotRow, el, fillTable, GROUP, HOW, list, long } = UI;
+  const { ofHundred, pct, pebbles, policyRow, rangeText, sign, sim, tabs, usd, words } = UI;
+
+  /** What the page says about hospitals followed over time. */
+  function sinceThen({ costs, facts, prices, years }) {
+    const [slow] = prices.afterCosts;
+    const nurses = (y) => `$${Math.round(years.find((x) => x.year === y).temporary)} billion`;
+    const taxed = (100 * Dots.sum(facts.premiums)) / facts.premiums.length;
+    return {
+      followed: comma(Math.round(costs.owners.all.cases / 100) * 100),
+      followedFrom: String(years[0].year),
+      followedTo: String(years.at(-1).year),
+      priceLater: `${Math.abs(slow.change).toFixed(1)}% ${slow.change < 0 ? 'less' : 'more'}`,
+      priceGive: `${slow.give.toFixed(1)}%`,
+      stillHigh: pct(prices.places.stillHigh),
+      nursesBefore: nurses(2019),
+      nursesAfter: nurses(2022),
+      taxed: `${taxed.toFixed(1)}%`,
+    };
+  }
+
+  function fill(page) {
+    const gap = sim.why.gap;
+    const heldOut = (checks) => checks.filter((c) => c.kind === 'held out');
+    const held = heldOut(sim.checks);
+    const heldThen = heldOut(sim.then.checks);
+    const { facts } = sim.fees;
+    const { dollar, facts: shift } = sim.why;
+    const { claims } = sim.hospitals;
+    /** Higher private prices where one point more of the patients are public or uninsured. */
+    const perPoint = Math.max(...claims.readings.map((r) => r.public.change)) / 10;
+    const numbers = {
+      us: usd(gap.us),
+      peers: usd(gap.peers),
+      gap: usd(gap.gap),
+      wealth: `${usd(gap.wealth.expected)} (${usd(gap.wealth.low)} to ${usd(gap.wealth.high)})`,
+      agents: comma(sim.agents),
+      hospitals: comma(HOSPITALS.hospitals.length),
+      total: words(sim.total),
+      year: String(sim.year),
+      checks: String(sim.checks.length),
+      heldout: String(held.length),
+      missed: String(sim.checks.filter((c) => c.verdict === 'miss').length),
+      heldoutThen: String(heldThen.length),
+      nearThen: String(heldThen.filter((c) => c.verdict !== 'miss').length),
+      services: comma(facts.services),
+      accepted: pct(facts.accepted),
+      checkedAgain: comma(facts.checkedAgain),
+      timeFell: pct(facts.timeFell),
+      valueFell: pct(facts.valueFell),
+      equipment: pct(facts.equipment),
+      graduates: String(facts.graduates),
+      medicareGap: words(dollar.medicare / 1e6),
+      perPoint: pct(dollar.perPoint, 1),
+      realPerPoint: pct(perPoint, 1),
+      claimed: comma(claims.hospitals),
+      sameCity: pct(claims.sameCity.ratio - 1),
+      fewStays: pct(claims.byShare[0].below),
+      fewPrice: claims.byShare[0].price.toFixed(1),
+      slowFrom: String(shift.together[0]),
+      slowTo: String(shift.together[1]),
+      ...sinceThen(sim.overTime),
+      ...Clinic.numbers(sim.clinic),
+    };
+    for (const node of document.querySelectorAll('[data-n]'))
+      node.textContent = numbers[node.dataset.n];
+
+    const BECAUSE = {
+      privatePrice:
+        'Private insurers bargain hospital by hospital and end up paying more than twice the Medicare price.',
+      publicPrice:
+        'Even the government\u2019s own US prices are well above what public systems abroad pay, partly because US staff earn more.',
+      drugs:
+        'After rebates, similar countries pay about a third of the US price for the same brand-name drugs.',
+      payerAdmin:
+        'Running many insurers, plans and programs takes far more staff than running one or a few.',
+      volume:
+        'Americans see doctors and stay in the hospital less often, but get more scans, procedures and newer drugs. It nearly cancels out.',
+      longTerm:
+        'The US spends less than similar countries here. Hollow dots mean the gap would be larger without it.',
+      wages:
+        'Health care has to compete with other employers for staff, and American pay is higher in most jobs.',
+      doctorPremium: 'US doctors earn more than the general difference in pay would predict.',
+      providerAdmin:
+        'Billing, coding, prior approvals and collections inside hospitals and practices.',
+      supplies: 'Devices, equipment, hospital drugs and buildings.',
+      surplus: 'What hospitals and practices keep after costs.',
+      unexplained:
+        'Differences the model cannot assign to any of these. Partly wealth, partly gaps in the data.',
+    };
+    function reasons(view) {
+      const part = gap[view];
+      const rows = [...part.factors]
+        .sort((a, b) => b.amount - a.amount)
+        .concat({
+          factor: 'unexplained',
+          label: 'Not explained',
+          amount: part.unexplained,
+          low: part.unexplainedLow,
+          high: part.unexplainedHigh,
+        });
+      $('reasons').replaceChildren(
+        dotRow(
+          'What similar countries spend',
+          '',
+          usd(gap.peers),
+          '',
+          pebbles(gap.peers / 50, 'base'),
+        ),
+        ...rows.map((f) =>
+          dotRow(
+            f.label,
+            BECAUSE[f.factor],
+            `${f.amount < 0 ? '\u2212' : '+'}${usd(Math.abs(f.amount))}`,
+            `likely ${usd(f.low)} to ${usd(f.high)}`,
+            pebbles(Math.abs(f.amount) / 50, f.amount < 0 ? 'less' : ''),
+          ),
+        ),
+      );
+    }
+    tabs($('why-tabs'), reasons);
+    reasons('price');
+
+    /** What it is, how many dollars, and the same as dots. */
+    const priced = (label, dollars, dots, hot) =>
+      el(
+        'div',
+        { class: `price ${hot ? 'hot' : ''}` },
+        el('span', {}, label),
+        el('b', {}, usd(dollars)),
+        pebbles(dots, 'big'),
+      );
+
+    const TAB = {
+      worker: 'Worker',
+      family: 'New parent',
+      senior: 'Retiree',
+      medicaid: 'Medicaid member',
+      uninsured: 'Uninsured',
+    };
+    function person(id) {
+      const p = sim.portraits.find((x) => x.id === id);
+      const fact = [`A simulated ${p.age}-year-old ${p.sex}`];
+      if (p.conditions.length) fact.push(` with ${list(p.conditions)}`);
+      fact.push(`. Household income ${usd(p.income)}.`);
+      if (p.plan)
+        fact.push(
+          ` Insured through ${p.plan.insurer}, with a ${usd(p.plan.deductible)} deductible.`,
+        );
+      $('person').replaceChildren(
+        el('h3', {}, p.label),
+        el('p', {}, fact.join('')),
+        el(
+          'p',
+          {},
+          `This year of care cost ${usd(p.total)}. The patient paid ${usd(p.outOfPocket)} of it directly.`,
+        ),
+      );
+      const own = {
+        employer: 'Private insurance here',
+        nongroup: 'Private insurance here',
+        medicare: 'Traditional Medicare',
+        medicareAdvantage: 'Medicare Advantage',
+        medicaid: 'Medicaid',
+      }[p.coverage];
+      $('person-prices').replaceChildren(
+        el('h3', {}, 'What each payer would pay for the same hospital and doctor care'),
+        ...p.prices.map(([payer, x]) =>
+          priced(
+            payer.replace(' here', '') + (payer === own ? ' (this person\u2019s plan)' : ''),
+            x,
+            x / 1000,
+            payer.startsWith('Private'),
+          ),
+        ),
+      );
+      fillTable(
+        'bill',
+        p.lines.map(([label, count, medicare, paid, own]) => [
+          label,
+          comma(count),
+          medicare === null ? '\u2013' : usd(medicare),
+          usd(paid),
+          usd(own),
+        ]),
+      );
+    }
+    $('people-tabs').append(
+      ...sim.portraits.map((p, k) =>
+        el('button', { 'data-v': p.id, 'aria-pressed': String(k === 0) }, TAB[p.id]),
+      ),
+    );
+    tabs($('people-tabs'), person);
+    person(sim.portraits[0].id);
+
+    const steps = sim.why.prices;
+    const most = Math.max(...steps.map((x) => x.price));
+    const cost = steps[steps.length - 1];
+    $('multiples').append(
+      ...steps.slice(0, -1).map((x, k) =>
+        el(
+          'li',
+          {
+            class: k === 0 ? 'hot' : '',
+            style: `--w:${(100 * x.price) / most}%;--cost:${(100 * cost.price) / most}%`,
+          },
+          el('span', {}, el('span', {}, x.label), el('b', {}, x.price.toFixed(2))),
+          el('div', { class: 'meter' }),
+        ),
+      ),
+    );
+
+    // What a hospital does with $100 from a private plan.
+    const uses = [
+      ['Care of the plan\u2019s own members', dollar.own],
+      ['What Medicare leaves unpaid', dollar.medicare],
+      ['What Medicaid leaves unpaid', dollar.medicaid],
+      ['What uninsured patients leave unpaid', dollar.uninsured],
+      ['Left over', dollar.left],
+    ];
+    const parts = ofHundred(uses.map(([, x]) => x));
+    $('private-dollar').append(
+      ...uses.map(([label, x], k) => priced(label, parts[k], parts[k], x === dollar.medicare)),
+    );
+
+    // Doctors' fees: what private insurers pay, and what would change without the committee.
+    const dearest = Math.max(...sim.fees.private.map((x) => x[1]));
+    $('fee-prices').append(
+      ...sim.fees.private.map(([label, x]) =>
+        el(
+          'li',
+          { style: `--w:${(100 * x) / dearest}%;--cost:${100 / dearest}%` },
+          el('span', {}, el('span', {}, label), el('b', {}, usd(100 * x))),
+          el('div', { class: 'meter' }),
+        ),
+      ),
+    );
+    const { moved } = sim.policies.find((p) => p.id === 'fees-measured');
+    $('fee-rows').append(
+      ...[
+        [
+          'fees-measured',
+          'Measure the work instead',
+          `Medicare times the work itself. Visits gain 10% and all other services pay for it. About $${comma(moved)} billion changes hands, but the country\u2019s bill hardly moves.`,
+        ],
+        [
+          'fees-trim',
+          'Cut the fees that are too high',
+          'Medicare pays 10% less for procedures, scans and tests and keeps the savings. Private insurers follow most of the way.',
+        ],
+        [
+          'fees-bargain',
+          'Leave it to the market',
+          'There is no official list. Medicare pays doctors what private insurers agree to today, which is more.',
+        ],
+        [
+          'shop-around',
+          'Let patients shop',
+          `Private plans pay one set price for scans, lab tests and planned procedures. Patients who pick a more expensive place pay the difference. An employer that tried this paid ${pct(facts.labTests)} less per lab test.`,
+        ],
+        [
+          'cap200',
+          'For comparison: cap hospital prices',
+          'No private insurer pays a hospital more than twice what Medicare pays.',
+        ],
+      ].map((row) => policyRow(...row)),
+    );
+
+    Clinic.fill(page);
+
+    // Levers: savings to the right of the line, extra cost to the left.
+    const room = Math.max(...sim.policies.map((p) => p.high), 0) * 1.05;
+    const reach = Math.max(...sim.policies.map((p) => -p.low)) * 1.17;
+    const spot = (x) => (100 * (room - x)) / (room + reach);
+    function changes(p) {
+      const after = Dots.amountsUnder(sim, p);
+      const [pay, earn] = [new Map(), new Map()];
+      const add = (map, key, x) => map.set(key, (map.get(key) ?? 0) + x);
+      sim.money.forEach(([from, to, what], r) => {
+        const change = after[r] - page.amountsToday[r];
+        if (change === 0) return;
+        const [a, b] = [sim.nodes[from][0], sim.nodes[to][0]];
+        if (a.startsWith('people/')) add(pay, HOW[sim.what[what]], change);
+        if (b.startsWith('end/')) add(earn, Dots.visible(b, new Set()), change);
+      });
+      const tidy = (map, name) =>
+        [...map]
+          .filter(([, x]) => Math.abs(x) >= 500)
+          .sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]))
+          .map(([key, x]) => el('li', {}, `${name(key)} `, el('b', {}, `${sign(x)}$${bn(x)}B`)));
+      return { pay: tidy(pay, (x) => x), earn: tidy(earn, (x) => long(x)) };
+    }
+    function leverRow(p) {
+      const saves = p.change < 0;
+      const [left, right] = [spot(Math.max(p.change, 0)), spot(Math.min(p.change, 0))];
+      const inside = el('div', { class: 'inside' });
+      const row = el(
+        'details',
+        { class: 'lever' },
+        el(
+          'summary',
+          {},
+          el('span', {}, p.label),
+          el(
+            'span',
+            { class: 'track', style: `--z:${spot(0)}%` },
+            el('span', { class: 'zero' }),
+            el('span', {
+              class: `bar ${saves ? 'down' : 'up'}`,
+              style: `left:${left}%;width:${right - left}%`,
+            }),
+            el('span', {
+              class: 'range',
+              style: `left:${spot(p.high)}%;width:${spot(p.low) - spot(p.high)}%`,
+            }),
+            el(
+              'span',
+              { class: 'num', style: `left:calc(${Math.max(spot(p.low), spot(0))}% + 8px)` },
+              `${saves ? '\u2212' : '+'}$${comma(Math.abs(p.change))}B`,
+            ),
+          ),
+        ),
+        inside,
+      );
+      row.addEventListener('toggle', () => {
+        if (!row.open || inside.childElementCount) return;
+        const c = changes(p);
+        inside.append(
+          el(
+            'div',
+            {},
+            el('p', {}, p.plain),
+            el(
+              'p',
+              {},
+              `Range: ${rangeText(p)}. The answer depends most on this assumption: ${p.driver.charAt(0).toLowerCase()}${p.driver.slice(1)}.`,
+            ),
+            el(
+              'p',
+              {},
+              {
+                model: 'The size of the effect comes out of the simulation.',
+                imported:
+                  'The size of the effect is taken from published work, not from the simulation.',
+                assumed: 'The size of the effect is an assumption. Nobody has measured it well.',
+              }[p.basis],
+              ` Hospital margin afterward: ${p.hospitalMargin < 0 ? '\u2212' : ''}${pct(p.hospitalMargin, 1)}.`,
+              p.atRisk[0] > 20
+                ? ` About ${comma(p.atRisk[0])} more hospitals would lose over 5% a year (${comma(p.atRisk[1])} to ${comma(p.atRisk[2])}, depending on how far they can cut costs).`
+                : '',
+            ),
+            el(
+              'button',
+              {
+                class: 'go',
+                onclick: () => {
+                  page.show('town');
+                  page.setPolicy(p.id);
+                  $('map').scrollIntoView();
+                },
+              },
+              'Show it in the town',
+            ),
+          ),
+          el(
+            'div',
+            {},
+            el('h3', {}, 'What households pay'),
+            el('ul', { class: 'gain' }, c.pay.length ? c.pay : el('li', {}, 'Almost no change')),
+            el('h3', { style: 'margin-top:14px' }, 'What others receive'),
+            el('ul', { class: 'gain' }, c.earn.length ? c.earn : el('li', {}, 'Almost no change')),
+          ),
+        );
+      });
+      return row;
+    }
+    $('lever-list').append(
+      ...Object.entries(GROUP).flatMap(([g, name]) => [
+        el('h3', { style: 'margin:26px 0 8px' }, name),
+        ...sim.policies.filter((p) => p.group === g).map(leverRow),
+      ]),
+    );
+
+    // Trust.
+    const VERDICT = { match: '\u2713 match', close: '\u2248 close', miss: '\u2715 miss' };
+    const show = (x, unit) =>
+      unit === 'percent'
+        ? `${(100 * x).toFixed(Math.abs(x) < 0.2 ? 1 : 0)}%`.replace('-', '\u2212')
+        : unit === 'dollars'
+          ? usd(x)
+          : unit === 'billions'
+            ? `$${x.toFixed(1)}B`
+            : x.toFixed(2);
+    const published = (c) =>
+      c.low === c.high ? show(c.low, c.unit) : `${show(c.low, c.unit)} to ${show(c.high, c.unit)}`;
+    $('facts').append(
+      ...[
+        ['match', 'match within 5%'],
+        ['close', 'are within 20%'],
+        ['miss', 'miss by more'],
+      ].map(([v, text]) =>
+        el('li', {}, el('b', {}, String(held.filter((c) => c.verdict === v).length)), text),
+      ),
+    );
+    $('misses').append(
+      ...sim.checks
+        .filter((c) => c.verdict === 'miss')
+        .map((c) =>
+          el(
+            'li',
+            {},
+            el('h3', {}, c.label),
+            el('div', {}, `Model ${show(c.model, c.unit)}, published ${published(c)}`),
+            c.note ? el('p', {}, c.note) : '',
+          ),
+        ),
+    );
+    const checkTable = (id, checks) =>
+      fillTable(
+        id,
+        checks.map((c) => {
+          const source = sim.sources[c.source];
+          return [
+            c.label,
+            { tuned: 'used to build', 'held out': 'fair test', experiment: 'trial repeated' }[
+              c.kind
+            ],
+            show(c.model, c.unit),
+            source?.url
+              ? el('a', { href: source.url, title: source.title }, published(c))
+              : published(c),
+            VERDICT[c.verdict],
+          ];
+        }),
+      );
+    checkTable('checks', sim.checks);
+    checkTable('checks-then', sim.then.checks);
+    fillTable(
+      'closure',
+      [...sim.closure]
+        .sort((a, b) => b.actual - a.actual)
+        .map((r) => [r.sector, r.payer, comma(r.model), comma(r.actual)]),
+    );
+    $('sources').append(
+      ...Object.values(sim.sources)
+        .filter((s) => s.url)
+        .map((s) => el('li', {}, el('a', { href: s.url }, s.title))),
+    );
+    fillTable(
+      'links',
+      [...Dots.network(sim, page.amountsToday, new Set()).links.values()]
+        .sort(
+          (a, b) => Dots.columnOfStop(a.from) - Dots.columnOfStop(b.from) || b.amount - a.amount,
+        )
+        .map((l) => [long(l.from), long(l.to), bn(l.amount)]),
+    );
+  }
+  return { fill };
+})();

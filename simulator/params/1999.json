@@ -1,0 +1,627 @@
+{
+  "_about": "1999 as a second simulated country. `changes` lists every input that was different then, in 1999 dollars. Whatever is not listed keeps today's value: either it describes how people behave, or no 1999 figure was at hand (local hospital markets, family structure, most illness rates). The rest of the file is not input to the model: it turns 1999 dollars into today's and today's health jobs into those of 1999.",
+
+  "changes": {
+    "people": {
+      "population": {
+        "v": 279000000,
+        "s": "census-99",
+        "c": "reported",
+        "n": "Rounded. The national accounts divide by 279.3M, the census of the year after found 281.4M."
+      },
+      "ageShares": {
+        "v": [3.85, 15.09, 35.59, 15.76, 25.93, 37.94, 44.81, 35.8, 23.39, 18.22, 12.15, 4.18],
+        "s": "census-99",
+        "c": "reported",
+        "n": "12.7% were 65 or older, against 17.7% in 2023."
+      },
+      "femaleShare": {
+        "v": [0.489, 0.489, 0.488, 0.486, 0.489, 0.504, 0.503, 0.511, 0.523, 0.55, 0.599, 0.703],
+        "s": "census-99",
+        "c": "reported"
+      },
+      "births": { "v": 3959417, "s": "births-99", "c": "reported" },
+      "employedByAge": {
+        "v": [0.67, 0.813, 0.823, 0.805, 0.577, 0.176, 0.06, 0.02],
+        "s": "bls-work-99",
+        "c": "reported",
+        "n": "The survey splits people over 74 no further, so the last two are estimates."
+      },
+      "povertyLineOne": { "v": 8240, "s": "poverty-line-99", "c": "reported" },
+      "povertyLineEach": { "v": 2820, "s": "poverty-line-99", "c": "reported" },
+      "medianFplByEarners": {
+        "v": [1.4, 2.9, 5.3],
+        "s": "census-poverty-99",
+        "c": "calibrated",
+        "n": "Set so that about 12% of people are below the poverty line and 30% below twice the line, as in the survey."
+      },
+      "medianFplRetired": { "v": 2.6, "s": "census-poverty-99", "c": "calibrated" },
+      "conditions": {
+        "obesity": {
+          "v": [0.0, 0.12, 0.155, 0.212, 0.173],
+          "s": "cdc-obesity-99",
+          "c": "estimate",
+          "n": "18.9% of adults in 1999. The split by age follows today's pattern."
+        },
+        "diabetes": {
+          "v": [0.0, 0.003, 0.013, 0.078, 0.145],
+          "s": "cdc-obesity-99",
+          "c": "estimate",
+          "n": "6.9% of adults in 1999, split by age like today."
+        }
+      }
+    },
+
+    "coverage": {
+      "targets": {
+        "employer": {
+          "v": 154000000,
+          "s": "census-cover-99",
+          "c": "estimate",
+          "n": "The survey finds 172M to 175M with job-based cover at any time in the year. People who also had Medicare, Medicaid or military cover are counted there instead."
+        },
+        "medicaid": {
+          "v": 26500000,
+          "s": "medicaid-99",
+          "c": "estimate",
+          "n": "32M to 34M a month on the rolls, less 6.5M who also had Medicare."
+        },
+        "chip": {
+          "v": 1300000,
+          "s": "medicaid-99",
+          "c": "estimate",
+          "n": "The program was a year old. About 2M children had been in it at some point by the end of 1999."
+        },
+        "nongroup": {
+          "v": 12500000,
+          "s": "census-cover-99",
+          "c": "estimate",
+          "n": "15.8M under 65 bought a plan themselves; some had other cover as well."
+        },
+        "military": { "v": 5000000, "s": "census-cover-99", "c": "estimate" },
+        "medicare": { "v": 39200000, "s": "trustees-hi-99", "c": "reported" },
+        "medicareUnder65": { "v": 5000000, "s": "trustees-hi-99", "c": "reported" },
+        "dual": { "v": 6500000, "s": "medicare-second-99", "c": "estimate" }
+      },
+      "medicaidRules": {
+        "v": {
+          "child": { "limit": 2.4, "usual": 1.3 },
+          "birth": { "limit": 2.4, "usual": 1.3 },
+          "parent": { "limit": 1.2, "usual": 0.6 },
+          "otherAdult": { "limit": 0.4, "usual": 0.2 }
+        },
+        "s": "model",
+        "c": "assumption",
+        "n": "Before the expansion of 2014, childless adults qualified in few states, and parents only when very poor."
+      },
+      "nongroupPull": {
+        "v": [-0.6, 0, 1.3],
+        "s": "model",
+        "c": "assumption",
+        "n": "There were no subsidies."
+      },
+      "medicareAdvantageShare": {
+        "v": 0.17,
+        "s": "trustees-smi-99",
+        "c": "reported",
+        "n": "6.9M people in Medicare HMOs."
+      },
+      "medicareSupplement": {
+        "v": [0.34, 0.47, 0.19],
+        "s": "medicare-second-99",
+        "c": "estimate",
+        "n": "Employer plan about a third of all members, Medigap 24%, none 13%."
+      },
+      "selfInsuredBySize": {
+        "v": [0.12, 0.14, 0.51, 0.62, 0.62],
+        "s": "kff-ehbs-99",
+        "c": "estimate"
+      },
+      "deductibleBySize": {
+        "v": [164, 164, 107, 107, 107],
+        "s": "kff-ehbs-99",
+        "c": "estimate",
+        "n": "Averages over all plan types, with zero for HMOs. The survey's own averages for one person: $277 at small firms in a traditional plan, $247 in a PPO; $172 to $201 in large ones."
+      },
+      "deductibleFloor": { "v": 0, "s": "kff-ehbs-99", "c": "reported" },
+      "outOfPocketMax": { "v": 1500, "s": "kff-ehbs-99", "c": "estimate" },
+      "coinsurance": {
+        "v": 0.11,
+        "s": "kff-ehbs-99",
+        "c": "estimate",
+        "n": "20% in most traditional plans, 10% or 20% in PPOs, none in HMOs."
+      },
+      "sharedBills": {
+        "v": 0.35,
+        "s": "nhe",
+        "c": "calibrated",
+        "n": "Set with the copays so that patients pay about what the national accounts show for hospitals and doctors."
+      },
+      "copayShare": { "v": 0.06, "s": "kff-ehbs-99", "c": "estimate" },
+      "typicalYear": { "v": { "mean": 2000 }, "s": "kff-ehbs-99", "c": "estimate" },
+      "copays": {
+        "primaryVisit": { "v": 10, "s": "kff-ehbs-99", "c": "reported" },
+        "specialistVisit": { "v": 12, "s": "kff-ehbs-99", "c": "estimate" },
+        "emergency": { "v": 40, "s": "model", "c": "estimate" },
+        "genericDrug": { "v": 7, "s": "model", "c": "estimate" },
+        "brandDrug": { "v": 14, "s": "model", "c": "estimate" },
+        "specialtyDrug": { "v": 14, "s": "model", "c": "estimate" }
+      },
+      "highDeductibleShare": {
+        "v": 0,
+        "s": "kff-ehbs-99",
+        "c": "reported",
+        "n": "Plans with a savings account came with a law of 2003."
+      },
+      "preventiveShare": {
+        "v": 0,
+        "s": "model",
+        "c": "estimate",
+        "n": "Free prevention came with the law of 2010."
+      },
+      "nongroupDeductible": { "v": 1200, "s": "model", "c": "estimate" },
+      "nongroupReducedBelow": { "v": 0, "s": "model", "c": "estimate" },
+      "nongroupOutOfPocketMax": { "v": 3000, "s": "model", "c": "estimate" },
+      "medicarePartADeductible": { "v": 768, "s": "trustees-hi-99", "c": "reported" },
+      "medicarePartBDeductible": { "v": 100, "s": "trustees-smi-99", "c": "reported" },
+      "medicareExpectedShare": {
+        "v": { "none": 0.25, "medigap": 0.1, "retiree": 0.08, "medicaid": 0.01 },
+        "s": "model",
+        "c": "assumption",
+        "n": "Higher than today because drugs were not covered."
+      },
+      "medicareAdvantageInsurers": {
+        "v": [0.14, 0.07, 0.11, 0.03, 0.12, 0.53],
+        "s": "model",
+        "c": "estimate",
+        "n": "From memory. The last group includes PacifiCare and Humana."
+      },
+      "medicareAdvantageSharing": { "v": 0.04, "s": "model", "c": "estimate" },
+      "partDSharing": {
+        "v": 0.7,
+        "s": "nhe",
+        "c": "calibrated",
+        "n": "There was no Part D. Medicare HMOs offered some drug cover, usually with a yearly limit on what they paid."
+      },
+      "partDMax": {
+        "v": 100000,
+        "s": "model",
+        "c": "estimate",
+        "n": "No limit on what a member paid."
+      },
+      "medicareDrugPlan": { "v": false, "s": "nhe", "c": "reported" },
+      "privateNursingInsurance": { "v": 0.3, "s": "nhe", "c": "calibrated" },
+      "uninsuredPays": {
+        "hospital": {
+          "v": 0.3,
+          "s": "model",
+          "c": "estimate",
+          "n": "Private prices were closer to cost, so the same payment is a larger share of them."
+        },
+        "drugs": { "v": 1, "s": "drugs-99", "c": "estimate" }
+      }
+    },
+
+    "care": {
+      "services": {
+        "inpatient": {
+          "v": { "esiUse": 0.0326, "esiPrice": 9190, "ratio": 1.1, "medicareSpend": 2880 },
+          "s": "stays-99",
+          "c": "estimate",
+          "n": "Stays per person from the hospital survey, scaled to employer-plan members by today's ratio. Medicare: $85.4B of hospital benefits plus deductibles over 32.5M members and about 0.35 stays each. Private price about 10% above Medicare for stays in 1996-2001 (Selden et al. 2015, https://www.rand.org/pubs/external_publications/EP50983.html)."
+        },
+        "emergency": {
+          "v": { "esiUse": 0.155, "esiPrice": 287, "ratio": 1.25, "medicareSpend": 99 },
+          "s": "emergency-99",
+          "c": "estimate",
+          "n": "The survey finds 20.5 visits per 100 privately insured people, close to today's 21."
+        },
+        "opSurgery": {
+          "v": { "esiUse": 0.155, "esiPrice": 840, "ratio": 1.25, "medicareSpend": 190 },
+          "s": "trustees-smi-99",
+          "c": "estimate",
+          "n": "Medicare's outpatient total, split over services in today's proportions."
+        },
+        "opTests": {
+          "v": { "esiUse": 2.0, "esiPrice": 89, "ratio": 1.25, "medicareSpend": 255 },
+          "s": "trustees-smi-99",
+          "c": "estimate"
+        },
+        "opDrugs": {
+          "v": { "esiUse": 0.04, "esiPrice": 312, "ratio": 1.25, "medicareSpend": 30 },
+          "s": "model",
+          "c": "estimate"
+        },
+        "primaryVisit": {
+          "v": { "esiUse": 3.1, "esiPrice": 57, "ratio": 1.1, "medicareSpend": 235 },
+          "s": "office-99",
+          "c": "estimate",
+          "n": "People under 65 went to a doctor's office about as often as in 2019. The price is an estimate from Medicare's $34.73 per point of its fee schedule."
+        },
+        "specialistVisit": {
+          "v": { "esiUse": 1.0, "esiPrice": 90, "ratio": 1.2, "medicareSpend": 370 },
+          "s": "office-99",
+          "c": "estimate"
+        },
+        "mentalVisit": {
+          "v": { "esiUse": 0.7, "esiPrice": 85, "ratio": 1.0, "medicareSpend": 25 },
+          "s": "model",
+          "c": "estimate"
+        },
+        "procedures": {
+          "v": { "esiUse": 0.37, "esiPrice": 567, "ratio": 1.35, "medicareSpend": 480 },
+          "s": "doctor-fees-99",
+          "c": "estimate",
+          "n": "Private insurers paid 1.28 to 1.32 times Medicare for doctors overall: close to it for visits, well above it for procedures, scans and tests."
+        },
+        "tests": {
+          "v": { "esiUse": 1.2, "esiPrice": 173, "ratio": 1.35, "medicareSpend": 395 },
+          "s": "doctor-fees-99",
+          "c": "estimate"
+        },
+        "clinicInfusions": {
+          "v": { "esiUse": 0.14, "esiPrice": 354, "ratio": 1.25, "medicareSpend": 250 },
+          "s": "trustees-smi-99",
+          "c": "estimate"
+        },
+        "therapy": {
+          "v": { "esiUse": 1.6, "esiPrice": 38.5, "ratio": 1.1, "medicareSpend": 100 },
+          "s": "model",
+          "c": "estimate"
+        },
+        "ambulance": {
+          "v": { "esiUse": 0.035, "esiPrice": 336, "ratio": 1.4, "medicareSpend": 65 },
+          "s": "model",
+          "c": "estimate"
+        }
+      },
+      "birth": { "v": { "esiPrice": 3630, "ratio": 1.1 }, "s": "stays-99", "c": "estimate" },
+      "newborn": { "v": { "esiPrice": 3190, "ratio": 1.1 }, "s": "stays-99", "c": "estimate" },
+      "access": {
+        "medicaid": {
+          "v": [1.35, 2.3, 0.9, 0.9, 0.8, 0.8, 0.9, 1.0, 0.5],
+          "s": "emergency-99",
+          "c": "calibrated",
+          "n": "64 emergency visits per 100 Medicaid members in 1999, 99 in 2022."
+        },
+        "uninsured": {
+          "v": [1.35, 3.5, 0.8, 0.5, 0.8, 0.7, 0.85, 0.3, 0.45],
+          "s": "emergency-99",
+          "c": "calibrated",
+          "n": "40 emergency visits per 100 uninsured people."
+        }
+      },
+      "drugs": {
+        "generic": {
+          "v": { "esiFills": 3.4, "esiPrice": 18, "medicareFills": 11, "medicarePrice": 18 },
+          "s": "drugs-99",
+          "c": "estimate",
+          "n": "10.1 prescriptions per person in 1999, fewer than half of them generic. The split over drug classes is from memory, and prices are set so that the total fits the accounts."
+        },
+        "glp1": {
+          "v": { "esiFills": 0, "medicareFills": 0 },
+          "s": "drugs-99",
+          "c": "reported",
+          "n": "The first one came in 2005."
+        },
+        "immunology": {
+          "v": {
+            "esiFills": 0.001,
+            "esiPrice": 1000,
+            "medicareFills": 0.001,
+            "medicarePrice": 1000,
+            "net": 0.95
+          },
+          "s": "model",
+          "c": "estimate",
+          "n": "The first of these drugs had just been approved."
+        },
+        "oncology": {
+          "v": {
+            "esiFills": 0.005,
+            "esiPrice": 250,
+            "medicareFills": 0.05,
+            "medicarePrice": 250,
+            "net": 0.95
+          },
+          "s": "model",
+          "c": "estimate"
+        },
+        "antiviral": {
+          "v": {
+            "esiFills": 0.012,
+            "esiPrice": 300,
+            "medicareFills": 0.02,
+            "medicarePrice": 300,
+            "net": 0.95
+          },
+          "s": "model",
+          "c": "estimate"
+        },
+        "cns": {
+          "v": {
+            "esiFills": 0.75,
+            "esiPrice": 75,
+            "medicareFills": 1.0,
+            "medicarePrice": 75,
+            "net": 0.93
+          },
+          "s": "model",
+          "c": "estimate"
+        },
+        "respiratory": {
+          "v": {
+            "esiFills": 0.3,
+            "esiPrice": 50,
+            "medicareFills": 0.8,
+            "medicarePrice": 50,
+            "net": 0.93
+          },
+          "s": "model",
+          "c": "estimate"
+        },
+        "hormones": {
+          "v": {
+            "esiFills": 1.0,
+            "esiPrice": 25,
+            "medicareFills": 0.8,
+            "medicarePrice": 25,
+            "net": 0.93
+          },
+          "s": "model",
+          "c": "estimate"
+        },
+        "insulin": {
+          "v": {
+            "esiFills": 0.1,
+            "esiPrice": 45,
+            "medicareFills": 0.6,
+            "medicarePrice": 45,
+            "net": 0.93
+          },
+          "s": "model",
+          "c": "estimate"
+        },
+        "cardio": {
+          "v": {
+            "esiFills": 0.5,
+            "esiPrice": 62,
+            "medicareFills": 4.5,
+            "medicarePrice": 62,
+            "net": 0.93
+          },
+          "s": "model",
+          "c": "estimate"
+        },
+        "otherBrand": {
+          "v": {
+            "esiFills": 1.5,
+            "esiPrice": 60,
+            "medicareFills": 4.5,
+            "medicarePrice": 60,
+            "net": 0.93
+          },
+          "s": "model",
+          "c": "estimate"
+        }
+      },
+      "medicareBrandNet": { "v": 1, "s": "model", "c": "estimate" },
+      "medicaidDrugNet": {
+        "v": 0.85,
+        "s": "model",
+        "c": "estimate",
+        "n": "Rebates of at least 15.1% of the list price."
+      },
+      "longTerm": {
+        "nursingResidents": {
+          "v": 1389600,
+          "s": "nursing-99",
+          "c": "reported",
+          "n": "1,628,300 residents less the 238,700 whose stay Medicare was paying for."
+        },
+        "nursingByAge": {
+          "v": [0, 0, 0.0002, 0.0008, 0.003, 0.0107, 0.0426, 0.181],
+          "s": "nursing-99",
+          "c": "reported",
+          "n": "Residents per person of that age. The split under 65 is an estimate."
+        },
+        "nursingMedicaidPrice": {
+          "v": 38832,
+          "s": "nursing-99",
+          "c": "reported",
+          "n": "$106.39 a day."
+        },
+        "nursingPrivatePrice": {
+          "v": 41975,
+          "s": "nursing-99",
+          "c": "reported",
+          "n": "$115.00 a day."
+        },
+        "nursingResidentShare": { "v": 0.2, "s": "model", "c": "estimate" },
+        "nursingSpendDown": {
+          "v": 11,
+          "s": "nursing-99",
+          "c": "calibrated",
+          "n": "Set so that Medicaid pays for about 69% of long-stay residents (955,700 people)."
+        },
+        "skilledSpend": {
+          "v": 300,
+          "s": "trustees-hi-99",
+          "c": "estimate",
+          "n": "Medicare paid $11.7B for skilled nursing. The accounts count the part in hospital units as hospital care."
+        },
+        "skilledPrice": { "v": 7000, "s": "model", "c": "estimate" },
+        "homeHealthSpend": { "v": 215, "s": "nhe", "c": "calibrated" },
+        "homeHealthPrice": { "v": 2700, "s": "model", "c": "estimate" },
+        "homeHealthUnder65": { "v": 0.015, "s": "nhe", "c": "calibrated" },
+        "homeAideUsers": { "v": 1200000, "s": "nhe", "c": "calibrated" },
+        "homeAidePrice": { "v": 9500, "s": "nhe", "c": "calibrated" },
+        "communityUsers": { "v": 2500000, "s": "nhe", "c": "calibrated" },
+        "communityPrice": { "v": 12000, "s": "nhe", "c": "calibrated" }
+      },
+      "simplePayers": {
+        "v": {
+          "dental": {
+            "employer": 0.68,
+            "nongroup": 0.2,
+            "medicaid": 0.55,
+            "chip": 0.95,
+            "medicare": 0.2,
+            "medicareAdvantage": 0.05,
+            "military": 0.6,
+            "uninsured": 0
+          },
+          "equipment": {
+            "employer": 0.22,
+            "nongroup": 0.15,
+            "medicaid": 0.8,
+            "chip": 0.8,
+            "medicare": 0.55,
+            "medicareAdvantage": 0.55,
+            "military": 0.4,
+            "uninsured": 0
+          }
+        },
+        "s": "nhe",
+        "c": "calibrated"
+      },
+      "simple": {
+        "dental": { "v": { "price": 125 }, "s": "nhe", "c": "calibrated" },
+        "equipment": { "v": { "price": 115 }, "s": "nhe", "c": "calibrated" },
+        "otc": { "v": { "price": 22.5 }, "s": "nhe", "c": "calibrated" }
+      }
+    },
+
+    "markets": {
+      "selfInsuredShare": { "v": 0.44, "s": "kff-ehbs-99", "c": "estimate" },
+      "bargaining": {
+        "hospitalMultiple": {
+          "v": 1.15,
+          "s": "aha-costs",
+          "c": "estimate",
+          "n": "Private plans paid 115.1% of cost and Medicare 100.0%. For 2016 the same source gives 144.8% and 86.8%, or 1.67 times."
+        }
+      },
+      "physicianEmployedShare": { "v": 0.25, "s": "model", "c": "estimate" },
+      "publicPrices": {
+        "medicaidHospital": {
+          "v": 0.76,
+          "s": "aha-costs",
+          "c": "estimate",
+          "n": "Medicaid paid 95.7% of cost with supplements and Medicare 100.0%, so 0.96 times Medicare."
+        },
+        "medicaidSupplement": { "v": 0.2, "s": "aha-costs", "c": "estimate" },
+        "medicaidPhysician": { "v": 0.64, "s": "medicaid-fees-98", "c": "reported" }
+      }
+    },
+
+    "finance": {
+      "hospital": {
+        "medicareMargin": { "v": 0.047, "s": "medpac-02", "c": "reported" },
+        "operatingMargin": {
+          "v": 0.036,
+          "s": "medpac-02",
+          "c": "reported",
+          "n": "Total margin, which includes investment income."
+        },
+        "marginSpread": {
+          "v": 0.65,
+          "s": "medpac-02",
+          "c": "calibrated",
+          "n": "The middle half of hospitals lay within 9.4 points then, against 14.4 now."
+        },
+        "marginQuartiles": { "v": [-0.024, 0.025, 0.07], "s": "medpac-02", "c": "reported" }
+      },
+      "insurer": {
+        "medicaidPlanShare": { "v": 0.15, "s": "medicaid-99", "c": "estimate" }
+      },
+      "employer": {
+        "singleShare": { "v": 0.185, "s": "kff-ehbs-99", "c": "reported" },
+        "familyShare": { "v": 0.303, "s": "kff-ehbs-99", "c": "reported" }
+      },
+      "financing": {
+        "federalTaxRate": {
+          "v": [0.03, 0.09, 0.14, 0.18, 0.26],
+          "s": "model",
+          "c": "estimate",
+          "n": "From memory of the same CBO tables. Only the pattern matters."
+        },
+        "medicarePremiums": { "v": 0.09, "s": "trustees-smi-99", "c": "reported" },
+        "medicaidFederalShare": { "v": 0.584, "s": "nhe", "c": "reported" },
+        "chipFederalShare": { "v": 0.696, "s": "nhe", "c": "reported" },
+        "marketplaceCredits": {
+          "v": 0,
+          "s": "model",
+          "c": "estimate",
+          "n": "They started in 2014."
+        },
+        "publicHealth": { "v": { "federal": 0.112, "state": 0.888 }, "s": "nhe", "c": "reported" },
+        "investment": {
+          "v": { "federal": 0.31, "state": 0.13, "private": 0.56 },
+          "s": "nhe",
+          "c": "estimate"
+        }
+      },
+      "labor": {
+        "benefitLoad": { "v": 1.36, "s": "model", "c": "estimate" },
+        "ownerDentistIncome": { "v": 10000, "s": "model", "c": "estimate" }
+      },
+      "costStructure": {
+        "v": { "hospital": { "supplies": 0.16, "capital": 0.085, "margin": 0.036 } },
+        "s": "medpac-02",
+        "c": "estimate"
+      },
+      "drugChain": {
+        "v": {
+          "brandMakers": 0.7,
+          "genericMakers": 0.06,
+          "pharmacies": 0.21,
+          "wholesalersPbms": 0.03
+        },
+        "s": "model",
+        "c": "estimate",
+        "n": "From memory of a KFF chartbook: makers kept about three quarters of the retail price."
+      }
+    }
+  },
+
+  "toToday": {
+    "v": 1.829,
+    "u": "2023 dollars that buy what $1 bought in 1999",
+    "s": "cpi",
+    "c": "reported",
+    "n": "Consumer prices: 166.6 in 1999, 304.7 in 2023."
+  },
+  "jobs": {
+    "v": {
+      "hospital": 0.7325,
+      "physician": 0.55,
+      "dental": 0.64,
+      "otherProf": 0.38,
+      "homeHealth": 0.388,
+      "nursing": 0.825,
+      "otherCare": 0.65,
+      "drugMakers": 0.79,
+      "healthInsurers": 0.77
+    },
+    "u": "jobs in 1999 for each job in 2023, by sector",
+    "s": "jobs-99",
+    "c": "estimate",
+    "n": "Hospitals, doctors' offices with outpatient centers, home health and nursing homes are from the survey of employers. The rest is from memory. Each sector keeps today's mix of occupations."
+  },
+  "pay": {
+    "v": {
+      "physicians": 0.5,
+      "nurses": 0.471,
+      "otherClinical": 0.45,
+      "aides": 0.451,
+      "admin": 0.44,
+      "otherStaff": 0.45,
+      "total": 0.45
+    },
+    "u": "yearly pay in 1999 for each $ in 2023, by kind of worker",
+    "s": "pay-99",
+    "c": "estimate",
+    "n": "Nurses $44,470 against $94,480, aides $17,860 against $39,610. The other kinds follow average health pay per hour, $13.49 against $28.92, less a little for a mix that has moved toward better-paid work."
+  }
+}

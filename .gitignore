@@ -1,3 +1,6 @@
 node_modules/
 dist/
 references/
+# RAND lets us use its prices by hospital, but not post them online
+simulator/data/rand.json
+simulator/explorer/rand.js

@@ -1,0 +1,2213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Health cost simulator</title>
+    <meta
+      name="claude:search"
+      content="An interactive explainer of why American health care costs so much. The country is a small town of 1,000 people, like a city-building game: patients, workers, bills and coins move between homes, employers, insurers, a hospital and clinics. The reader follows one resident, compares prices for the same care, switches to 1999, tries 31 policy changes, runs a small clinic to see what a visit has to cost and looks up what any real hospital reports about its beds, patients and money. It also covers the AMA committee (RUC) that advises on doctors' fees, and why technology has not made care cheaper. A second view shows the money as moving dots."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --sea: #0a2540;
+        --deep: #071c31;
+        --box: #17406a;
+        --lift: #22568a;
+        --on: #fff;
+        --soft: #b9cde2;
+        --rule: #2b5076;
+        --money: #ee5d86;
+        --patients: #2f93e0;
+        --work: #b99a1c;
+        --sky: #8fd3ff;
+        --paper: light-dark(#fff, #0d2b49);
+        --ink: light-dark(#0a2540, #fff);
+        --quiet: light-dark(#4d6278, #b9cde2);
+        --hair: light-dark(#cfdbe7, #2b5076);
+        --tint: light-dark(#8fd3ff, #133f66);
+        --tintink: light-dark(#0a2540, #fff);
+        --tintquiet: light-dark(#23435f, #c6d8ea);
+        --mark: light-dark(#d63c69, #ee5d86);
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 16px;
+      }
+      body {
+        margin: 0;
+        background: var(--sea);
+        color: var(--on);
+        font:
+          16px/1.5 'Hanken Grotesk',
+          'Segoe UI',
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      section,
+      header,
+      footer {
+        padding: clamp(28px, 4vw, 60px) max(16px, calc((100vw - 1240px) / 2), 4vw);
+      }
+      header {
+        padding-bottom: 14px;
+      }
+      header p {
+        max-width: 92ch;
+      }
+      #map {
+        padding-top: 0;
+      }
+      h1 {
+        font-weight: 300;
+        font-size: clamp(32px, 4.6vw, 52px);
+        line-height: 1.05;
+        margin: 0 0 14px;
+        text-wrap: balance;
+      }
+      h2 {
+        font-weight: 300;
+        font-size: clamp(28px, 3.4vw, 40px);
+        line-height: 1.1;
+        margin: 0 0 12px;
+        text-wrap: balance;
+      }
+      h3 {
+        font-weight: 500;
+        font-size: 18px;
+        line-height: 1.3;
+        margin: 0 0 6px;
+      }
+      p {
+        margin: 0 0 12px;
+        max-width: 68ch;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 3px;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid var(--sky);
+        outline-offset: 2px;
+      }
+      .paper {
+        background: var(--paper);
+        color: var(--ink);
+      }
+      .paper p,
+      .paper small {
+        color: var(--quiet);
+      }
+      .tint {
+        background: var(--tint);
+        color: var(--tintink);
+      }
+      .tint p,
+      .tint small {
+        color: var(--tintquiet);
+      }
+      .paper :focus-visible,
+      .tint :focus-visible {
+        outline-color: var(--ink);
+      }
+      #map p,
+      #hospitals p,
+      #hospitals small,
+      #levers p,
+      #levers small,
+      footer {
+        color: var(--soft);
+      }
+      small {
+        font-size: 14px;
+      }
+
+      /* Controls */
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin: 14px 0 10px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        text-align: left;
+        gap: 9px;
+        min-height: 44px;
+        padding: 4px 14px;
+        border: 1px solid var(--rule);
+        border-radius: 22px;
+        background: none;
+        line-height: 1.2;
+      }
+      .pill i {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        flex: none;
+        background: var(--c, transparent);
+        border: 2px solid var(--c, var(--soft));
+      }
+      .pill small {
+        color: var(--soft);
+        display: block;
+      }
+      .pill[aria-pressed='false'] i {
+        background: none;
+      }
+      .pill[aria-pressed='false'] {
+        color: var(--soft);
+      }
+      .pill[aria-pressed='true'] {
+        background: var(--box);
+      }
+      .pill:hover {
+        border-color: var(--sky);
+      }
+      .field {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      select {
+        min-height: 44px;
+        max-width: min(100%, 400px);
+        padding: 6px 12px;
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        background: var(--box);
+        font-size: 16px;
+      }
+      option,
+      optgroup {
+        background: var(--sea);
+        color: #fff;
+      }
+      .go {
+        min-height: 44px;
+        padding: 6px 16px;
+        border-radius: 22px;
+        border: 1px solid var(--sky);
+        background: none;
+      }
+      .go:hover {
+        background: var(--box);
+      }
+      .go:disabled {
+        border-color: var(--rule);
+        color: var(--soft);
+        background: none;
+        cursor: default;
+      }
+
+      /* Which picture, which change, and what the picture says */
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 12px;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      .change {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-left: auto;
+      }
+      .change label {
+        flex: none;
+      }
+      .change select {
+        max-width: 400px;
+        min-width: 0;
+      }
+      .switch {
+        display: flex;
+        border: 1px solid var(--rule);
+        border-radius: 22px;
+        padding: 3px;
+      }
+      .switch button {
+        min-height: 44px;
+        padding: 0 20px;
+        border: 0;
+        border-radius: 19px;
+        background: none;
+        color: var(--soft);
+      }
+      .switch button[aria-pressed='true'] {
+        background: #fff;
+        color: var(--sea);
+        font-weight: 500;
+      }
+      .say {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px 36px;
+        align-content: start;
+        align-items: end;
+        min-height: 128px;
+        margin-bottom: 8px;
+      }
+      .say h2 {
+        font-size: clamp(24px, 2.6vw, 30px);
+        margin-bottom: 8px;
+      }
+      .say p {
+        margin: 0;
+        max-width: 108ch;
+      }
+      .say p b {
+        color: #fff;
+        font-weight: 600;
+      }
+      .steps {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        color: var(--soft);
+      }
+      .steps > * {
+        flex: none;
+        white-space: nowrap;
+      }
+      .steps span {
+        margin-right: 6px;
+      }
+      #next {
+        background: var(--sky);
+        border-color: var(--sky);
+        color: var(--sea);
+        font-weight: 500;
+        min-width: 76px;
+      }
+      .tries {
+        grid-column: 1/-1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      /* Town */
+      .frame {
+        position: relative;
+        container-type: inline-size;
+      }
+      .huds {
+        position: absolute;
+        inset: 0 0 auto;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px 28px;
+        pointer-events: none;
+        font-size: 14px;
+        line-height: 1.35;
+        color: var(--soft);
+      }
+      .hud {
+        width: 262px;
+      }
+      .hud > * {
+        display: block;
+      }
+      #clock b {
+        font-size: 28px;
+        font-weight: 300;
+        line-height: 1.15;
+        color: #fff;
+        font-variant-numeric: tabular-nums;
+      }
+      #clock span {
+        color: #fff;
+      }
+      #news small {
+        color: var(--sky);
+      }
+      .link {
+        border: 0;
+        background: none;
+        padding: 0;
+        min-height: 32px;
+        color: var(--sky);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        pointer-events: auto;
+      }
+      @media (pointer: coarse) {
+        .link {
+          min-height: 44px;
+        }
+      }
+      #town {
+        position: relative;
+        overflow: hidden;
+        margin: 0 auto;
+      }
+      #town canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      #land {
+        pointer-events: none;
+      }
+      #town-scroll.near {
+        overflow: auto;
+        border-radius: 8px;
+        background: var(--deep);
+        scrollbar-width: thin;
+        scrollbar-color: var(--lift) transparent;
+      }
+      @container (min-width: 1000.1px) {
+        .huds:has(+ .near) {
+          inset: 12px 24px auto 12px;
+        }
+        .huds:has(+ .near) .hud {
+          align-self: start;
+          padding: 8px 14px 10px;
+          border-radius: 8px;
+          background: #071c31e0;
+        }
+      }
+      .tag {
+        position: absolute;
+        left: 0;
+        top: 0;
+        border: 0;
+        border-radius: 6px;
+        padding: 1px 5px;
+        background: none;
+        font-size: 14px;
+        line-height: 17px;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .tag::after {
+        content: '';
+        position: absolute;
+        inset: -5px -3px;
+      }
+      .tag b {
+        display: block;
+        font-weight: 500;
+      }
+      .tag span {
+        display: block;
+        color: var(--soft);
+      }
+      .tag i {
+        font-style: normal;
+      }
+      .tag u {
+        text-decoration: none;
+        font-weight: 600;
+        color: var(--sky);
+      }
+      .tag:hover,
+      .tag[aria-pressed='true'] {
+        background: var(--lift);
+        color: #fff;
+      }
+      .tag:hover span,
+      .tag[aria-pressed='true'] span {
+        color: #fff;
+      }
+      .tag.hood {
+        padding: 4px 10px 5px;
+        background: #071c31d9;
+      }
+      .tag.hood b::before {
+        content: '';
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        margin-right: 6px;
+        border-radius: 2px;
+        background: var(--c);
+      }
+      .tag.hood:hover,
+      .tag.hood[aria-pressed='true'] {
+        background: var(--lift);
+      }
+      .narrow .tag {
+        font-size: 13px;
+        line-height: 16px;
+        padding-inline: 3px;
+      }
+      .narrow .tag i {
+        display: none;
+      }
+      .narrow .tag.hood {
+        padding: 2px 7px;
+      }
+      @container (max-width: 1000px) {
+        .huds {
+          position: static;
+          margin: 4px 0 10px;
+        }
+        .hud {
+          width: auto;
+          flex: 1;
+        }
+      }
+      /* On a phone the town comes right after the clock, and the news goes below it. */
+      @media (max-width: 640px) {
+        .switch button {
+          padding: 0 12px;
+        }
+        .frame {
+          display: flex;
+          flex-direction: column;
+        }
+        .huds {
+          display: contents;
+        }
+        #clock {
+          order: 0;
+          display: grid;
+          grid-template-columns: auto 1fr;
+          column-gap: 16px;
+          margin-bottom: 8px;
+        }
+        #clock b {
+          grid-row: span 2;
+          align-self: center;
+        }
+        #town-scroll {
+          order: 1;
+        }
+        #news {
+          order: 2;
+          min-height: 104px;
+          margin-top: 12px;
+        }
+      }
+      .now {
+        color: #fff !important;
+      }
+      .folk {
+        grid-column: span 2;
+        display: grid;
+        gap: 6px;
+        align-content: start;
+      }
+      #panel .folk button {
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 9px 14px;
+        text-align: left;
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        background: none;
+      }
+      #panel .folk button:hover {
+        background: var(--box);
+      }
+      .folk b {
+        display: block;
+        font-weight: 500;
+      }
+      .folk span {
+        color: var(--soft);
+      }
+
+      /* Map */
+      .scroll {
+        overflow: auto hidden;
+      }
+      #stage {
+        position: relative;
+        min-width: 668px;
+      }
+      #heads {
+        display: flex;
+        justify-content: space-between;
+        min-width: 668px;
+        font-size: 14px;
+        color: var(--sky);
+        line-height: 1.25;
+        align-items: end;
+        margin-bottom: 8px;
+      }
+      #stage canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+        pointer-events: none;
+      }
+      #dots {
+        pointer-events: auto !important;
+        touch-action: pan-x pan-y;
+      }
+      .box,
+      .group,
+      .lane {
+        position: absolute;
+        transition:
+          top 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+          height 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+          opacity 0.3s;
+      }
+      .box {
+        border: 0;
+        padding: 0;
+        background: none;
+        text-align: left;
+        border-radius: 3px;
+      }
+      .box .fill {
+        position: absolute;
+        inset: 0 0 auto;
+        border-radius: 3px;
+        background: var(--box);
+        transition:
+          height 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+          background 0.15s;
+      }
+      .box.less {
+        outline: 1px dashed var(--soft);
+        outline-offset: -1px;
+      }
+      .box:hover .fill {
+        background: var(--lift);
+      }
+      .box[aria-pressed='true'] .fill {
+        background: var(--lift);
+        box-shadow: inset 0 0 0 2px var(--sky);
+      }
+      .box .text {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        display: flex;
+        flex-wrap: wrap;
+        align-content: flex-start;
+        column-gap: 6px;
+        padding: 1px 7px;
+        font-size: 14px;
+        line-height: 18px;
+        white-space: nowrap;
+      }
+      .box .text b {
+        font-weight: 500;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+      }
+      .box .text i {
+        font-style: normal;
+        color: var(--soft);
+      }
+      .box .text u {
+        text-decoration: none;
+        color: var(--sky);
+        font-weight: 600;
+      }
+      .box.tall .text {
+        padding-top: 5px;
+      }
+      .box.flat .text {
+        height: 20px;
+      }
+      .box.tall .text b {
+        white-space: normal;
+      }
+      .narrow .box .text {
+        font-size: 13px;
+        padding-inline: 5px;
+      }
+      .box:focus-visible {
+        z-index: 3;
+      }
+      .group {
+        border: 0;
+        background: none;
+        padding: 0 2px;
+        font-size: 13px;
+        line-height: 20px;
+        height: 20px;
+        color: var(--sky);
+        text-align: left;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .group::before {
+        content: '\2212\00a0';
+        font-weight: 600;
+      }
+      .group:hover {
+        color: #fff;
+      }
+      .lane {
+        pointer-events: none;
+        font-size: 13px;
+        line-height: 17px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .lane span {
+        background: var(--sea);
+        padding: 0 6px;
+        border-radius: 8px;
+        color: var(--soft);
+      }
+      #tip {
+        position: fixed;
+        z-index: 9;
+        max-width: 270px;
+        padding: 8px 11px;
+        border-radius: 6px;
+        background: #fff;
+        color: #0a2540;
+        font-size: 14px;
+        line-height: 1.35;
+        pointer-events: none;
+        box-shadow: 0 6px 24px #0006;
+      }
+      #tip b {
+        display: block;
+        font-size: 16px;
+      }
+
+      /* Details under the map */
+      #panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr);
+        gap: 20px 36px;
+        margin-top: 18px;
+        padding-top: 18px;
+        border-top: 1px solid var(--rule);
+        min-height: 250px;
+        align-content: start;
+      }
+      #panel .big {
+        font-size: 30px;
+        font-weight: 300;
+        line-height: 1.1;
+        margin: 0 0 8px;
+        color: #fff;
+      }
+      #panel button {
+        margin: 4px 8px 0 0;
+      }
+      .bars {
+        display: grid;
+        gap: 7px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 15px;
+      }
+      .bars small {
+        margin-right: 10px;
+      }
+      .pile {
+        display: grid;
+        gap: 22px;
+        align-content: start;
+      }
+      .bars li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 1px 10px;
+      }
+      .bars li::after {
+        content: '';
+        grid-column: 1/-1;
+        height: 5px;
+        border-radius: 0 3px 3px 0;
+        width: var(--w);
+        background: var(--c, var(--sky));
+      }
+      ol.story {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        align-content: start;
+        gap: 2px;
+        max-width: 70ch;
+        grid-column: span 2;
+      }
+      ol.story li {
+        padding: 6px 0 6px 22px;
+        position: relative;
+      }
+      ol.story li::before {
+        content: '';
+        position: absolute;
+        left: 2px;
+        top: 14px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--c);
+      }
+      ol.story li:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        left: 6px;
+        top: 22px;
+        bottom: -14px;
+        width: 1px;
+        background: var(--rule);
+      }
+      ol.story em {
+        font-style: normal;
+        color: var(--soft);
+        display: block;
+      }
+      details {
+        margin-top: 16px;
+      }
+      summary {
+        cursor: pointer;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      summary::before {
+        content: '+';
+        font-size: 20px;
+        width: 14px;
+        flex: none;
+      }
+      details[open] > summary::before {
+        content: '\2212';
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 7px 12px 7px 0;
+        text-align: left;
+        border-bottom: 1px solid var(--rule);
+        vertical-align: top;
+      }
+      .paper th,
+      .paper td,
+      .tint th,
+      .tint td {
+        border-color: var(--hair);
+      }
+      th {
+        font-weight: 500;
+      }
+      td.n,
+      th.n {
+        text-align: right;
+        white-space: nowrap;
+      }
+      /* 1999 beside today, under the town */
+      .pair {
+        margin-top: 14px;
+      }
+      .pair th,
+      .pair td {
+        padding: 5px 0 5px 14px;
+        color: var(--soft);
+      }
+      .pair th:first-child {
+        padding-left: 0;
+      }
+      .pair tbody th {
+        font-weight: 400;
+        color: inherit;
+      }
+      .pair .on {
+        color: #fff;
+        font-weight: 500;
+      }
+
+      /* Reasons, prices, levers */
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 18px 0;
+      }
+      .tabs button {
+        min-height: 44px;
+        padding: 6px 16px;
+        border: 1px solid currentColor;
+        border-radius: 22px;
+        background: none;
+      }
+      .tabs button[aria-pressed='true'] {
+        background: var(--ink);
+        color: var(--paper);
+        border-color: var(--ink);
+      }
+      .tint .tabs button[aria-pressed='true'] {
+        background: var(--tintink);
+        color: var(--tint);
+      }
+      .reasons {
+        display: grid;
+        gap: 18px;
+        margin-top: 20px;
+      }
+      .reason {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+        gap: 4px 36px;
+        align-items: start;
+        padding-top: 14px;
+        border-top: 1px solid var(--hair);
+      }
+      .reason p {
+        margin: 2px 0 0;
+        font-size: 15px;
+      }
+      .reason .amount {
+        font-size: 26px;
+        font-weight: 300;
+        line-height: 1.1;
+        display: flex;
+        gap: 10px;
+        align-items: baseline;
+        flex-wrap: wrap;
+      }
+      .peb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding-top: 8px;
+      }
+      .peb span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--mark);
+      }
+      .peb.base span {
+        background: var(--quiet);
+        opacity: 0.55;
+      }
+      .peb.less span {
+        background: none;
+        border: 2px solid var(--quiet);
+      }
+      .peb.big span {
+        width: 12px;
+        height: 12px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 28px 56px;
+        align-items: start;
+      }
+      .price {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 2px 12px;
+        padding: 9px 0;
+      }
+      .price .peb {
+        grid-column: 1/-1;
+        padding-top: 3px;
+      }
+      .price b {
+        font-weight: 600;
+      }
+      .tint .peb span {
+        background: var(--tintink);
+      }
+      .tint .hot .peb span {
+        background: light-dark(#c22557, #ee5d86);
+      }
+      .multi {
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .multi li {
+        padding: 7px 0;
+      }
+      .multi li > span {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .multi b {
+        flex: none;
+      }
+      .multi .meter {
+        position: relative;
+        height: 12px;
+        margin-top: 5px;
+      }
+      .multi .meter::before {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: var(--w);
+        background: var(--tintink);
+        border-radius: 0 4px 4px 0;
+      }
+      .multi li.hot .meter::before {
+        background: light-dark(#c22557, #ee5d86);
+      }
+      .paper .multi .meter::before {
+        background: var(--mark);
+      }
+      .paper .multi .meter::after {
+        background: var(--paper);
+        box-shadow: 0 0 0 1px var(--ink);
+      }
+      .multi .meter::after {
+        content: '';
+        position: absolute;
+        left: var(--cost);
+        top: -4px;
+        bottom: -4px;
+        width: 3px;
+        background: var(--tint);
+        box-shadow: 0 0 0 1px var(--tintink);
+      }
+      .multi .both {
+        flex: none;
+        font-weight: 600;
+      }
+      .peb .no {
+        background: none;
+        border: 2px solid var(--quiet);
+      }
+      .paper .go {
+        border-color: currentColor;
+      }
+      .paper .go:hover {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      /* The clinic that readers can run */
+      .desk {
+        color-scheme: dark;
+        background: var(--sea);
+        color: var(--on);
+        border-radius: 14px;
+        padding: clamp(16px, 2.6vw, 34px);
+        margin: 24px 0 40px;
+      }
+      .tint .desk p,
+      .tint .desk small {
+        color: var(--soft);
+      }
+      .tint .desk :focus-visible {
+        outline-color: var(--sky);
+      }
+      .desk .tabs {
+        margin: 0 0 10px;
+      }
+      .desk .tabs + h3 {
+        margin-top: 20px;
+      }
+      .tint .desk .tabs button {
+        border-color: var(--rule);
+      }
+      .tint .desk .tabs button[aria-pressed='true'] {
+        background: #fff;
+        border-color: #fff;
+        color: var(--sea);
+      }
+      .desk input {
+        display: block;
+        width: 100%;
+        height: 44px;
+        margin: 0;
+        accent-color: var(--patients);
+      }
+      .team {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        min-height: 48px;
+        margin: 4px 0 14px;
+      }
+      .team > span {
+        display: flex;
+        flex: none;
+        gap: 5px;
+      }
+      .figure {
+        position: relative;
+        width: 12px;
+        height: 24px;
+        flex: none;
+      }
+      .figure::before,
+      .figure::after {
+        content: '';
+        position: absolute;
+      }
+      .figure::before {
+        inset: 0 2px auto;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--s);
+      }
+      .figure::after {
+        inset: 9px 0 0;
+        border-radius: 5px 5px 2px 2px;
+        background: var(--c);
+      }
+      .book {
+        display: grid;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: 4px;
+        margin: 2px 0 10px;
+      }
+      .book div {
+        display: grid;
+        gap: 4px;
+      }
+      .book span {
+        text-align: center;
+        font-size: 13px;
+        color: var(--soft);
+      }
+      .slot {
+        display: grid;
+        place-items: center;
+        height: 32px;
+        border-radius: 6px;
+        border: 1px solid var(--rule);
+      }
+      .slot:has(.figure) {
+        background: var(--box);
+        border-color: var(--box);
+      }
+      .cost {
+        font-size: 44px;
+        font-weight: 300;
+        line-height: 1;
+        margin: 0 0 12px;
+      }
+      .line {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(26, minmax(0, 1fr));
+      }
+      .line i,
+      .parts i {
+        aspect-ratio: 1;
+        margin: 11%;
+        border-radius: 50%;
+        background: var(--c);
+      }
+      .line .sheet,
+      .parts .sheet {
+        border-radius: 2px;
+      }
+      .parts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px 20px;
+        min-height: 52px;
+        margin: 10px 0 24px;
+        padding: 0;
+        list-style: none;
+        font-size: 15px;
+      }
+      .parts li {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+      }
+      .parts i {
+        flex: none;
+        width: 11px;
+        margin: 0;
+      }
+      .parts b,
+      .payers b {
+        font-weight: 600;
+      }
+      .payers {
+        margin: 10px 0 8px;
+        padding: 0;
+        list-style: none;
+      }
+      .payers li {
+        padding: 5px 0;
+      }
+      .payers li > span {
+        display: flex;
+        justify-content: space-between;
+      }
+      .payers .line {
+        margin-top: 4px;
+      }
+      .payers .line::after {
+        content: '';
+        position: absolute;
+        left: var(--cost);
+        top: -3px;
+        bottom: -3px;
+        width: 3px;
+        margin-left: -1px;
+        background: #fff;
+        box-shadow: 0 0 0 1px var(--sea);
+      }
+      .payers .short i {
+        opacity: 0.45;
+      }
+      .tint .desk .verdict-line {
+        min-height: 72px;
+        margin: 14px 0 0;
+        color: var(--on);
+      }
+
+      /* Real hospitals */
+      .search {
+        position: relative;
+        max-width: 560px;
+        margin: 20px 0 30px;
+      }
+      .search label {
+        display: block;
+        margin-bottom: 6px;
+      }
+      .search input::placeholder {
+        color: var(--soft);
+        opacity: 1;
+      }
+      .search input {
+        width: 100%;
+        min-height: 48px;
+        padding: 8px 16px;
+        border: 1px solid var(--soft);
+        border-radius: 8px;
+        background: var(--box);
+      }
+      #hospital-found {
+        position: absolute;
+        z-index: 3;
+        inset: calc(100% + 4px) 0 auto;
+        overflow: hidden;
+        border-radius: 8px;
+        background: var(--box);
+        box-shadow: 0 8px 24px #0006;
+      }
+      #hospital-found button {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        width: 100%;
+        min-height: 44px;
+        padding: 9px 16px;
+        border: 0;
+        background: none;
+        text-align: left;
+      }
+      #hospital-found small {
+        flex: none;
+      }
+      #hospital-found button:hover,
+      #hospital-found button:focus-visible {
+        background: var(--lift);
+        outline-offset: -2px;
+      }
+      #hospital-found p {
+        margin: 0;
+        padding: 12px 16px;
+      }
+      #hospitals .parts {
+        min-height: 0;
+        margin: 0 0 6px;
+      }
+      #hospital-street {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        row-gap: 18px;
+      }
+      .ward {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 6px 6px 0;
+        border: 0;
+        background: none;
+      }
+      #hospital-more {
+        margin-top: 18px;
+      }
+      .wall {
+        display: grid;
+        grid-template-columns: repeat(var(--columns), 8px);
+        gap: 3px;
+        padding: 9px 8px 12px;
+        border-radius: 3px 3px 0 0;
+        background: var(--box);
+      }
+      .wall i {
+        height: 8px;
+        border-radius: 1px;
+      }
+      .wall .medicare {
+        background: var(--patients);
+      }
+      .wall .medicaid {
+        background: var(--work);
+      }
+      .wall .others {
+        background: var(--money);
+      }
+      /* The ground runs on from one building to the next. */
+      .sign {
+        align-self: stretch;
+        margin: 0 -6px;
+        border-top: 3px solid var(--rule);
+        font-size: 0;
+      }
+      .named .ward {
+        flex: 0 1 132px;
+      }
+      .named .sign {
+        height: 58px;
+        padding: 6px 6px 0;
+        overflow: hidden;
+        font-size: 13px;
+        line-height: 17px;
+        text-align: center;
+        color: var(--soft);
+      }
+      .ward:hover .wall,
+      .ward[aria-pressed='true'] .wall {
+        background: var(--lift);
+      }
+      .ward[aria-pressed='true'] .wall {
+        box-shadow: 0 0 0 2px #fff;
+      }
+      .ward[aria-pressed='true'] .sign {
+        color: #fff;
+      }
+      #hospital-card {
+        margin-top: 26px;
+      }
+      #hospital-card .facts b {
+        font-size: 32px;
+      }
+      #hospital-card .facts li {
+        max-width: 200px;
+      }
+      #hospitals .peb span {
+        background: var(--sky);
+      }
+      #hospitals .peb .no {
+        background: none;
+        border-color: color-mix(in srgb, var(--soft) 55%, transparent);
+      }
+      #hospitals .price small {
+        color: var(--soft);
+      }
+      .set + .set {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid var(--rule);
+      }
+      .lever {
+        border-top: 1px solid var(--rule);
+        margin: 0;
+      }
+      .lever summary {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+        gap: 4px 20px;
+        padding: 9px 0;
+      }
+      .lever summary::before,
+      .lever[open] > summary::before {
+        content: none;
+      }
+      .lever summary:hover {
+        background: var(--deep);
+      }
+      .track {
+        position: relative;
+        height: 30px;
+      }
+      .track .zero {
+        position: absolute;
+        top: -4px;
+        bottom: -4px;
+        width: 1px;
+        background: var(--soft);
+        left: var(--z);
+      }
+      .track .bar {
+        position: absolute;
+        top: 9px;
+        height: 12px;
+        background: var(--sky);
+      }
+      .track .bar.up {
+        background: var(--money);
+        border-radius: 4px 0 0 4px;
+      }
+      .track .bar.down {
+        border-radius: 0 4px 4px 0;
+      }
+      .track .range {
+        position: absolute;
+        top: 14px;
+        height: 2px;
+        background: #fff;
+        box-shadow: 0 0 0 1px var(--sea);
+      }
+      .track .num {
+        position: absolute;
+        top: 4px;
+        font-size: 14px;
+        line-height: 22px;
+        white-space: nowrap;
+      }
+      .inside {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 10px 40px;
+        padding: 4px 0 20px;
+      }
+      .inside p {
+        margin-bottom: 6px;
+      }
+      .gain {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px 16px;
+        margin: 4px 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: 15px;
+      }
+      .gain b {
+        font-weight: 600;
+      }
+      .verdict {
+        white-space: nowrap;
+      }
+      .facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px 44px;
+        margin: 16px 0 20px;
+        padding: 0;
+        list-style: none;
+      }
+      .facts b {
+        display: block;
+        font-size: 38px;
+        font-weight: 300;
+        line-height: 1;
+      }
+      .misses {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+        gap: 18px 40px;
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .misses li {
+        border-top: 1px solid var(--hair);
+        padding-top: 12px;
+      }
+      .misses p {
+        font-size: 15px;
+        margin: 4px 0 0;
+      }
+      footer {
+        background: var(--deep);
+        font-size: 15px;
+      }
+      footer ul {
+        columns: 2;
+        column-gap: 40px;
+        padding-left: 18px;
+        margin: 8px 0;
+      }
+      @media (max-width: 820px) {
+        .say {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .change {
+          margin-left: 0;
+          width: 100%;
+        }
+        .change select {
+          flex: 1;
+          max-width: none;
+        }
+        .folk {
+          grid-column: auto;
+        }
+        #panel,
+        .two,
+        .reason,
+        .inside {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        ol.story {
+          grid-column: auto;
+        }
+        .lever summary {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        footer ul {
+          columns: 1;
+        }
+      }
+      @media (max-width: 600px) {
+        table {
+          font-size: 13px;
+        }
+        .stack thead {
+          display: none;
+        }
+        .stack tr {
+          display: grid;
+          padding-block: 10px;
+          border-bottom: 1px solid var(--hair);
+        }
+        .stack td,
+        .stack td.n {
+          display: flow-root;
+          border: 0;
+          padding: 3px 0;
+          padding-inline-start: 8em;
+          text-align: start;
+        }
+        .stack td::before {
+          content: attr(data-l);
+          float: inline-start;
+          width: 7.5em;
+          margin-inline-start: -8em;
+          white-space: normal;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .box,
+        .group,
+        .lane,
+        .box .fill {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Why American health care costs so much</h1>
+      <p>
+        Mostly price. The US spends <span data-n="us"></span> per person a year and similar
+        countries spend <span data-n="peers"></span>. Very little of that gap comes from Americans
+        getting more care. Everything below runs on a simulated country of
+        <span data-n="agents"></span> made-up people and <span data-n="hospitals"></span> real
+        hospitals, whose bills add up to the real <span data-n="total"></span>.
+      </p>
+    </header>
+
+    <section id="map" aria-label="The health care system in motion">
+      <div class="top">
+        <div class="switch" role="group" aria-label="Picture">
+          <button id="show-town" aria-pressed="true">Town</button
+          ><button id="show-map" aria-pressed="false">Money map</button>
+        </div>
+        <div class="switch" role="group" aria-label="Year" data-only="town">
+          <button id="year-1999" aria-pressed="false">1999</button
+          ><button id="year-2023" aria-pressed="true">Today</button>
+        </div>
+        <div class="change">
+          <label for="policy">Try a change</label
+          ><select id="policy"></select>
+        </div>
+      </div>
+
+      <div id="town-view">
+        <div class="say">
+          <div aria-live="polite">
+            <h2 id="town-title"></h2>
+            <p id="town-text"></p>
+          </div>
+          <div class="steps" id="town-steps">
+            <span id="step"></span>
+            <button class="go" id="back">Back</button>
+            <button class="go" id="next">Next</button>
+            <button class="go" id="visit" hidden>Next visit</button>
+            <button class="go" id="other" hidden>Someone else</button>
+            <button class="go" id="undo" hidden>Back to today</button>
+          </div>
+          <div class="tries" id="town-tries"></div>
+        </div>
+        <div class="frame">
+          <div class="huds">
+            <div class="hud" id="clock"><b></b><span></span><span></span></div>
+            <div class="hud" id="news"></div>
+          </div>
+          <div class="scroll" id="town-scroll">
+            <div id="town"><canvas id="land"></canvas><canvas id="street"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="map-view" hidden>
+        <div class="say">
+          <div aria-live="polite">
+            <h2>Follow the money</h2>
+            <p id="map-text"></p>
+          </div>
+        </div>
+        <div class="scroll">
+          <div id="heads"></div>
+          <div id="stage">
+            <canvas id="ribbons"></canvas><canvas id="dots" aria-hidden="true"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="pill" id="layer-money" aria-pressed="true" style="--c: var(--money)">
+          <i></i><span>Money<small></small></span>
+        </button>
+        <button class="pill" id="layer-patients" aria-pressed="true" style="--c: var(--patients)">
+          <i></i><span>Patients<small></small></span>
+        </button>
+        <button class="pill" id="layer-work" aria-pressed="false" style="--c: var(--work)">
+          <i></i><span>Work<small></small></span>
+        </button>
+        <button class="pill" id="play">Pause</button>
+        <label class="field" data-only="town"
+          >Speed
+          <select id="speed">
+            <option value="0.4">Slow</option>
+            <option value="1" selected>Normal</option>
+            <option value="3">Fast</option>
+          </select></label
+        >
+        <button class="pill" id="zoom" data-only="town" aria-pressed="false">Closer</button>
+        <label class="field" data-only="map" hidden
+          >Dots
+          <select id="size">
+            <option value="0">Fine</option>
+            <option value="1" selected>Medium</option>
+            <option value="2">Coarse</option>
+          </select></label
+        >
+        <button class="pill" id="blind" data-only="map" aria-pressed="false" hidden>
+          Show blind spots
+        </button>
+      </div>
+      <div id="panel" aria-live="polite"></div>
+      <details>
+        <summary>All of the country's money flows as a table</summary>
+        <div class="scroll">
+          <table id="links">
+            <thead>
+              <tr>
+                <th>From</th>
+                <th>To</th>
+                <th class="n">$ billions a year</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+    <div id="tip" hidden></div>
+
+    <section id="why" class="paper">
+      <h2>Where the extra <span data-n="gap"></span> per person goes</h2>
+      <p>
+        Each dot is $50 per person a year. The gap can be sorted in two ways: by the price that is
+        higher, or by who receives the money. Both describe the same dollars, so never add them
+        together.
+      </p>
+      <div class="tabs" id="why-tabs">
+        <button aria-pressed="true" data-v="price">By price</button
+        ><button aria-pressed="false" data-v="income">By who receives it</button>
+      </div>
+      <div class="reasons" id="reasons"></div>
+      <p style="margin-top: 22px">
+        Richer countries spend more on health everywhere. A country with American incomes would be
+        expected to spend about <span data-n="wealth"></span>, so part of the gap is wealth and not
+        waste. The comparison leaves out research and construction and rests on older data, so these
+        figures are lower than the national total.
+      </p>
+    </section>
+
+    <section id="prices" class="tint">
+      <h2>The same care has four prices</h2>
+      <p>
+        Pick a simulated person to see their year of care and what each payer would have paid for
+        the same hospital and doctor services. Each dot is $1,000.
+      </p>
+      <div class="tabs" id="people-tabs"></div>
+      <div class="two">
+        <div id="person"></div>
+        <div id="person-prices"></div>
+      </div>
+      <details>
+        <summary>Every service in this year</summary>
+        <table class="stack" id="bill">
+          <thead>
+            <tr>
+              <th>Care</th>
+              <th class="n">Times</th>
+              <th class="n">Medicare price</th>
+              <th class="n">Paid</th>
+              <th class="n">By the patient</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </details>
+      <div class="two" style="margin-top: 44px">
+        <div>
+          <h2>Why private plans pay hospitals so much more</h2>
+          <p>
+            Medicare sets its price. A private insurer has to bargain, and it cannot walk away: its
+            customers expect their local hospital to be covered. The hospital knows this.
+          </p>
+          <p>
+            The simulation changes one thing at a time. Higher pay from Medicare, more competing
+            hospitals or more careful insurers lower the price a little. A bigger buyer lowers it a
+            lot. The strongest change is a price set by law for when talks fail, because it takes
+            away the hospital's threat.
+          </p>
+          <p>
+            Insurance claims agree that competition alone does not solve it. Hospitals whose owner
+            has less than <span data-n="fewStays"></span> of the local stays still get
+            <span data-n="fewPrice"></span> times the Medicare price.
+          </p>
+          <p>
+            High prices then turn into high costs, in part. Hospitals that earn more per patient
+            spend more per patient, on staff, buildings and equipment. That is why the money is
+            spread over so many hands and so little of it shows up as profit.
+            <a href="#first">What comes first, the price or the cost?</a>
+          </p>
+        </div>
+        <div>
+          <h3>Average private price, where Medicare's price is 1</h3>
+          <ul class="multi" id="multiples"></ul>
+          <small>The notch marks what the care costs hospitals on average.</small>
+        </div>
+      </div>
+      <div class="two" style="margin-top: 36px">
+        <div>
+          <h3>Is it to make up for Medicare?</h3>
+          <p>
+            It looks that way. By a generous count, Medicare pays hospitals
+            <span data-n="medicareGap"></span> a year less than the care of its patients costs, and
+            private money fills the hole.
+          </p>
+          <p>
+            But the hole does not set the price. If it did, hospitals with more Medicare and
+            Medicaid patients would charge private plans far more, about
+            <span data-n="perPoint"></span> for each extra percentage point. In insurance claims the
+            difference is between nothing and <span data-n="realPerPoint"></span>. Hospitals with
+            many Medicaid and uninsured patients, who leave the largest hole, are not paid more at
+            all. And from <span data-n="slowFrom"></span> to <span data-n="slowTo"></span>, private
+            prices grew slowly in the places where Medicare's pay grew slowly.
+          </p>
+          <p>
+            Hospitals charge what they can get and spend much of it. Next to those costs, Medicare's
+            price looks too low.
+          </p>
+        </div>
+        <div>
+          <h3>Where $100 from a private plan goes at a hospital</h3>
+          <div id="private-dollar"></div>
+          <small>Each dot is $1.</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="hospitals">
+      <h2>Look up your own hospital</h2>
+      <p>
+        Hospitals that treat Medicare patients report their size, patients and money to the
+        government every year. Type a hospital, a city or a metro area to see the reports for
+        <span data-n="year"></span>. Each building is a hospital and each lit window is 10 beds.
+      </p>
+      <div class="search">
+        <label for="hospital-search">Hospital, city or metro area</label>
+        <input
+          type="search"
+          id="hospital-search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="For example: Tulsa"
+        />
+        <div id="hospital-found"></div>
+      </div>
+      <h3 id="hospital-area"></h3>
+      <p id="hospital-count"></p>
+      <ul class="parts">
+        <li><i class="sheet" style="--c: var(--patients)"></i>Traditional Medicare</li>
+        <li><i class="sheet" style="--c: var(--work)"></i>Medicaid</li>
+        <li>
+          <i class="sheet" style="--c: var(--money)"></i>Everyone else: private insurance, private
+          Medicare plans, no insurance
+        </li>
+      </ul>
+      <div id="hospital-street"></div>
+      <button type="button" class="go" id="hospital-more" hidden></button>
+      <div id="hospital-card" aria-live="polite"></div>
+      <details>
+        <summary>These hospitals as a table</summary>
+        <table class="stack" id="hospital-table">
+          <thead>
+            <tr>
+              <th>Hospital</th>
+              <th>City</th>
+              <th>Owner</th>
+              <th class="n">Beds</th>
+              <th class="n">Stays</th>
+              <th class="n">Medicare</th>
+              <th class="n">Medicaid</th>
+              <th class="n">Came in</th>
+              <th class="n">Kept of $100</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </details>
+      <p>
+        <small
+          >Hospitals fill in these reports themselves, and single numbers can be wrong. Some of the
+          money may be booked by the company that owns the hospital. The reports do not say which
+          company that is, or what private insurers pay.</small
+        >
+      </p>
+      <div class="two" style="margin-top: 52px">
+        <div>
+          <h2>Which hospitals keep the most</h2>
+          <p>
+            For-profit hospitals do, and so do those that private plans pay the most. Hospitals with
+            many Medicare patients keep as much as others. Hospitals with many Medicaid patients do
+            not. Those with a large share of the local beds keep more, which fits the idea that size
+            helps them bargain.
+          </p>
+          <div id="hospital-kept"></div>
+          <small
+            >Each dot is $1 of every $100 that came in. Gifts and investments are left out.</small
+          >
+        </div>
+        <div>
+          <h2>What the most expensive hospitals share</h2>
+          <p>
+            Insurance claims show what private plans really pay
+            <span data-n="claimed"></span> hospitals. The most expensive fifth gets more than twice
+            as much for the same care as the cheapest fifth. It keeps more of its money, but it does
+            not treat more poor patients, and it is not rated better than hospitals in the middle.
+          </p>
+          <table id="hospital-prices">
+            <thead>
+              <tr>
+                <th>Hospitals by private price</th>
+                <th class="n">Lowest fifth</th>
+                <th class="n">Middle fifth</th>
+                <th class="n">Highest fifth</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p style="margin-top: 14px">
+            What tells the most about a price is who owns the hospital. One company's hospitals in
+            the same area are paid similar prices. Between companies the price differs even within
+            one city. Where claims show three or more of them, the most expensive one typically gets
+            <span data-n="sameCity"></span> more than the cheapest.
+          </p>
+        </div>
+      </div>
+      <div class="two" id="first" style="margin-top: 52px">
+        <div>
+          <h2>What comes first, the price or the cost?</h2>
+          <p>
+            Hospitals with high prices also spend more. Does the cost push the price up, or does the
+            price pull the cost up? One year cannot tell. So this follows up to
+            <span data-n="followed"></span> hospitals from <span data-n="followedFrom"></span> to
+            <span data-n="followedTo"></span>. Each is compared with itself and with others in its
+            state.
+          </p>
+          <p>
+            <b>The price does not follow the cost.</b> Where spending on the same care had grown 10%
+            more, private plans later paid <span data-n="priceLater"></span>, give or take
+            <span data-n="priceGive"></span>. Expensive hospitals simply stay expensive. Of the top
+            fifth in claims from 2016 to 2018, <span data-n="stillHigh"></span> were still among the
+            top two fifths four years later.
+          </p>
+          <p>
+            <b>The cost follows the money, in part.</b> Medicaid sometimes pays a hospital far more,
+            or far less, from one year to the next. Spending then moves the same way, a little
+            further each year.
+          </p>
+          <p>
+            <b>Costs alone bring in little.</b> When nurses were scarce, the bill for temporary
+            staff rose from <span data-n="nursesBefore"></span> to
+            <span data-n="nursesAfter"></span> a year. Hospitals that needed more of them than their
+            neighbors got little of that money back.
+          </p>
+          <p>
+            So high prices explain high costs better than the other way around. This is not proof.
+            The margins are wide, and what grew first does not settle it: growth in either one is
+            followed by a little growth in the other. It also only compares neighbors. If costs rise
+            at every hospital at once, prices may still follow. Where a state began to tax its
+            hospitals, employer premiums rose by about <span data-n="taxed"></span> more than
+            elsewhere.
+          </p>
+        </div>
+        <div>
+          <h3>Medicaid's raise brings in $100 more. What the hospital spends of it</h3>
+          <div id="money-first"></div>
+          <h3 style="margin-top: 30px">
+            Temporary staff cost $100 more. What the hospital gets back
+          </h3>
+          <div id="costs-first"></div>
+          <small
+            >Each dot is $1. The hollow ones stay with the hospital, as a gain above and as a loss
+            below. On made-up hospitals, where the truth is known, this method reads $10 to $20 too
+            high.</small
+          >
+        </div>
+      </div>
+    </section>
+
+    <section id="fees" class="paper">
+      <h2>Who sets doctors' fees</h2>
+      <div class="two">
+        <div>
+          <p>
+            A committee of doctors advises Medicare on what their services are worth. That keeps
+            some fees too high for too long, but it is a small part of why care costs so much.
+          </p>
+          <p>
+            Medicare pays doctors from one price list with more than
+            <span data-n="services"></span> services. The committee, called the RUC, belongs to the
+            American Medical Association and compares each service with the others. From 1994 to
+            2010 Medicare accepted <span data-n="accepted"></span> of its advice, and many private
+            insurers build on the same list.
+          </p>
+          <p>
+            The committee divides the money. It does not decide how much there is, because by law a
+            raise for one service is paid for by all the others. It can keep a fee high for too
+            long, though. When <span data-n="checkedAgain"></span> services were checked again, the
+            time counted for them fell <span data-n="timeFell"></span> and the value of the work
+            only <span data-n="valueFell"></span>.
+          </p>
+          <p>
+            Private insurers are free to pay something else, and they do. They pay more, above all
+            for procedures. So bargaining does not correct the list. It widens the differences.
+          </p>
+        </div>
+        <div>
+          <h3>What private insurers pay where Medicare pays $100</h3>
+          <ul class="multi" id="fee-prices"></ul>
+          <small>The notch marks the $100 that Medicare pays.</small>
+        </div>
+      </div>
+      <h3 style="margin-top: 36px">What would happen without the committee</h3>
+      <p>
+        Each dot is $1 billion a year for the whole country. Filled dots are extra spending, hollow
+        dots are savings. The 10% in the first two rows is an example, because nobody has measured
+        the whole list.
+      </p>
+      <div class="reasons" id="fee-rows"></div>
+      <p style="margin-top: 22px">
+        Competition lowers prices when a product is the same everywhere, several sellers want the
+        business and the buyer can say no. When suppliers of medical equipment had to bid for
+        Medicare's business, prices fell <span data-n="equipment"></span>. Little of health care is
+        bought that way. The number of doctors matters as well, and there the AMA had a say too: in
+        1999 it wanted medical schools to graduate no more doctors than in
+        <span data-n="graduates"></span>.
+      </p>
+    </section>
+
+    <section id="clinic" class="tint">
+      <h2>What simple care has to cost</h2>
+      <p>
+        A nurse practitioner can treat a sore throat in a quarter of an hour. In a full clinic that
+        has to cost about <span data-n="quickFull"></span>. With half the chairs empty it costs
+        <span data-n="quickHalf"></span>, because the staff and the rent are paid either way.
+        Billing an insurer adds <span data-n="billing"></span>. Run a small clinic in a drugstore
+        and see for yourself.
+      </p>
+      <div class="desk two">
+        <div>
+          <h3>Who sees the patients</h3>
+          <div class="tabs" id="clinic-who">
+            <button aria-pressed="false" data-v="doctor">Doctor</button
+            ><button aria-pressed="true" data-v="nurse">Nurse practitioner</button
+            ><button aria-pressed="false" data-v="assistant">Assistant with software</button>
+          </div>
+          <div class="team">
+            <span id="clinic-staff" aria-hidden="true"></span><small id="clinic-team"></small>
+          </div>
+          <h3>Who pays</h3>
+          <div class="tabs" id="clinic-pay">
+            <button aria-pressed="true" data-v="insurance">Insurance</button
+            ><button aria-pressed="false" data-v="cash">Patients, in cash</button>
+          </div>
+          <h3>
+            <label for="clinic-patients">How busy it is: <span id="clinic-count"></span></label>
+          </h3>
+          <input type="range" id="clinic-patients" step="1" />
+          <div class="book" id="clinic-book" aria-hidden="true"></div>
+          <small id="clinic-typical"></small>
+        </div>
+        <div>
+          <h3>One visit costs the clinic</h3>
+          <div class="cost" id="clinic-cost"></div>
+          <div class="line" id="clinic-line" aria-hidden="true"></div>
+          <ul class="parts" id="clinic-parts"></ul>
+          <h3>What insurers pay doctors for an average visit</h3>
+          <ul class="payers" id="clinic-prices"></ul>
+          <small>Each dot is $10. The white line marks what the visit costs your clinic.</small>
+          <p class="verdict-line" id="clinic-verdict" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="two">
+        <div>
+          <h3>Check-ups and small procedures</h3>
+          <table id="clinic-jobs">
+            <thead>
+              <tr>
+                <th>From a nurse practitioner, in cash</th>
+                <th class="n">Full</th>
+                <th class="n">Half full</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p style="margin-top: 14px">
+            Real clinics cost more. Three university clinics measured
+            <span data-n="visitCost"></span> for a follow-up visit to a doctor, with no-shows, phone
+            calls and records. Check-ups are not what makes care expensive, though. They are
+            <span data-n="wellVisits"></span> of what employer plans spend, and a review of
+            <span data-n="healthChecks"></span> trials found that general check-ups do little or
+            nothing to prevent deaths.
+          </p>
+        </div>
+        <div>
+          <h3>The same care in two places</h3>
+          <ul class="multi" id="clinic-places"></ul>
+          <small
+            >The bar shows how many times as much the second place costs. The notch marks the
+            first.</small
+          >
+        </div>
+      </div>
+    </section>
+
+    <section id="stuck" class="paper">
+      <h2>Why technology has not made care cheaper</h2>
+      <p>
+        Many simple things have become cheap to do. But the price only follows when somebody has to
+        compete for the patient, and that is rare.
+      </p>
+      <div class="reasons" id="clinic-reasons"></div>
+      <p style="margin-top: 22px">
+        Where sellers do compete, prices fall. From 2012 to 2022 a blood count became
+        <span data-n="labsFell"></span> cheaper at independent labs and
+        <span data-n="labsRose"></span> more expensive at hospitals. Laser eye surgery, which
+        patients pay for themselves, costs <span data-n="laserEyes"></span> less than in 1998 after
+        inflation.
+      </p>
+      <h3 style="margin-top: 36px">What cheaper simple care could save</h3>
+      <p>
+        Each dot is $1 billion a year for the whole country. Filled dots are extra spending, hollow
+        dots are savings.
+      </p>
+      <div class="reasons" id="clinic-rows"></div>
+      <p style="margin-top: 22px">
+        So cheaper clinics alone would hardly change the bill. What would change it is paying the
+        cheaper place's price for tests, scans and small operations, wherever they are done.
+      </p>
+      <p>
+        Others have studied this too. In 2009 RAND expected quick clinics to save Massachusetts
+        <span data-n="randClinics"></span> of its health spending, and wider use of nurse
+        practitioners and physician assistants <span data-n="randRoles"></span>. In 2023 economists
+        expected AI, which goes far beyond simple care, to save <span data-n="aiSavings"></span>.
+        The care itself is about as good: in <span data-n="nurseTrials"></span> trials patients of
+        nurses did as well as patients of primary-care doctors. Harder cases are different. In
+        veterans' emergency rooms, care by nurse practitioners cost
+        <span data-n="nurseEmergency"></span> more than care by doctors.
+      </p>
+      <button class="go" id="clinic-town">Open quick clinics in the town</button>
+    </section>
+
+    <section id="levers">
+      <h2>What would lower the cost</h2>
+      <p>
+        Change in national health spending a year, in billions of dollars, once prices and costs
+        have settled. White lines show how far the answer moves when the main assumptions change.
+        Open a row to see who pays less and whose income falls. Every saving is somebody's income.
+      </p>
+      <div id="lever-list"></div>
+    </section>
+
+    <section id="trust" class="paper">
+      <h2>How far to trust this</h2>
+      <p>
+        The model was compared with <span data-n="checks"></span> published numbers. The fair test
+        is the <span data-n="heldout"></span> that played no part in building it. The rest were used
+        to tune it or repeat two well-known trials.
+      </p>
+      <ul class="facts" id="facts"></ul>
+      <h3>
+        Where it is wrong: <span data-n="missed"></span> of all
+        <span data-n="checks"></span> numbers
+      </h3>
+      <ul class="misses" id="misses"></ul>
+      <details>
+        <summary>All checks</summary>
+        <table class="stack" id="checks">
+          <thead>
+            <tr>
+              <th>Check</th>
+              <th>Kind</th>
+              <th class="n">Model</th>
+              <th class="n">Published</th>
+              <th class="verdict">Result</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </details>
+      <details>
+        <summary>The 1999 town against the records of its time</summary>
+        <p>
+          The town of 1999 is a second simulated country. It has the ages, insurance, prices and
+          amounts of care recorded around that year. The hospitals, insurers, families and most
+          illness rates are the ones of today, because comparable records are missing. Of
+          <span data-n="heldoutThen"></span> fair tests, <span data-n="nearThen"></span> come within
+          20%. Dollar amounts in this table are dollars of 1999.
+        </p>
+        <table class="stack" id="checks-then">
+          <thead>
+            <tr>
+              <th>Check</th>
+              <th>Kind</th>
+              <th class="n">Model</th>
+              <th class="n">Published</th>
+              <th class="verdict">Result</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </details>
+      <details>
+        <summary>Before any correction: simulated money against the national accounts</summary>
+        <table class="stack" id="closure">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Payer</th>
+              <th class="n">Model, $B</th>
+              <th class="n">Accounts, $B</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </details>
+      <h3 style="margin-top: 28px">What it leaves out</h3>
+      <p>
+        Everything shows <span data-n="year"></span>, except the town when it is set to 1999. The
+        model measures spending, not health: a cheaper system is not shown to be a better or worse
+        one. Veterans' care, workers' compensation and other small programs are copied from the
+        national accounts instead of simulated. Policies are compared after everything has settled,
+        without the cost or the politics of getting there.
+      </p>
+      <p>
+        The hospitals and what they report are real. For most of them the owner and the price that
+        private plans pay are real too. They come from
+        <a href="https://www.rand.org/pubs/research_reports/RRA1144-2-v2.html">a study by RAND</a>,
+        which does not allow posting them, so the shared page only shows groups of hospitals. The
+        model fills in the other prices and how strong each insurer is in each place, so that the
+        country as a whole adds up. This page never shows those next to the name of a real hospital.
+      </p>
+    </section>
+
+    <footer>
+      <p>
+        Built from public data. The main sources are below; every number in the model is listed with
+        its source in the project's <code>simulator/params</code> folder. Simulated people are made
+        up and match no real person.
+      </p>
+      <details>
+        <summary>Sources</summary>
+        <ul id="sources"></ul>
+      </details>
+      <p>swax, healthcare-research. Text and data CC BY 4.0, code MIT.</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="hospitals.js"></script>
+    <script src="dots.js"></script>
+    <script src="town.js"></script>
+    <script src="scene.js"></script>
+    <script src="ui.js"></script>
+    <script src="townview.js"></script>
+    <script src="mapview.js"></script>
+    <script src="clinic.js"></script>
+    <script src="lookup.js"></script>
+    <script src="sections.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

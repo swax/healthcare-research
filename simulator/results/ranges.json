@@ -1,0 +1,157 @@
+{
+ "cap200": {
+  "low": -156463000000,
+  "high": -37413800000,
+  "driver": "How much more private plans pay hospitals than Medicare does"
+ },
+ "cap150": {
+  "low": -256832000000,
+  "high": -111207000000,
+  "driver": "How much more private plans pay hospitals than Medicare does"
+ },
+ "oon-cap": {
+  "low": -140892000000,
+  "high": -33679800000,
+  "driver": "How much more private plans pay hospitals than Medicare does"
+ },
+ "all-payer": {
+  "low": -909209000,
+  "high": 7834650000,
+  "driver": "How far insurer overhead shrinks along with claims"
+ },
+ "site-neutral": {
+  "low": -81261100000,
+  "high": -53867600000,
+  "driver": "Savings when care is paid at the office price"
+ },
+ "antitrust": {
+  "low": -25787300000,
+  "high": -7941920000,
+  "driver": "How much local market share raises prices"
+ },
+ "transparency": {
+  "low": -6332370000,
+  "high": -419436000,
+  "driver": "Effect of transparency found by CBO"
+ },
+ "shop-around": {
+  "low": -127614000000,
+  "high": -24569300000,
+  "driver": "How far prices fall when patients compare them"
+ },
+ "physician-cap": {
+  "low": -145507000000,
+  "high": -30054500000,
+  "driver": "How much more private plans pay doctors than Medicare does"
+ },
+ "more-doctors": {
+  "low": -57763400000,
+  "high": -17188300,
+  "driver": "Fee cut that more clinicians would bring"
+ },
+ "fees-measured": {
+  "low": -85748700,
+  "high": 18018100000,
+  "driver": "Whether doctors do less of what pays less"
+ },
+ "fees-trim": {
+  "low": -68264700000,
+  "high": -13602700000,
+  "driver": "Whether doctors do less of what pays less"
+ },
+ "fees-bargain": {
+  "low": 43495500000,
+  "high": 150081000000,
+  "driver": "How much more private plans pay doctors than Medicare does"
+ },
+ "quick-clinics": {
+  "low": -16738500000,
+  "high": 32769800000,
+  "driver": "How many visits to a quick clinic are extra"
+ },
+ "wider-roles": {
+  "low": -29240100000,
+  "high": 15357200,
+  "driver": "What nurses and pharmacists are paid for a visit"
+ },
+ "simple-at-cost": {
+  "low": -273469000000,
+  "high": -138444000000,
+  "driver": "How much of care is simple"
+ },
+ "brand-halfway": {
+  "low": -116807000000,
+  "high": -95962300000,
+  "driver": "How cheap brand drugs are abroad"
+ },
+ "brand-peers": {
+  "low": -233422000000,
+  "high": -191724000000,
+  "driver": "How cheap brand drugs are abroad"
+ },
+ "brand-medicare": {
+  "low": -57041900000,
+  "high": -52351500000,
+  "driver": "How far insurer overhead shrinks along with claims"
+ },
+ "simpler-billing": {
+  "low": -64484100000,
+  "high": 14399000,
+  "driver": "How much of what providers save on billing reaches prices"
+ },
+ "ma-parity": {
+  "low": -33351700000,
+  "high": -6066400000,
+  "driver": "How much of the cut private Medicare plans absorb"
+ },
+ "deductibles": {
+  "low": -36399000000,
+  "high": -19800200000,
+  "driver": "How strongly patients cut back when they pay more"
+ },
+ "tax-cap": {
+  "low": -33876800000,
+  "high": -8037860000,
+  "driver": "How much employers raise deductibles"
+ },
+ "low-value": {
+  "low": -35886700000,
+  "high": -33471700000,
+  "driver": "How far insurer overhead shrinks along with claims"
+ },
+ "prevention": {
+  "low": -216201000000,
+  "high": -77538400000,
+  "driver": "How much disease is avoided"
+ },
+ "malpractice": {
+  "low": -29612300000,
+  "high": -7863340000,
+  "driver": "How much care is ordered for legal protection"
+ },
+ "cover-uninsured": {
+  "low": 87809400000,
+  "high": 115545000000,
+  "driver": "How far insurer overhead shrinks along with claims"
+ },
+ "medicaid-parity": {
+  "low": 46410600000,
+  "high": 49196600000,
+  "driver": "How far insurer overhead shrinks along with claims"
+ },
+ "single-payer": {
+  "low": -455847000000,
+  "high": -193187000000,
+  "driver": "Hospital prices the public plan pays"
+ },
+ "moderate": {
+  "low": -363431000000,
+  "high": -269121000000,
+  "driver": "How much more private plans pay hospitals than Medicare does"
+ },
+ "strong": {
+  "low": -645941000000,
+  "high": -475047000000,
+  "driver": "How much more private plans pay hospitals than Medicare does"
+ }
+}

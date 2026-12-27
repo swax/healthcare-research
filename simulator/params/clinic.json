@@ -1,0 +1,85 @@
+{
+  "_about": "What simple care has to cost, built up from pay, rent and supplies: a walk-in clinic with one person who sees patients, one assistant and two rooms. src/clinic.ts adds it up. Nothing here affects the picture of today. The page lets readers run the clinic, and one policy (simple-at-cost) uses the result as a floor under prices.",
+
+  "payDoctor": {
+    "v": 240790,
+    "u": "$ a year, average pay of a family doctor, May 2023",
+    "s": "bls-doctor",
+    "c": "reported"
+  },
+  "payNurse": {
+    "v": 128490,
+    "u": "$ a year, average pay of a nurse practitioner, May 2023",
+    "s": "bls-nurse",
+    "c": "reported"
+  },
+  "payAssistant": {
+    "v": 43350,
+    "u": "$ a year, average pay of a medical assistant, May 2023",
+    "s": "bls-assistant",
+    "c": "reported",
+    "n": "Benefits come on top: see labor.benefitLoad and labor.physicianBenefitLoad in finance.json."
+  },
+  "hoursWorked": {
+    "v": 1840,
+    "u": "hours a full-time employee is there in a year",
+    "s": "model",
+    "c": "estimate",
+    "n": "2,080 paid hours less six weeks of holidays, vacation, sick days and training."
+  },
+  "onCall": {
+    "v": 0.2,
+    "u": "nurse practitioners per clinic when an assistant sees the patients with the help of software",
+    "s": "model",
+    "c": "assumption",
+    "n": "One for every five clinics. Nobody runs clinics this way: the law wants a licensed clinician to diagnose and prescribe."
+  },
+  "hoursOpen": { "v": 8, "u": "hours a day", "s": "model", "c": "assumption" },
+  "daysOpen": { "v": 250, "u": "days a year", "s": "model", "c": "assumption" },
+  "shop": {
+    "v": 80000,
+    "lo": 50000,
+    "hi": 150000,
+    "u": "$ a year for everything but pay and supplies",
+    "s": "model",
+    "c": "assumption",
+    "n": "Space $15,000, equipment $5,000, software, phones and licenses $15,000, cleaning $7,000, liability $3,000, advertising $5,000, management and medical oversight $30,000."
+  },
+  "supplies": { "v": 5, "u": "$ per visit", "s": "model", "c": "assumption" },
+  "billing": {
+    "v": 20.49,
+    "u": "$ of staff time to bill an insurer for one primary-care visit",
+    "s": "tseng",
+    "c": "reported",
+    "n": "13 minutes of staff time."
+  },
+  "dayInUse": {
+    "v": 0.5,
+    "lo": 0.3,
+    "hi": 1,
+    "u": "share of the day with a patient in the chair",
+    "s": "visit-cost",
+    "c": "estimate",
+    "n": "Three university clinics used 53% to 68% of what their rooms could hold. Clinicians there spent 30 minutes per visit on records and calls. Clinics in stores saw 1.1 patients an hour on average in 2010, or 28% of the day at 15 minutes each."
+  },
+  "busyDay": {
+    "v": 0.75,
+    "lo": 0.5,
+    "hi": 1,
+    "u": "share of the day in use at a clinic that is busy enough to pay its way",
+    "s": "model",
+    "c": "assumption",
+    "n": "24 quick visits a day, or three an hour. At two-thirds of what an average visit to the doctor is paid, this is about where a clinic breaks even."
+  },
+  "jobs": {
+    "v": {
+      "quick": { "label": "Sore throat, rash or bladder infection", "minutes": 15, "extra": 0 },
+      "checkup": { "label": "Check-up with two blood tests", "minutes": 30, "extra": 18 },
+      "stitches": { "label": "Stitches, or a mole removed", "minutes": 30, "extra": 30 }
+    },
+    "u": "minutes with the patient, and $ for lab tests or a sterile kit",
+    "s": "hcci-labs",
+    "c": "assumption",
+    "n": "The blood tests are priced as independent labs sell them: $8.35 for a metabolic panel and $9.73 for cholesterol. The minutes and the kit are judgement."
+  }
+}

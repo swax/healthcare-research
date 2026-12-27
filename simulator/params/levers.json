@@ -1,0 +1,298 @@
+{
+  "_about": "Assumptions used only when a policy is switched on. Nothing here affects the picture of today. Where the model has no mechanism of its own, the effect size is imported from published work and the lever is labelled that way.",
+
+  "newCoverage": {
+    "v": { "deductible": 700, "max": 2600, "coinsurance": 0.15, "expectedShare": 0.08 },
+    "u": "plan given to people a policy covers: $ deductible, $ yearly limit, share of bills after the deductible, and the share of the bill members expect to pay on average",
+    "s": "model",
+    "c": "assumption",
+    "n": "Like a self-bought plan with reduced cost sharing today."
+  },
+  "singlePayerRange": {
+    "v": {
+      "hospitalPrice": [1.0, 1.24],
+      "physicianPrice": [1.0, 1.15],
+      "supplyLimit": [0.0, 0.12],
+      "patientShare": [0.0, 0.08]
+    },
+    "u": "range tried for the single-payer design",
+    "s": "cbo-sp",
+    "c": "assumption"
+  },
+  "outOfNetworkReach": {
+    "v": 0.9,
+    "lo": 0.5,
+    "hi": 1.0,
+    "u": "how far negotiated prices move toward a legal cap on out-of-network prices",
+    "s": "ma-prices",
+    "c": "estimate",
+    "n": "Medicare Advantage: hospitals must accept Medicare rates out of network, and negotiated prices sit within a few percent of that rate. Commercial patients are less evenly spread, so a little less than full reach is assumed."
+  },
+  "siteNeutral": {
+    "v": { "opTests": 0.5, "opDrugs": 0.8, "opSurgery": 0.75 },
+    "lo": 0.8,
+    "hi": 1.2,
+    "u": "office or surgery-center price as a share of the hospital outpatient price for the same service",
+    "s": "crfb-site",
+    "c": "estimate",
+    "n": "lo and hi multiply the savings."
+  },
+  "siteNeutralEligible": {
+    "v": { "opTests": 0.42, "opDrugs": 0.48, "opSurgery": 0.26 },
+    "u": "share of hospital outpatient care that could safely be done elsewhere",
+    "s": "crfb-site",
+    "c": "calibrated",
+    "n": "Scaled so Medicare outpatient spending falls about 10%, near MedPAC's estimate for its own proposal (from memory)."
+  },
+  "costShift": {
+    "v": 0.2,
+    "lo": 0.0,
+    "hi": 0.33,
+    "u": "part of a change in what Medicare pays hospitals that is passed on to private insurers",
+    "s": "frakt11",
+    "c": "reported",
+    "n": "The review expects about 20 cents of each dollar. The strongest study it covers found 21 cents, and 33 at hospitals with more bargaining power. Newer studies find nothing, or private prices that move the same way as Medicare's. Where Medicaid's pay rose between 2019 and 2022, private prices in insurance claims hardly moved (src/follow.ts)."
+  },
+  "transparency": {
+    "v": 0.992,
+    "lo": 0.985,
+    "hi": 0.999,
+    "u": "buyer dependence after full price transparency",
+    "s": "cbo-approaches",
+    "c": "reported",
+    "n": "Imported: CBO expects 0.1% to 1% lower commercial prices."
+  },
+  "moreDoctors": {
+    "v": 0.95,
+    "lo": 0.9,
+    "hi": 1.0,
+    "u": "private physician prices after a 10% increase in clinicians per person",
+    "s": "model",
+    "c": "assumption"
+  },
+  "shoppedPrice": {
+    "v": 0.85,
+    "lo": 0.75,
+    "hi": 0.95,
+    "u": "private price of scans, lab tests and planned procedures once patients pay the difference for a more expensive place",
+    "s": "reference-price",
+    "c": "estimate",
+    "n": "Set so that private plans save close to 5% of all they pay for care, the estimate of White and Eguchi. Where it was tried, prices paid fell 32% for lab tests (Robinson and others, 2016) and 20% for cataract surgery, but only part of this care can be planned."
+  },
+  "quickVisits": {
+    "v": { "child": 0.3, "adult": 0.13, "emergency": 0.12 },
+    "u": "share of children's and of adults' primary-care visits, and of emergency visits, that are for ten simple problems a quick clinic can treat",
+    "s": "clinic-problems",
+    "c": "reported",
+    "n": "Sore throats, ear, sinus and bladder infections, pink eye, vaccinations, screening tests. For emergency visits, Weinick and others put the share at 13.7% to 27.1%, but counted urgent-care centers as well."
+  },
+  "quickPrice": {
+    "v": 0.66,
+    "lo": 0.6,
+    "hi": 0.77,
+    "u": "price of a visit to a quick clinic relative to a visit to the doctor",
+    "s": "clinic-costs",
+    "c": "reported",
+    "n": "$110 against $166 for the whole illness. Low end: what a full clinic has to charge (src/clinic.ts). High end: $543 against $704, found by Spetz and others in the states with the strictest rules."
+  },
+  "quickExtra": {
+    "v": 0.58,
+    "lo": 0,
+    "hi": 0.7,
+    "u": "share of visits to quick clinics by people who would otherwise have stayed at home",
+    "s": "clinic-new-use",
+    "c": "reported",
+    "n": "Low end: nobody goes more often. High end: judgement. For visits by phone and video the share was 88%."
+  },
+  "quickEmergencyCost": {
+    "v": 0.56,
+    "u": "cost of an emergency visit for a simple problem relative to the average emergency visit",
+    "s": "clinic-costs",
+    "c": "estimate",
+    "n": "$570 against $166 at a doctor's office for the same illness, or 3.4 times as much. Here an average visit to the doctor is paid $149 and an average emergency visit $908."
+  },
+  "widerRoles": {
+    "v": 0.25,
+    "lo": 0.15,
+    "hi": 0.47,
+    "u": "share of visits to doctors that nurse practitioners, physician assistants and pharmacists could take over",
+    "s": "altschuler",
+    "c": "estimate",
+    "n": "On top of the quarter of visits they handle today. Others could take over 25% to 47% of the time primary-care doctors spend on chronic illness and 50% to 77% of the time on prevention."
+  },
+  "widerRolesFee": {
+    "v": 0.85,
+    "lo": 0.65,
+    "hi": 1.0,
+    "u": "what they are paid for a visit relative to a doctor",
+    "s": "rand-roles",
+    "c": "estimate",
+    "n": "Medicare pays them 85%. Low end: their visits cost 35% less in Massachusetts (RAND). High end: the visit is billed as the doctor's, as often happens today."
+  },
+  "simpleCare": {
+    "v": {
+      "tests": { "share": 0.7, "cost": 0.75 },
+      "opTests": { "share": 0.42, "cost": 0.5 },
+      "procedures": { "share": 0.4, "cost": 0.8 },
+      "opSurgery": { "share": 0.26, "cost": 0.4 }
+    },
+    "lo": 0.6,
+    "hi": 1.3,
+    "u": "share of each service that is simple, and what simple care has to cost as a multiple of Medicare's price",
+    "s": "model",
+    "c": "assumption",
+    "n": "Tests: what independent labs charge private plans, $8.35 and $9.73 for two common panels (Health Care Cost Institute), against Medicare's $10.56 and $13.39. Hospital tests and day surgery: the shares used for site-neutral payment, at the office price for tests; a small operation costs a quarter as much in a procedure room as in an operating room (carpal tunnel, Hurley and others), and 0.4 is a cautious reading. Office procedures: a nurse's minute costs 61% of a doctor's (University of Virginia), and about half the cost of a procedure is the doctor's time. lo and hi multiply the shares."
+  },
+  "checkups": {
+    "v": 0.15,
+    "u": "share of primary-care visits that are check-ups",
+    "s": "visit-cost",
+    "c": "estimate",
+    "n": "15% of visits to one university clinic in 2016."
+  },
+  "feeScale": {
+    "v": {
+      "primaryVisit": 1,
+      "specialistVisit": 1,
+      "mentalVisit": 1,
+      "procedures": 1,
+      "tests": 0.65,
+      "therapy": 1
+    },
+    "u": "share of each kind of doctor care that Medicare pays by the fee schedule the AMA committee advises on",
+    "s": "medpac-fees-23",
+    "c": "estimate",
+    "n": "Lab tests have a price list of their own: $8.0B in 2023 (HHS Inspector General), about $260 of the $740 per member. Of what is left, visits are 49%, scans and tests 15%, procedures 24% and therapy 12%. MedPAC counts 52%, 16%, 22% and 10%."
+  },
+  "visitsUnderpaid": {
+    "v": 0.1,
+    "lo": 0.05,
+    "hi": 0.2,
+    "u": "raise for visits if Medicare measured the work itself",
+    "s": "medpac-visits-18",
+    "c": "assumption",
+    "n": "Nobody knows what a measured scale would say. 10% is the raise MedPAC used as its example. By law Medicare's total stays the same, so everything else on the scale loses as much."
+  },
+  "proceduresOverpaid": {
+    "v": 0.1,
+    "lo": 0.05,
+    "hi": 0.2,
+    "u": "cut for procedures, scans and tests if Medicare corrected fees that are too high",
+    "s": "medpac-visits-18",
+    "c": "assumption",
+    "n": "In three health systems the scale counted 35% more hours than the typical doctor worked, and about twice the hours in heart care and radiology (MedPAC). But for 293 operations the committee's times were not too long on average (Chan and others, 2019)."
+  },
+  "feeFollow": {
+    "v": 0.85,
+    "lo": 0.55,
+    "hi": 1.0,
+    "u": "percent change in private doctor fees for each percent change in Medicare's",
+    "s": "fees-private",
+    "c": "estimate",
+    "n": "$1.00 more from Medicare brings $1.16 more from private plans, whose fees are about 1.4 times as high. Low end: at one large insurer, 55% of spending is tied directly to Medicare's scale (Clemens, Gottlieb and Molnar)."
+  },
+  "feeResponse": {
+    "v": 0,
+    "lo": -0.3,
+    "hi": 1.5,
+    "u": "percent change in care for each percent change in the fee",
+    "s": "fees-volume",
+    "c": "assumption",
+    "n": "The evidence points both ways, so the central case leaves the amount of care alone. Low end: Medicare's actuaries assume doctors make up 30% of a cut by doing more. High end: Clemens and Gottlieb found 3% more care where fees rose 2%."
+  },
+  "lowValue": {
+    "v": {
+      "opSurgery": 0.1,
+      "opTests": 0.12,
+      "procedures": 0.1,
+      "tests": 0.14,
+      "specialistVisit": 0.05,
+      "generic": 0.04,
+      "inpatient": 0.02,
+      "opDrugs": 0.05,
+      "clinicInfusions": 0.05
+    },
+    "u": "share of each service judged low-value (little or no benefit to the patient)",
+    "s": "shrank",
+    "c": "estimate",
+    "n": "Shrank: $76B to $101B a year of overtreatment, of which $13B to $29B is realistically avoidable."
+  },
+  "malpractice": {
+    "v": 0.995,
+    "lo": 0.99,
+    "hi": 1.0,
+    "u": "use of tests, procedures and stays after liability reform",
+    "s": "model",
+    "c": "estimate",
+    "n": "Imported, from memory: CBO's 2009 analysis put the total effect of liability reform near 0.5% of national health spending."
+  },
+  "malpracticePremiums": {
+    "v": 0.002,
+    "u": "share of provider revenue saved on liability premiums",
+    "s": "model",
+    "c": "estimate",
+    "n": "From memory, same CBO analysis."
+  },
+  "preventionReach": {
+    "v": 0.2,
+    "lo": 0.1,
+    "hi": 0.3,
+    "u": "share of obesity, diabetes, hypertension and heart disease avoided",
+    "s": "model",
+    "c": "assumption"
+  },
+  "simplerBilling": {
+    "v": 0.75,
+    "lo": 0.6,
+    "hi": 0.9,
+    "u": "provider billing cost remaining with one electronic format, one set of rules and automatic adjudication across all payers",
+    "s": "himmelstein",
+    "c": "assumption"
+  },
+  "adminPassThrough": {
+    "v": 0.25,
+    "lo": 0,
+    "hi": 0.8,
+    "u": "share of what providers save on billing that reaches payers as lower prices",
+    "s": "cms-hcris",
+    "c": "estimate",
+    "n": "Nobody has measured it for savings, so it is read off the reverse. When temporary nurses drove up the costs of some hospitals in 2021 and 2022, 24 cents of each extra dollar came back as income, give or take 28, and nothing by a stricter count (src/follow.ts). Their prices for private patients did not move. High end: what may come back where all hospitals are hit at once. Employer premiums did rise where a state taxed all its hospitals. The same share is used for doctors, for whom there is no such measurement."
+  },
+  "singlePayer": {
+    "v": {
+      "hospitalPrice": 1.13,
+      "physicianPrice": 1.07,
+      "patientShare": 0.05,
+      "overhead": 0.025,
+      "brandPrice": 0.62,
+      "supplyLimit": 0.06
+    },
+    "u": "prices as multiples of Medicare, patient share of bills, overhead share, brand-drug price relative to today's private net price, largest feasible increase in care",
+    "s": "cbo-sp",
+    "c": "estimate",
+    "n": "Close to CBO's middle options: hospitals paid at average cost, modest cost sharing."
+  },
+  "advantageParity": {
+    "v": 0.65,
+    "lo": 0.45,
+    "hi": 0.9,
+    "u": "Medicare Advantage plan overhead and profit after payments fall to the traditional-Medicare level, relative to today",
+    "s": "medpac-ma",
+    "c": "assumption",
+    "n": "Plans absorb this much; members pay the rest through higher premiums or thinner benefits."
+  },
+  "taxCapDeductible": {
+    "v": 1.35,
+    "lo": 1.15,
+    "hi": 1.6,
+    "u": "employer-plan deductibles after the tax break is capped at the median plan",
+    "s": "tax-exclusion",
+    "c": "assumption"
+  },
+  "hospitalRisk": {
+    "v": -0.05,
+    "u": "operating margin below which a hospital system is counted as at risk",
+    "s": "medpac-hosp",
+    "c": "assumption"
+  }
+}

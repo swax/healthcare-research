@@ -1,0 +1,222 @@
+{
+ "hospitals": 2872,
+ "beds": 0.873326,
+ "care": 0.808692,
+ "listed": 4021,
+ "alone": 880,
+ "systems": 595,
+ "dominated": 0.742857,
+ "fifths": [
+  {
+   "hospitals": 491,
+   "price": 1.61871,
+   "books": 1.44978,
+   "kept": -0.0140176,
+   "losing": 0.576375,
+   "cost": 0.94339,
+   "medicare": 0.384306,
+   "medicaid": 0.223,
+   "local": 0.257602,
+   "alone": 0.14664,
+   "good": 0.238901
+  },
+  {
+   "hospitals": 491,
+   "price": 2.10761,
+   "books": 1.97842,
+   "kept": 0.0241774,
+   "losing": 0.448065,
+   "cost": 1.00406,
+   "medicare": 0.427698,
+   "medicaid": 0.171301,
+   "local": 0.345299,
+   "alone": 0.0733198,
+   "good": 0.380457
+  },
+  {
+   "hospitals": 491,
+   "price": 2.51549,
+   "books": 2.09997,
+   "kept": 0.0575905,
+   "losing": 0.331976,
+   "cost": 0.99402,
+   "medicare": 0.435463,
+   "medicaid": 0.163091,
+   "local": 0.372408,
+   "alone": 0.0529532,
+   "good": 0.467775
+  },
+  {
+   "hospitals": 491,
+   "price": 2.91573,
+   "books": 2.42905,
+   "kept": 0.0822817,
+   "losing": 0.266802,
+   "cost": 1.00727,
+   "medicare": 0.456831,
+   "medicaid": 0.161832,
+   "local": 0.410606,
+   "alone": 0.0427699,
+   "good": 0.466387
+  },
+  {
+   "hospitals": 491,
+   "price": 3.70045,
+   "books": 2.79432,
+   "kept": 0.0861432,
+   "losing": 0.240326,
+   "cost": 1.04328,
+   "medicare": 0.4916,
+   "medicaid": 0.177955,
+   "local": 0.330311,
+   "alone": 0.0264766,
+   "good": 0.456842
+  }
+ ],
+ "byShare": [
+  {
+   "below": 0.1,
+   "hospitals": 536,
+   "price": 2.35652,
+   "books": 2.07187,
+   "kept": 0.0121163,
+   "losing": 0.498134,
+   "cost": 1.02949,
+   "medicare": 0.419361,
+   "medicaid": 0.235689,
+   "local": 0.0543392,
+   "alone": 0.110075,
+   "good": 0.331395
+  },
+  {
+   "below": 0.25,
+   "hospitals": 477,
+   "price": 2.62207,
+   "books": 2.17281,
+   "kept": 0.0548675,
+   "losing": 0.343816,
+   "cost": 1.02282,
+   "medicare": 0.438093,
+   "medicaid": 0.156379,
+   "local": 0.179538,
+   "alone": 0.0146751,
+   "good": 0.434043
+  },
+  {
+   "below": 0.5,
+   "hospitals": 534,
+   "price": 2.57592,
+   "books": 2.05711,
+   "kept": 0.0621039,
+   "losing": 0.299625,
+   "cost": 0.975949,
+   "medicare": 0.427263,
+   "medicaid": 0.165821,
+   "local": 0.359068,
+   "alone": 0.00749064,
+   "good": 0.460803
+  },
+  {
+   "below": 1,
+   "hospitals": 382,
+   "price": 2.61775,
+   "books": 2.26149,
+   "kept": 0.0761864,
+   "losing": 0.251309,
+   "cost": 0.981242,
+   "medicare": 0.459923,
+   "medicaid": 0.160797,
+   "local": 0.738224,
+   "alone": 0.0157068,
+   "good": 0.409091
+  }
+ ],
+ "follows": {
+  "sisters": 0.725085,
+  "state": 0.280608,
+  "reports": 0.151192,
+  "patients": 0.0272953,
+  "local": 0.0231236
+ },
+ "readings": [
+  {
+   "label": "All care, relative to Medicare, within states",
+   "public": {
+    "change": 0.039254,
+    "give": 0.0154093
+   },
+   "poor": {
+    "change": -0.074124,
+    "give": 0.0262744
+   },
+   "local": {
+    "change": 0.017267,
+    "give": 0.00519187
+   }
+  },
+  {
+   "label": "Outpatient care only",
+   "public": {
+    "change": 0.0330192,
+    "give": 0.0152385
+   },
+   "poor": {
+    "change": -0.01301,
+    "give": 0.0269133
+   },
+   "local": {
+    "change": 0.0216179,
+    "give": 0.00581312
+   }
+  },
+  {
+   "label": "Dollars per stay, within one area",
+   "public": {
+    "change": 0.00168364,
+    "give": 0.0190561
+   },
+   "poor": {
+    "change": -0.000717258,
+    "give": 0.0275843
+   },
+   "local": {
+    "change": 0.0160512,
+    "give": 0.00934902
+   }
+  }
+ ],
+ "spent": [
+  {
+   "label": "Nonprofit",
+   "change": 0.0520781,
+   "give": 0.0144101
+  },
+  {
+   "label": "For-profit",
+   "change": 0.0216316,
+   "give": 0.0267717
+  }
+ ],
+ "sameCity": {
+  "metros": 100,
+  "ratio": 1.43851
+ },
+ "used": {
+  "local": {
+   "change": 0.14095,
+   "give": 0.0431813
+  },
+  "cost": {
+   "change": 0.120859,
+   "give": 0.0749443
+  },
+  "kept": {
+   "change": 0.658308,
+   "give": 0.100963
+  },
+  "smallRural": {
+   "change": -0.498804,
+   "give": 0.0459202
+  }
+ }
+}

@@ -1,0 +1,813 @@
+{
+  "_about": "What care people use and what a unit costs. Two anchors per service, both independent of the national accounts: average use and price for employer-plan members under 65 (HCCI claims), and spending per traditional-Medicare member (MedPAC and program totals). Everyone else's use is predicted from age, health, cost sharing and access.",
+
+  "bands": {
+    "v": [0, 1, 18, 35, 50, 65, 75, 85],
+    "u": "lower age edge of the eight bands used by every byAge list below",
+    "s": "model",
+    "c": "assumption"
+  },
+
+  "services": {
+    "inpatient": {
+      "v": {
+        "label": "Hospital stay (medical, surgical, psychiatric)",
+        "nhe": { "hospital": 1 },
+        "group": "stay",
+        "esiUse": 0.02415,
+        "esiPrice": 36819,
+        "ratio": 1.9,
+        "medicareSpend": 3880,
+        "byAge": [150, 17, 33, 52, 108, 185, 310, 456],
+        "cv": 2.2,
+        "side": "hospital"
+      },
+      "s": "hcci",
+      "c": "reported",
+      "n": "HCCI: 38.30 stays per 1,000 less 9.02 childbirth and 5.12 newborn; $889 per person / 0.02415. Ratio: CBO 1.82, RAND 2.54 (all hospital care). Comparing claims with national discharge counts and costs implies 1.9. Medicare: IPPS $109.3B plus about $21B critical-access, rehab, psychiatric and long-term hospitals over 33.6M members. Age pattern from HCUP 2016."
+    },
+    "emergency": {
+      "v": {
+        "label": "Emergency visit (treated and released)",
+        "nhe": { "hospital": 1 },
+        "group": "er",
+        "esiUse": 0.1626,
+        "esiPrice": 1303,
+        "ratio": 2.4,
+        "medicareSpend": 240,
+        "byAge": [0.99, 0.41, 0.49, 0.45, 0.44, 0.46, 0.68, 0.9],
+        "cv": 1.0,
+        "side": "hospital"
+      },
+      "s": "hcci",
+      "c": "reported",
+      "n": "HCCI facility emergency visits. Age pattern from NCHS 2022. Medicare spending per member is an estimate within the OPPS total."
+    },
+    "opSurgery": {
+      "v": {
+        "label": "Outpatient surgery or procedure (facility)",
+        "nhe": { "hospital": 0.8, "physician": 0.2 },
+        "group": "outpatient",
+        "esiUse": 0.2182,
+        "esiPrice": 2847,
+        "ratio": 2.4,
+        "medicareSpend": 1040,
+        "byAge": [0.3, 0.35, 0.5, 0.9, 2.0, 1.0, 1.05, 0.7],
+        "cv": 1.8,
+        "side": "hospital"
+      },
+      "s": "hcci",
+      "c": "reported",
+      "n": "HCCI outpatient procedures ($583) plus anesthesia ($38). The physician share is freestanding surgery centers, which the national accounts file under physician and clinical services."
+    },
+    "opTests": {
+      "v": {
+        "label": "Hospital outpatient imaging, lab, clinic and therapy",
+        "nhe": { "hospital": 0.93, "physician": 0.07 },
+        "group": "outpatient",
+        "esiUse": 2.87,
+        "esiPrice": 300,
+        "ratio": 2.4,
+        "medicareSpend": 752,
+        "byAge": [0.6, 0.45, 0.7, 1.0, 1.7, 0.95, 1.1, 1.0],
+        "cv": 1.5,
+        "side": "hospital"
+      },
+      "s": "hcci",
+      "c": "reported",
+      "n": "Everything in HCCI outpatient other than emergency, procedures, anesthesia and drugs: $861 per person, expressed as $300 service days."
+    },
+    "opDrugs": {
+      "v": {
+        "label": "Drugs infused in a hospital outpatient clinic",
+        "nhe": { "hospital": 1 },
+        "group": "infusion",
+        "esiUse": 0.1004,
+        "esiPrice": 3000,
+        "ratio": 2.65,
+        "medicareSpend": 745,
+        "byAge": [0.1, 0.2, 0.5, 1.0, 2.0, 1.0, 1.05, 0.7],
+        "cv": 1.6,
+        "side": "hospital"
+      },
+      "s": "hcci",
+      "c": "reported",
+      "n": "HCCI outpatient administered drugs, $301 per person. RAND: commercial pays 281% of average sales price against Medicare's 106%. Medicare: separately payable drugs and devices, $20.4B of the $70B OPPS total."
+    },
+    "primaryVisit": {
+      "v": {
+        "label": "Primary-care, urgent-care or nurse-practitioner visit",
+        "nhe": { "physician": 1 },
+        "group": "visit",
+        "esiUse": 3.249,
+        "esiPrice": 136.2,
+        "ratio": 1.22,
+        "medicareSpend": 515,
+        "byAge": [5.96, 1.53, 1.5, 1.9, 2.9, 5.0, 5.9, 5.6],
+        "cv": 0.5,
+        "side": "physician"
+      },
+      "s": "hcci",
+      "c": "reported",
+      "n": "HCCI office visits to primary care, non-physician clinicians and urgent care, 60% of telehealth, and other evaluation visits. Ratio from CBO (primary care 117%). Age pattern from NCHS 2018."
+    },
+    "specialistVisit": {
+      "v": {
+        "label": "Specialist, emergency or hospital physician visit",
+        "nhe": { "physician": 1 },
+        "group": "visit",
+        "esiUse": 1.18,
+        "esiPrice": 187.3,
+        "ratio": 1.35,
+        "medicareSpend": 1010,
+        "byAge": [1.5, 0.6, 0.9, 1.2, 2.0, 0.9, 1.1, 1.15],
+        "cv": 0.6,
+        "side": "physician"
+      },
+      "s": "hcci",
+      "c": "reported",
+      "n": "HCCI specialist office, inpatient and emergency professional visits. Ratio near CBO's 144% for specialties."
+    },
+    "mentalVisit": {
+      "v": {
+        "label": "Mental-health visit",
+        "nhe": { "physician": 0.45, "otherProf": 0.55 },
+        "group": "mental",
+        "esiUse": 1.196,
+        "esiPrice": 130.8,
+        "ratio": 1.15,
+        "medicareSpend": 60,
+        "byAge": [0, 0.9, 1.5, 1.2, 0.9, 1.0, 0.8, 0.6],
+        "cv": 0.4,
+        "side": "physician"
+      },
+      "s": "hcci",
+      "c": "reported",
+      "n": "HCCI behavioral visits plus 40% of telehealth."
+    },
+    "procedures": {
+      "v": {
+        "label": "Surgeon, anesthesia and procedure fees",
+        "nhe": { "physician": 1 },
+        "group": "outpatient",
+        "esiUse": 0.6156,
+        "esiPrice": 613.5,
+        "ratio": 1.6,
+        "medicareSpend": 800,
+        "byAge": [0.5, 0.4, 0.8, 1.1, 1.8, 1.0, 1.05, 0.75],
+        "cv": 1.6,
+        "side": "physician"
+      },
+      "s": "hcci",
+      "c": "reported",
+      "n": "HCCI professional procedures ($277) plus anesthesia ($101). Ratio between CBO specialty (144%) and RAND professional (184%)."
+    },
+    "tests": {
+      "v": {
+        "label": "Office and independent-lab imaging and tests",
+        "nhe": { "physician": 1 },
+        "group": "outpatient",
+        "esiUse": 2.7,
+        "esiPrice": 150.1,
+        "ratio": 1.4,
+        "medicareSpend": 740,
+        "byAge": [0.8, 0.5, 0.9, 1.1, 1.5, 1.0, 1.05, 0.85],
+        "cv": 1.3,
+        "side": "physician"
+      },
+      "s": "hcci",
+      "c": "reported",
+      "n": "HCCI professional imaging, lab and other tests, $405 per person, as $150 service days."
+    },
+    "clinicInfusions": {
+      "v": {
+        "label": "Drugs and dialysis given in an office or clinic",
+        "nhe": { "physician": 1 },
+        "group": "infusion",
+        "esiUse": 0.2,
+        "esiPrice": 1320,
+        "ratio": 1.4,
+        "medicareSpend": 985,
+        "byAge": [2.0, 0.9, 0.6, 1.0, 1.8, 1.0, 1.05, 0.7],
+        "cv": 1.6,
+        "side": "physician"
+      },
+      "s": "hcci",
+      "c": "reported",
+      "n": "HCCI office-administered drugs and vaccines, $264 per person. Medicare: Part B drugs in offices plus dialysis (estimate)."
+    },
+    "therapy": {
+      "v": {
+        "label": "Physical therapy, chiropractic, optometry, podiatry",
+        "nhe": { "otherProf": 1 },
+        "group": "minor",
+        "esiUse": 2.216,
+        "esiPrice": 53.3,
+        "ratio": 1.15,
+        "medicareSpend": 400,
+        "byAge": [0.2, 0.7, 0.9, 1.2, 1.5, 1.0, 1.05, 0.8],
+        "cv": 0.5,
+        "side": "physician"
+      },
+      "s": "hcci",
+      "c": "reported",
+      "n": "HCCI professional treatment. Medicare spending is an estimate."
+    },
+    "ambulance": {
+      "v": {
+        "label": "Ambulance",
+        "nhe": { "otherCare": 1 },
+        "group": "er",
+        "esiUse": 0.0416,
+        "esiPrice": 912,
+        "ratio": 1.9,
+        "medicareSpend": 135,
+        "byAge": [0.5, 0.5, 0.9, 1.0, 1.5, 0.6, 1.3, 2.4],
+        "cv": 0.8,
+        "side": "physician"
+      },
+      "s": "hcci",
+      "c": "reported"
+    }
+  },
+
+  "ageSeverity": {
+    "v": [1.0, 0.86, 0.8, 0.92, 1.0, 1.02, 0.98, 0.78],
+    "u": "relative cost of an average hospital stay by age band",
+    "s": "hcup246",
+    "c": "estimate",
+    "n": "HCUP 2016 mean cost per stay by age with childbirth and newborn stays removed."
+  },
+  "womenVisitFactor": {
+    "v": 1.32,
+    "u": "women's use of visits and tests relative to men's, ages 18-49",
+    "s": "nchs-office",
+    "c": "estimate"
+  },
+
+  "birth": {
+    "v": { "label": "Childbirth stay", "esiPrice": 13257, "ratio": 1.9, "cv": 0.45 },
+    "s": "hcci",
+    "c": "reported",
+    "n": "HCCI childbirth admissions, all types. Same ratio as other stays."
+  },
+  "newborn": {
+    "v": { "label": "Newborn stay", "esiPrice": 11795, "ratio": 1.9, "cv": 3.2 },
+    "s": "hcci",
+    "c": "reported",
+    "n": "$106.37 per person divided by 9.02 childbirths per 1,000. Few very sick newborns drive most of it."
+  },
+
+  "riskOrder": {
+    "v": ["stay", "er", "outpatient", "infusion", "visit", "mental", "generic", "ltss", "minor"],
+    "u": "order of the numbers in the risk table",
+    "s": "model",
+    "c": "assumption"
+  },
+  "risk": {
+    "hypertension": {
+      "v": [0.15, 0.1, 0.12, 0.05, 0.15, 0.0, 0.5, 0.05, 0.05],
+      "s": "model",
+      "c": "assumption"
+    },
+    "highCholesterol": {
+      "v": [0.0, 0.0, 0.08, 0.0, 0.12, 0.0, 0.4, 0.0, 0.05],
+      "s": "model",
+      "c": "assumption"
+    },
+    "obesity": {
+      "v": [0.1, 0.08, 0.12, 0.05, 0.1, 0.05, 0.12, 0.05, 0.05],
+      "s": "model",
+      "c": "assumption"
+    },
+    "arthritis": {
+      "v": [0.12, 0.12, 0.25, 0.35, 0.22, 0.08, 0.15, 0.2, 0.4],
+      "s": "model",
+      "c": "assumption"
+    },
+    "depression": {
+      "v": [0.25, 0.35, 0.15, 0.0, 0.22, 1.5, 0.4, 0.15, 0.15],
+      "s": "model",
+      "c": "assumption"
+    },
+    "diabetes": {
+      "v": [0.35, 0.25, 0.2, 0.15, 0.25, 0.05, 0.6, 0.25, 0.1],
+      "s": "model",
+      "c": "assumption"
+    },
+    "asthma": {
+      "v": [0.15, 0.25, 0.08, 0.05, 0.15, 0.05, 0.3, 0.05, 0.05],
+      "s": "model",
+      "c": "assumption"
+    },
+    "heartDisease": {
+      "v": [0.85, 0.5, 0.5, 0.2, 0.35, 0.0, 0.4, 0.35, 0.05],
+      "s": "model",
+      "c": "assumption"
+    },
+    "cancer": {
+      "v": [0.1, 0.05, 0.2, 0.3, 0.2, 0.05, 0.05, 0.05, 0.05],
+      "s": "model",
+      "c": "assumption"
+    },
+    "copd": {
+      "v": [0.65, 0.5, 0.25, 0.1, 0.25, 0.05, 0.4, 0.35, 0.05],
+      "s": "model",
+      "c": "assumption"
+    },
+    "stroke": {
+      "v": [0.5, 0.4, 0.25, 0.1, 0.2, 0.05, 0.25, 0.6, 0.35],
+      "s": "model",
+      "c": "assumption"
+    },
+    "kidneyDisease": {
+      "v": [0.6, 0.35, 0.35, 0.9, 0.3, 0.0, 0.35, 0.35, 0.05],
+      "s": "model",
+      "c": "assumption"
+    },
+    "seriousMentalIllness": {
+      "v": [0.7, 0.75, 0.15, 0.0, 0.2, 1.8, 0.45, 0.25, 0.0],
+      "s": "model",
+      "c": "assumption"
+    },
+    "dementia": {
+      "v": [0.35, 0.35, 0.0, 0.0, 0.1, 0.1, 0.15, 1.6, 0.0],
+      "s": "model",
+      "c": "assumption"
+    },
+    "disability": {
+      "v": [0.55, 0.45, 0.25, 0.15, 0.25, 0.35, 0.35, 1.3, 0.4],
+      "s": "model",
+      "c": "assumption"
+    },
+    "activeCancer": {
+      "v": [1.1, 0.4, 1.0, 3.6, 0.9, 0.2, 0.2, 0.45, 0.1],
+      "s": "model",
+      "c": "assumption"
+    }
+  },
+  "frailtyEffect": {
+    "v": [0.45, 0.35, 0.4, 0.45, 0.28, 0.3, 0.25, 0.45, 0.2],
+    "u": "log effect of one standard deviation of frailty, by risk group",
+    "s": "model",
+    "c": "assumption"
+  },
+  "badYearEffect": {
+    "v": [2.2, 0.5, 2.0, 2.0, 0.5, 0.2, 1.2, 1.0, 0.5],
+    "u": "log effect of one standard deviation of bad luck this year, by risk group",
+    "s": "meps-concentration",
+    "c": "calibrated",
+    "n": "One draw per person, shared by all kinds of care. Set so that the costliest 1% and 5% of people and repeat hospital stays look like the surveys."
+  },
+  "careSeekingEffect": {
+    "v": [0.4, 0.4, 1.0, 0.8, 0.5, 0.8, 1.0, 0.1, 1.2],
+    "u": "log effect of one standard deviation of a person's readiness to seek care, by risk group",
+    "s": "hus-visits",
+    "c": "calibrated",
+    "n": "A habit, shared by all kinds of care. Set to the survey shares of people with no visits and with ten or more."
+  },
+  "personSpread": {
+    "v": [1.2, 0.4, 0.9, 1.4, 0.3, 1.6, 0.6, 0.9, 1.0],
+    "u": "standard deviation of the remaining person-level log variation, by risk group",
+    "s": "model",
+    "c": "assumption"
+  },
+  "_riskNote": "Risk effects only shape how use is spread between people. Group averages are fixed by the anchors, so these assumptions drive spending concentration and who ends up on Medicaid or disability, not national totals.",
+
+  "mostPerYear": {
+    "v": {
+      "inpatient": 8,
+      "emergency": 10,
+      "opSurgery": 10,
+      "opTests": 60,
+      "opDrugs": 40,
+      "primaryVisit": 40,
+      "specialistVisit": 60,
+      "mentalVisit": 100,
+      "procedures": 20,
+      "tests": 60,
+      "clinicInfusions": 80,
+      "therapy": 100,
+      "ambulance": 6,
+      "generic": 240,
+      "skilled": 4,
+      "homeHealth": 6,
+      "dental": 16,
+      "equipment": 16
+    },
+    "u": "units a very sick person's yearly use levels off at",
+    "s": "model",
+    "c": "assumption",
+    "n": "Need differs so much between people that, without a ceiling, one person in a thousand would see a doctor hundreds of times a year. Use = need / (1 + need / ceiling). Group averages still meet the anchors."
+  },
+
+  "priceSensitivity": {
+    "v": 1.2,
+    "lo": 0.8,
+    "hi": 1.6,
+    "u": "k in use = exp(-k x share of the bill the patient pays)",
+    "s": "rand-hie",
+    "c": "estimate",
+    "n": "Reproduces the RAND experiment: about 100 / 81 / 69 units of spending at average shares of 0 / 16% / 31%."
+  },
+  "sensitivityByGroup": {
+    "v": [0.55, 0.9, 0.9, 0.3, 1.25, 1.3, 1.0, 0.0, 1.3],
+    "u": "multiplier on k by risk group",
+    "s": "rand-hie",
+    "c": "assumption",
+    "n": "RAND found outpatient care more responsive than hospital stays."
+  },
+  "uninsuredEffectiveShare": {
+    "v": 0.28,
+    "u": "share of the bill an uninsured patient behaves as if they pay",
+    "s": "oregon",
+    "c": "calibrated",
+    "n": "Below 1 because charity care and unpaid bills soften the price. One number, set to the Oregon lottery, which found emergency visits +40%, admissions +30% and office visits +50% on gaining Medicaid."
+  },
+  "extraUseStays": {
+    "v": 0.8,
+    "lo": 0.5,
+    "hi": 1.0,
+    "u": "share (log scale) of a group's extra emergency and hospital use that stays with a person whose coverage changes",
+    "s": "kowalski",
+    "c": "assumption",
+    "n": "What coverage does to emergency use depends on who gains it: +40% in the Oregon lottery, a decrease after the Massachusetts reform. At 0.8 it stays about the same for uninsured people who get a private plan. At 0.5 it falls by a third, at 1 it rises by a quarter. Where a group uses less care than privately insured people, that barrier goes away."
+  },
+  "access": {
+    "medicaid": {
+      "v": [1.35, 3.5, 0.9, 0.9, 0.8, 0.8, 0.9, 1.0, 0.5],
+      "u": "use relative to an identical privately insured person at the same out-of-pocket price, by risk group",
+      "s": "nchs-ed",
+      "c": "calibrated",
+      "n": "Low fees keep some doctors out of Medicaid; more care lands in the emergency department (NCHS: 99 visits per 100 Medicaid members, 21 per 100 privately insured)."
+    },
+    "uninsured": {
+      "v": [1.35, 3.3, 0.8, 0.5, 0.8, 0.7, 0.85, 0.3, 0.45],
+      "s": "oregon",
+      "c": "calibrated",
+      "n": "Close to Medicaid by design: in the Oregon lottery, otherwise identical people differed mainly by the price they faced."
+    },
+    "nongroup": {
+      "v": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.8],
+      "s": "model",
+      "c": "assumption"
+    },
+    "military": {
+      "v": [0.9, 1.4, 0.9, 0.6, 1.1, 1.0, 1.0, 1.0, 1.0],
+      "s": "model",
+      "c": "assumption"
+    },
+    "medicareAdvantage": {
+      "v": [0.88, 0.92, 0.9, 0.85, 0.95, 0.9, 1.0, 0.75, 0.95],
+      "s": "medpac-ma",
+      "c": "estimate",
+      "n": "Healthier enrolees plus prior authorization and tighter networks. MedPAC estimates favourable selection near 10%."
+    }
+  },
+
+  "drugs": {
+    "generic": {
+      "v": {
+        "label": "Generic drugs",
+        "esiFills": 8.9,
+        "esiPrice": 21.8,
+        "medicareFills": 46.0,
+        "medicarePrice": 19.0,
+        "net": 1.0,
+        "fillsPerUser": 0,
+        "tier": "generic",
+        "drivers": {}
+      },
+      "s": "hcci",
+      "c": "reported",
+      "n": "HCCI: generics are 84% of days and 12% of gross drug spending."
+    },
+    "glp1": {
+      "v": {
+        "label": "GLP-1 diabetes and weight-loss drugs",
+        "esiFills": 0.2047,
+        "esiPrice": 964,
+        "medicareFills": 0.48,
+        "medicarePrice": 930,
+        "net": 0.52,
+        "fillsPerUser": 9,
+        "tier": "brand",
+        "drivers": { "diabetes": 24, "obesity": 3 }
+      },
+      "s": "hcci",
+      "c": "reported"
+    },
+    "immunology": {
+      "v": {
+        "label": "Biologics for arthritis, psoriasis, bowel disease",
+        "esiFills": 0.0627,
+        "esiPrice": 7331,
+        "medicareFills": 0.048,
+        "medicarePrice": 7100,
+        "net": 0.62,
+        "fillsPerUser": 10,
+        "tier": "specialty",
+        "drivers": { "arthritis": 5 }
+      },
+      "s": "hcci",
+      "c": "reported",
+      "n": "HCCI brand immunological plus brand musculoskeletal drugs."
+    },
+    "oncology": {
+      "v": {
+        "label": "Cancer pills",
+        "esiFills": 0.0069,
+        "esiPrice": 11692,
+        "medicareFills": 0.043,
+        "medicarePrice": 14000,
+        "net": 0.9,
+        "fillsPerUser": 9,
+        "tier": "specialty",
+        "drivers": { "activeCancer": 150 }
+      },
+      "s": "hcci",
+      "c": "reported"
+    },
+    "antiviral": {
+      "v": {
+        "label": "HIV and other branded anti-infectives",
+        "esiFills": 0.0295,
+        "esiPrice": 2716,
+        "medicareFills": 0.09,
+        "medicarePrice": 2100,
+        "net": 0.75,
+        "fillsPerUser": 9,
+        "tier": "specialty",
+        "drivers": { "seriousMentalIllness": 2 }
+      },
+      "s": "hcci",
+      "c": "reported"
+    },
+    "cns": {
+      "v": {
+        "label": "Branded psychiatric and neurological drugs",
+        "esiFills": 0.1496,
+        "esiPrice": 787,
+        "medicareFills": 0.42,
+        "medicarePrice": 673,
+        "net": 0.68,
+        "fillsPerUser": 9,
+        "tier": "brand",
+        "drivers": { "depression": 4, "seriousMentalIllness": 6, "dementia": 3 }
+      },
+      "s": "hcci",
+      "c": "reported"
+    },
+    "respiratory": {
+      "v": {
+        "label": "Branded inhalers",
+        "esiFills": 0.1159,
+        "esiPrice": 649,
+        "medicareFills": 0.7,
+        "medicarePrice": 512,
+        "net": 0.5,
+        "fillsPerUser": 8,
+        "tier": "brand",
+        "drivers": { "asthma": 12, "copd": 20 }
+      },
+      "s": "hcci",
+      "c": "reported"
+    },
+    "hormones": {
+      "v": {
+        "label": "Branded hormones and contraceptives",
+        "esiFills": 0.5917,
+        "esiPrice": 212.8,
+        "medicareFills": 0.4,
+        "medicarePrice": 190,
+        "net": 0.75,
+        "fillsPerUser": 9,
+        "tier": "brand",
+        "drivers": {}
+      },
+      "s": "hcci",
+      "c": "reported"
+    },
+    "insulin": {
+      "v": {
+        "label": "Insulin",
+        "esiFills": 0.0976,
+        "esiPrice": 516,
+        "medicareFills": 0.55,
+        "medicarePrice": 515,
+        "net": 0.35,
+        "fillsPerUser": 10,
+        "tier": "brand",
+        "drivers": { "diabetes": 300 }
+      },
+      "s": "hcci",
+      "c": "reported"
+    },
+    "cardio": {
+      "v": {
+        "label": "Branded heart drugs and blood thinners",
+        "esiFills": 0.0387,
+        "esiPrice": 639,
+        "medicareFills": 1.25,
+        "medicarePrice": 545,
+        "net": 0.55,
+        "fillsPerUser": 10,
+        "tier": "brand",
+        "drivers": { "heartDisease": 10, "stroke": 8, "hypertension": 2 }
+      },
+      "s": "hcci",
+      "c": "reported"
+    },
+    "otherBrand": {
+      "v": {
+        "label": "All other branded drugs",
+        "esiFills": 0.29,
+        "esiPrice": 714,
+        "medicareFills": 1.4,
+        "medicarePrice": 607,
+        "net": 0.68,
+        "fillsPerUser": 8,
+        "tier": "brand",
+        "drivers": { "diabetes": 3, "kidneyDisease": 2 }
+      },
+      "s": "hcci",
+      "c": "estimate",
+      "n": "Residual between the HCCI total ($1,613 gross) and the classes above."
+    }
+  },
+  "_drugsNote": "Fills are 30-day equivalents per person per year. esi* are HCCI 2023. medicare* are estimates scaled to a Part D gross total near $5,000 per member. net = share of list price kept after rebates and discounts.",
+  "medicareBrandNet": {
+    "v": 0.86,
+    "u": "Medicare drug-plan net price relative to the net share above, branded drugs",
+    "s": "nhe",
+    "c": "calibrated",
+    "n": "Adds the coverage-gap discount manufacturers had to give in 2023."
+  },
+  "medicaidDrugNet": {
+    "v": 0.42,
+    "u": "Medicaid net price relative to the employer-plan net price for branded drugs",
+    "s": "nhe",
+    "c": "calibrated",
+    "n": "Statutory rebates of at least 23.1% of list plus inflation penalties."
+  },
+
+  "longTerm": {
+    "nursingResidents": {
+      "v": 1080000,
+      "u": "long-stay nursing home residents on an average day",
+      "s": "kff-nursing",
+      "c": "reported",
+      "n": "1.24M residents less the 13% whose stay Medicare is paying for."
+    },
+    "nursingByAge": {
+      "v": [0, 0, 0.0002, 0.0006, 0.003, 0.009, 0.024, 0.075],
+      "u": "relative chance of residence by age band",
+      "s": "kff-nursing",
+      "c": "estimate"
+    },
+    "nursingSpendDown": {
+      "v": 5.5,
+      "u": "how much more likely Medicaid members are to be long-stay residents",
+      "s": "kff-nursing",
+      "c": "calibrated",
+      "n": "Most residents reach Medicaid by using up their savings. Set so Medicaid is the payer for about 72% of long-stay residents (63% of all residents)."
+    },
+    "nursingMedicaidPrice": {
+      "v": 92000,
+      "u": "$ per resident year paid by Medicaid",
+      "s": "kff-nursing",
+      "c": "estimate"
+    },
+    "nursingPrivatePrice": {
+      "v": 112000,
+      "u": "$ per resident year, private pay",
+      "s": "kff-nursing",
+      "c": "estimate"
+    },
+    "nursingResidentShare": {
+      "v": 0.1,
+      "u": "part of the Medicaid price covered by the resident's own income",
+      "s": "model",
+      "c": "estimate"
+    },
+    "skilledSpend": {
+      "v": 735,
+      "u": "$ per traditional-Medicare member for short skilled-nursing stays",
+      "s": "medpac-hosp",
+      "c": "estimate"
+    },
+    "skilledPrice": { "v": 15500, "u": "$ per short stay", "s": "model", "c": "estimate" },
+    "homeHealthSpend": {
+      "v": 865,
+      "u": "$ per Medicare member for home health and hospice",
+      "s": "nhe",
+      "c": "estimate",
+      "n": "Medicare home health near $16B plus hospice $25.7B."
+    },
+    "homeHealthPrice": { "v": 5200, "u": "$ per episode", "s": "model", "c": "estimate" },
+    "homeHealthUnder65": {
+      "v": 0.028,
+      "u": "episodes per person under 65",
+      "s": "nhe",
+      "c": "calibrated"
+    },
+    "homeHealthMedicaidFactor": {
+      "v": 7,
+      "u": "use by Medicaid members relative to others under 65",
+      "s": "nhe",
+      "c": "calibrated"
+    },
+    "homeAideUsers": {
+      "v": 1900000,
+      "u": "older people whose families hire a home aide",
+      "s": "nhe",
+      "c": "calibrated"
+    },
+    "homeAidePrice": { "v": 21000, "u": "$ per user per year", "s": "nhe", "c": "calibrated" },
+    "communityUsers": {
+      "v": 7000000,
+      "u": "people using Medicaid home and community services",
+      "s": "nhe",
+      "c": "calibrated"
+    },
+    "communityPrice": {
+      "v": 25500,
+      "u": "$ per user per year",
+      "s": "nhe",
+      "c": "calibrated",
+      "n": "Set from the national accounts, so this line is not an independent test."
+    }
+  },
+
+  "simplePayers": {
+    "v": {
+      "dental": {
+        "employer": 0.72,
+        "nongroup": 0.3,
+        "medicaid": 0.8,
+        "chip": 0.95,
+        "medicare": 0.38,
+        "medicareAdvantage": 0.5,
+        "military": 0.75,
+        "uninsured": 0
+      },
+      "equipment": {
+        "employer": 0.52,
+        "nongroup": 0.4,
+        "medicaid": 0.97,
+        "chip": 0.9,
+        "medicare": 0.62,
+        "medicareAdvantage": 0.62,
+        "military": 0.6,
+        "uninsured": 0
+      },
+      "otc": {
+        "employer": 0,
+        "nongroup": 0,
+        "medicaid": 0,
+        "chip": 0,
+        "medicare": 0,
+        "medicareAdvantage": 0.3,
+        "military": 0,
+        "uninsured": 0
+      }
+    },
+    "u": "share of the bill paid by the main coverage (private dental plans for traditional Medicare); patients pay the rest",
+    "s": "nhe",
+    "c": "calibrated"
+  },
+
+  "simple": {
+    "dental": {
+      "v": {
+        "label": "Dental care",
+        "price": 320,
+        "use": [0, 1.1, 1.2, 1.5, 2.1, 2.45, 2.2, 1.5],
+        "cv": 0.9
+      },
+      "s": "nhe",
+      "c": "calibrated",
+      "n": "Set from the national total ($525 per person), so not an independent test."
+    },
+    "equipment": {
+      "v": {
+        "label": "Glasses, hearing aids, wheelchairs, oxygen",
+        "price": 350,
+        "use": [0.1, 0.35, 0.45, 0.6, 0.9, 1.1, 1.3, 1.5],
+        "cv": 1.2
+      },
+      "s": "nhe",
+      "c": "calibrated"
+    },
+    "otc": {
+      "v": {
+        "label": "Over-the-counter medicines and supplies",
+        "price": 95,
+        "use": [5.0, 2.2, 3.2, 3.9, 4.6, 5.0, 5.0, 4.5],
+        "cv": 0.5
+      },
+      "s": "nhe",
+      "c": "calibrated"
+    }
+  }
+}

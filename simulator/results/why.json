@@ -1,0 +1,214 @@
+{
+ "gap": {
+  "us": 13432,
+  "peers": 7393,
+  "gap": 6039,
+  "price": {
+   "factors": [
+    {
+     "factor": "privatePrice",
+     "label": "Private insurers pay hospitals and doctors more than Medicare does",
+     "amount": 945.54,
+     "low": 814.045,
+     "high": 1022.09
+    },
+    {
+     "factor": "publicPrice",
+     "label": "Medicare's own rates are above public prices abroad",
+     "amount": 2328.32,
+     "low": 1852.78,
+     "high": 2670.35
+    },
+    {
+     "factor": "drugs",
+     "label": "Brand-name drugs cost more",
+     "amount": 1019.86,
+     "low": 894.01,
+     "high": 1131.77
+    },
+    {
+     "factor": "payerAdmin",
+     "label": "Insurance administration costs more",
+     "amount": 784.253,
+     "low": 703.437,
+     "high": 842.072
+    },
+    {
+     "factor": "volume",
+     "label": "Different amounts and kinds of care",
+     "amount": 122.147,
+     "low": -313.995,
+     "high": 540.238
+    },
+    {
+     "factor": "longTerm",
+     "label": "Long-term care and other services",
+     "amount": -466.847,
+     "low": -785.557,
+     "high": -206.456
+    }
+   ],
+   "unexplained": 1305.73,
+   "unexplainedLow": 868.845,
+   "unexplainedHigh": 1975.06
+  },
+  "income": {
+   "factors": [
+    {
+     "factor": "wages",
+     "label": "Everyone earns more in America, health workers included",
+     "amount": 1096.52,
+     "low": 885.496,
+     "high": 1342.63
+    },
+    {
+     "factor": "doctorPremium",
+     "label": "Doctors' pay beyond that",
+     "amount": 445.664,
+     "low": 256.254,
+     "high": 583.081
+    },
+    {
+     "factor": "providerAdmin",
+     "label": "Paperwork inside hospitals and practices",
+     "amount": 670.207,
+     "low": 516.458,
+     "high": 760.567
+    },
+    {
+     "factor": "supplies",
+     "label": "Devices, supplies, buildings and equipment cost more",
+     "amount": 349.082,
+     "low": 121.462,
+     "high": 478.402
+    },
+    {
+     "factor": "surplus",
+     "label": "Surplus and profit of hospitals and practices",
+     "amount": 232.016,
+     "low": 142.646,
+     "high": 297.472
+    },
+    {
+     "factor": "drugs",
+     "label": "Brand-name drugs cost more",
+     "amount": 941.291,
+     "low": 822.276,
+     "high": 1047.49
+    },
+    {
+     "factor": "payerAdmin",
+     "label": "Insurance administration costs more",
+     "amount": 784.253,
+     "low": 703.437,
+     "high": 842.072
+    },
+    {
+     "factor": "volume",
+     "label": "Different amounts and kinds of care",
+     "amount": 70.8697,
+     "low": -408.959,
+     "high": 503.692
+    },
+    {
+     "factor": "longTerm",
+     "label": "Long-term care and other services",
+     "amount": -466.847,
+     "low": -785.557,
+     "high": -206.456
+    }
+   ],
+   "unexplained": 1915.94,
+   "unexplainedLow": 1443.43,
+   "unexplainedHigh": 2535.83
+  },
+  "closure": [
+   {
+    "category": "care",
+    "label": "Hospitals, doctors, dentists",
+    "us": 8223.18,
+    "peers": 3369.64,
+    "model": 4290.97
+   },
+   {
+    "category": "drugsAndGoods",
+    "label": "Drugs and medical goods",
+    "us": 1826.88,
+    "peers": 1071.38,
+    "model": 1343.22
+   },
+   {
+    "category": "administration",
+    "label": "Insurance and government administration",
+    "us": 1062.25,
+    "peers": 278.06,
+    "model": 278
+   },
+   {
+    "category": "prevention",
+    "label": "Public health",
+    "us": 452.306,
+    "peers": 483.484,
+    "model": 452.306
+   },
+   {
+    "category": "longTerm",
+    "label": "Long-term and other care",
+    "us": 1867.39,
+    "peers": 2190.43,
+    "model": 2334.23
+   }
+  ],
+  "wealth": {
+   "expected": 9201.07,
+   "low": 8501.95,
+   "high": 13397.1
+  }
+ },
+ "prices": [
+  {
+   "id": "today",
+   "label": "Today",
+   "price": 2.21
+  },
+  {
+   "id": "full-cost",
+   "label": "Medicare pays all that its patients' care costs",
+   "price": 2.11758
+  },
+  {
+   "id": "competition",
+   "label": "Every market has at least five equal hospital systems",
+   "price": 2.13251
+  },
+  {
+   "id": "incentive",
+   "label": "Insurers spend employers' money as carefully as their own",
+   "price": 2.0965
+  },
+  {
+   "id": "big-insurer",
+   "label": "One insurer negotiates for 80% of private patients in every market",
+   "price": 1.53026
+  },
+  {
+   "id": "fallback",
+   "label": "The law sets Medicare rates as the price when talks fail",
+   "price": 1.121
+  },
+  {
+   "id": "cost",
+   "label": "Hospitals' average cost, for comparison",
+   "price": 1.13
+  }
+ ],
+ "dollar": {
+  "paid": 557333000000,
+  "own": 304016000000,
+  "medicare": 116541000000,
+  "medicaid": 47981600000,
+  "uninsured": 18959500000,
+  "left": 69833900000,
+  "perPoint": 0.0254159
+ }
+}

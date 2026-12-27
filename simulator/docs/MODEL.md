@@ -1,0 +1,736 @@
+# How the simulator works
+
+For readers who want to check the model or change it. What it says is in
+[FINDINGS.md](../FINDINGS.md). Every input with its source is in
+[PARAMETERS.md](../results/PARAMETERS.md).
+
+- [Overview](#overview)
+- [Inputs](#inputs)
+- [People](#people), [coverage](#coverage) and [markets](#markets)
+- [Prices](#prices)
+- [Care](#care) and [one year](#one-year)
+- [Squaring with the national accounts](#squaring-with-the-national-accounts)
+- [Hospitals](#hospitals)
+- [Where the money goes](#where-the-money-goes)
+- [Why the US pays more](#why-the-us-pays-more)
+- [The simulated 1999](#the-simulated-1999)
+- [What simple care has to cost](#what-simple-care-has-to-cost)
+- [Levers](#levers) and [ranges](#ranges)
+- [Checks](#checks)
+- [The town and the money map](#the-town-and-the-money-map)
+- [Limits](#limits)
+- [Changing the model](#changing-the-model)
+
+## Overview
+
+The simulator builds a small copy of the country: 338,000 people, each standing for 1,000, and the 4,516
+real hospitals that treat them. The people live in families, have jobs and insurance, get sick, see doctors
+and receive bills. The bills add up to
+national totals that can be compared with the official accounts. To test a policy, the same people live
+the same year again under other rules.
+
+| Step         | What it does                                                   | Code in `src/`                                               |
+| ------------ | -------------------------------------------------------------- | ------------------------------------------------------------ |
+| 1. People    | Ages, families, health, work and income                        | `population.ts`                                              |
+| 2. Coverage  | Who is insured by what, and on which terms                     | `coverage.ts`, `plans.ts`                                    |
+| 3. Markets   | 895 areas with their real hospitals, and six insurers          | `filings.ts`, `markets.ts`                                   |
+| 4. Care      | How much care each person would use                            | `care.ts`                                                    |
+| 5. One year  | What happens to each person, at what price, and who pays       | `prices.ts`, `year.ts`                                       |
+| 6. Squaring  | National totals, matched to the official accounts              | `simulate.ts`, `accounts.ts`                                 |
+| 7. Hospitals | Revenue, cost and margin of every hospital                     | `hospitals.ts`, `reported.ts`, `claims.ts`, `follow.ts`      |
+| 8. Money     | The route of every dollar, from a household to who receives it | `flows.ts`                                                   |
+| 9. Questions | Why the US pays more, what levers do, how sure we can be       | `rootcause.ts`, `levers.ts`, `validate.ts`, `sensitivity.ts` |
+| 10. 1999     | The same steps with the inputs of 1999, next to today          | `then.ts`                                                    |
+| 11. A clinic | What a short visit has to cost, from pay, rent and supplies    | `clinic.ts`                                                  |
+| 12. Pictures | The town and the money map                                     | `town.ts`, `explorer.ts`, and `../explorer/`                 |
+
+Three choices shape everything else.
+
+- **Same people, same luck.** Every random draw belongs to one person and one purpose. Under a new
+  policy the same people fall ill, so the difference between two runs is the policy and not chance.
+- **Head counts are inputs. Who is in each group is a result.** The model is told that 61 million
+  people have Medicaid. It works out how old, sick and poor they are.
+- **Raw results, corrections and copied money stay apart.** The report shows how far the simulated
+  bills were off before they were matched to the accounts.
+
+## Inputs
+
+All inputs are in `params/`, one JSON file per subject. Each one has a value, a unit, a source, a note
+and a label for how sure we are.
+
+| Label        | Meaning                                                                |
+| ------------ | ---------------------------------------------------------------------- |
+| `reported`   | Read from the source                                                   |
+| `estimate`   | Derived from the source, or entered from memory where the note says so |
+| `calibrated` | Set so the model reproduces a published figure                         |
+| `assumption` | Judgement. No source settles it                                        |
+
+Some also have a low and a high value, used for the [ranges](#ranges). `evidence.json` holds the
+published findings the results are compared with, and `levers.json` holds numbers that matter only once
+a policy is switched on. `1999.json` lists the inputs that had another value in 1999. A few constants
+that only shape a curve sit in the code, next to where they are used.
+
+`data/` holds six derived files: the national accounts by service and payer (`nhe.json`), jobs and wages
+by employer (`labor.json`), what every hospital reports (`hospitals.json`), what happened to hospitals since
+2016 on average (`over-time.json`), and the saved correction factors for each year (`calibration.json` and
+`calibration-1999.json`). A seventh, `rand.json`, has what private plans pay each hospital and who owns it. RAND does not allow posting that, so git ignores the
+file, and the model also runs [without it](#without-rands-file).
+
+## People
+
+- **Ages** follow the census bands exactly, with men and women spread evenly within each band.
+- **Households** are family units: people who share an income and can share insurance. Roommates count
+  separately. That gives about 170 million units, close to the number of tax returns. Each of the 3.6
+  million newborns has a mother in the same household, and some grown children live with their parents.
+- **Income** is a multiple of the poverty line. It depends on the number of earners and on one hidden
+  number per household for how well off it is. The same number also makes people a little healthier and
+  more likely to work.
+- **Health** is a set of 16 conditions. Rates by age for twelve of them come from the CDC's adult
+  survey. A shared frailty makes conditions cluster in the same people, as they do in real life.
+- **Habits** differ too. Some people almost never see a doctor, however sick they are.
+
+## Coverage
+
+Each program scores how likely a person is to be in it, from age, work, income, disability and family.
+All scores then move by one constant until the head count matches the published one. Programs are filled
+in this order:
+
+1. Medicare, from age 65 or earlier with a serious disability
+2. Military families
+3. Employer plans, decided family by family: a worker is offered a plan, and it may cover the others
+4. Medicaid, then CHIP
+5. Plans that people buy themselves
+6. Everyone left is uninsured
+
+Medicare members then split between the traditional program and private plans. Some also have Medicaid,
+a supplement or a retiree plan.
+
+| Coverage      | Millions | Coverage                    | Millions |
+| ------------- | -------: | --------------------------- | -------: |
+| Employer plan |    157.5 | Medicare                    |     65.2 |
+| Medicaid      |     61.0 | of these, in a private plan |     31.9 |
+| Own plan      |     17.5 | of these, also on Medicaid  |     12.5 |
+| CHIP          |      7.0 | Uninsured (what is left)    |     24.9 |
+| Military      |      5.0 |                             |          |
+
+Workers belong to synthetic employers of five sizes, and everyone at one employer has the same plan.
+The size decides the typical deductible and whether the employer pays the claims itself. Families pay
+at most twice a single person's deductible and yearly limit.
+
+## Markets
+
+**The hospitals are real.** Every hospital that treats Medicare patients sends Medicare a yearly report. The
+model uses the reports for 2023 of all general hospitals: 4,516, among them 1,359 small rural hospitals and
+64 children's hospitals. Left out are federal hospitals, hospitals without overnight patients, and hospitals
+for one kind of need, such as psychiatric or rehabilitation care.
+
+- **Areas.** 385 metro areas, and 510 rural ones a few counties wide (the first three digits of the ZIP code).
+  Each area gets simulated people in proportion to its hospital stays.
+- **Reports are used as filed.** Names and cities are completed where they are cut off or misspelled. A report
+  that cannot be right, with no revenue or revenue far from cost, is replaced by the one from the year
+  before. That was needed for 52 hospitals, and 26 more have no accounts that can be used. Eight large
+  hospitals filed the wrong kind of owner. Mayo's in Rochester, for one, said that a city runs it. They are
+  corrected from [Medicare's list of hospitals](https://data.cms.gov/provider-data/dataset/xubh-q36u).
+
+Two things are not in the reports: which hospitals negotiate together, and how strong each insurer is.
+
+- **Owners are real.** RAND lists the owners of 4,021 hospitals as part of its price study
+  ([RAND](https://www.rand.org/pubs/research_reports/RRA1144-2-v2.html)). One owner's hospitals in an area
+  count as one system, and 880 hospitals stand alone. The 495 that are not listed, such as children's
+  hospitals, go with those that share a distinctive word in their name. In 74% of metro areas one owner
+  then has at least half of the stays. KFF counts 76%.
+- **The strength of insurers is filled in.** The six insurers carry real names because their national
+  market shares are published. Their shares in each area are drawn at random around those. **They say
+  nothing about a real town,** and the page never shows them next to one.
+
+Nothing the model says about an insurer is a fact about that company.
+
+### How much care a hospital gives
+
+A report shows stays, charges, income and spending. It does not show what private plans paid, or which
+patients had a private Medicare plan. So the amount of care is worked out, the same way for every hospital:
+
+- **A stay** counts for what Medicare paid that hospital per stay. This reflects how hard its cases are. Other
+  patients' stays count 0.78 of a Medicare stay, because many are births.
+- **Outpatient care** follows from its share of the hospital's charges. A dollar of outpatient charges counts
+  0.8 of a dollar of inpatient charges.
+- **Whose care it is.** The reports give Medicare's share of stays and Medicaid's share of charges. Medicare's
+  share of outpatient care is taken as 0.75 of its share of stays. Private Medicare plans get the share they
+  have in the state. Uninsured patients get 60% of the care that nobody paid for. The rest belongs to private
+  plans and small programs.
+- **Hospitals that Medicare pays in another way.** Medicare pays small rural hospitals what their care
+  costs plus 1%, so their care counts for that. Children's hospitals and all of Maryland are measured by
+  their income. What employed doctors bring in is left out. It is taken as 0.65 of what a hospital spends
+  outside patient care.
+
+These five numbers are estimates, from 0.78 for a stay to 0.65 for doctors. National totals do not depend on
+them, because each payer's care is known from the simulated people. They only decide how it is spread over
+the hospitals.
+
+## Prices
+
+**Public programs announce a price.** Everything is measured against what Medicare pays.
+
+| Payer                      | Hospital care | Doctors |
+| -------------------------- | ------------: | ------: |
+| Traditional Medicare       |          1.00 |    1.00 |
+| Private Medicare plans     |          0.96 |    0.96 |
+| Medicaid, with supplements |          1.06 |    0.72 |
+| CHIP                       |          0.95 |    0.95 |
+| Military                   |          1.00 |    1.00 |
+
+**Private insurers negotiate**, one hospital system at a time. What they pay a hospital today is worked
+out in three steps.
+
+**1. What hospitals like it get.** The average of the state, moved by what sets the hospital apart:
+
+```
+log(price) = the average of its state
+           + 0.20 × its owner's share of the local stays
+           + 0.12 × how much more it spends on the same care than others in its state
+           + 0.66 × how much more of its income it keeps than others in its state
+           − 0.50   if it is a small rural hospital
+```
+
+- **All four effects are measured** on the prices and reports of 2,872 hospitals, by comparing hospitals
+  within a state. They describe who is expensive. They do not mean that costs cause prices, and no policy
+  uses them that way. [Over the years](#prices-and-costs-over-time) prices did not follow costs.
+- **Only the owner's share matters for a policy,** the one that breaks up large systems. These prices show
+  an effect of 0.14, published studies more, so 0.20 is used (range 0.10 to 0.35).
+- **The state averages** are those of RAND's study. Prices in the most expensive states are more than
+  twice those in the cheapest. Maryland sets hospital prices itself and is put 13% below the average.
+
+**2. What insurance claims show.** RAND's claims of 2020 to 2022 have a price for 2,872 hospitals, which
+give 81% of all care to private patients. This price counts for 70% and the first step for the rest (on a
+log scale). It counts for less where there are few patients behind it: for half as much at $0.1 million of
+care. Hospitals without a price stay at the first step, and chance moves them up or down as much as real
+prices differ.
+
+RAND saw about 6% of what private plans pay hospitals, so some of the differences between single hospitals
+are chance. That is why its price does not count fully. Between groups of hospitals, their own books show
+0.8 of the differences that claims show. Between single hospitals it is 0.5 to 0.8. The answers hardly
+depend on this: with any weight from 0.55 to 1, a cap at twice Medicare saves 15% to 17% of what private
+plans pay hospitals.
+
+**3. Who pays more and who less.** Around a hospital's own price, an insurer pays less the larger its
+share of the local market is (−0.70 × share), and employers that pay the claims themselves pay 8% more.
+Both come from published studies.
+
+**The national average** is set to 2.21 times Medicare. The range of 1.67 to 2.54 covers what the hospital
+association's survey, CBO and RAND say. Averaged over the bills of the simulated year it is 2.27, because
+the mix of care is a little different.
+
+To see what the average means, split it in two:
+
+```
+price = extra cost of one more patient + what the buyer would lose without a deal
+2.21  = 0.68                           + 1.53            (in multiples of Medicare)
+```
+
+The second part is the buyer's dependence. It does not follow from cost, and most of it remains even
+where many hospitals compete.
+
+**The fallback matters.** If the law limits what a hospital can collect without a contract, negotiated
+prices above that limit move 90% of the way toward it (range 50% to 100%). The figure comes from
+private Medicare plans. They negotiate with the same hospitals and pay within a few percent of
+Medicare's price: 5.6% less in 2009 and 2012
+([Baker et al.](https://www.gsb.stanford.edu/faculty-research/publications/medicare-advantage-plans-pay-hospitals-less-traditional-medicare-pays)),
+about the same in a 2026 study
+([Brookings](https://www.brookings.edu/articles/do-medicare-advantage-plans-still-pay-hospitals-prices-close-to-traditional-medicares/)).
+The model uses 0.96. A hospital that refuses can collect only Medicare's rate. Members can also go back
+to traditional Medicare, which may explain part of it.
+
+**What Medicare pays does not enter the bargain.** Studies find that hospitals pass on little or nothing
+of what Medicare leaves unpaid. To show what would change if they did, the report lowers the private price
+by 20 cents for every dollar that Medicare would add (range 0 to 33 cents,
+[Frakt](https://pmc.ncbi.nlm.nih.gov/articles/PMC3160596)). Where Medicaid came to pay more, private prices
+[hardly moved](#prices-and-costs-over-time).
+
+Prices of private doctors average about 1.37 times Medicare. They differ by service: 1.15 for a
+mental-health visit, 1.22 for primary care, 1.35 for a specialist, 1.40 for scans and lab tests and 1.60
+for procedures. Practices owned by hospitals charge 14% more. The insurer's size, the state and local luck
+matter about half as much as they do for hospitals.
+
+### Without RAND's file
+
+Hospitals of an area with a distinctive word in common in their names then count as one system. That
+leaves 69% of metro areas with one dominant system, so more are joined at random until it is 76%. Every
+price is the first step plus chance. No lever moves by more than about $3 billion a year.
+
+## Care
+
+There are 34 kinds of care: 13 medical services, births and newborns, 11 classes of drugs, five kinds
+of long-term care, and dental care, equipment and over-the-counter products. One more, the visit to a quick
+clinic, exists only when a policy opens such clinics. Today's few are counted as doctors' offices.
+
+**Need.** Each person's need for a kind of care depends on:
+
+- their conditions and frailty
+- a "bad year": one draw per person that raises hospital stays, surgery, infusions and drugs together
+- how readily they seek care
+- luck of their own
+
+Needs are scaled so that average use by age keeps its published shape and two anchors hold: use per
+employer-plan member under 65 (HCCI claims), and spending per member of traditional Medicare (MedPAC).
+Medicaid, the uninsured, own plans and private Medicare plans are predictions.
+
+Nobody can see a doctor every day, so use levels off as need grows:
+
+```
+use = need / (1 + need / ceiling)      for example 60 specialist visits a year
+```
+
+**Coverage and price.** People use less of what they pay for, and some coverage opens fewer doors:
+
+```
+actual use = use × access × exp(−1.2 × share of the bill the patient expects to pay × sensitivity)
+```
+
+The 1.2 reproduces the RAND experiment, and sensitivity differs by kind of care. Access compares people
+with a privately insured person of the same health. For Medicaid members it is 0.8 for office visits
+and 3.5 for emergency visits.
+
+When a policy changes someone's coverage, barriers to care go away. Extra emergency and hospital use
+mostly stays with the person: 80% of it, on a log scale. Evidence is mixed. Emergency visits rose in
+Oregon's lottery and fell after the Massachusetts reform
+([Kowalski](https://www.nber.org/papers/w24647)).
+
+## One year
+
+For each person and kind of care, the model draws how often it happens and what each time costs. Births
+follow from the family. Long-stay care is all year or not at all, and a branded drug is taken for a
+year or not at all. The care is valued at Medicare's price, then the payer's own price applies:
+
+- **Private plans:** copays, a deductible, a share of the rest, and a yearly limit. In
+  high-deductible plans patients pay a drug's list price until the deductible is met, while the insurer
+  keeps the rebate.
+- **Traditional Medicare:** a deductible per hospital stay, 20% of doctor and outpatient bills, and a
+  share of drug costs. A supplement, a retiree plan or Medicaid pays most of this for those who have
+  one.
+- **Private Medicare plans:** a share of each bill up to a limit.
+- **Medicaid, CHIP, military:** little or no payment by the patient.
+- **Uninsured:** patients pay part of the private price (18% for hospitals, 55% for doctors). The rest
+  of the cost is never paid.
+
+## Squaring with the national accounts
+
+The simulated bills are matched to the national health accounts for 2023 in three layers.
+
+1. **Raw.** What claims-based prices and use add up to, with nothing adjusted.
+2. **Corrected.** One factor per payer and line of the accounts, held between 0.5 and 2. Where the
+   simulation is still too high, that line is scaled down. This happens mostly to hospital bills paid
+   by patients.
+3. **Copied.** Money that no simulated person generates: veterans' care, workers' compensation and
+   other programs, public health, research, construction and government administration.
+
+The total therefore equals $4,925 billion by construction, and only the raw layer is evidence.
+[REPORT.md](../results/REPORT.md) lists the raw result and the factor for every large line.
+
+What insurers keep for running costs and profit is a share of claims that depends on the kind of plan,
+matched to the accounts. When a policy lowers claims, 40% of it falls along with them (range 15% to
+100%).
+
+Of what insurers keep, 13% is profit at private plans, 8% at Medicare plans and 18% at Medicaid plans, as
+regulators counted for 2023
+([NAIC](https://content.naic.org/sites/default/files/topics-industry-snapshot-analysis-reports-2023-annual-report-health.pdf)).
+Plans that employers fund themselves are assumed to be like other private plans, and 1999 like 2023. This
+only divides the money between running costs and profit. No saving depends on it.
+
+## Hospitals
+
+A small market holds only a few simulated patients, too few to judge a hospital's books. So the care that all
+simulated people use is divided over the real hospitals, payer by payer, as their reports say. Each
+hospital gets its own private prices.
+
+- **What a hospital keeps today** is the share of its income that it reports. All are moved by the same small
+  step so that together they keep 5.1%, as MedPAC counts.
+- **Costs follow revenue.** Where revenue per patient is 10% higher, cost is about 6% higher, or 2% at
+  for-profit hospitals. The reports alone show 6% to 7% and 3% to 6%, but there revenue and cost rest on
+  the same count of care, which makes them move together. If only the revenue counts that goes with higher
+  prices in insurance claims, it is 5.2% (give or take 1.4) and 2.2% (give or take 2.7). A study of 1996
+  to 2009 also finds that nonprofit hospitals adapt more: they cut their spending by all they lost, and
+  for-profit hospitals by nothing ([White and
+  Wu](https://www.rand.org/pubs/external_publications/EP66107.html)). The number of hospitals in trouble
+  is also shown for 3.5% and 9%.
+- **A policy that lowers revenue lowers cost by the same rule,** up to 20%. Hospitals
+  [followed over the years](#prices-and-costs-over-time) had spent 61 cents of each extra dollar after three
+  years, give or take 41.
+- **At risk** means losing more than 5% a year.
+- **What a payer leaves unpaid** is its patients' share of all that hospitals spend, minus what it pays.
+  Each patient's share follows the amount of care, counted at Medicare prices. This is wider than MedPAC's
+  count of the cost of Medicare patients, so the gaps are larger.
+- **What the reports show by themselves** is in [REPORT.md](../results/REPORT.md#what-real-hospitals-report):
+  hospitals grouped by owner, by patients and by size, and states by private price. Nothing there is simulated.
+- **What claims show** is there too, under [What private plans really pay each
+  hospital](../results/REPORT.md#what-private-plans-really-pay-each-hospital). `claims.ts` sets prices
+  beside reports, and `fit.ts` measures what goes with what. It compares hospitals within a state or an
+  area and treats the hospitals of one company as one piece of evidence. Large hospitals and prices with
+  many patients behind them count for more.
+
+**The private price, from the hospitals' own books.** Take what hospitals took in, subtract what Medicare
+and Medicaid paid, and divide by the care given to everyone else with insurance. Small programs such as
+workers' compensation cannot be told apart from private plans here. This gives 2.13 times Medicare. Changing
+one estimate at a time moves it between 1.77 and 2.60, so the reports cannot settle whether 1.7 or 2.2 is
+right.
+
+### Prices and costs over time
+
+High prices and high costs go together in any one year. `follow.ts` asks which of them moves first. It is
+separate from the model: `npm run sim:derive:over-time` reads the yearly reports of 2015 to 2024 and three
+rounds of RAND's claims, and saves averages in `data/over-time.json`. The results are in
+[FINDINGS.md](../FINDINGS.md#what-comes-first-the-price-or-the-cost), and all tables in
+[REPORT.md](../results/REPORT.md#do-private-prices-rise-after-costs-rose).
+
+| Question                 | What is compared                                                                                                                                                 | What is measured                                             |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Do prices follow costs?  | Hospitals whose spending on the same care grew more, and less, from 2016 and 2017 to 2018 and 2019, or in the years of the claims                                | How the private price changed from RAND's round 4 to round 5 |
+| Do costs follow money?   | Hospitals where Medicaid's pay for the same care jumped in one year, by a third up or a quarter down at least, and stayed there, and those where it hardly moved | The part of the extra income that was spent                  |
+| Does money follow costs? | Hospitals where temporary staff came to cost more, and less, from 2018 and 2019 to 2021 and 2022                                                                 | The part of the extra spending that came back as income      |
+| What grows after what?   | Hospitals whose income or spending grew more, and less, over two years                                                                                           | How both grew in the next two or four years                  |
+
+- **Like with like.** A hospital is compared with itself some years before, and that change with the changes at
+  others in its state. The number of stays, the days in them and the share of outpatient care are held
+  constant. Small rural hospitals are left out, because Medicare pays them what they spend. So are Maryland,
+  which sets prices itself, and Washington, D.C.
+- **Why sudden jumps.** A hospital that takes on harder cases earns more and spends more, and neither causes
+  the other. Harder cases rarely come from one year to the next. Medicaid's raises do.
+- **Only money that really came in counts.** About 57 cents of each dollar that Medicaid paid more showed up in
+  total income. The rest took the place of other money, or was only booked under another name. The question
+  is what became of the 57 cents.
+- **Taxes mostly drop out.** Many raises are paid for by a state tax on hospitals, which counts as spending. It
+  has to be the same for all hospitals of a kind and is 6% of patient revenue at most
+  ([KFF](https://www.kff.org/medicaid/5-questions-and-answers-about-medicaid-and-provider-taxes/)). So it hits the
+  hospitals that got a raise and those next to them about equally. States can get exceptions, and a hospital pays
+  the tax on the raise itself, so a few cents of each dollar may still be tax.
+- **Tested where the truth is known.** `test/follow.test.ts` makes up a country of 2,700 hospitals, with harder
+  cases, longer stays, money booked under the wrong payer and mistakes in the reports:
+
+  | Truth, in cents of each extra dollar | What the method finds |
+  | ------------------------------------ | --------------------- |
+  | 0 spent, 0 come back                 | 10 and 21             |
+  | 60 spent, 20 come back               | 69 and 35             |
+  | 100 spent, 100 come back             | 100 and 98            |
+
+  So it reads up to 10 cents too high for money and up to 20 for costs. Prices that follow costs by half show
+  up as 1.2% to 1.5% for every 10%, and prices that do not follow as nothing. A first version looked at all
+  changes in Medicaid's pay instead of jumps. It found up to 38 cents where nothing was spent. The report only
+  shows it for comparison.
+
+- **RAND's rounds are not alike.** Each has other employers and insurers in it, and round 4 has more claims from
+  states with low prices. Changes at a single hospital are partly chance. A price that is 10% higher goes with
+  2.1% more income in the hospital's own books, but one that rose by 10% between rounds only with 0.5%.
+- **What it cannot show.** Whatever happens to all hospitals of a state at once drops out of the comparison. So
+  it says nothing about who pays for costs that rise everywhere.
+
+One input is taken from it: how much of what hospitals save on billing reaches payers. Another is checked
+against it: how much of a change in income they spend.
+
+## Where the money goes
+
+**In.** Households pay at the counter, through premiums, through taxes, and through raises they never
+got because the employer bought insurance instead.
+
+- Employer premiums are shared equally by everyone with an employer plan. Workers see 17% (single) or
+  29% (family) taken from pay. The rest counts as lost raises.
+- What each level of government must raise is shared out by income and tax rate. Borrowing is treated
+  as if taxes paid for it.
+- Medicare premiums cover 14% of Medicare. Supplements are paid by the people who hold them.
+- The federal government pays 69% of Medicaid. It also pays $80 billion of credits toward plans people
+  buy themselves.
+
+**Out.** Wages come from the federal job survey, plus benefits. Doctors who own their practice are
+missing there, so their income comes from a study of tax records. The shares for supplies, buildings and
+surplus come from [this repository's flow model](../../docs/data-model.md). Whatever is left is shown as
+purchased services that cannot be traced.
+
+**Under a policy,** a price cut is somebody's lost income. Drug makers carry cuts in drug prices.
+Hospitals first cut costs as described above, then lose surplus. Doctors carry 80% of a cut in their
+fees. Less billing work means fewer office staff.
+
+**Lower costs do not lower prices by themselves.** A quarter of what hospitals and practices save on billing
+reaches payers (range none to 80%), and the rest stays with them. Nobody has measured this for savings. It is
+taken from the reverse: of extra costs for temporary staff, 24 cents of each dollar came back as income.
+Under one public plan, which sets its own prices, nothing comes off them.
+
+## Why the US pays more
+
+The gap with eleven similar countries is split twice: by who sets the price, and by who receives the
+money. The two lists describe the same dollars and must never be added.
+
+Each factor (hospital prices, drug prices, staff pay, paperwork and so on) is switched from its US
+value to its value abroad. The result depends on which one is switched first, so the model tries every
+order and averages (a Shapley value). Values abroad are uncertain, so this is repeated 300 times with
+values drawn from their ranges. The report shows the 10th to 90th percentile.
+
+What stays unexplained is shown as its own line.
+
+The countries are Australia, Austria, Belgium, Canada, France, Germany, Japan, the Netherlands, Sweden,
+Switzerland and the United Kingdom.
+
+## The simulated 1999
+
+1999 is a second country, built by the same code. `params/1999.json` lists 125 inputs that were different
+then: ages, coverage, wages, prices, amounts of care, hospital payments and plan designs, in dollars of
+that year. It has 279,000 people, each standing for 1,000, and its bills are matched to the national
+accounts of 1999.
+
+- **What stays as it is today:** how people respond to prices, the hospitals and what they report, the
+  insurers, family structure and most illness rates. The first describes behavior. For the others no comparable
+  1999 figures were at hand.
+- **Comparisons** use the raw layer for prices and use, and the accounts for totals. A 1999 dollar counts
+  as $1.83.
+- **Ages.** Today's spending at each age is applied to the ages of 1999. Nothing else changes.
+- **Private prices.** Private hospital payments of 2023 are set back to the ratio to Medicare of 1999. The
+  difference is the part of the growth that comes from private prices alone. The report gives it twice:
+  with the ratio of 2023 from insurance claims, and with the lower one from the hospital association's survey.
+- **A price is what one stay, visit or prescription costs.** The model cannot separate a higher price
+  from more treatment per stay.
+
+The report holds the simulated 1999 against 27 numbers recorded at the time. Nothing was set to hit 12 of
+them.
+
+## What simple care has to cost
+
+`clinic.ts` adds up a small walk-in clinic: one person who sees patients, one medical assistant and two
+rooms, open eight hours a day and 250 days a year. Readers can run it on
+[the page](../explorer/index.html).
+
+```
+cost of a visit = (clinician + assistant + shop, for a day) / visits a day + supplies + billing
+```
+
+- **Pay** is the average for the job in the federal wage survey, plus benefits, over the 1,840 hours a
+  full-time employee is there. A day costs $793 for a nurse practitioner, $1,256 for a family doctor and $268
+  for a medical assistant.
+- **Shop** is rent, equipment, software, cleaning, liability and management. It is an assumption: $320 a day,
+  or $80,000 a year (range $50,000 to $150,000).
+- **Visits a day** are the 32 quarter hours times the share of the day in use. A check-up or a small procedure
+  takes two quarter hours.
+- **Supplies** are $5. Blood tests ($18) or a sterile kit ($30) come on top.
+- **Billing** an insurer takes 13 minutes of staff time, or $20.49. Patients who pay cash cause none.
+- **An assistant with software** has a fifth of a nurse practitioner on call. The law does not allow this
+  today. It shows how far technology could lower the cost.
+
+None of this affects the picture of today. It sets the price in the policy that pays simple care what it has
+to cost, and it divides what quick clinics take in among the people who work there.
+
+## Levers
+
+Each lever changes one or more rules in `policy.ts`, and the whole year runs again.
+
+| Lever                                  | What changes in the model                                                                                     | What is not counted                                 |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Hospital price cap (2 × or 1.5 ×)      | No private price above the cap                                                                                | Hospitals raising prices that sit below the cap     |
+| Out-of-network cap                     | Prices above the cap move 90% of the way to it                                                                | The same                                            |
+| Cap on doctor fees                     | No private fee above the cap                                                                                  | Doctors seeing fewer or more patients               |
+| Same rate for every payer              | One hospital price that keeps total hospital revenue                                                          | Hospitals treating Medicaid patients more willingly |
+| Same price in a clinic or an office    | Eligible hospital outpatient care is paid the office price                                                    | Hospitals closing clinics                           |
+| Break up hospital systems              | No system bargains with more than 30% of its market                                                           | Mergers it would prevent                            |
+| Publish every price                    | Buyers' dependence falls 0.8%, as CBO expects                                                                 | Hospitals learning what rivals charge               |
+| Patients shop                          | Private prices of scans, lab tests, day surgery and procedures fall 15%                                       | Hospitals raising other prices, bills for patients  |
+| Measured doctor fees                   | On Medicare's list visits gain 10%. The rest loses 9% so the total stays the same                             | More doctors choosing primary care                  |
+| Cut fees that are too high             | On Medicare's list procedures, scans and tests lose 10%                                                       | Doctors turning Medicare patients away              |
+| No official doctor fees                | Medicare pays doctors the average private price of each service                                               | Private prices moving once Medicare's list is gone  |
+| 10% more clinicians                    | Private doctor fees fall 5%, a guess                                                                          | Extra visits, shorter waits                         |
+| Quick clinics                          | Visits for simple problems move to clinics that are a third cheaper, and 58% of the clinics' visits are extra | Doctors filling the time they gain                  |
+| Wider roles for nurses and pharmacists | A quarter of visits to doctors are paid 85% of the fee                                                        | The same, and whether enough nurses can be found    |
+| Simple care at cost                    | Nobody pays more for the simple part of care than it has to cost                                              | How to get there, hospitals raising other prices    |
+| Brand-drug prices                      | Net prices move to, or halfway to, those abroad                                                               | Fewer new drugs, higher prices abroad               |
+| Medicare negotiates brand drugs        | Medicare pays 40% less for brands                                                                             | Higher prices for private plans                     |
+| One set of billing rules               | A quarter of provider billing work disappears, and a quarter of what that saves reaches payers                | The cost of changing over                           |
+| No extra Medicare Advantage payments   | Plans absorb part of the cut and members pay the rest                                                         | Members moving back to traditional Medicare         |
+| Higher deductibles                     | Employer deductibles rise by half                                                                             | Harm from skipped care                              |
+| Limit the tax break                    | Employer deductibles rise by about a third                                                                    | The extra tax revenue                               |
+| Less low-value care                    | A quarter of care judged of little value stops                                                                | Which care that is, in practice                     |
+| Less chronic disease                   | A fifth fewer people have obesity, diabetes, high blood pressure or heart disease                             | The cost of getting there, longer lives             |
+| Malpractice reform                     | 0.5% less hospital and doctor care, lower liability costs                                                     | Effects on safety                                   |
+| Cover the uninsured                    | A private plan with low cost sharing, paid for by taxes                                                       | People switching from employer plans                |
+| Medicaid pays Medicare rates           | Doctors get Medicare's price for Medicaid patients                                                            | Better access for them, and less for others         |
+| One public plan                        | Everyone pays the same prices, and patients pay 5% of each bill                                               | How taxes would be designed, the transition         |
+
+**Doctor fees.** Medicare's list covers visits, procedures, therapy and scans. Lab tests have a list of
+their own and count for about a third of all tests. Private fees follow a change in Medicare's for 85%
+(range 55% to 100%). By how much the values are wrong is not known, so both fee levers use the 10% that
+MedPAC takes as its example (range 5% to 20%). The amount of care does not change in the central case.
+The range runs from doctors making up 30% of a cut with more care to 1.5% less care for every 1% cut.
+
+**Shopping.** The 15% is set so that private plans save close to 5% of what they pay for care, the
+published estimate for paying one set price wherever care can be planned.
+
+**Simple care.** What moves to quick clinics are visits for ten simple problems such as sore throats, bladder
+infections and vaccinations: 30% of children's and 13% of adults' primary-care visits, and 12% of emergency
+visits. A clinic is paid 66% of what the same payer pays a doctor (range 60% to 77%). For every 42 visits that
+move, 58 are added (range none to 98). The emergency visits that move are the cheap ones, so the rest cost
+more on average. What a clinic takes in is divided among the nurse practitioner, the assistant, billing,
+supplies and the shop as in the [clinic above](#what-simple-care-has-to-cost).
+
+Simple care at cost is a ceiling, not a policy. It covers all visits that could move to a quick clinic, all
+check-ups, 70% of tests in offices and labs, 42% of hospital tests, 40% of office procedures and 26% of day
+surgery. For visits the cost is that of a clinic with three quarters of the day in use that takes cash. For
+the rest it is 0.75, 0.5, 0.8 and 0.4 times Medicare's price. These shares and costs are judgement, based on
+prices at independent labs, on what hospitals are paid more than offices, and on one study of wrist
+operations (range 0.6 to 1.3 times the shares).
+
+The public plan pays hospitals their average cost (1.13 × Medicare) and doctors 1.07 × Medicare. Brand
+drugs cost 38% less than private plans pay today, overhead is 2.5% of claims, and care can grow by at most
+6%. The moderate package combines the 2 × cap, the same price in clinics and offices, one set of billing
+rules, brand prices halfway, no extra Medicare Advantage payments and less low-value care. The strong
+package uses the 1.5 × cap, a 1.1 × cap on doctor fees and brand prices at the level abroad, and covers
+the uninsured.
+
+A study finds that raising Medicaid's fees does improve access, partly at the expense of privately
+insured patients ([Alexander and Schnell](https://www.nber.org/papers/w26095)).
+
+## Ranges
+
+The range of a lever shows how far its answer moves when one uncertain number at a time goes to its low
+and high end.
+
+- Four assumptions about today rebuild the whole country: how much more private plans pay hospitals,
+  how much more they pay doctors, how strongly patients respond to price, and how much market share
+  raises prices.
+- Twenty-eight others matter only once a lever is pulled.
+- Two more runs with other random people show the effect of chance.
+
+These side runs use 100,000 people. Their job is to measure differences. A range does not cover several
+things being wrong at once, or a mechanism the model does not have.
+
+## Checks
+
+`validate.ts` compares the model with published numbers. It says for each one how much a match proves.
+
+- **Held out:** nothing was set to hit it. This is the real test.
+- **Trial repeated:** the model goes through the RAND experiment or Oregon's Medicaid lottery again.
+  Both trials also helped to set an input, so this is weaker.
+- **Tuned:** an input was set to hit it. A match proves little.
+
+A result within 5% of the published range is a match, within 20% is close, and anything further is a
+miss. Misses are shown as prominently as matches.
+
+## The town and the money map
+
+**The town** has 1,000 residents in 498 homes, or 468 in 1999. They are households from the simulated
+country, chosen so that together they match it in age, coverage, work, visits and spending. Their year comes from the same
+code as the national totals. The page lays out each resident's visits over 365 days, sends a bill after
+each visit, and moves the rest of the money in $500 coins. Buildings show their money by volume.
+
+The town has its share of the country's health jobs. The model does not know who works where, so each
+job goes to the working resident whose income fits it best.
+
+A quick clinic stands between the doctors and the pharmacy only when a policy opens it. The same residents
+then go there for some of their visits, and a few of them more often.
+
+The town of 1999 is a different set of 1,000 people, shown in today's dollars. Outlines mark the size of
+today's buildings. Policies and the money map only exist for today.
+
+**The money map** shows the whole country. Each dot is a fixed amount of money, visits or jobs, and
+follows one route from a household to whoever receives it in the end. Any box can be opened to see the
+insurers or services inside.
+
+## Limits
+
+**Known misses**
+
+- Claims-based prices and visits explain only 70% of what private insurers paid doctors.
+- Private hospital prices are 2.2 to 2.5 times Medicare in claims data but about 1.7 in the hospital
+  association's survey, which unpaid bills pull down. Hospitals' yearly reports allow 1.8 to 2.6. The model uses
+  2.21. Savings from every price lever grow and shrink with this number.
+- RAND reports that an owner's share of local beds explains 18% of the differences in price. Its own
+  numbers give 2% here. If RAND is right, the harm from mergers may be understated.
+- MedPAC finds that hospitals under financial pressure hold their costs down and lose less on Medicare
+  patients. Here a low surplus means high costs, so they lose more.
+- Uninsured people leave less unpaid care behind than hospitals report.
+- In Oregon's lottery, hospital stays grew more and spending grew less than the model expects.
+- Patients pay hospitals $83 billion in the model and $37 billion in the national accounts, which count
+  these payments differently. The difference is scaled away.
+- More people have ten or more doctor visits than surveys show.
+- Traditional Medicare pays doctors about a third more for services on its list than MedPAC counts,
+  because every line follows the national accounts. Savings from lower fees grow with it.
+- In 1999, Medicaid's bills reach 77% of what it paid, too many people between 45 and 64 are uninsured,
+  and there are 28 emergency visits per 100 people where 38 were counted.
+
+**Entered from memory, not looked up again**
+
+- Census counts by age and sex, rounded, and the distribution of income around the poverty line
+- Part of the head counts by coverage under 65
+- Tax rates by income: federal from CBO's tables, state from ITEP's
+- The cost of marketplace credits (CBO)
+- Billing work as a share of provider revenue (Jiwani et al.)
+- The correction for rebates in RAND's drug price comparison
+- The effect of malpractice reform (CBO, 2009)
+- MedPAC's estimate for paying clinics and offices the same
+- Premiums that governments pay as employers, used only in checks
+
+**Judgement rather than data**
+
+- Prices, pay and use abroad rest on a few published comparisons, blended by judgement.
+- How much care each hospital gives rests on five estimates (see
+  [above](#how-much-care-a-hospital-gives)).
+- How far a price from claims can be trusted, and what a small sample is.
+- Ceilings on yearly use, the 80% of emergency and hospital use that stays when coverage changes, and
+  who carries a cut in doctor fees are assumptions.
+- So is how far Medicare's list of doctor fees is off.
+- How much of a saving in billing reaches payers is read off what came back of extra costs, one hospital at a
+  time. If all save at once, more of it may.
+- So are the rent, equipment and management of a small clinic, how long its visits take, and how much of each
+  service is simple.
+- 73 of the 125 inputs for 1999 are estimates, and half of those rest on judgement: drugs by class,
+  copays, plans that people bought themselves, and prices of therapy, infusions and home health. They
+  decide who used what at which price. The totals come from the accounts.
+
+**Left out**
+
+- Health outcomes, waiting, quality and fairness
+- New drugs and treatments, and how prices affect them
+- The years between today and the settled result, and the cost of getting there
+- Politics, and how companies would respond in ways not listed above
+- Detail inside veterans' care and other programs, which are copied from the accounts
+- Hospitals for one kind of need, such as psychiatric or rehabilitation care. Their patients count toward the
+  general hospitals
+- Doctors who own their practice and pharmacy staff, in the count of jobs
+- Medicaid's payment of Medicare premiums for people in both programs
+
+**In the pictures**
+
+- Visit times, the length of hospital stays, how often a home aide comes and which resident holds which
+  job are drawn for illustration.
+- When a policy is chosen, the amounts shown for one resident stay at today's level.
+- Where a policy pushes providers into a loss, the last column of the money map can add up to about 1%
+  more than the first. The loss is covered from reserves.
+
+## Changing the model
+
+```bash
+npm run sim -- validate --agents 50000   # a quick look, a few seconds
+npm run sim -- all                       # everything, about a minute and a half
+npm test                                 # includes the simulator's own tests
+npm run sim:check                        # types
+```
+
+- **A number:** edit it in `params/`, with its source and label. Then run `calibrate`, because the saved
+  correction factors belong to the old numbers, and `all`.
+- **A source:** add it to `params/sources.json`. The tests fail for a source nobody cites and for an
+  input the model never reads.
+- **A lever:** add the rule to `Policy` in `src/policy.ts`, apply it where the price or the use is
+  decided (`prices.ts`, `year.ts`), and list it in `allLevers` in `src/levers.ts`. If it rests on an
+  uncertain number, add that to `src/sensitivity.ts`.
+- **A check:** put the published value in `params/evidence.json` and compare it in `src/validate.ts`.
+  Label it honestly as held out, trial or tuned.
+- **Another year:** add it to `YEARS` in `scripts/derive-nhe.ts` for the accounts, then list the inputs
+  that were different, as `params/1999.json` does.
+
+To rebuild the files in `data/`, download the CMS and BLS tables listed in the
+[main README](../../README.md#sources-and-reproducibility), then run `npm run sim:derive:nhe`,
+`npm run sim:derive:labor` and `npm run sim:derive:hospitals`. The last one only needs the hospital reports of
+2022 and 2023.
+
+For real prices and owners, download the "Supplemental Material Annex" from [RAND's
+page](https://www.rand.org/pubs/research_reports/RRA1144-2-v2.html) in a browser and unpack it to
+`references/rand_hospital_prices/`. Then run `npm run sim:derive:rand`, `calibrate` and `all`. RAND allows
+noncommercial use but no posting, so keep `data/rand.json` and `explorer/rand.js` on your computer. The
+page shows a hospital's price and owner only if `rand.js` lies next to it.
+
+To follow hospitals over the years again, you also need the reports of all years from 2015 to 2024 and the
+"Supplemental Materials" of RAND's [round 3](https://www.rand.org/pubs/research_reports/RR4394.html) and
+[round 4](https://www.rand.org/pubs/research_reports/RRA1144-1.html). Then run
+`npm run sim:derive:over-time` and `all`. Only averages are saved, so `data/over-time.json` can be shared.

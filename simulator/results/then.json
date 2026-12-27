@@ -1,0 +1,859 @@
+{
+ "worth": 1.829,
+ "perPerson": {
+  "then": 8342.08,
+  "now": 14572
+ },
+ "places": [
+  {
+   "id": "provider/hospital",
+   "at": "provider/hospital",
+   "label": "Hospitals",
+   "unit": "dollars",
+   "then": 2580.46,
+   "now": 4441.27
+  },
+  {
+   "id": "provider/physician",
+   "at": "provider/physician",
+   "label": "Doctors and clinics",
+   "unit": "dollars",
+   "then": 1764.13,
+   "now": 3038.13
+  },
+  {
+   "id": "provider/drugs",
+   "at": "provider/drugs",
+   "label": "Prescription drugs",
+   "unit": "dollars",
+   "then": 690.254,
+   "now": 1280.9
+  },
+  {
+   "id": "provider/other",
+   "at": "provider/other",
+   "label": "Dentists, therapists, equipment",
+   "unit": "dollars",
+   "then": 906.03,
+   "now": 1625.92
+  },
+  {
+   "id": "provider/longTerm",
+   "at": "provider/longTerm",
+   "label": "Nursing, home and community care",
+   "unit": "dollars",
+   "then": 1129.3,
+   "now": 1929.84
+  },
+  {
+   "id": "provider/publicHealth",
+   "at": "provider/publicHealth",
+   "label": "Public health",
+   "unit": "dollars",
+   "then": 267.014,
+   "now": 467.435
+  },
+  {
+   "id": "provider/investment",
+   "at": "provider/investment",
+   "label": "Research and buildings",
+   "unit": "dollars",
+   "then": 553.328,
+   "now": 690.678
+  },
+  {
+   "id": "end/insurers",
+   "at": "end/insurers",
+   "label": "Running the insurance",
+   "unit": "dollars",
+   "then": 451.553,
+   "now": 1097.78
+  }
+ ],
+ "shifts": [
+  {
+   "id": "stays",
+   "at": "provider/hospital",
+   "label": "Hospital stays per 1,000 people",
+   "unit": "number",
+   "then": 95.405,
+   "now": 71.4172
+  },
+  {
+   "id": "stayJob",
+   "at": "provider/hospital",
+   "label": "A stay, paid by job insurance",
+   "unit": "dollars",
+   "then": 17700,
+   "now": 38833.1
+  },
+  {
+   "id": "stayMedicare",
+   "at": "provider/hospital",
+   "label": "A stay, paid by Medicare",
+   "unit": "dollars",
+   "then": 15365.1,
+   "now": 20326.1
+  },
+  {
+   "id": "daySurgery",
+   "at": "provider/hospital",
+   "label": "Day surgeries per 1,000 people",
+   "unit": "number",
+   "then": 166.939,
+   "now": 342.201
+  },
+  {
+   "id": "emergency",
+   "at": "provider/hospital",
+   "label": "Emergency visits per 1,000 people",
+   "unit": "number",
+   "then": 281.545,
+   "now": 390.654
+  },
+  {
+   "id": "visits",
+   "at": "provider/physician",
+   "label": "Doctor visits per person",
+   "unit": "number",
+   "then": 5.38514,
+   "now": 7.19346
+  },
+  {
+   "id": "visitJob",
+   "at": "provider/physician",
+   "label": "A primary-care visit, paid by job insurance",
+   "unit": "dollars",
+   "then": 105.592,
+   "now": 137.894
+  },
+  {
+   "id": "visitMedicare",
+   "at": "provider/physician",
+   "label": "The same visit, paid by Medicare",
+   "unit": "dollars",
+   "then": 91.6966,
+   "now": 107.966
+  },
+  {
+   "id": "fills",
+   "at": "provider/drugs",
+   "label": "Prescriptions per person",
+   "unit": "number",
+   "then": 9.54139,
+   "now": 18.9593
+  },
+  {
+   "id": "generic",
+   "at": "provider/drugs",
+   "label": "Prescriptions that are generic",
+   "unit": "percent",
+   "then": 0.466351,
+   "now": 0.875709
+  },
+  {
+   "id": "brand",
+   "at": "provider/drugs",
+   "label": "An average brand-name prescription",
+   "unit": "dollars",
+   "then": 94.9177,
+   "now": 452.753
+  },
+  {
+   "id": "dental",
+   "at": "provider/other",
+   "label": "Dental visits per person",
+   "unit": "number",
+   "then": 1.62572,
+   "now": 1.72366
+  },
+  {
+   "id": "dentalPrice",
+   "at": "provider/other",
+   "label": "A dental visit",
+   "unit": "dollars",
+   "then": 228.946,
+   "now": 320.314
+  },
+  {
+   "id": "nursing",
+   "at": "provider/longTerm",
+   "label": "Nursing home residents per 1,000 people",
+   "unit": "number",
+   "then": 4.89606,
+   "now": 3.11834
+  },
+  {
+   "id": "nursingYear",
+   "at": "provider/longTerm",
+   "label": "A year in a nursing home",
+   "unit": "dollars",
+   "then": 72944.1,
+   "now": 99104.8
+  },
+  {
+   "id": "onPrivate",
+   "at": "payer/private",
+   "label": "People with private insurance, per 1,000",
+   "unit": "number",
+   "then": 596.774,
+   "now": 517.743
+  },
+  {
+   "id": "family",
+   "at": "payer/private",
+   "label": "A family plan through a job, per year",
+   "unit": "dollars",
+   "then": 11426.5,
+   "now": 22027.6
+  },
+  {
+   "id": "deductible",
+   "at": "payer/private",
+   "label": "Average deductible in a job plan, one person",
+   "unit": "dollars",
+   "then": 194.528,
+   "now": 1758.81
+  },
+  {
+   "id": "onMedicare",
+   "at": "payer/medicare",
+   "label": "People on Medicare, per 1,000",
+   "unit": "number",
+   "then": 140.502,
+   "now": 192.899
+  },
+  {
+   "id": "advantage",
+   "at": "payer/medicare",
+   "label": "Medicare members in private plans",
+   "unit": "percent",
+   "then": 0.17,
+   "now": 0.49
+  },
+  {
+   "id": "onMedicaid",
+   "at": "payer/medicaid",
+   "label": "People on Medicaid or CHIP, per 1,000",
+   "unit": "number",
+   "then": 99.6416,
+   "now": 201.183
+  },
+  {
+   "id": "onJob",
+   "at": "employers",
+   "label": "People insured through a job, per 1,000",
+   "unit": "number",
+   "then": 551.971,
+   "now": 465.967
+  },
+  {
+   "id": "taxes",
+   "at": "government/federal",
+   "label": "Share that people pay as taxes",
+   "unit": "percent",
+   "then": 0.481771,
+   "now": 0.542561
+  },
+  {
+   "id": "counter",
+   "at": "people",
+   "label": "Share that people pay at the counter",
+   "unit": "percent",
+   "then": 0.158908,
+   "now": 0.114284
+  },
+  {
+   "id": "uninsuredPeople",
+   "at": "people/uninsured",
+   "label": "People, per 1,000",
+   "unit": "number",
+   "then": 145.28,
+   "now": 73.5207
+  },
+  {
+   "id": "uninsuredCare",
+   "at": "people/uninsured",
+   "label": "Care they use, each",
+   "unit": "dollars",
+   "then": 1672.57,
+   "now": 1748.46
+  },
+  {
+   "id": "uninsuredPays",
+   "at": "people/uninsured",
+   "label": "What they pay in all, each",
+   "unit": "dollars",
+   "then": 2680.98,
+   "now": 4719.55
+  },
+  {
+   "id": "uninsuredCounter",
+   "at": "people/uninsured",
+   "label": "Paid at the counter, each",
+   "unit": "dollars",
+   "then": 1487.23,
+   "now": 1577.36
+  },
+  {
+   "id": "employerPeople",
+   "at": "people/employer",
+   "label": "People, per 1,000",
+   "unit": "number",
+   "then": 551.971,
+   "now": 465.967
+  },
+  {
+   "id": "employerCare",
+   "at": "people/employer",
+   "label": "Care they use, each",
+   "unit": "dollars",
+   "then": 4223.25,
+   "now": 8416.63
+  },
+  {
+   "id": "employerPays",
+   "at": "people/employer",
+   "label": "What they pay in all, each",
+   "unit": "dollars",
+   "then": 9921.46,
+   "now": 20689.8
+  },
+  {
+   "id": "employerCounter",
+   "at": "people/employer",
+   "label": "Paid at the counter, each",
+   "unit": "dollars",
+   "then": 850.885,
+   "now": 1579.86
+  },
+  {
+   "id": "nongroupPeople",
+   "at": "people/nongroup",
+   "label": "People, per 1,000",
+   "unit": "number",
+   "then": 44.8029,
+   "now": 51.7751
+  },
+  {
+   "id": "nongroupCare",
+   "at": "people/nongroup",
+   "label": "Care they use, each",
+   "unit": "dollars",
+   "then": 5878.56,
+   "now": 11402.1
+  },
+  {
+   "id": "nongroupPays",
+   "at": "people/nongroup",
+   "label": "What they pay in all, each",
+   "unit": "dollars",
+   "then": 8213.24,
+   "now": 12753.7
+  },
+  {
+   "id": "nongroupCounter",
+   "at": "people/nongroup",
+   "label": "Paid at the counter, each",
+   "unit": "dollars",
+   "then": 1642.05,
+   "now": 2081.26
+  },
+  {
+   "id": "medicaidPeople",
+   "at": "people/medicaid",
+   "label": "People, per 1,000",
+   "unit": "number",
+   "then": 94.9821,
+   "now": 180.473
+  },
+  {
+   "id": "medicaidCare",
+   "at": "people/medicaid",
+   "label": "Care they use, each",
+   "unit": "dollars",
+   "then": 8943.8,
+   "now": 11566
+  },
+  {
+   "id": "medicaidPays",
+   "at": "people/medicaid",
+   "label": "What they pay in all, each",
+   "unit": "dollars",
+   "then": 789.529,
+   "now": 1349.33
+  },
+  {
+   "id": "medicaidCounter",
+   "at": "people/medicaid",
+   "label": "Paid at the counter, each",
+   "unit": "dollars",
+   "then": 371.72,
+   "now": 483.782
+  },
+  {
+   "id": "chipPeople",
+   "at": "people/chip",
+   "label": "People, per 1,000",
+   "unit": "number",
+   "then": 4.6595,
+   "now": 20.7101
+  },
+  {
+   "id": "chipCare",
+   "at": "people/chip",
+   "label": "Care they use, each",
+   "unit": "dollars",
+   "then": 2024.89,
+   "now": 2672.68
+  },
+  {
+   "id": "chipPays",
+   "at": "people/chip",
+   "label": "What they pay in all, each",
+   "unit": "dollars",
+   "then": 1330.6,
+   "now": 3017.25
+  },
+  {
+   "id": "chipCounter",
+   "at": "people/chip",
+   "label": "Paid at the counter, each",
+   "unit": "dollars",
+   "then": 167.645,
+   "now": 326.381
+  },
+  {
+   "id": "medicarePeople",
+   "at": "people/medicare",
+   "label": "People, per 1,000",
+   "unit": "number",
+   "then": 116.616,
+   "now": 98.3787
+  },
+  {
+   "id": "medicareCare",
+   "at": "people/medicare",
+   "label": "Care they use, each",
+   "unit": "dollars",
+   "then": 16285.5,
+   "now": 22070.8
+  },
+  {
+   "id": "medicarePays",
+   "at": "people/medicare",
+   "label": "What they pay in all, each",
+   "unit": "dollars",
+   "then": 9030.51,
+   "now": 15319.2
+  },
+  {
+   "id": "medicareCounter",
+   "at": "people/medicare",
+   "label": "Paid at the counter, each",
+   "unit": "dollars",
+   "then": 2877.06,
+   "now": 2685.98
+  },
+  {
+   "id": "medicareAdvantagePeople",
+   "at": "people/medicareAdvantage",
+   "label": "People, per 1,000",
+   "unit": "number",
+   "then": 23.8853,
+   "now": 94.5207
+  },
+  {
+   "id": "medicareAdvantageCare",
+   "at": "people/medicareAdvantage",
+   "label": "Care they use, each",
+   "unit": "dollars",
+   "then": 15831,
+   "now": 19388.4
+  },
+  {
+   "id": "medicareAdvantagePays",
+   "at": "people/medicareAdvantage",
+   "label": "What they pay in all, each",
+   "unit": "dollars",
+   "then": 6644.24,
+   "now": 10764.4
+  },
+  {
+   "id": "medicareAdvantageCounter",
+   "at": "people/medicareAdvantage",
+   "label": "Paid at the counter, each",
+   "unit": "dollars",
+   "then": 2822.88,
+   "now": 2366.95
+  },
+  {
+   "id": "militaryPeople",
+   "at": "people/military",
+   "label": "People, per 1,000",
+   "unit": "number",
+   "then": 17.8029,
+   "now": 14.6538
+  },
+  {
+   "id": "militaryCare",
+   "at": "people/military",
+   "label": "Care they use, each",
+   "unit": "dollars",
+   "then": 5313.29,
+   "now": 8560.2
+  },
+  {
+   "id": "militaryPays",
+   "at": "people/military",
+   "label": "What they pay in all, each",
+   "unit": "dollars",
+   "then": 4234.96,
+   "now": 8429
+  },
+  {
+   "id": "militaryCounter",
+   "at": "people/military",
+   "label": "Paid at the counter, each",
+   "unit": "dollars",
+   "then": 546.495,
+   "now": 858.505
+  }
+ ],
+ "agesAlone": -0.0814922,
+ "hospital": {
+  "spending": 0.721112,
+  "care": 0.0974588,
+  "privatePrices": 0.370073,
+  "privatePricesLow": 0.238334
+ },
+ "checks": [
+  {
+   "id": "then-private",
+   "label": "Private insurance claims, share of the national accounts",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 1.00215,
+   "low": 1,
+   "high": 1,
+   "source": "nhe",
+   "gap": 0.00215025,
+   "verdict": "match"
+  },
+  {
+   "id": "then-privateHospital",
+   "label": "Private hospital claims, share of the national accounts",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 1.00586,
+   "low": 1,
+   "high": 1,
+   "source": "nhe",
+   "gap": 0.00585735,
+   "verdict": "match"
+  },
+  {
+   "id": "then-medicare",
+   "label": "Medicare claims, share of the national accounts",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.983245,
+   "low": 1,
+   "high": 1,
+   "source": "nhe",
+   "gap": 0.016755,
+   "verdict": "match"
+  },
+  {
+   "id": "then-medicaid",
+   "label": "Medicaid claims, share of the national accounts",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.768189,
+   "low": 1,
+   "high": 1,
+   "source": "nhe",
+   "note": "Part of what Medicaid paid hospitals in 1999 was lump sums that belong to no patient, so bills cannot explain it.",
+   "gap": 0.231811,
+   "verdict": "miss"
+  },
+  {
+   "id": "then-counter",
+   "label": "Payments at the counter, share of the national accounts",
+   "kind": "tuned",
+   "unit": "percent",
+   "model": 0.997418,
+   "low": 1,
+   "high": 1,
+   "source": "nhe",
+   "gap": 0.00258222,
+   "verdict": "match"
+  },
+  {
+   "id": "then-premiumSingle",
+   "label": "Employer premium, one person",
+   "kind": "held out",
+   "unit": "dollars",
+   "model": 2081.32,
+   "low": 2270,
+   "high": 2270,
+   "source": "kff-ehbs-99",
+   "gap": 0.0831208,
+   "verdict": "close"
+  },
+  {
+   "id": "then-premiumFamily",
+   "label": "Employer premium, family",
+   "kind": "held out",
+   "unit": "dollars",
+   "model": 6247.4,
+   "low": 5742,
+   "high": 5742,
+   "source": "kff-ehbs-99",
+   "gap": 0.0880173,
+   "verdict": "close"
+  },
+  {
+   "id": "then-privatePaymentToCost",
+   "label": "Private payments relative to hospital cost",
+   "kind": "tuned",
+   "unit": "percent",
+   "model": 1.24097,
+   "low": 1.151,
+   "high": 1.151,
+   "source": "aha-costs",
+   "gap": 0.0781709,
+   "verdict": "close"
+  },
+  {
+   "id": "then-medicarePaymentToCost",
+   "label": "Medicare payments relative to hospital cost",
+   "kind": "tuned",
+   "unit": "percent",
+   "model": 1.03637,
+   "low": 1,
+   "high": 1,
+   "source": "aha-costs",
+   "gap": 0.0363661,
+   "verdict": "match"
+  },
+  {
+   "id": "then-medicaidPaymentToCost",
+   "label": "Medicaid payments relative to hospital cost",
+   "kind": "tuned",
+   "unit": "percent",
+   "model": 1.00727,
+   "low": 0.957,
+   "high": 0.957,
+   "source": "aha-costs",
+   "gap": 0.0525276,
+   "verdict": "close"
+  },
+  {
+   "id": "then-marginLow",
+   "label": "Hospital margin, 25th percentile",
+   "kind": "tuned",
+   "unit": "percent",
+   "model": -0.0311193,
+   "low": -0.024,
+   "high": -0.024,
+   "source": "medpac-02",
+   "gap": 0.0711926,
+   "verdict": "close"
+  },
+  {
+   "id": "then-marginHigh",
+   "label": "Hospital margin, 75th percentile",
+   "kind": "tuned",
+   "unit": "percent",
+   "model": 0.0740204,
+   "low": 0.07,
+   "high": 0.07,
+   "source": "medpac-02",
+   "gap": 0.0402041,
+   "verdict": "match"
+  },
+  {
+   "id": "then-uninsured0",
+   "label": "Uninsured at ages 0 to 17",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.115629,
+   "low": 0.13,
+   "high": 0.139,
+   "source": "census-cover-99",
+   "gap": 0.110546,
+   "verdict": "close"
+  },
+  {
+   "id": "then-uninsured18",
+   "label": "Uninsured at ages 18 to 24",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.243893,
+   "low": 0.271,
+   "high": 0.29,
+   "source": "census-cover-99",
+   "gap": 0.100025,
+   "verdict": "close"
+  },
+  {
+   "id": "then-uninsured25",
+   "label": "Uninsured at ages 25 to 34",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.190983,
+   "low": 0.217,
+   "high": 0.232,
+   "source": "census-cover-99",
+   "gap": 0.119895,
+   "verdict": "close"
+  },
+  {
+   "id": "then-uninsured35",
+   "label": "Uninsured at ages 35 to 44",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.158167,
+   "low": 0.154,
+   "high": 0.165,
+   "source": "census-cover-99",
+   "gap": 0,
+   "verdict": "match"
+  },
+  {
+   "id": "then-uninsured45",
+   "label": "Uninsured at ages 45 to 64",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.173314,
+   "low": 0.129,
+   "high": 0.138,
+   "source": "census-cover-99",
+   "note": "The model gives early retirees no plan from their old employer, so too many of them are uninsured.",
+   "gap": 0.255895,
+   "verdict": "miss"
+  },
+  {
+   "id": "then-poverty",
+   "label": "People below the poverty line",
+   "kind": "tuned",
+   "unit": "percent",
+   "model": 0.118025,
+   "low": 0.118,
+   "high": 0.118,
+   "source": "census-poverty-99",
+   "gap": 0.000212624,
+   "verdict": "match"
+  },
+  {
+   "id": "then-nearPoverty",
+   "label": "People below twice the poverty line",
+   "kind": "tuned",
+   "unit": "percent",
+   "model": 0.311007,
+   "low": 0.301,
+   "high": 0.301,
+   "source": "census-poverty-99",
+   "gap": 0.0332464,
+   "verdict": "match"
+  },
+  {
+   "id": "then-stays",
+   "label": "Hospital stays per 100 people",
+   "kind": "tuned",
+   "unit": "number",
+   "model": 9.5405,
+   "low": 11.66,
+   "high": 11.66,
+   "source": "stays-99",
+   "gap": 0.181775,
+   "verdict": "close"
+  },
+  {
+   "id": "then-seniorStays",
+   "label": "Hospital stays per 100 people 65 and over",
+   "kind": "tuned",
+   "unit": "number",
+   "model": 35.5476,
+   "low": 37.04,
+   "high": 37.04,
+   "source": "stays-99",
+   "gap": 0.0402924,
+   "verdict": "match"
+  },
+  {
+   "id": "then-emergency",
+   "label": "Emergency visits per 100 people",
+   "kind": "held out",
+   "unit": "number",
+   "model": 28.1545,
+   "low": 37.8,
+   "high": 37.8,
+   "source": "emergency-99",
+   "note": "The model counts only visits that do not end in a hospital stay. It leaves out visits paid by workers’ compensation and other small programs.",
+   "gap": 0.255172,
+   "verdict": "miss"
+  },
+  {
+   "id": "then-emergencyPrivate",
+   "label": "Emergency visits per 100 privately insured people",
+   "kind": "tuned",
+   "unit": "number",
+   "model": 15.8589,
+   "low": 20.5,
+   "high": 20.5,
+   "source": "emergency-99",
+   "gap": 0.226397,
+   "verdict": "miss"
+  },
+  {
+   "id": "then-emergencyMedicaid",
+   "label": "Emergency visits per 100 Medicaid members",
+   "kind": "tuned",
+   "unit": "number",
+   "model": 63.0324,
+   "low": 64.3,
+   "high": 64.3,
+   "source": "emergency-99",
+   "gap": 0.0197142,
+   "verdict": "match"
+  },
+  {
+   "id": "then-emergencyMedicare",
+   "label": "Emergency visits per 100 Medicare members",
+   "kind": "tuned",
+   "unit": "number",
+   "model": 42.5102,
+   "low": 42.6,
+   "high": 42.6,
+   "source": "emergency-99",
+   "gap": 0.00210789,
+   "verdict": "match"
+  },
+  {
+   "id": "then-emergencyUninsured",
+   "label": "Emergency visits per 100 uninsured people",
+   "kind": "tuned",
+   "unit": "number",
+   "model": 40.9592,
+   "low": 40.4,
+   "high": 40.4,
+   "source": "emergency-99",
+   "gap": 0.013842,
+   "verdict": "match"
+  },
+  {
+   "id": "then-prescriptions",
+   "label": "Prescriptions per person",
+   "kind": "tuned",
+   "unit": "number",
+   "model": 9.54139,
+   "low": 10.1,
+   "high": 10.1,
+   "source": "drugs-99",
+   "gap": 0.0553079,
+   "verdict": "close"
+  }
+ ]
+}

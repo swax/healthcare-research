@@ -1,0 +1,965 @@
+{
+ "checks": [
+  {
+   "id": "raw-private",
+   "label": "Private insurance claims, share of the national accounts",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.895688,
+   "low": 1,
+   "high": 1,
+   "source": "nhe",
+   "note": "Before any correction factor. 100% means the claims-based model reproduces the accounts.",
+   "gap": 0.104312,
+   "verdict": "close"
+  },
+  {
+   "id": "raw-medicare",
+   "label": "Medicare claims, share of the national accounts",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.915258,
+   "low": 1,
+   "high": 1,
+   "source": "nhe",
+   "note": "Before any correction factor. 100% means the claims-based model reproduces the accounts.",
+   "gap": 0.0847415,
+   "verdict": "close"
+  },
+  {
+   "id": "raw-medicaid",
+   "label": "Medicaid claims, share of the national accounts",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.825435,
+   "low": 1,
+   "high": 1,
+   "source": "nhe",
+   "note": "Before any correction factor. 100% means the claims-based model reproduces the accounts.",
+   "gap": 0.174565,
+   "verdict": "close"
+  },
+  {
+   "id": "raw-hospital",
+   "label": "Private hospital claims, share of the national accounts",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 1.01985,
+   "low": 1,
+   "high": 1,
+   "source": "nhe",
+   "note": "Before any correction factor. 100% means the claims-based model reproduces the accounts.",
+   "gap": 0.01985,
+   "verdict": "match"
+  },
+  {
+   "id": "raw-physician",
+   "label": "Private physician claims, share of the national accounts",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.700202,
+   "low": 1,
+   "high": 1,
+   "source": "nhe",
+   "note": "The largest hole in the model. Claims data put private doctor bills 30% below the national accounts, so the model scales them up without knowing whether more care or higher prices are missing.",
+   "gap": 0.299798,
+   "verdict": "miss"
+  },
+  {
+   "id": "premium-single",
+   "label": "Average employer premium, one person",
+   "kind": "held out",
+   "unit": "dollars",
+   "model": 8018.08,
+   "low": 8435,
+   "high": 8435,
+   "source": "kff-ehbs",
+   "gap": 0.0494272,
+   "verdict": "match"
+  },
+  {
+   "id": "premium-family",
+   "label": "Average employer premium, family",
+   "kind": "held out",
+   "unit": "dollars",
+   "model": 22027.6,
+   "low": 23968,
+   "high": 23968,
+   "source": "kff-ehbs",
+   "gap": 0.080959,
+   "verdict": "close"
+  },
+  {
+   "id": "esi-oop",
+   "label": "Yearly out-of-pocket cost per employer-plan member",
+   "kind": "tuned",
+   "unit": "dollars",
+   "model": 908.755,
+   "low": 923,
+   "high": 923,
+   "source": "hcci",
+   "note": "Medical and drug claims only, before scaling to the national accounts.",
+   "gap": 0.0154336,
+   "verdict": "match"
+  },
+  {
+   "id": "top1",
+   "label": "Spending on the costliest 1% of people",
+   "kind": "tuned",
+   "unit": "percent",
+   "model": 0.225008,
+   "low": 0.21,
+   "high": 0.24,
+   "source": "meps-concentration",
+   "gap": 0,
+   "verdict": "match"
+  },
+  {
+   "id": "top5",
+   "label": "Spending on the costliest 5%",
+   "kind": "tuned",
+   "unit": "percent",
+   "model": 0.497195,
+   "low": 0.48,
+   "high": 0.51,
+   "source": "meps-concentration",
+   "gap": 0,
+   "verdict": "match"
+  },
+  {
+   "id": "bottom50",
+   "label": "Spending on the least costly half",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.0347748,
+   "low": 0.03,
+   "high": 0.03,
+   "source": "meps-concentration",
+   "gap": 0.0477484,
+   "verdict": "match"
+  },
+  {
+   "id": "zero",
+   "label": "People with no spending at all",
+   "kind": "tuned",
+   "unit": "percent",
+   "model": 0.115322,
+   "low": 0.14,
+   "high": 0.14,
+   "source": "meps-concentration",
+   "note": "Slightly too few simulated people go a whole year without care.",
+   "gap": 0.176268,
+   "verdict": "close"
+  },
+  {
+   "id": "no-visits",
+   "label": "People who see no doctor all year",
+   "kind": "tuned",
+   "unit": "percent",
+   "model": 0.162852,
+   "low": 0.14,
+   "high": 0.14,
+   "source": "hus-visits",
+   "gap": 0.163229,
+   "verdict": "close"
+  },
+  {
+   "id": "many-visits",
+   "label": "People with ten or more doctor visits",
+   "kind": "tuned",
+   "unit": "percent",
+   "model": 0.199166,
+   "low": 0.136,
+   "high": 0.136,
+   "source": "hus-visits",
+   "note": "Claims count more visits than people remember in surveys, so an exact match is not expected.",
+   "gap": 0.464454,
+   "verdict": "miss"
+  },
+  {
+   "id": "repeat-stays",
+   "label": "Hospital patients who have another stay in the same year",
+   "kind": "tuned",
+   "unit": "percent",
+   "model": 0.26069,
+   "low": 0.288,
+   "high": 0.288,
+   "source": "hus-stays",
+   "gap": 0.0948269,
+   "verdict": "close"
+  },
+  {
+   "id": "repeat-er",
+   "label": "Emergency patients with four or more visits in a year",
+   "kind": "tuned",
+   "unit": "percent",
+   "model": 0.0738631,
+   "low": 0.045,
+   "high": 0.08,
+   "source": "ahrq-ed",
+   "gap": 0,
+   "verdict": "match"
+  },
+  {
+   "id": "child",
+   "label": "Spending per child, relative to the average person",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.477174,
+   "low": 0.41,
+   "high": 0.41,
+   "source": "cms-age",
+   "gap": 0.16384,
+   "verdict": "close"
+  },
+  {
+   "id": "senior",
+   "label": "Spending per person 65 and over, relative to the average",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 1.91973,
+   "low": 2.19,
+   "high": 2.19,
+   "source": "cms-age",
+   "gap": 0.123411,
+   "verdict": "close"
+  },
+  {
+   "id": "hypertension",
+   "label": "Adults with high blood pressure, spending relative to adults without",
+   "kind": "held out",
+   "unit": "number",
+   "model": 2.01662,
+   "low": 2,
+   "high": 2.6,
+   "source": "meps-concentration",
+   "gap": 0,
+   "verdict": "match"
+  },
+  {
+   "id": "multi",
+   "label": "Adults with two or more chronic conditions",
+   "kind": "tuned",
+   "unit": "percent",
+   "model": 0.521302,
+   "low": 0.514,
+   "high": 0.514,
+   "source": "cdc-mcc",
+   "gap": 0.0142058,
+   "verdict": "match"
+  },
+  {
+   "id": "ed-medicaid",
+   "label": "Emergency visits per Medicaid or CHIP member",
+   "kind": "tuned",
+   "unit": "number",
+   "model": 1.00088,
+   "low": 0.99,
+   "high": 0.99,
+   "source": "nchs-ed",
+   "gap": 0.0109923,
+   "verdict": "match"
+  },
+  {
+   "id": "stays-medicare",
+   "label": "Hospital stays per traditional-Medicare member",
+   "kind": "held out",
+   "unit": "number",
+   "model": 0.196469,
+   "low": 0.205,
+   "high": 0.226,
+   "source": "medpac-hosp",
+   "gap": 0.0416128,
+   "verdict": "match"
+  },
+  {
+   "id": "one-or-two",
+   "label": "Metro areas run by one or two hospital systems",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.516883,
+   "low": 0.46,
+   "high": 0.47,
+   "source": "kff-markets",
+   "note": "Hospitals and owners are real, so this mostly shows that both lists of owners agree.",
+   "gap": 0.0997513,
+   "verdict": "close"
+  },
+  {
+   "id": "dominant-system",
+   "label": "Metro areas where one system has half the market",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.742857,
+   "low": 0.76,
+   "high": 0.76,
+   "source": "kff-markets",
+   "gap": 0.0225564,
+   "verdict": "match"
+  },
+  {
+   "id": "dominant-insurer",
+   "label": "Metro areas where one insurer has half the market",
+   "kind": "tuned",
+   "unit": "percent",
+   "model": 0.433766,
+   "low": 0.47,
+   "high": 0.47,
+   "source": "ama-insurers",
+   "gap": 0.0770931,
+   "verdict": "close"
+  },
+  {
+   "id": "ptc-private",
+   "label": "Private payments relative to hospital cost",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 1.99437,
+   "low": 1.45,
+   "high": 1.45,
+   "source": "cbo-prices",
+   "note": "Published sources disagree. In claims data private plans pay 2.2 to 2.5 times Medicare. The hospital association’s survey implies about 1.7 times, and hospitals’ yearly reports allow 1.8 to 2.6. The model follows the claims.",
+   "gap": 0.375429,
+   "verdict": "miss"
+  },
+  {
+   "id": "ptc-medicare",
+   "label": "Medicare payments relative to hospital cost",
+   "kind": "tuned",
+   "unit": "percent",
+   "model": 0.872488,
+   "low": 0.87,
+   "high": 0.87,
+   "source": "cbo-prices",
+   "gap": 0.00285932,
+   "verdict": "match"
+  },
+  {
+   "id": "ptc-medicaid",
+   "label": "Medicaid payments relative to hospital cost",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.935891,
+   "low": 0.88,
+   "high": 0.88,
+   "source": "macpac-dsh",
+   "gap": 0.0635121,
+   "verdict": "close"
+  },
+  {
+   "id": "unpaid",
+   "label": "Hospital care for uninsured people that nobody paid for, $ billions",
+   "kind": "held out",
+   "unit": "billions",
+   "model": 17.1993,
+   "low": 22.5,
+   "high": 34.6,
+   "source": "macpac-dsh",
+   "note": "Simulated uninsured people either use too little hospital care or pay too much of their bills. The upper end of the published range counts all bad debt as theirs.",
+   "gap": 0.235588,
+   "verdict": "miss"
+  },
+  {
+   "id": "margin-low",
+   "label": "Hospital operating margin, 25th percentile",
+   "kind": "held out",
+   "unit": "percent",
+   "model": -0.0524024,
+   "low": -0.04,
+   "high": -0.04,
+   "source": "medpac-hosp",
+   "note": "Margins come from the reports that MedPAC uses too, so this mostly shows that they were read well.",
+   "gap": 0.124024,
+   "verdict": "close"
+  },
+  {
+   "id": "margin-high",
+   "label": "Hospital operating margin, 75th percentile",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.109351,
+   "low": 0.104,
+   "high": 0.104,
+   "source": "medpac-hosp",
+   "gap": 0.0514511,
+   "verdict": "close"
+  },
+  {
+   "id": "pressure",
+   "label": "Medicare margin of squeezed hospitals minus comfortable ones",
+   "kind": "held out",
+   "unit": "percent",
+   "model": -0.161169,
+   "low": 0.09,
+   "high": 0.11,
+   "source": "medpac-hosp",
+   "note": "MedPAC finds that hospitals earning little from other patients hold their costs down. The reports for 2023 show the same, more weakly. In the model a low margin simply means high costs, which gets the sign wrong.",
+   "gap": 2.51169,
+   "verdict": "miss"
+  },
+  {
+   "id": "fund-federal",
+   "label": "National spending funded by the federal government",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.329632,
+   "low": 0.31,
+   "high": 0.32,
+   "source": "nhe-fact",
+   "gap": 0.0301011,
+   "verdict": "match"
+  },
+  {
+   "id": "fund-households",
+   "label": "National spending funded by households",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.280254,
+   "low": 0.27,
+   "high": 0.27,
+   "source": "nhe-fact",
+   "gap": 0.0379792,
+   "verdict": "match"
+  },
+  {
+   "id": "fund-business",
+   "label": "National spending funded by private business",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.165945,
+   "low": 0.18,
+   "high": 0.18,
+   "source": "nhe-fact",
+   "gap": 0.0780806,
+   "verdict": "close"
+  },
+  {
+   "id": "fund-state",
+   "label": "National spending funded by state and local government",
+   "kind": "held out",
+   "unit": "percent",
+   "model": 0.157616,
+   "low": 0.16,
+   "high": 0.16,
+   "source": "nhe-fact",
+   "gap": 0.0149023,
+   "verdict": "match"
+  },
+  {
+   "id": "one-percent",
+   "label": "Employer premiums saved by a 1% cut in hospital prices, $ billions",
+   "kind": "held out",
+   "unit": "billions",
+   "model": 4.27146,
+   "low": 3.4,
+   "high": 4.6,
+   "source": "cbo-caps26",
+   "gap": 0,
+   "verdict": "match"
+  },
+  {
+   "id": "oregon-er",
+   "label": "Oregon lottery: extra emergency visits on gaining Medicaid",
+   "kind": "experiment",
+   "unit": "percent",
+   "model": 0.425839,
+   "low": 0.4,
+   "high": 0.4,
+   "source": "oregon",
+   "note": "One number was set using this trial, then all four outcomes were compared.",
+   "gap": 0.0645978,
+   "verdict": "close"
+  },
+  {
+   "id": "oregon-stay",
+   "label": "Oregon lottery: extra hospital stays",
+   "kind": "experiment",
+   "unit": "percent",
+   "model": 0.198223,
+   "low": 0.3,
+   "high": 0.3,
+   "source": "oregon",
+   "note": "The model expects hospital stays to respond less to coverage than they did in the trial.",
+   "gap": 0.339255,
+   "verdict": "miss"
+  },
+  {
+   "id": "oregon-visit",
+   "label": "Oregon lottery: extra office visits",
+   "kind": "experiment",
+   "unit": "percent",
+   "model": 0.508325,
+   "low": 0.5,
+   "high": 0.5,
+   "source": "oregon",
+   "gap": 0.0166507,
+   "verdict": "match"
+  },
+  {
+   "id": "oregon-spend",
+   "label": "Oregon lottery: extra spending",
+   "kind": "experiment",
+   "unit": "percent",
+   "model": 0.445305,
+   "low": 0.32,
+   "high": 0.35,
+   "source": "oregon",
+   "note": "The trial measured use from surveys and priced it afterward; the model prices each service.",
+   "gap": 0.272301,
+   "verdict": "miss"
+  },
+  {
+   "id": "rand-16",
+   "label": "RAND trial: spending when patients pay about 16%, relative to free care",
+   "kind": "experiment",
+   "unit": "percent",
+   "model": 0.838659,
+   "low": 0.81,
+   "high": 0.81,
+   "source": "rand-hie",
+   "note": "The strength of the response was set from this trial.",
+   "gap": 0.0353816,
+   "verdict": "match"
+  },
+  {
+   "id": "rand-31",
+   "label": "RAND trial: spending when patients pay about 31%, relative to free care",
+   "kind": "experiment",
+   "unit": "percent",
+   "model": 0.713182,
+   "low": 0.69,
+   "high": 0.69,
+   "source": "rand-hie",
+   "gap": 0.0335977,
+   "verdict": "match"
+  }
+ ],
+ "closure": [
+  {
+   "sector": "Hospitals",
+   "payer": "Out of pocket",
+   "model": 82.7936,
+   "actual": 36.824
+  },
+  {
+   "sector": "Hospitals",
+   "payer": "Private insurance",
+   "model": 516.136,
+   "actual": 506.09
+  },
+  {
+   "sector": "Hospitals",
+   "payer": "Medicare",
+   "model": 355.27,
+   "actual": 411.43
+  },
+  {
+   "sector": "Hospitals",
+   "payer": "Medicaid",
+   "model": 183.246,
+   "actual": 293.83
+  },
+  {
+   "sector": "Hospitals",
+   "payer": "CHIP",
+   "model": 5.33647,
+   "actual": 5.898
+  },
+  {
+   "sector": "Hospitals",
+   "payer": "Defense",
+   "model": 6.44045,
+   "actual": 17.828
+  },
+  {
+   "sector": "Hospitals",
+   "payer": "Veterans Affairs",
+   "model": 0,
+   "actual": 78.257
+  },
+  {
+   "sector": "Hospitals",
+   "payer": "Other payers",
+   "model": 0,
+   "actual": 150.991
+  },
+  {
+   "sector": "Physicians and clinics",
+   "payer": "Out of pocket",
+   "model": 83.7426,
+   "actual": 87.278
+  },
+  {
+   "sector": "Physicians and clinics",
+   "payer": "Private insurance",
+   "model": 322.758,
+   "actual": 460.95
+  },
+  {
+   "sector": "Physicians and clinics",
+   "payer": "Medicare",
+   "model": 219.437,
+   "actual": 232.886
+  },
+  {
+   "sector": "Physicians and clinics",
+   "payer": "Medicaid",
+   "model": 91.8223,
+   "actual": 107.966
+  },
+  {
+   "sector": "Physicians and clinics",
+   "payer": "CHIP",
+   "model": 5.71191,
+   "actual": 5.042
+  },
+  {
+   "sector": "Physicians and clinics",
+   "payer": "Defense",
+   "model": 7.62939,
+   "actual": 19.315
+  },
+  {
+   "sector": "Physicians and clinics",
+   "payer": "Veterans Affairs",
+   "model": 0,
+   "actual": 22.073
+  },
+  {
+   "sector": "Physicians and clinics",
+   "payer": "Other payers",
+   "model": 0,
+   "actual": 91.377
+  },
+  {
+   "sector": "Other professionals",
+   "payer": "Out of pocket",
+   "model": 12.7829,
+   "actual": 40.539
+  },
+  {
+   "sector": "Other professionals",
+   "payer": "Private insurance",
+   "model": 28.6126,
+   "actual": 51.739
+  },
+  {
+   "sector": "Other professionals",
+   "payer": "Medicare",
+   "model": 22.2691,
+   "actual": 42.55
+  },
+  {
+   "sector": "Other professionals",
+   "payer": "Medicaid",
+   "model": 9.8184,
+   "actual": 15.398
+  },
+  {
+   "sector": "Other professionals",
+   "payer": "CHIP",
+   "model": 0.77043,
+   "actual": 0.616
+  },
+  {
+   "sector": "Other professionals",
+   "payer": "Defense",
+   "model": 1.13403,
+   "actual": 0
+  },
+  {
+   "sector": "Other professionals",
+   "payer": "Other payers",
+   "model": 0,
+   "actual": 16.069
+  },
+  {
+   "sector": "Dentists",
+   "payer": "Out of pocket",
+   "model": 71.7042,
+   "actual": 68.558
+  },
+  {
+   "sector": "Dentists",
+   "payer": "Private insurance",
+   "model": 77.9378,
+   "actual": 74.566
+  },
+  {
+   "sector": "Dentists",
+   "payer": "Medicare",
+   "model": 11.7643,
+   "actual": 10.498
+  },
+  {
+   "sector": "Dentists",
+   "payer": "Medicaid",
+   "model": 21.7386,
+   "actual": 14.42
+  },
+  {
+   "sector": "Dentists",
+   "payer": "CHIP",
+   "model": 1.65158,
+   "actual": 3.026
+  },
+  {
+   "sector": "Dentists",
+   "payer": "Defense",
+   "model": 1.81765,
+   "actual": 1.73
+  },
+  {
+   "sector": "Dentists",
+   "payer": "Veterans Affairs",
+   "model": 0,
+   "actual": 1.14
+  },
+  {
+   "sector": "Dentists",
+   "payer": "Other payers",
+   "model": 0,
+   "actual": 3.519
+  },
+  {
+   "sector": "Home health and hospice",
+   "payer": "Out of pocket",
+   "model": 28.4606,
+   "actual": 27.435
+  },
+  {
+   "sector": "Home health and hospice",
+   "payer": "Private insurance",
+   "model": 20.9473,
+   "actual": 33.236
+  },
+  {
+   "sector": "Home health and hospice",
+   "payer": "Medicare",
+   "model": 47.3057,
+   "actual": 51.814
+  },
+  {
+   "sector": "Home health and hospice",
+   "payer": "Medicaid",
+   "model": 29.0075,
+   "actual": 34.048
+  },
+  {
+   "sector": "Home health and hospice",
+   "payer": "CHIP",
+   "model": 0.249501,
+   "actual": 0.074
+  },
+  {
+   "sector": "Home health and hospice",
+   "payer": "Defense",
+   "model": 0.265222,
+   "actual": 0
+  },
+  {
+   "sector": "Home health and hospice",
+   "payer": "Veterans Affairs",
+   "model": 0,
+   "actual": 1.535
+  },
+  {
+   "sector": "Home health and hospice",
+   "payer": "Other payers",
+   "model": 0,
+   "actual": 5.483
+  },
+  {
+   "sector": "Nursing homes",
+   "payer": "Out of pocket",
+   "model": 40.0627,
+   "actual": 45.761
+  },
+  {
+   "sector": "Nursing homes",
+   "payer": "Private insurance",
+   "model": 9.50317,
+   "actual": 18.095
+  },
+  {
+   "sector": "Nursing homes",
+   "payer": "Medicare",
+   "model": 37.1799,
+   "actual": 43.99
+  },
+  {
+   "sector": "Nursing homes",
+   "payer": "Medicaid",
+   "model": 58.0339,
+   "actual": 72.049
+  },
+  {
+   "sector": "Nursing homes",
+   "payer": "CHIP",
+   "model": 0,
+   "actual": 0.017
+  },
+  {
+   "sector": "Nursing homes",
+   "payer": "Veterans Affairs",
+   "model": 0,
+   "actual": 7.45
+  },
+  {
+   "sector": "Nursing homes",
+   "payer": "Other payers",
+   "model": 0,
+   "actual": 17.592
+  },
+  {
+   "sector": "Community and personal care",
+   "payer": "Out of pocket",
+   "model": 3.08164,
+   "actual": 10.054
+  },
+  {
+   "sector": "Community and personal care",
+   "payer": "Private insurance",
+   "model": 5.99533,
+   "actual": 19.018
+  },
+  {
+   "sector": "Community and personal care",
+   "payer": "Medicare",
+   "model": 6.86182,
+   "actual": 4.515
+  },
+  {
+   "sector": "Community and personal care",
+   "payer": "Medicaid",
+   "model": 187.772,
+   "actual": 183.427
+  },
+  {
+   "sector": "Community and personal care",
+   "payer": "CHIP",
+   "model": 0.0596947,
+   "actual": 2.348
+  },
+  {
+   "sector": "Community and personal care",
+   "payer": "Defense",
+   "model": 0.180187,
+   "actual": 0
+  },
+  {
+   "sector": "Community and personal care",
+   "payer": "Veterans Affairs",
+   "model": 0,
+   "actual": 1.132
+  },
+  {
+   "sector": "Community and personal care",
+   "payer": "Other payers",
+   "model": 0,
+   "actual": 73.214
+  },
+  {
+   "sector": "Retail drugs",
+   "payer": "Out of pocket",
+   "model": 51.8285,
+   "actual": 55.491
+  },
+  {
+   "sector": "Retail drugs",
+   "payer": "Private insurance",
+   "model": 202.92,
+   "actual": 160.25
+  },
+  {
+   "sector": "Retail drugs",
+   "payer": "Medicare",
+   "model": 159.604,
+   "actual": 144.181
+  },
+  {
+   "sector": "Retail drugs",
+   "payer": "Medicaid",
+   "model": 52.0777,
+   "actual": 51.802
+  },
+  {
+   "sector": "Retail drugs",
+   "payer": "CHIP",
+   "model": 1.79005,
+   "actual": 2.905
+  },
+  {
+   "sector": "Retail drugs",
+   "payer": "Defense",
+   "model": 6.2727,
+   "actual": 6.344
+  },
+  {
+   "sector": "Retail drugs",
+   "payer": "Veterans Affairs",
+   "model": 0,
+   "actual": 5.959
+  },
+  {
+   "sector": "Retail drugs",
+   "payer": "Other payers",
+   "model": 0,
+   "actual": 6.013
+  },
+  {
+   "sector": "Medical equipment",
+   "payer": "Out of pocket",
+   "model": 30.1048,
+   "actual": 34.7
+  },
+  {
+   "sector": "Medical equipment",
+   "payer": "Private insurance",
+   "model": 17.3096,
+   "actual": 18.175
+  },
+  {
+   "sector": "Medical equipment",
+   "payer": "Medicare",
+   "model": 16.9839,
+   "actual": 16.345
+  },
+  {
+   "sector": "Medical equipment",
+   "payer": "Medicaid",
+   "model": 13.7495,
+   "actual": 11.211
+  },
+  {
+   "sector": "Medical equipment",
+   "payer": "CHIP",
+   "model": 0.507081,
+   "actual": 0.236
+  },
+  {
+   "sector": "Medical equipment",
+   "payer": "Defense",
+   "model": 0.554252,
+   "actual": 0
+  },
+  {
+   "sector": "Medical equipment",
+   "payer": "Other payers",
+   "model": 0,
+   "actual": 1.268
+  },
+  {
+   "sector": "Over-the-counter products",
+   "payer": "Out of pocket",
+   "model": 115.127,
+   "actual": 118.784
+  },
+  {
+   "sector": "Over-the-counter products",
+   "payer": "Medicare",
+   "model": 4.42846,
+   "actual": 4.474
+  }
+ ]
+}

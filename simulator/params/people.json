@@ -1,0 +1,187 @@
+{
+  "_about": "Who lives in the simulated country: age, sex, households, income, health. v = value, u = unit, s = source id (sources.json), c = confidence (reported | estimate | calibrated | assumption), n = note.",
+  "population": {
+    "v": 338000000,
+    "u": "people",
+    "s": "nhe",
+    "c": "reported",
+    "n": "NHE 2023 population base."
+  },
+  "ageBands": {
+    "v": [0, 1, 5, 14, 18, 25, 35, 45, 55, 65, 75, 85, 100],
+    "u": "lower edge of each band, last value is the upper limit",
+    "s": "census-pop",
+    "c": "estimate"
+  },
+  "ageShares": {
+    "v": [3.6, 14.9, 36.9, 17.3, 31.0, 45.4, 44.4, 40.5, 41.8, 34.4, 18.6, 6.2],
+    "u": "millions of people per band, rescaled to the population total",
+    "s": "census-pop",
+    "c": "estimate",
+    "n": "Adults 18-34, 35-64 and 65+ agree with the CDC BRFSS denominators (73.4M, 120.9M, 59.8M) within 5%."
+  },
+  "femaleShare": {
+    "v": [0.488, 0.488, 0.488, 0.488, 0.489, 0.493, 0.498, 0.503, 0.511, 0.527, 0.557, 0.637],
+    "u": "share female per band",
+    "s": "census-pop",
+    "c": "estimate"
+  },
+  "births": {
+    "v": 3600000,
+    "u": "births per year",
+    "s": "census-pop",
+    "c": "estimate",
+    "n": "Every infant in the model has a birth this year; the mother is the woman in the infant's household."
+  },
+
+  "childrenPerFamily": {
+    "v": [0.43, 0.37, 0.14, 0.06],
+    "u": "share of families with 1, 2, 3, 4 children",
+    "s": "census-pop",
+    "c": "estimate"
+  },
+  "partnerWithChildren": {
+    "v": 0.7,
+    "u": "share of families with children that have two adults",
+    "s": "census-pop",
+    "c": "estimate"
+  },
+  "partneredByAge": {
+    "v": [0.08, 0.38, 0.52, 0.58, 0.62, 0.64, 0.55, 0.28],
+    "u": "share of adults without children at home living with a partner: 18-24, 25-34, 35-44, 45-54, 55-64, 65-74, 75-84, 85+",
+    "s": "census-pop",
+    "c": "estimate"
+  },
+  "youngAdultsAtHome": {
+    "v": [0.55, 0.15],
+    "u": "share of ages 18-24 and 25-29 living with parents",
+    "s": "census-pop",
+    "c": "estimate"
+  },
+
+  "employedByAge": {
+    "v": [0.6, 0.8, 0.82, 0.82, 0.65, 0.27, 0.09, 0.02],
+    "u": "share employed: 18-24, 25-34, 35-44, 45-54, 55-64, 65-74, 75-84, 85+",
+    "s": "census-pop",
+    "c": "estimate",
+    "n": "Totals about 161M workers, the 2023 household-survey employment level."
+  },
+
+  "povertyLineOne": {
+    "v": 14580,
+    "u": "$ per year, one person",
+    "s": "hhs-poverty",
+    "c": "reported"
+  },
+  "povertyLineEach": {
+    "v": 5140,
+    "u": "$ per year, each additional person",
+    "s": "hhs-poverty",
+    "c": "reported"
+  },
+  "medianFplByEarners": {
+    "v": [1.35, 2.9, 5.4],
+    "u": "median household income as a multiple of the poverty line, 0 / 1 / 2+ earners, under 65",
+    "s": "kff-fpl",
+    "c": "calibrated",
+    "n": "Set with fplSigma so the population split under 100%, 100-199%, 200-399% and 400%+ of poverty is close to 12 / 16 / 29 / 43."
+  },
+  "medianFplRetired": {
+    "v": 3.0,
+    "u": "median multiple of the poverty line, head aged 65+ and not working",
+    "s": "kff-fpl",
+    "c": "calibrated"
+  },
+  "fplSigma": {
+    "v": 0.76,
+    "u": "standard deviation of log income within each group",
+    "s": "kff-fpl",
+    "c": "calibrated"
+  },
+  "singleParentGap": {
+    "v": 0.55,
+    "u": "how much worse off one-parent families are, in standard deviations",
+    "s": "census-pop",
+    "c": "estimate"
+  },
+  "rarelySeeksCare": {
+    "v": { "ages": [0, 18, 45, 65], "share": [0.068, 0.2, 0.13, 0.052], "level": -7 },
+    "u": "share of people who almost never use care, by age, and their readiness to seek it in standard deviations",
+    "s": "hus-visits",
+    "c": "calibrated",
+    "n": "The survey finds 7.4%, 21.9%, 14.2% and 5.5% without any visit in a year. A few of them simply had an ordinary quiet year."
+  },
+  "healthIncomeLink": {
+    "v": 0.22,
+    "u": "correlation between low income and poor health (latent scale)",
+    "s": "model",
+    "c": "assumption",
+    "n": "Poorer people are sicker. Drives why Medicaid members use more care than their age suggests."
+  },
+
+  "conditions": {
+    "hypertension": { "v": [0.0, 0.01, 0.115, 0.35, 0.614], "s": "cdc-mcc", "c": "reported" },
+    "highCholesterol": { "v": [0.0, 0.01, 0.163, 0.369, 0.551], "s": "cdc-mcc", "c": "reported" },
+    "obesity": { "v": [0.0, 0.18, 0.273, 0.371, 0.303], "s": "cdc-mcc", "c": "reported" },
+    "arthritis": { "v": [0.0, 0.002, 0.05, 0.249, 0.513], "s": "cdc-mcc", "c": "reported" },
+    "depression": { "v": [0.0, 0.07, 0.25, 0.199, 0.147], "s": "cdc-mcc", "c": "reported" },
+    "diabetes": { "v": [0.0, 0.003, 0.02, 0.125, 0.235], "s": "cdc-mcc", "c": "reported" },
+    "asthma": { "v": [0.02, 0.07, 0.101, 0.099, 0.093], "s": "cdc-mcc", "c": "reported" },
+    "heartDisease": { "v": [0.005, 0.004, 0.01, 0.052, 0.157], "s": "cdc-mcc", "c": "reported" },
+    "cancer": {
+      "v": [0.0, 0.002, 0.01, 0.061, 0.201],
+      "s": "cdc-mcc",
+      "c": "reported",
+      "n": "Ever diagnosed. Only activeCancerShare of these are in treatment this year."
+    },
+    "copd": { "v": [0.0, 0.0, 0.019, 0.058, 0.124], "s": "cdc-mcc", "c": "reported" },
+    "stroke": { "v": [0.0, 0.0, 0.006, 0.031, 0.074], "s": "cdc-mcc", "c": "reported" },
+    "kidneyDisease": { "v": [0.0, 0.001, 0.011, 0.031, 0.086], "s": "cdc-mcc", "c": "reported" },
+    "seriousMentalIllness": {
+      "v": [0.0, 0.02, 0.09, 0.06, 0.03],
+      "s": "model",
+      "c": "estimate",
+      "n": "Serious mental illness or severe substance use disorder."
+    },
+    "dementia": { "v": [0.0, 0.0, 0.0, 0.003, 0.11], "s": "model", "c": "estimate" },
+    "disability": {
+      "v": [0.01, 0.035, 0.035, 0.07, 0.14],
+      "s": "model",
+      "c": "estimate",
+      "n": "Long-term disability that limits self-care or independent living, including intellectual and developmental disability."
+    }
+  },
+  "conditionBands": {
+    "v": [0, 1, 18, 35, 65],
+    "u": "lower age edge of the five prevalence bands above",
+    "s": "cdc-mcc",
+    "c": "reported",
+    "n": "Child values are estimates: CDC covers adults only."
+  },
+  "conditionAgeSlope": {
+    "v": 0.028,
+    "u": "latent-scale increase per year of age within a band",
+    "s": "model",
+    "c": "assumption",
+    "n": "Prevalence rises smoothly inside each band instead of jumping at its edge."
+  },
+  "activeCancerShare": {
+    "v": 0.2,
+    "u": "share of people ever diagnosed who are in active treatment",
+    "s": "model",
+    "c": "estimate"
+  },
+  "sharedFrailty": {
+    "v": 0.32,
+    "u": "loading of every condition on one shared frailty factor",
+    "s": "cdc-mcc",
+    "c": "calibrated",
+    "n": "Set so the share of adults with two or more conditions is near CDC's 51.4%."
+  },
+  "metabolicLoading": {
+    "v": 0.3,
+    "u": "extra shared factor for hypertension, cholesterol, obesity, diabetes, heart, stroke and kidney disease",
+    "s": "cdc-mcc",
+    "c": "calibrated"
+  }
+}

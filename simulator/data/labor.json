@@ -1,0 +1,277 @@
+{
+  "_generated": "by simulator/scripts/derive-labor.ts from BLS OEWS May 2023. Do not hand-edit.",
+  "source": "bls-oews",
+  "unit": "jobs; wages in $ millions (before benefits, employees only)",
+  "sectors": {
+    "hospital": {
+      "physicians": {
+        "jobs": 212280,
+        "wages": 48788
+      },
+      "nurses": {
+        "jobs": 2038140,
+        "wages": 197918
+      },
+      "otherClinical": {
+        "jobs": 1400490,
+        "wages": 111154
+      },
+      "aides": {
+        "jobs": 833940,
+        "wages": 35999
+      },
+      "admin": {
+        "jobs": 1232680,
+        "wages": 94017
+      },
+      "otherStaff": {
+        "jobs": 514460,
+        "wages": 24644
+      },
+      "total": {
+        "jobs": 6234730,
+        "wages": 513217
+      }
+    },
+    "physician": {
+      "physicians": {
+        "jobs": 436310,
+        "wages": 130539
+      },
+      "nurses": {
+        "jobs": 688410,
+        "wages": 68332
+      },
+      "otherClinical": {
+        "jobs": 936080,
+        "wages": 76722
+      },
+      "aides": {
+        "jobs": 701680,
+        "wages": 30646
+      },
+      "admin": {
+        "jobs": 1401590,
+        "wages": 86303
+      },
+      "otherStaff": {
+        "jobs": 62030,
+        "wages": 3376
+      },
+      "total": {
+        "jobs": 4226360,
+        "wages": 395956
+      }
+    },
+    "dental": {
+      "physicians": {
+        "jobs": 122770,
+        "wages": 25045
+      },
+      "nurses": {
+        "jobs": 1190,
+        "wages": 83
+      },
+      "otherClinical": {
+        "jobs": 213550,
+        "wages": 18828
+      },
+      "aides": {
+        "jobs": 348170,
+        "wages": 16386
+      },
+      "admin": {
+        "jobs": 327390,
+        "wages": 16570
+      },
+      "otherStaff": {
+        "jobs": 9670,
+        "wages": 463
+      },
+      "total": {
+        "jobs": 1022780,
+        "wages": 77384
+      }
+    },
+    "otherProf": {
+      "physicians": {
+        "jobs": 6070,
+        "wages": 1280
+      },
+      "nurses": {
+        "jobs": 40730,
+        "wages": 3946
+      },
+      "otherClinical": {
+        "jobs": 526660,
+        "wages": 42804
+      },
+      "aides": {
+        "jobs": 216360,
+        "wages": 10611
+      },
+      "admin": {
+        "jobs": 334650,
+        "wages": 17135
+      },
+      "otherStaff": {
+        "jobs": 15780,
+        "wages": 828
+      },
+      "total": {
+        "jobs": 1141330,
+        "wages": 76675
+      }
+    },
+    "homeHealth": {
+      "physicians": {
+        "jobs": 1850,
+        "wages": 415
+      },
+      "nurses": {
+        "jobs": 265040,
+        "wages": 21552
+      },
+      "otherClinical": {
+        "jobs": 99630,
+        "wages": 9030
+      },
+      "aides": {
+        "jobs": 1035150,
+        "wages": 34328
+      },
+      "admin": {
+        "jobs": 190610,
+        "wages": 12974
+      },
+      "otherStaff": {
+        "jobs": 9330,
+        "wages": 369
+      },
+      "total": {
+        "jobs": 1601940,
+        "wages": 78719
+      }
+    },
+    "nursing": {
+      "physicians": {
+        "jobs": 270,
+        "wages": 59
+      },
+      "nurses": {
+        "jobs": 367690,
+        "wages": 26130
+      },
+      "otherClinical": {
+        "jobs": 92990,
+        "wages": 6721
+      },
+      "aides": {
+        "jobs": 1024090,
+        "wages": 39083
+      },
+      "admin": {
+        "jobs": 258630,
+        "wages": 17127
+      },
+      "otherStaff": {
+        "jobs": 559430,
+        "wages": 19810
+      },
+      "total": {
+        "jobs": 2303200,
+        "wages": 108945
+      }
+    },
+    "otherCare": {
+      "physicians": {
+        "jobs": 2270,
+        "wages": 613
+      },
+      "nurses": {
+        "jobs": 55760,
+        "wages": 4590
+      },
+      "otherClinical": {
+        "jobs": 281100,
+        "wages": 13406
+      },
+      "aides": {
+        "jobs": 384200,
+        "wages": 13936
+      },
+      "admin": {
+        "jobs": 180420,
+        "wages": 12529
+      },
+      "otherStaff": {
+        "jobs": 60670,
+        "wages": 2827
+      },
+      "total": {
+        "jobs": 967700,
+        "wages": 48168
+      }
+    },
+    "drugMakers": {
+      "physicians": {
+        "jobs": 60,
+        "wages": 18
+      },
+      "nurses": {
+        "jobs": 80,
+        "wages": 9
+      },
+      "otherClinical": {
+        "jobs": 52720,
+        "wages": 4643
+      },
+      "aides": {
+        "jobs": 270,
+        "wages": 13
+      },
+      "admin": {
+        "jobs": 126860,
+        "wages": 15635
+      },
+      "otherStaff": {
+        "jobs": 161590,
+        "wages": 9464
+      },
+      "total": {
+        "jobs": 341770,
+        "wages": 29792
+      }
+    },
+    "healthInsurers": {
+      "physicians": {
+        "jobs": 870,
+        "wages": 182
+      },
+      "nurses": {
+        "jobs": 30740,
+        "wages": 2773
+      },
+      "otherClinical": {
+        "jobs": 17990,
+        "wages": 1395
+      },
+      "aides": {
+        "jobs": 730,
+        "wages": 42
+      },
+      "admin": {
+        "jobs": 377640,
+        "wages": 33451
+      },
+      "otherStaff": {
+        "jobs": 2470,
+        "wages": 152
+      },
+      "total": {
+        "jobs": 430460,
+        "wages": 37997
+      }
+    }
+  }
+}

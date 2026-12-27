@@ -1,0 +1,377 @@
+{
+  "_about": "Where care is bought and sold: hospitals and the systems they belong to, insurers, and how a price gets set. The hospitals themselves are in data/hospitals.json.",
+
+  "dominantSystem": {
+    "v": 0.76,
+    "u": "share of metro areas where one hospital system has at least half of all stays",
+    "s": "kff-markets",
+    "c": "reported",
+    "n": "Only used where RAND's list of owners is missing. Then hospitals of an area with a distinctive word in common in their names are taken to be one system. That leaves 69% of metros dominated by one, and more are joined at random until this share is reached. With the real owners it is 74%, and nothing is joined."
+  },
+  "privatePriceByState": {
+    "v": {
+      "AK": 293,
+      "AL": 211,
+      "AR": 162,
+      "AZ": 279,
+      "CA": 312,
+      "CO": 291,
+      "CT": 257,
+      "DC": 241,
+      "DE": 310,
+      "FL": 346,
+      "GA": 317,
+      "HI": 246,
+      "IA": 227,
+      "ID": 289,
+      "IL": 252,
+      "IN": 300,
+      "KS": 251,
+      "KY": 230,
+      "LA": 232,
+      "MA": 193,
+      "MD": 221,
+      "ME": 254,
+      "MI": 189,
+      "MN": 238,
+      "MO": 247,
+      "MS": 185,
+      "MT": 253,
+      "NC": 280,
+      "ND": 227,
+      "NE": 285,
+      "NH": 216,
+      "NJ": 267,
+      "NM": 245,
+      "NV": 268,
+      "NY": 310,
+      "OH": 277,
+      "OK": 225,
+      "OR": 255,
+      "PA": 224,
+      "RI": 197,
+      "SC": 325,
+      "SD": 250,
+      "TN": 234,
+      "TX": 251,
+      "UT": 217,
+      "VA": 262,
+      "VT": 283,
+      "WA": 250,
+      "WI": 321,
+      "WV": 335,
+      "WY": 270
+    },
+    "u": "% of Medicare that private plans paid hospitals, 2022",
+    "s": "rand51",
+    "c": "reported",
+    "n": "Table 2 of the study. Only the differences between states are used. Maryland sets hospital rates itself and is not in the study. It is put 13% below the average, the middle of the 11% to 15% that Health Affairs reports (healthaffairs.org/content/forefront/medicare-advantage-and-maryland-all-payer-model)."
+  },
+  "medicareAdvantageByState": {
+    "v": {
+      "AK": 0.025,
+      "AL": 0.572,
+      "AR": 0.429,
+      "AZ": 0.491,
+      "CA": 0.498,
+      "CO": 0.507,
+      "CT": 0.543,
+      "DC": 0.312,
+      "DE": 0.298,
+      "FL": 0.547,
+      "GA": 0.53,
+      "HI": 0.528,
+      "IA": 0.35,
+      "ID": 0.465,
+      "IL": 0.406,
+      "IN": 0.471,
+      "KS": 0.314,
+      "KY": 0.515,
+      "LA": 0.537,
+      "MA": 0.337,
+      "MD": 0.219,
+      "ME": 0.551,
+      "MI": 0.588,
+      "MN": 0.577,
+      "MO": 0.51,
+      "MS": 0.395,
+      "MT": 0.276,
+      "NC": 0.525,
+      "ND": 0.311,
+      "NE": 0.32,
+      "NH": 0.328,
+      "NJ": 0.388,
+      "NM": 0.484,
+      "NV": 0.491,
+      "NY": 0.502,
+      "OH": 0.54,
+      "OK": 0.381,
+      "OR": 0.533,
+      "PA": 0.511,
+      "RI": 0.572,
+      "SC": 0.433,
+      "SD": 0.334,
+      "TN": 0.508,
+      "TX": 0.519,
+      "UT": 0.494,
+      "VA": 0.361,
+      "VT": 0.306,
+      "WA": 0.453,
+      "WI": 0.548,
+      "WV": 0.508,
+      "WY": 0.135
+    },
+    "u": "share of Medicare members in private plans, 2023",
+    "s": "cms-enrollment",
+    "c": "reported"
+  },
+  "reports": {
+    "_about": "How much care a hospital gives, and to whom, worked out from its yearly report. Reports count stays and charges. They do not show what private plans paid, or which patients had a private Medicare plan.",
+    "otherStays": {
+      "v": 0.78,
+      "lo": 0.65,
+      "hi": 0.9,
+      "u": "size of other patients' average stay, relative to a Medicare patient's",
+      "s": "model",
+      "c": "estimate",
+      "n": "Births and newborns are cheaper than most stays."
+    },
+    "outpatientWorth": {
+      "v": 0.8,
+      "lo": 0.65,
+      "hi": 1,
+      "u": "what Medicare pays per dollar of outpatient charges, relative to a dollar of inpatient charges",
+      "s": "model",
+      "c": "estimate"
+    },
+    "outpatientMedicare": {
+      "v": 0.75,
+      "lo": 0.6,
+      "hi": 1,
+      "u": "Medicare's share of outpatient care, relative to its share of stays",
+      "s": "model",
+      "c": "estimate",
+      "n": "Reports split charges by payer for Medicaid only."
+    },
+    "usualMedicaid": {
+      "v": 0.17,
+      "u": "Medicaid's share of care where a report leaves it out",
+      "s": "cms-hcris",
+      "c": "reported",
+      "n": "The average of all others."
+    },
+    "unpaidUninsured": {
+      "v": 0.6,
+      "lo": 0.4,
+      "hi": 0.9,
+      "u": "part of the care nobody paid for that went to people without insurance",
+      "s": "model",
+      "c": "estimate",
+      "n": "The rest is mostly bills that insured patients did not pay."
+    },
+    "outsideIncome": {
+      "v": 0.65,
+      "lo": 0.4,
+      "hi": 1,
+      "u": "patient income per dollar spent outside the hospital itself, mostly on employed doctors",
+      "s": "model",
+      "c": "estimate",
+      "n": "Practices that hospitals own usually take in less than they cost."
+    },
+    "operatingIncome": {
+      "v": 0.78,
+      "u": "share of hospitals' other income that counts toward their operating margin",
+      "s": "medpac-hosp",
+      "c": "calibrated",
+      "n": "The rest is mostly investments and gifts. Set so that hospitals paid by the case keep 5.1% together, as MedPAC finds."
+    }
+  },
+
+  "insurers": {
+    "v": [
+      {
+        "id": "blue",
+        "label": "Blue Cross Blue Shield plans (including Elevance and HCSC)",
+        "share": 0.43,
+        "spread": 0.55
+      },
+      { "id": "united", "label": "UnitedHealthcare", "share": 0.16, "spread": 0.6 },
+      { "id": "aetna", "label": "CVS Aetna", "share": 0.11, "spread": 0.6 },
+      { "id": "cigna", "label": "Cigna", "share": 0.1, "spread": 0.6 },
+      { "id": "kaiser", "label": "Kaiser Permanente", "share": 0.06, "spread": 1.6 },
+      { "id": "regional", "label": "a regional insurer", "share": 0.14, "spread": 0.5 }
+    ],
+    "u": "national share of commercial enrolment and log spread across local markets",
+    "s": "ama-insurers",
+    "c": "estimate",
+    "n": "UnitedHealth 16%, Blue plans 43% and the finding that one insurer holds 50% or more in 47% of metros are reported; other splits are estimates. Only published market shares are used. Nothing the model outputs is a fact about these companies."
+  },
+
+  "dominantInsurerTilt": {
+    "v": 0.34,
+    "u": "how much larger the local Blue plan's share is in smaller markets (power of market size)",
+    "s": "ama-insurers",
+    "c": "calibrated",
+    "n": "Set so one insurer holds half the market in about 47% of metros."
+  },
+
+  "selfInsuredShare": {
+    "v": 0.65,
+    "u": "share of covered workers in self-insured plans",
+    "s": "kff-ehbs",
+    "c": "reported"
+  },
+
+  "bargaining": {
+    "variableCostShare": {
+      "v": 0.6,
+      "u": "share of a hospital's average cost that depends on treating one more patient",
+      "s": "model",
+      "c": "estimate"
+    },
+    "hospitalMultiple": {
+      "v": 2.21,
+      "lo": 1.67,
+      "hi": 2.54,
+      "u": "average commercial price of hospital care as a multiple of Medicare",
+      "s": "cbo-prices",
+      "c": "estimate",
+      "n": "Weighted from the service ratios in care.json. Published averages: CBO 2.23, RAND 2.54. The hospital association's survey implies less: 1.67 in 2016 (AHA payment-to-cost 1.448 private against 0.868 Medicare). CBO notes that unpaid bills pull that figure down. What private patients pay according to hospitals' reports to Medicare is about 2.1, with room from 1.8 to 2.6. The range covers them all."
+    },
+    "concentrationSlope": {
+      "v": 0.2,
+      "lo": 0.1,
+      "hi": 0.35,
+      "u": "log price increase per unit of local hospital market share",
+      "s": "rand51",
+      "c": "estimate",
+      "n": "Prices and owners of 2,872 hospitals: where a system has 10 points more of the local stays, its prices are 1.4% to 2.2% higher, give or take 0.5. Cooper: a monopoly is 12% (within region) to 21% (overall) above markets with four or more rivals. RAND's own reading is about 3.5% per 10 points."
+    },
+    "insurerSlope": {
+      "v": 0.7,
+      "u": "log price decrease per unit of local insurer market share",
+      "s": "cooper19",
+      "c": "reported"
+    },
+    "selfInsuredPenalty": {
+      "v": 0.08,
+      "u": "extra price paid on behalf of self-insured employers",
+      "s": "craig-aso",
+      "c": "reported",
+      "n": "The insurer negotiates, but the employer pays the claims, so the insurer has less reason to push."
+    },
+    "costSlope": {
+      "v": 0.12,
+      "u": "log price increase per log point of what a hospital spends per unit of care, relative to its state",
+      "s": "rand51",
+      "c": "calibrated",
+      "n": "Measured on 2,872 hospitals: one that spends 10% more per unit of care than its state has private prices 1.2% higher, give or take 0.7. Used where a hospital's own price is not known."
+    },
+    "marginSlope": {
+      "v": 0.66,
+      "u": "log price increase per unit of a hospital's margin, relative to its state",
+      "s": "rand51",
+      "c": "calibrated",
+      "n": "From the same comparison: a hospital that keeps 10 points more of its income than its state has prices 6.6% higher, give or take 1."
+    },
+    "smallRural": {
+      "v": -0.5,
+      "u": "log price of small rural hospitals (critical access) relative to others in the state",
+      "s": "rand51",
+      "c": "calibrated",
+      "n": "From the same comparison, give or take 0.05. Medicare pays these hospitals what their care costs, so the same private price is a smaller multiple of it."
+    },
+    "marketSpread": {
+      "v": 0.06,
+      "u": "standard deviation of unexplained log price between markets of one state",
+      "s": "rand51",
+      "c": "calibrated",
+      "n": "Used where a hospital's own price is not known. Set so that such hospitals differ from what is usual as much as the others do."
+    },
+    "systemSpread": {
+      "v": 0.15,
+      "u": "standard deviation of unexplained log price between systems in a market",
+      "s": "rand51",
+      "c": "calibrated",
+      "n": "Used where a hospital's own price is not known."
+    }
+  },
+  "claims": {
+    "_about": "What private plans paid each hospital, from RAND's collection of insurance claims for 2020 to 2022. Its terms do not allow passing the prices on, so they are read from a file that is not part of the repository.",
+    "trust": {
+      "v": 0.7,
+      "lo": 0.5,
+      "hi": 1,
+      "u": "weight of a hospital's own price in the claims. The rest goes to what hospitals like it get in the state",
+      "s": "rand51",
+      "c": "calibrated",
+      "n": "RAND saw about 6% of what private plans pay hospitals, so part of the differences between single hospitals is chance. Claims put the most expensive fifth of hospitals at 2.3 times the cheapest, the hospitals' own books at 1.9 times, which makes 0.8. Compared one by one it is 0.5 to 0.8. The answers hardly depend on it: between 0.55 and 1, a cap at twice Medicare saves 15% to 17% of what private plans pay hospitals."
+    },
+    "enough": {
+      "v": 0.1,
+      "u": "care in the claims at which half of that weight is reached, $ millions at Medicare's prices",
+      "s": "rand51",
+      "c": "calibrated",
+      "n": "Prices from a handful of patients say little about the rest. The middle hospital has $2 million."
+    }
+  },
+  "physicianMultipleRange": {
+    "v": [0.88, 1.22],
+    "u": "range tried for private doctor prices, relative to the ratios in care.json",
+    "s": "cbo-prices",
+    "c": "estimate",
+    "n": "The ratios average about 1.37 times Medicare. CBO finds 1.29; RAND finds 1.84 for hospital-linked doctors."
+  },
+  "physicianEmployedShare": {
+    "v": 0.55,
+    "u": "share of physician services from hospital-owned practices",
+    "s": "cbo-prices",
+    "c": "estimate"
+  },
+  "physicianEmployedPremium": {
+    "v": 0.14,
+    "u": "price premium of hospital-owned practices",
+    "s": "cbo-prices",
+    "c": "estimate"
+  },
+
+  "publicPrices": {
+    "medicareAdvantage": {
+      "v": 0.96,
+      "u": "Medicare Advantage price as a multiple of traditional Medicare",
+      "s": "ma-prices",
+      "c": "estimate",
+      "n": "Between two studies. Baker et al. found prices 5.6% below Medicare's in 2009 and 2012; Brookings found them about equal in 2026. By law, a hospital without a contract must accept Medicare rates from these plans, so none can hold out for more."
+    },
+    "medicaidHospital": {
+      "v": 0.78,
+      "u": "Medicaid base hospital payment as a multiple of Medicare",
+      "s": "macpac",
+      "c": "reported"
+    },
+    "medicaidSupplement": {
+      "v": 0.28,
+      "u": "added by supplemental and state-directed payments",
+      "s": "macpac",
+      "c": "reported"
+    },
+    "medicaidPhysician": {
+      "v": 0.72,
+      "u": "Medicaid physician fees as a multiple of Medicare",
+      "s": "kff-feeindex",
+      "c": "reported"
+    },
+    "chip": {
+      "v": 0.95,
+      "u": "CHIP prices as a multiple of Medicare",
+      "s": "model",
+      "c": "estimate"
+    },
+    "military": {
+      "v": 1.0,
+      "u": "TRICARE prices as a multiple of Medicare",
+      "s": "model",
+      "c": "estimate"
+    }
+  }
+}

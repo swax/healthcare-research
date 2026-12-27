@@ -89,6 +89,24 @@ npm run render -- ../../../healthcare-research/diagrams/healthcare-flows-sankey.
 
 The `.jg` also opens directly in the Jumpgate VS Code extension.
 
+## Simulator
+
+The flow graph shows where the money goes. [`simulator/`](simulator/README.md) asks why the prices are
+what they are and what would change them. It runs a small copy of the country, with 338,000 made-up
+people who have families, jobs, insurance and bills and go to 4,516 real hospitals. It squares the result
+with the national accounts and tries 31 changes to the rules. It also runs 1999, to show what changed
+since.
+
+![The simulated health system as a small town](simulator/docs/town.png)
+
+Open `simulator/explorer/index.html` in a browser to watch it run, and start reading with
+[simulator/FINDINGS.md](simulator/FINDINGS.md).
+
+```bash
+npm run sim            # list the commands
+npm run sim -- all     # rerun everything (about a minute and a half)
+```
+
 ## Complementary analyses
 
 These read the graph or the source data but are not part of the flow model.
@@ -113,12 +131,16 @@ MedPAC, MACPAC, KFF, AMA, ADA, BLS OEWS, NBER working paper w11619, and public-c
 filings. The source files themselves are not redistributed. To run the offline derivation
 scripts, download them into `references/`:
 
-| Folder                          | What                                                                      |
-| ------------------------------- | ------------------------------------------------------------------------- |
-| `references/nhe2024/`           | CMS "NHE Tables" download, `NHE2024.csv` (by service and source of funds) |
-| `references/bls2023/`           | BLS OEWS May 2023 national and industry tables                            |
-| `references/2023_plan_payment/` | CMS Medicare Part C / D plan payment data                                 |
-| `references/w11619.pdf`         | Finkelstein (2005), NBER w11619                                           |
+| Folder                                    | What                                                                                                                                                                                                                                        |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `references/nhe2024/`                     | CMS "NHE Tables" download, `NHE2024.csv` (by service and source of funds)                                                                                                                                                                   |
+| `references/bls2023/`                     | BLS OEWS May 2023 national and industry tables                                                                                                                                                                                              |
+| `references/2023_plan_payment/`           | CMS Medicare Part C / D plan payment data                                                                                                                                                                                                   |
+| `references/cms_hospital_cost_reports/`   | [CMS hospital cost reports](https://data.cms.gov/provider-compliance/cost-report/hospital-provider-cost-report) of 2015 to 2024, one folder a year like `2023/CostReport_2023_Final.csv`. The simulator's hospitals only need 2022 and 2023 |
+| `references/rand_hospital_prices/`        | [RAND's hospital price study](https://www.rand.org/pubs/research_reports/RRA1144-2-v2.html), `RR-A1144-3-v2.annex.xlsx` from its "Supplemental Material Annex". Noncommercial use only, and the prices by hospital may not be posted        |
+| `references/rand_hospital_prices_round3/` | [Round 3](https://www.rand.org/pubs/research_reports/RR4394.html) of the same study, claims of 2016 to 2018: `Supplemental_Material.xlsx` from its "Supplemental Materials". The same terms                                                 |
+| `references/rand_hospital_prices_round4/` | [Round 4](https://www.rand.org/pubs/research_reports/RRA1144-1.html), claims of 2018 to 2020: `Supplemental_Material.xlsx` from its "Supplemental Materials". The same terms                                                                |
+| `references/w11619.pdf`                   | Finkelstein (2005), NBER w11619                                                                                                                                                                                                             |
 
 ## Repository layout
 
@@ -145,12 +167,14 @@ scripts, download them into `references/`:
 | `docs/data-audit.md`                     | the audit that motivated the model                          |
 | `docs/sankey-layout.md`                  | the overlap-minimizing Sankey layout algorithm              |
 | `test/`                                  | native `node --test` suite                                  |
+| `simulator/`                             | why prices are what they are: simulation, page and findings |
 | `dist/` · `references/`                  | generated output · local source datasets (both git-ignored) |
 
 ## License
 
-- **Code** (`src/`, `scripts/`, `test/`, build config): [MIT](LICENSE).
-- **Data, docs, and diagrams** (`data/`, `docs/`, `diagrams/`, README narrative):
+- **Code** (`src/`, `scripts/`, `test/`, the code in `simulator/`, build config): [MIT](LICENSE).
+- **Data, docs, and diagrams** (`data/`, `docs/`, `diagrams/`, the inputs, results and text in
+  `simulator/`, README narrative):
   [CC BY 4.0](LICENSE-DATA) — reuse freely with attribution.
 - **Cited sources** keep their publishers' terms; their files are deliberately not committed.
 

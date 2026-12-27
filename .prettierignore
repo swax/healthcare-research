@@ -2,4 +2,11 @@
 dist/
 node_modules/
 references/
+simulator/data/hospitals.json
+simulator/data/over-time.json
+simulator/data/rand.json
+simulator/explorer/data.js
+simulator/explorer/hospitals.js
+simulator/explorer/rand.js
+simulator/results/
 package-lock.json

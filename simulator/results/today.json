@@ -1,0 +1,241 @@
+{
+ "total": 4925324000000,
+ "people": 338000000,
+ "nodes": [
+  {
+   "node": "people/uninsured",
+   "in": 0,
+   "out": 117281000000
+  },
+  {
+   "node": "provider/hospital",
+   "in": 1501150000000,
+   "out": 1501150000000
+  },
+  {
+   "node": "provider/physician",
+   "in": 1026890000000,
+   "out": 1026890000000
+  },
+  {
+   "node": "provider/other",
+   "in": 549561000000,
+   "out": 549561000000
+  },
+  {
+   "node": "provider/longTerm",
+   "in": 652287000000,
+   "out": 652287000000
+  },
+  {
+   "node": "provider/drugs",
+   "in": 432945000000,
+   "out": 432945000000
+  },
+  {
+   "node": "payer/private",
+   "in": 1511170000000,
+   "out": 1511174000000
+  },
+  {
+   "node": "people/employer",
+   "in": 0,
+   "out": 3258590000000
+  },
+  {
+   "node": "people/nongroup",
+   "in": 0,
+   "out": 223190000000
+  },
+  {
+   "node": "people/medicaid",
+   "in": 0,
+   "out": 82309200000
+  },
+  {
+   "node": "payer/medicaid",
+   "in": 897053000000,
+   "out": 897053000000
+  },
+  {
+   "node": "people/chip",
+   "in": 0,
+   "out": 21120700000
+  },
+  {
+   "node": "people/medicare",
+   "in": 0,
+   "out": 509395000000
+  },
+  {
+   "node": "payer/medicare",
+   "in": 1046385000000,
+   "out": 1046385000000
+  },
+  {
+   "node": "people/medicareAdvantage",
+   "in": 0,
+   "out": 343900000000
+  },
+  {
+   "node": "people/military",
+   "in": 0,
+   "out": 41748800000
+  },
+  {
+   "node": "payer/military",
+   "in": 162763000000,
+   "out": 162763000000
+  },
+  {
+   "node": "payer/other",
+   "in": 391080000000,
+   "out": 391080000000
+  },
+  {
+   "node": "end/insurers",
+   "in": 371051000000,
+   "out": 0
+  },
+  {
+   "node": "payer/publicHealth",
+   "in": 157993000000,
+   "out": 157993000000
+  },
+  {
+   "node": "provider/publicHealth",
+   "in": 157993000000,
+   "out": 157993000000
+  },
+  {
+   "node": "payer/investment",
+   "in": 233449000000,
+   "out": 233449000000
+  },
+  {
+   "node": "provider/investment",
+   "in": 233449000000,
+   "out": 233449000000
+  },
+  {
+   "node": "employers",
+   "in": 1202650000000,
+   "out": 1202650000000
+  },
+  {
+   "node": "government/federal",
+   "in": 1937530000000,
+   "out": 1937530000000
+  },
+  {
+   "node": "government/state",
+   "in": 556914000000,
+   "out": 556914000000
+  },
+  {
+   "node": "elsewhere",
+   "in": 0,
+   "out": 327787800000
+  },
+  {
+   "node": "end/doctors",
+   "in": 521971000000,
+   "out": 0
+  },
+  {
+   "node": "end/nurses",
+   "in": 458022000000,
+   "out": 0
+  },
+  {
+   "node": "end/caregivers",
+   "in": 652708000000,
+   "out": 0
+  },
+  {
+   "node": "end/office",
+   "in": 364450000000,
+   "out": 0
+  },
+  {
+   "node": "end/support",
+   "in": 303771000000,
+   "out": 0
+  },
+  {
+   "node": "end/suppliers",
+   "in": 760919000000,
+   "out": 0
+  },
+  {
+   "node": "end/buildings",
+   "in": 416841680000,
+   "out": 0
+  },
+  {
+   "node": "end/owners",
+   "in": 160514000000,
+   "out": 0
+  },
+  {
+   "node": "end/untraced",
+   "in": 603353000000,
+   "out": 0
+  },
+  {
+   "node": "end/drugCompanies",
+   "in": 311720000000,
+   "out": 0
+  }
+ ],
+ "byCoverage": [
+  {
+   "coverage": 0,
+   "people": 24850000,
+   "spending": 1748.46,
+   "oop": 1734.25
+  },
+  {
+   "coverage": 1,
+   "people": 157497000,
+   "spending": 8416.63,
+   "oop": 1617.12
+  },
+  {
+   "coverage": 2,
+   "people": 17500000,
+   "spending": 11402.1,
+   "oop": 2284.2
+  },
+  {
+   "coverage": 3,
+   "people": 61000000,
+   "spending": 11566,
+   "oop": 475.26
+  },
+  {
+   "coverage": 4,
+   "people": 7000000,
+   "spending": 2672.68,
+   "oop": 263.564
+  },
+  {
+   "coverage": 5,
+   "people": 33252000,
+   "spending": 22070.8,
+   "oop": 2827.36
+  },
+  {
+   "coverage": 6,
+   "people": 31948000,
+   "spending": 19388.4,
+   "oop": 2543.71
+  },
+  {
+   "coverage": 7,
+   "people": 4953000,
+   "spending": 8560.2,
+   "oop": 790.838
+  }
+ ]
+}

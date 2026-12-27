@@ -1,0 +1,47 @@
+{
+  "agents": 279000,
+  "seed": 1,
+  "factors": {
+    "private": {
+      "hospital": 0.99433,
+      "physician": 0.92143,
+      "otherProf": 0.83459,
+      "homeHealth": 1.35323,
+      "nursing": 2,
+      "otherCare": 1.95409,
+      "rx": 1.10958
+    },
+    "medicare": {
+      "hospital": 1.02041,
+      "physician": 0.96888,
+      "otherProf": 1.27593,
+      "homeHealth": 1.06599,
+      "nursing": 0.94532,
+      "otherCare": 0.84908,
+      "rx": 0.9984
+    },
+    "medicaid": {
+      "hospital": 2,
+      "physician": 1.24425,
+      "otherProf": 0.86035,
+      "homeHealth": 1.02073,
+      "nursing": 1.43259,
+      "otherCare": 1.08667,
+      "rx": 1.44887
+    },
+    "chip": {
+      "hospital": 1.3794,
+      "physician": 1.26053,
+      "otherProf": 0.63334,
+      "homeHealth": 0.5,
+      "otherCare": 2,
+      "rx": 1.38479
+    },
+    "military": {
+      "hospital": 2,
+      "physician": 1.18675,
+      "rx": 0.5
+    },
+    "uninsured": {}
+  }
+}

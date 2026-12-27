@@ -1,0 +1,588 @@
+{
+  "_about": "Published findings the simulator is checked against after the fact. The model never reads them. A few were used by hand to tune it: src/validate.ts marks those as tuned, so they are not mistaken for tests. Under levers, \"input\" says what a lever shares with the estimate it is compared with; without it, the comparison is a fair test. Under fees and simple are facts about how doctors' fees are set and about what simple care costs in different places, which the page quotes. Under then are figures for 1999, in dollars of that year; src/then.ts compares them with the simulated 1999.",
+  "facts": {
+    "premiumSingle": {
+      "v": [8435, 8435],
+      "u": "$ per year, average single employer premium",
+      "s": "kff-ehbs"
+    },
+    "premiumFamily": {
+      "v": [23968, 23968],
+      "u": "$ per year, average family employer premium",
+      "s": "kff-ehbs"
+    },
+    "esiOutOfPocket": {
+      "v": [923, 923],
+      "u": "$ per employer-plan member",
+      "s": "hcci"
+    },
+    "topOnePercentShare": {
+      "v": [0.21, 0.24],
+      "u": "share of spending on the costliest 1% of people",
+      "s": "meps-concentration"
+    },
+    "topFivePercentShare": {
+      "v": [0.48, 0.51],
+      "u": "share of spending on the costliest 5%",
+      "s": "meps-concentration"
+    },
+    "bottomHalfShare": {
+      "v": [0.03, 0.03],
+      "u": "share of spending on the least costly 50%",
+      "s": "meps-concentration"
+    },
+    "zeroSpenders": {
+      "v": [0.14, 0.14],
+      "u": "share of people with no spending",
+      "s": "meps-concentration"
+    },
+    "noVisits": {
+      "v": [0.14, 0.14],
+      "u": "share of people with no doctor, emergency or home visit in a year",
+      "s": "hus-visits"
+    },
+    "manyVisits": {
+      "v": [0.136, 0.136],
+      "u": "share of people with ten or more such visits",
+      "s": "hus-visits"
+    },
+    "repeatStays": {
+      "v": [0.288, 0.288],
+      "u": "share of people with a hospital stay who had two or more in the year",
+      "s": "hus-stays",
+      "n": "2.1% of people had two or more stays, 7.3% had at least one."
+    },
+    "repeatEmergency": {
+      "v": [0.045, 0.08],
+      "u": "share of emergency patients with four or more visits in a year",
+      "s": "ahrq-ed"
+    },
+    "hypertensionRatio": {
+      "v": [2, 2.6],
+      "u": "average spending of adults with hypertension relative to adults without",
+      "s": "meps-concentration"
+    },
+    "childSpending": {
+      "v": [0.41, 0.41],
+      "u": "spending per child relative to the average person",
+      "s": "cms-age"
+    },
+    "seniorSpending": {
+      "v": [2.19, 2.19],
+      "u": "spending per person 65+ relative to the average person",
+      "s": "cms-age",
+      "n": "CMS 2020: $22,356 against about $10,200 for everyone."
+    },
+    "twoPlusConditions": {
+      "v": [0.514, 0.514],
+      "u": "share of adults with two or more chronic conditions",
+      "s": "cdc-mcc"
+    },
+    "medicaidEdVisits": {
+      "v": [0.99, 0.99],
+      "u": "emergency visits per Medicaid or CHIP member",
+      "s": "nchs-ed"
+    },
+    "medicareStays": {
+      "v": [0.205, 0.226],
+      "u": "hospital stays per traditional-Medicare member",
+      "s": "medpac-hosp"
+    },
+    "privatePaymentToCost": {
+      "v": [1.45, 1.45],
+      "u": "private payments relative to hospital cost (2018, AHA)",
+      "s": "cbo-prices"
+    },
+    "medicarePaymentToCost": {
+      "v": [0.87, 0.87],
+      "u": "Medicare payments relative to hospital cost (2018, AHA)",
+      "s": "cbo-prices"
+    },
+    "medicaidPaymentToCost": {
+      "v": [0.88, 0.88],
+      "u": "Medicaid payments relative to hospital cost (2020, AHA, quoted by MACPAC)",
+      "s": "macpac-dsh"
+    },
+    "unpaidHospital": {
+      "v": [22.5, 34.6],
+      "u": "$ billions a year of hospital care, at cost, for uninsured people that nobody paid for",
+      "s": "macpac-dsh",
+      "n": "Fiscal 2021 cost reports: $22.5B of charity care for uninsured people, plus up to $12.1B of bad debt, which is not split between insured and uninsured patients."
+    },
+    "metrosWithOneOrTwoSystems": {
+      "v": [0.46, 0.47],
+      "u": "share of metros where one or two systems run all inpatient care",
+      "s": "kff-markets"
+    },
+    "metrosDominantSystem": {
+      "v": [0.76, 0.76],
+      "u": "share of metros where one system has at least half the market",
+      "s": "kff-markets"
+    },
+    "metrosDominantInsurer": {
+      "v": [0.47, 0.47],
+      "u": "share of metros where one insurer has at least half the market",
+      "s": "ama-insurers"
+    },
+    "pressureMarginGap": {
+      "v": [0.09, 0.11],
+      "u": "Medicare margin of financially squeezed hospitals minus that of comfortable ones",
+      "s": "medpac-hosp"
+    },
+    "sponsorFederal": {
+      "v": [0.31, 0.32],
+      "u": "share of national health spending funded by the federal government",
+      "s": "nhe-fact",
+      "n": "2025 fact sheet; the shares move about a point a year."
+    },
+    "sponsorHouseholds": {
+      "v": [0.27, 0.27],
+      "u": "share funded by households",
+      "s": "nhe-fact"
+    },
+    "sponsorBusiness": {
+      "v": [0.18, 0.18],
+      "u": "share funded by private business",
+      "s": "nhe-fact"
+    },
+    "sponsorState": {
+      "v": [0.16, 0.16],
+      "u": "share funded by state and local government",
+      "s": "nhe-fact"
+    },
+    "payrollTaxShare": {
+      "v": [0.34, 0.34],
+      "u": "share of Medicare funding from payroll taxes, half from workers and half from employers",
+      "s": "kff-medicare"
+    },
+    "publicEmployerShare": {
+      "v": [0.27, 0.31],
+      "u": "share of employer-paid premiums paid by governments as employers",
+      "s": "model",
+      "n": "From memory of the CMS sponsor tables: about $230B state and local and $45B federal."
+    },
+    "stateShareOfPublicEmployers": {
+      "v": [0.84, 0.84],
+      "u": "state and local part of premiums paid by governments as employers",
+      "s": "model"
+    }
+  },
+  "levers": {
+    "cap200": {
+      "v": [79, 101],
+      "u": "$ billions saved per year",
+      "s": "chir",
+      "n": "Georgetown CHIR: $88B premiums plus $10B out of pocket. CRFB: $1,014B over 2021-2030, about $79B at 2023 prices."
+    },
+    "onePercentCut": {
+      "v": [3.4, 4.6],
+      "u": "$ billions lower employer premiums from a 1% hospital price cut, scaled to 2023",
+      "s": "cbo-caps26",
+      "n": "CBO: $7.4B in 2035. Divided by projected growth of private spending of 5% to 5.5% a year."
+    },
+    "antitrust": {
+      "v": [-3, -1],
+      "u": "percent change in commercial prices within ten years",
+      "s": "cbo-approaches"
+    },
+    "transparency": {
+      "v": [-1, -0.1],
+      "u": "percent change in commercial prices within ten years",
+      "s": "cbo-approaches",
+      "input": "the effect was taken from this estimate"
+    },
+    "siteNeutral": {
+      "v": [35, 70],
+      "u": "$ billions saved per year, commercial plus Medicare",
+      "s": "crfb-site",
+      "n": "Commercial up to $458B over ten years; Medicare about $153B over 2021-2030.",
+      "input": "the price gap between clinics and offices comes from the same source"
+    },
+    "singlePayer": {
+      "v": [-10, 4.5],
+      "u": "percent change in national health spending",
+      "s": "cbo-sp",
+      "n": "CBO 2020: from -$0.7T to +$0.3T in 2030, on a base of about $6.6T."
+    },
+    "medicareAdvantage": {
+      "v": [70, 84],
+      "u": "$ billions of higher federal payments per year",
+      "s": "medpac-ma",
+      "input": "the size of the extra payment comes from the same source"
+    },
+    "quickClinics": {
+      "v": [-0.9, 0],
+      "u": "percent change in health spending over ten years",
+      "s": "rand-ma",
+      "n": "Read from RAND's Figure 2, for Massachusetts. Made in 2009, before Ashwood and others (2016) counted the extra visits."
+    },
+    "widerRoles": {
+      "v": [-1.3, -0.6],
+      "u": "percent change in health spending over ten years",
+      "s": "rand-ma",
+      "n": "Read from the same figure: wider use of nurse practitioners and physician assistants."
+    },
+    "lowValue": {
+      "v": [13, 29],
+      "u": "$ billions of savings judged achievable from cutting overtreatment",
+      "s": "shrank",
+      "input": "the amount of low-value care comes from the same source"
+    }
+  },
+  "fees": {
+    "services": {
+      "v": [7000, 7000],
+      "u": "services on Medicare's price list for doctors, at least",
+      "s": "medpac-visits-18"
+    },
+    "accepted": {
+      "v": [0.874, 0.874],
+      "u": "share of the AMA committee's recommendations that Medicare accepted, 1994 to 2010",
+      "s": "ruc-accepted"
+    },
+    "checkedAgain": {
+      "v": [607, 607],
+      "u": "services whose time and value were set again, 2008 to 2016",
+      "s": "medpac-visits-18"
+    },
+    "timeFell": {
+      "v": [0.18, 0.18],
+      "u": "average cut in the time counted for those services",
+      "s": "medpac-visits-18"
+    },
+    "valueFell": {
+      "v": [0.09, 0.09],
+      "u": "average cut in the value of the work in those services",
+      "s": "medpac-visits-18"
+    },
+    "labTests": {
+      "v": [0.319, 0.319],
+      "u": "fall in the price paid per lab test at an employer whose staff paid the difference for a more expensive lab",
+      "s": "lab-reference"
+    },
+    "equipment": {
+      "v": [0.45, 0.45],
+      "u": "average fall in what Medicare paid for medical equipment once suppliers had to bid, 2013",
+      "s": "cms-bidding"
+    },
+    "graduates": {
+      "v": [1997, 1997],
+      "u": "year whose number of US medical graduates should not be exceeded, by AMA policy of 1999",
+      "s": "ama-graduates-99"
+    }
+  },
+  "shortfall": {
+    "perPoint": {
+      "v": [0.001, 0.001],
+      "u": "how much higher private hospital prices are for each percentage point more Medicare and Medicaid patients, 2016 to 2018",
+      "s": "cbo-prices",
+      "n": "Over 1,500 hospitals, with nothing else held constant. The share of these patients explains 0.4% of the differences in private prices."
+    },
+    "together": {
+      "v": [1995, 2009],
+      "u": "years in which private hospital prices grew slowly in the areas where Medicare's pay grew slowly",
+      "s": "cost-shift-review"
+    },
+    "claims": {
+      "v": [2.54, 2.54],
+      "u": "average private hospital price in insurance claims for 2022, multiple of Medicare",
+      "s": "rand51"
+    }
+  },
+  "overTime": {
+    "earlierClaims": {
+      "v": [2.24, 2.3, 2.47],
+      "u": "average private hospital price in insurance claims for 2016, 2017 and 2018, multiple of Medicare",
+      "s": "rand3"
+    },
+    "sameEmployers": {
+      "v": [2.47, 2.52],
+      "u": "the same for 2018 and 2020, counting for 2020 only those who also sent claims before",
+      "s": "rand4",
+      "n": "With all claims it was 2.24 in 2020. RAND says that is because more of them came from states with low prices."
+    },
+    "directedPayments": {
+      "v": [43, 144],
+      "u": "$ billions that states told Medicaid plans to pay providers on top of their usual rates, 2021 and 2025",
+      "s": "aspe-directed",
+      "n": "With them, the services concerned were paid 186% of Medicare's rate in 2025."
+    },
+    "premiums": {
+      "v": [0.015, 0.017],
+      "u": "how much more employer premiums rose where a state began to tax hospitals to raise Medicaid's pay, 2010 to 2019",
+      "s": "aspe-taxes",
+      "n": "20 states against those without such a tax. If private patients made up for Medicaid's low pay, premiums should have fallen."
+    }
+  },
+  "simple": {
+    "visitCost": {
+      "v": [149, 184],
+      "u": "$ that a follow-up visit to the doctor costs in three university clinics, 2016",
+      "s": "visit-cost",
+      "n": "No-shows, records and phone calls included."
+    },
+    "wellVisits": {
+      "v": [0.005, 0.005],
+      "u": "share of employer plans' spending that goes to yearly check-ups, 2019",
+      "s": "hcci-checkups",
+      "n": "All preventive care together: 3.5%."
+    },
+    "healthChecks": {
+      "v": [17, 17],
+      "u": "trials of general check-ups for healthy adults, which together found no fewer deaths",
+      "s": "health-checks"
+    },
+    "illness": {
+      "v": [110, 166, 570],
+      "u": "$ for all care of a sore throat, an ear infection or a bladder infection that starts at a quick clinic, a doctor’s office or an emergency room",
+      "s": "clinic-costs"
+    },
+    "bladder": {
+      "v": [30, 121, 963],
+      "u": "$ for a first visit for a bladder infection: pharmacist, doctor’s office, emergency room",
+      "s": "pharmacist-care"
+    },
+    "bloodTest": {
+      "v": [8.35, 51],
+      "u": "$ private plans pay for a metabolic panel: independent lab, hospital, 2022",
+      "s": "hcci-labs"
+    },
+    "xray": {
+      "v": [61, 227],
+      "u": "$ private plans pay for an X-ray or a similar scan: doctor’s office, hospital clinic, 2022",
+      "s": "hcci-sites"
+    },
+    "legScan": {
+      "v": [643, 1474],
+      "u": "$ private plans pay for an MRI of the leg: outside hospitals, in a hospital",
+      "s": "mri-shopping"
+    },
+    "wrist": {
+      "v": [549, 2196],
+      "u": "$ it costs to free a pinched nerve in the wrist: small procedure room, operating room, 2019-2020",
+      "s": "carpal-tunnel"
+    },
+    "wristEarns": {
+      "v": [86, 1011],
+      "u": "$ the hospital has left after the cost of that operation: small procedure room, operating room",
+      "s": "carpal-tunnel"
+    },
+    "cheaperPassed": {
+      "v": [6, 6],
+      "u": "cheaper places that patients pass on the way to an MRI of the leg",
+      "s": "mri-shopping"
+    },
+    "clinicExtra": {
+      "v": [0.58, 0.58],
+      "u": "share of visits to quick clinics by people who would otherwise have stayed at home",
+      "s": "clinic-new-use"
+    },
+    "phoneExtra": {
+      "v": [0.88, 0.88],
+      "u": "the same for visits by phone and video",
+      "s": "telehealth-new-use"
+    },
+    "urgentVisits": {
+      "v": [37, 37],
+      "u": "urgent-care visits for each emergency visit avoided",
+      "s": "urgent-care"
+    },
+    "emergencySimple": {
+      "v": [0.137, 0.271],
+      "u": "share of emergency visits that a quick clinic or an urgent-care center could handle",
+      "s": "emergency-simple"
+    },
+    "patientsAnHour": {
+      "v": [1.1, 2],
+      "u": "patients an hour: typical quick clinic in 2010, and what one needs to pay its way",
+      "s": "clinic-patients"
+    },
+    "clinicsLeft": {
+      "v": [1166, 1750],
+      "u": "quick clinics in the US: June 2026, May 2023",
+      "s": "clinic-count"
+    },
+    "walmart": {
+      "v": [51, 51],
+      "u": "health centers Walmart opened from 2019 on and closed in 2024",
+      "s": "walmart-close"
+    },
+    "nurseStates": {
+      "v": [27, 27],
+      "u": "states, besides Washington, DC, where nurse practitioners may work without a doctor",
+      "s": "nurse-states"
+    },
+    "rulesPrice": {
+      "v": [0.03, 0.16],
+      "u": "how much more expensive a child’s check-up is where the rules for nurse practitioners are stricter",
+      "s": "nurse-prices"
+    },
+    "rulesClinic": {
+      "v": [484, 543],
+      "u": "$ for 14 days of care after a visit to a quick clinic, in states with loose and with strict rules",
+      "s": "clinic-states",
+      "n": "$704 for the same illnesses treated elsewhere. Where nurse practitioners may also prescribe alone: $509."
+    },
+    "nurseShare": {
+      "v": [0.256, 0.256],
+      "u": "share of Medicare visits handled by nurse practitioners and physician assistants, 2019",
+      "s": "nurse-share"
+    },
+    "nurseTrials": {
+      "v": [18, 18],
+      "u": "trials of nurses in the place of primary-care doctors, with similar or slightly better results",
+      "s": "cochrane-nurses"
+    },
+    "nurseEmergency": {
+      "v": [0.07, 0.07],
+      "u": "higher cost when nurse practitioners rather than doctors treat patients in veterans’ emergency rooms",
+      "s": "nurses-emergency",
+      "n": "Stays were 11% longer and avoidable hospital stays 20% more common, although the better nurse practitioners outdid many doctors."
+    },
+    "bloodCount": {
+      "v": [-0.18, 0.13],
+      "u": "change in the price of a blood count, 2012 to 2022: independent labs, hospitals",
+      "s": "hcci-labs"
+    },
+    "laserEyes": {
+      "v": [-0.45, -0.45],
+      "u": "change in the price of laser eye surgery after inflation, 1998 to 2023",
+      "s": "lasik",
+      "n": "From about $4,360 to $4,492 in dollars of the day."
+    },
+    "gallbladder": {
+      "v": [-0.25, 0.11],
+      "u": "change after keyhole surgery arrived at one health plan, 1988 to 1992: cost of one gallbladder operation, cost of all of them",
+      "s": "gallbladder",
+      "n": "Operations became more common, as below."
+    },
+    "gallbladderCount": {
+      "v": [1.35, 2.15],
+      "u": "gallbladder operations per 1,000 members at that plan, 1988 and 1992",
+      "s": "gallbladder"
+    },
+    "notesBilled": {
+      "v": [0.058, 0.058],
+      "u": "more work billed a week by doctors whose notes are written by AI, one health system",
+      "s": "ai-notes"
+    },
+    "aiSavings": {
+      "v": [0.05, 0.1],
+      "u": "share of health spending that wide use of AI could save within five years",
+      "s": "ai-savings"
+    }
+  },
+  "then": {
+    "premiumSingle": {
+      "v": [2270, 2270],
+      "u": "$ per year, average single employer premium",
+      "s": "kff-ehbs-99"
+    },
+    "premiumFamily": {
+      "v": [5742, 5742],
+      "u": "$ per year, average family employer premium",
+      "s": "kff-ehbs-99"
+    },
+    "privatePaymentToCost": {
+      "v": [1.151, 1.151],
+      "u": "private payments relative to hospital cost",
+      "s": "aha-costs"
+    },
+    "medicarePaymentToCost": {
+      "v": [1.0, 1.0],
+      "u": "Medicare payments relative to hospital cost",
+      "s": "aha-costs"
+    },
+    "medicaidPaymentToCost": {
+      "v": [0.957, 0.957],
+      "u": "Medicaid payments relative to hospital cost, lump sums included",
+      "s": "aha-costs"
+    },
+    "marginLow": {
+      "v": [-0.024, -0.024],
+      "u": "hospital total margin, 25th percentile",
+      "s": "medpac-02"
+    },
+    "marginHigh": {
+      "v": [0.07, 0.07],
+      "u": "hospital total margin, 75th percentile",
+      "s": "medpac-02"
+    },
+    "uninsured0": {
+      "v": [0.13, 0.139],
+      "u": "share of people under 18 without insurance",
+      "s": "census-cover-99",
+      "n": "The high end of each age group is the figure of the time, when 15.5% of everyone was counted as uninsured. The Census Bureau later lowered the total to 14.5% but not the ages, so the low end is the same figure times 14.5/15.5."
+    },
+    "uninsured18": {
+      "v": [0.271, 0.29],
+      "u": "share of people 18 to 24 without insurance",
+      "s": "census-cover-99"
+    },
+    "uninsured25": {
+      "v": [0.217, 0.232],
+      "u": "share of people 25 to 34 without insurance",
+      "s": "census-cover-99"
+    },
+    "uninsured35": {
+      "v": [0.154, 0.165],
+      "u": "share of people 35 to 44 without insurance",
+      "s": "census-cover-99"
+    },
+    "uninsured45": {
+      "v": [0.129, 0.138],
+      "u": "share of people 45 to 64 without insurance",
+      "s": "census-cover-99"
+    },
+    "poverty": {
+      "v": [0.118, 0.118],
+      "u": "share of people below the poverty line",
+      "s": "census-poverty-99"
+    },
+    "nearPoverty": {
+      "v": [0.301, 0.301],
+      "u": "share of people below twice the poverty line",
+      "s": "census-poverty-99"
+    },
+    "stays": {
+      "v": [11.66, 11.66],
+      "u": "hospital stays per 100 people, newborns left out",
+      "s": "stays-99"
+    },
+    "seniorStays": {
+      "v": [37.04, 37.04],
+      "u": "hospital stays per 100 people 65 and over",
+      "s": "stays-99"
+    },
+    "emergency": {
+      "v": [37.8, 37.8],
+      "u": "emergency visits per 100 people",
+      "s": "emergency-99"
+    },
+    "emergencyPrivate": {
+      "v": [20.5, 20.5],
+      "u": "emergency visits per 100 privately insured people",
+      "s": "emergency-99"
+    },
+    "emergencyMedicaid": {
+      "v": [64.3, 64.3],
+      "u": "emergency visits per 100 Medicaid members",
+      "s": "emergency-99"
+    },
+    "emergencyMedicare": {
+      "v": [42.6, 42.6],
+      "u": "emergency visits per 100 Medicare members",
+      "s": "emergency-99"
+    },
+    "emergencyUninsured": {
+      "v": [40.4, 40.4],
+      "u": "emergency visits per 100 uninsured people",
+      "s": "emergency-99"
+    },
+    "prescriptions": {
+      "v": [10.1, 10.1],
+      "u": "prescriptions per person",
+      "s": "drugs-99"
+    }
+  }
+}

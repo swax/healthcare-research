@@ -1,0 +1,309 @@
+{
+  "_about": "What providers and insurers do with the money: hospital margins, paperwork, insurer overhead, and who gets paid.",
+
+  "hospital": {
+    "medicareMargin": {
+      "v": -0.13,
+      "u": "hospital margin on traditional Medicare patients, 2023",
+      "s": "medpac-hosp",
+      "c": "reported"
+    },
+    "operatingMargin": {
+      "v": 0.051,
+      "u": "all-payer operating margin, 2023",
+      "s": "medpac-hosp",
+      "c": "reported"
+    },
+    "marginSpread": {
+      "v": 1,
+      "u": "how far apart hospitals' margins are, relative to their reports for 2023",
+      "s": "cms-hcris",
+      "c": "reported"
+    },
+    "marginQuartiles": {
+      "v": [-0.04, 0.028, 0.104],
+      "u": "25th, 50th, 75th percentile of all-payer operating margin",
+      "s": "medpac-hosp",
+      "c": "reported"
+    },
+    "costFollowsRevenue": {
+      "v": 0.6,
+      "lo": 0.35,
+      "hi": 0.9,
+      "u": "long-run share of a revenue change that shows up in unit cost",
+      "s": "white-wu",
+      "c": "estimate",
+      "n": "Used when a policy changes what hospitals take in. Where Medicaid suddenly paid a hospital more or less, its spending had moved by 31 cents for each dollar after one year, and by 61 after three, give or take 41 (src/follow.ts). Nonprofit hospitals that take in 10% more per unit of care than others in their state spend 6% to 7% more, by their reports for 2023, and 5% if only the extra income that goes with higher prices in insurance claims is counted. White and Wu find that nonprofit hospitals cut spending by all they lost when Medicare's pay grew slowly. The range is used for every hospital."
+    },
+    "forProfitCostFollowsRevenue": {
+      "v": 0.2,
+      "u": "same as costFollowsRevenue, for-profit hospitals",
+      "s": "rand51",
+      "c": "estimate",
+      "n": "For-profit hospitals that take in 10% more per unit of care because of higher prices in insurance claims spend 2% more, give or take 3. Too few of them had sudden changes in what Medicaid pays to tell more. White and Wu find that they cut no spending when Medicare's pay grew slowly and took the loss out of profit."
+    },
+    "efficientCostGap": {
+      "v": 0.2,
+      "u": "largest unit-cost cut assumed feasible without closing services",
+      "s": "medpac-hosp",
+      "c": "assumption",
+      "n": "MedPAC: hospitals under financial pressure run Medicare margins about 10 points better than rich ones, so their unit costs are about 9% lower."
+    }
+  },
+
+  "billing": {
+    "physicianShare": {
+      "v": 0.135,
+      "u": "share of physician and clinic revenue spent on billing and insurance paperwork",
+      "s": "tseng",
+      "c": "estimate",
+      "n": "Tseng: 14.5% of primary-care revenue. Jiwani 2012: about 13%."
+    },
+    "hospitalShare": {
+      "v": 0.085,
+      "u": "share of hospital revenue spent on billing and insurance paperwork",
+      "s": "jiwani",
+      "c": "estimate"
+    },
+    "otherShare": {
+      "v": 0.1,
+      "u": "share for dental, therapy, home and nursing care",
+      "s": "jiwani",
+      "c": "estimate"
+    },
+    "hospitalAdminShare": {
+      "v": 0.253,
+      "u": "all administration as a share of hospital cost (billing included)",
+      "s": "himmelstein14",
+      "c": "reported"
+    },
+
+    "minutes": {
+      "v": {
+        "primaryVisit": 13,
+        "specialistVisit": 13,
+        "mentalVisit": 12,
+        "emergency": 32,
+        "inpatient": 73,
+        "birth": 73,
+        "newborn": 40,
+        "opSurgery": 75,
+        "opTests": 12,
+        "opDrugs": 25,
+        "procedures": 40,
+        "tests": 8,
+        "clinicInfusions": 15,
+        "therapy": 7,
+        "ambulance": 20
+      },
+      "u": "staff minutes per encounter for billing",
+      "s": "tseng",
+      "c": "estimate",
+      "n": "Tseng: primary care 13 minutes ($20.49), emergency 32 minutes ($61.54), inpatient stay 73 minutes, ambulatory surgery 75 minutes. Others interpolated. Used in the one-person trace."
+    },
+    "singleRuleShare": {
+      "v": 0.4,
+      "u": "billing cost that would remain with one payer and one set of rules",
+      "s": "himmelstein",
+      "c": "estimate",
+      "n": "Canadian physicians spend 19% as much per person on insurance matters as US physicians. 40% is a cautious reading that keeps coding and record-keeping."
+    }
+  },
+
+  "insurer": {
+    "selfInsuredLoad": {
+      "v": 0.075,
+      "u": "administration and fees as a share of total plan cost, self-insured employers",
+      "s": "kff-ehbs",
+      "c": "estimate"
+    },
+    "fullyInsuredLoad": {
+      "v": 0.135,
+      "u": "overhead and profit as a share of premium, insured employers",
+      "s": "model",
+      "c": "estimate",
+      "n": "Federal rules cap this at 15% (large group) and 20% (small group)."
+    },
+    "nongroupLoad": {
+      "v": 0.15,
+      "u": "overhead and profit as a share of premium, individual market",
+      "s": "model",
+      "c": "estimate"
+    },
+    "supplementLoad": {
+      "v": 0.2,
+      "u": "overhead and profit as a share of premium, Medicare supplement",
+      "s": "model",
+      "c": "estimate"
+    },
+    "medicareAdvantageLoad": {
+      "v": 0.135,
+      "u": "overhead and profit as a share of plan revenue",
+      "s": "medpac-ma",
+      "c": "estimate"
+    },
+    "partDLoad": {
+      "v": 0.09,
+      "u": "overhead and profit as a share of drug-plan cost",
+      "s": "nhe",
+      "c": "estimate"
+    },
+    "medicaidPlanLoad": {
+      "v": 0.105,
+      "u": "overhead and profit as a share of managed-care payments",
+      "s": "nhe",
+      "c": "estimate"
+    },
+    "medicaidPlanShare": {
+      "v": 0.62,
+      "u": "share of Medicaid medical spending that flows through private plans",
+      "s": "repo",
+      "c": "estimate"
+    },
+    "overheadFollowsClaims": {
+      "v": 0.4,
+      "lo": 0.15,
+      "hi": 1.0,
+      "u": "share of insurer overhead that moves with the dollar value of claims; the rest is per member",
+      "s": "model",
+      "c": "assumption",
+      "n": "Profit, premium taxes and commissions follow premiums. Claims handling, enrolment and customer service follow head count."
+    },
+    "profitShareOfLoad": {
+      "v": { "private": 0.134, "medicare": 0.084, "medicaid": 0.184 },
+      "u": "profit as a share of what insurers keep, before investment income and income tax",
+      "s": "naic-23",
+      "c": "estimate",
+      "n": "Underwriting gain divided by that gain plus administration, 2023. Private adds up comprehensive, federal employee, Medicare supplement, dental and vision plans. No regulator counts plans that employers fund themselves, so the same share is assumed there, and in 1999. At the shares of any year since 2014, insurer profit would be 0.2% to 1.4% of health spending."
+    },
+    "medicareAdvantageOverpayment": {
+      "v": 0.2,
+      "u": "payments above what traditional Medicare would have spent",
+      "s": "medpac-ma",
+      "c": "reported"
+    }
+  },
+
+  "employer": {
+    "singleShare": {
+      "v": 0.17,
+      "u": "worker's share of a single premium",
+      "s": "kff-ehbs",
+      "c": "reported"
+    },
+    "familyShare": {
+      "v": 0.29,
+      "u": "worker's share of a family premium",
+      "s": "kff-ehbs",
+      "c": "reported"
+    }
+  },
+
+  "financing": {
+    "federalTaxRate": {
+      "v": [0.01, 0.045, 0.1, 0.145, 0.22],
+      "u": "average federal tax rate by income group: under 1, 1-2, 2-4, 4-6, over 6 times the poverty line",
+      "s": "model",
+      "c": "estimate",
+      "n": "From memory of CBO's household income distribution tables. Only the pattern matters: the total is set by what the programs cost. Borrowing is treated as if these taxes paid for it."
+    },
+    "stateTaxRate": {
+      "v": [0.11, 0.105, 0.1, 0.095, 0.085],
+      "u": "average state and local tax rate by income group",
+      "s": "model",
+      "c": "estimate",
+      "n": "From memory of ITEP's Who Pays; mildly regressive."
+    },
+    "medicarePremiums": {
+      "v": 0.14,
+      "u": "share of Medicare spending paid by members' premiums",
+      "s": "nhe",
+      "c": "estimate"
+    },
+    "medicaidFederalShare": {
+      "v": 0.69,
+      "u": "federal share of Medicaid",
+      "s": "nhe",
+      "c": "reported"
+    },
+    "chipFederalShare": { "v": 0.72, "u": "federal share of CHIP", "s": "nhe", "c": "estimate" },
+    "marketplaceCredits": {
+      "v": 80000,
+      "u": "$ millions of federal premium credits for self-bought plans, 2023",
+      "s": "model",
+      "c": "estimate",
+      "n": "From memory of CBO baseline projections."
+    },
+    "otherPrograms": {
+      "v": { "federal": 0.18, "state": 0.34, "private": 0.48 },
+      "u": "who funds other health programs: Indian Health Service, workers' compensation, state hospitals, school health, gifts, hospital investment income",
+      "s": "nhe",
+      "c": "estimate"
+    },
+    "publicHealth": {
+      "v": { "federal": 0.25, "state": 0.75, "private": 0 },
+      "u": "who funds public health",
+      "s": "nhe",
+      "c": "estimate"
+    },
+    "investment": {
+      "v": { "federal": 0.28, "state": 0.12, "private": 0.6 },
+      "u": "who funds research, buildings and equipment",
+      "s": "nhe",
+      "c": "estimate"
+    }
+  },
+
+  "labor": {
+    "benefitLoad": {
+      "v": 1.42,
+      "u": "total compensation per dollar of wages",
+      "s": "repo",
+      "c": "reported"
+    },
+    "physicianBenefitLoad": {
+      "v": 1.2,
+      "u": "total compensation per dollar of wages, physicians",
+      "s": "model",
+      "c": "estimate"
+    },
+    "physicianShareOfNhe": {
+      "v": 0.086,
+      "u": "all physician income as a share of national health spending",
+      "s": "gottlieb",
+      "c": "reported"
+    },
+    "ownerDentistIncome": {
+      "v": 32000,
+      "u": "$ millions of dentist owner income not in BLS wages",
+      "s": "model",
+      "c": "estimate"
+    }
+  },
+  "costStructure": {
+    "v": {
+      "hospital": { "supplies": 0.17, "capital": 0.085, "margin": 0.051 },
+      "physician": { "supplies": 0.13, "capital": 0.06, "margin": 0.024 },
+      "dental": { "supplies": 0.12, "capital": 0.08, "margin": 0.02 },
+      "otherProf": { "supplies": 0.08, "capital": 0.07, "margin": 0.03 },
+      "homeHealth": { "supplies": 0.05, "capital": 0.03, "margin": 0.04 },
+      "nursing": { "supplies": 0.1, "capital": 0.1, "margin": 0.02 },
+      "otherCare": { "supplies": 0.06, "capital": 0.05, "margin": 0.02 }
+    },
+    "u": "share of sector revenue spent on drugs, devices and supplies; on buildings, equipment and interest; and kept as surplus. Labor comes from BLS and the remainder is purchased services. Profit of dentists who own their practice is counted as their income, not as surplus.",
+    "s": "repo",
+    "c": "estimate"
+  },
+  "whoAbsorbsPriceCuts": {
+    "v": { "physician": 0.8, "dental": 0.8, "otherProf": 0.6 },
+    "u": "share of a fee cut that comes out of the practitioner's own income; the rest is spread over other costs",
+    "s": "model",
+    "c": "assumption"
+  },
+  "drugChain": {
+    "v": { "brandMakers": 0.62, "genericMakers": 0.1, "pharmacies": 0.2, "wholesalersPbms": 0.08 },
+    "u": "split of net retail drug spending",
+    "s": "iqvia",
+    "c": "estimate"
+  }
+}

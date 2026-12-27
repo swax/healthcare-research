@@ -17,7 +17,14 @@
     "reconcile:labor": "node scripts/reconcile_labor.mjs",
     "derive:finkelstein": "node scripts/extend_finkelstein_s5.mjs",
     "build:sankey": "node scripts/build_sankey.mjs",
-    "serve:sankey": "node scripts/serve_sankey.mjs"
+    "serve:sankey": "node scripts/serve_sankey.mjs",
+    "sim": "node simulator/src/cli.ts",
+    "sim:check": "tsc -p simulator/tsconfig.json",
+    "sim:derive:nhe": "node simulator/scripts/derive-nhe.ts",
+    "sim:derive:labor": "node simulator/scripts/derive-labor.ts",
+    "sim:derive:hospitals": "node simulator/scripts/derive-hospitals.ts",
+    "sim:derive:rand": "node simulator/scripts/derive-rand.ts",
+    "sim:derive:over-time": "node simulator/scripts/derive-over-time.ts"
   },
   "engines": {
     "node": ">=22.6"

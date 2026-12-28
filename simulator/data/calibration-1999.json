@@ -3,43 +3,43 @@
   "seed": 1,
   "factors": {
     "private": {
-      "hospital": 0.99433,
-      "physician": 0.92143,
-      "otherProf": 0.83459,
-      "homeHealth": 1.35323,
+      "hospital": 0.99616,
+      "physician": 0.92368,
+      "otherProf": 0.8376,
+      "homeHealth": 1.35334,
       "nursing": 2,
-      "otherCare": 1.95409,
-      "rx": 1.10958
+      "otherCare": 1.94946,
+      "rx": 1.11355
     },
     "medicare": {
-      "hospital": 1.02041,
-      "physician": 0.96888,
-      "otherProf": 1.27593,
+      "hospital": 1.01941,
+      "physician": 0.9656,
+      "otherProf": 1.26901,
       "homeHealth": 1.06599,
       "nursing": 0.94532,
-      "otherCare": 0.84908,
-      "rx": 0.9984
+      "otherCare": 0.84581,
+      "rx": 0.98188
     },
     "medicaid": {
-      "hospital": 2,
-      "physician": 1.24425,
-      "otherProf": 0.86035,
+      "hospital": 1.99553,
+      "physician": 1.21276,
+      "otherProf": 0.82907,
       "homeHealth": 1.02073,
       "nursing": 1.43259,
-      "otherCare": 1.08667,
-      "rx": 1.44887
+      "otherCare": 1.08841,
+      "rx": 1.41427
     },
     "chip": {
-      "hospital": 1.3794,
-      "physician": 1.26053,
-      "otherProf": 0.63334,
+      "hospital": 1.253,
+      "physician": 1.22917,
+      "otherProf": 0.611,
       "homeHealth": 0.5,
       "otherCare": 2,
-      "rx": 1.38479
+      "rx": 1.34478
     },
     "military": {
       "hospital": 2,
-      "physician": 1.18675,
+      "physician": 1.16407,
       "rx": 0.5
     },
     "uninsured": {}

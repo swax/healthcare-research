@@ -66,6 +66,18 @@ export interface Item {
   };
 }
 
+/** Long-lasting care a person either gets all year or does not get. */
+export const YES_OR_NO: ReadonlySet<ItemKind> = new Set(['nursing', 'community', 'homeAide']);
+
+/**
+ * How much of an item's value counts when amounts of care are added up. Drugs are valued at their
+ * list price, and the part that comes back as a rebate is no care.
+ */
+export const careWeight = ({ drug }: Item): number => drug?.net ?? 1;
+
+/** What runs through a health plan. Long-lasting care, dentists and small items are settled apart. */
+export const inHealthPlans = ({ kind }: Item): boolean => !YES_OR_NO.has(kind) && kind !== 'simple';
+
 interface ServiceSpec {
   label: string;
   nhe: Partial<Record<Sector, number>>;
@@ -211,6 +223,15 @@ export interface Needs {
 }
 
 /**
+ * How a patient's share of the bill counts. Beyond the largest one that the RAND experiment tested,
+ * people cut back more slowly.
+ */
+export function feltShare({ beyondTested }: Params['care'], patientShare: number): number {
+  const { share, slower } = beyondTested;
+  return Math.min(patientShare, share) + slower * Math.max(0, patientShare - share);
+}
+
+/**
  * How coverage changes use: access (whether care is available at all) times price response
  * (people use less of what they pay for). One number per risk group.
  *
@@ -229,11 +250,12 @@ export function useFactors(
   const access = P.access as Record<string, number[] | undefined>;
   const now = access[COVERAGES[coverage]!];
   const old = access[COVERAGES[before]!];
+  const felt = feltShare(P, patientShare);
   for (let g = 0; g < GROUPS.length; g++) {
     let level = now ? now[g]! : 1;
     const had = old ? old[g]! : 1;
     if (had > level) level *= (had / level) ** P.extraUseStays;
-    out[g] = level * Math.exp(-P.priceSensitivity * patientShare * P.sensitivityByGroup[g]!);
+    out[g] = level * Math.exp(-P.priceSensitivity * felt * P.sensitivityByGroup[g]!);
   }
 }
 

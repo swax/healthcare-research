@@ -4,6 +4,7 @@
 // households feel it and through which channel, whose income falls, how much care changes,
 // and what happens to hospitals. Nothing is ranked by whether it is a good idea.
 import { accountsUnder, type Baseline, buildBaseline, type Targets } from './accounts.ts';
+import { type Books, booksOf, savingOf, waysToSave } from './basics.ts';
 import { QUICK_VISIT } from './care.ts';
 import { totalOf, visitCost, visitPrices } from './clinic.ts';
 import { balances, buildFlows, type Flow } from './flows.ts';
@@ -17,10 +18,17 @@ import { raw } from './load.ts';
 import type { Params } from './params.ts';
 import { combine, type Policy, TODAY } from './policy.ts';
 import { buildPrices } from './prices.ts';
-import { INCOME_BANDS, type Outcome, simulate, spendAt } from './simulate.ts';
+import {
+  amountsOfCare,
+  INCOME_BANDS,
+  type Outcome,
+  paidForCare,
+  simulate,
+  spendAt,
+} from './simulate.ts';
 import { COV, PAYERS } from './types.ts';
 import type { World } from './world.ts';
-import type { Calibration } from './year.ts';
+import { afterSavings, type Calibration, rolesPrice, SHARED_VISITS } from './year.ts';
 
 export type LeverGroup =
   | 'prices'
@@ -28,6 +36,7 @@ export type LeverGroup =
   | 'simple'
   | 'drugs'
   | 'paperwork'
+  | 'lean'
   | 'use'
   | 'coverage'
   | 'market'
@@ -137,8 +146,20 @@ function simpleAtCost(P: Params): Policy['simpleCare'] {
 
 /** The lever that combines every repair to the market. */
 export const REPAIRED = 'working-market';
+/** The lever that combines everything that lets patients or insurers refuse a price. */
+export const SAY_NO = 'say-no';
+/** Insurance for big bills only: by itself, and together with every repair to the market. */
+export const BIG_BILLS = 'big-bills';
+export const BIG_MARKET = 'big-bills-market';
+/** The same care with less, in a market with every repair. */
+export const LEAN_MARKET = 'lean-market';
 
-export function allLevers(P: Params, neutralPrice: number): Lever[] {
+/** Every lever for this country. */
+export const leversOf = (study: Study): Lever[] =>
+  allLevers(study.base.world.params, neutralHospitalPrice(study), booksOf(study));
+
+/** Without the books of today's providers, the policies that save on them have nothing to save. */
+export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever[] {
   const L = P.levers;
   const brandToPeers = P.peers.brandDrugPrice;
   const make = (
@@ -184,11 +205,31 @@ export function allLevers(P: Params, neutralPrice: number): Lever[] {
     hospitalCap: 1.5,
   };
 
+  // Prices come from the market, but a hospital can no longer name its own if talks fail.
+  const usualPrice: Policy = {
+    id: 'oon-usual',
+    label: 'A hospital without a contract gets the usual price in its state',
+    usualPriceFallback: L.outOfNetworkReach,
+  };
+  const incomeLimit: Policy = {
+    id: 'income-limit',
+    label: 'Yearly limit of 7.5% of income',
+    yearlyLimit: L.incomeLimit,
+  };
+
   // Repairs to the market. None of them sets a price.
   const antitrust: Policy = {
     id: 'antitrust',
     label: 'Break up dominant hospital systems',
     maxSystemShare: 0.3,
+  };
+  const openContracts: Policy = {
+    id: 'open-contracts',
+    label: 'Ban contracts that keep insurers from saying no',
+    openContracts: {
+      hospital: 1 - L.openContracts.hospital * L.openContracts.part,
+      physician: 1 - L.openContracts.physician * L.openContracts.part,
+    },
   };
   const transparency: Policy = {
     id: 'transparency',
@@ -235,6 +276,36 @@ export function allLevers(P: Params, neutralPrice: number): Lever[] {
     label: 'Malpractice reform',
     malpracticeReform: true,
   };
+  const repairs = [
+    antitrust,
+    openContracts,
+    transparency,
+    careful,
+    shopping,
+    moreDoctors,
+    measured,
+    clinics,
+    roles,
+    billing,
+    advantage,
+    taxCap,
+    malpractice,
+  ];
+
+  const bigBills: Policy = {
+    id: BIG_BILLS,
+    label: 'Insurance for big bills only',
+    bigBills: { ...L.bigBills, overhead: L.bigBillsOverhead },
+    billingCost: L.bigBillsBilling,
+  };
+
+  // The same care with less.
+  const less = books && waysToSave(P, books);
+  const allLess: Policy = {
+    id: 'lean',
+    label: 'The same care with less, in every way at once',
+    leaner: less?.all,
+  };
 
   return [
     make(
@@ -257,12 +328,28 @@ export function allLevers(P: Params, neutralPrice: number): Lever[] {
     make(
       'prices',
       'model',
+      usualPrice,
+      'The same rule without Medicare\u2019s prices. If a hospital and an insurer cannot agree, the hospital collects what private plans in its state pay on average today.',
+    ),
+    make(
+      'prices',
+      'model',
       {
         id: 'all-payer',
         label: 'Every payer pays hospitals the same rate',
         uniformHospitalPrice: neutralPrice,
       },
       'One hospital price for Medicare, Medicaid and private plans, set so hospitals take in the same total as today.',
+    ),
+    make(
+      'prices',
+      'model',
+      {
+        id: 'no-official-prices',
+        label: 'No official prices: Medicare pays what private plans pay',
+        medicareBargains: 'all',
+      },
+      'Medicare gives up its price lists. It and the private Medicare plans pay hospitals and doctors today\u2019s market price.',
     ),
     make(
       'prices',
@@ -275,6 +362,12 @@ export function allLevers(P: Params, neutralPrice: number): Lever[] {
       'model',
       antitrust,
       'No hospital system may hold more than 30% of its local market.',
+    ),
+    make(
+      'prices',
+      'imported',
+      openContracts,
+      'A hospital system may not make an insurer take all of its hospitals or none, or forbid it to send patients to a cheaper place. The size of the effect lies between two official estimates that are far apart.',
     ),
     make(
       'prices',
@@ -337,7 +430,7 @@ export function allLevers(P: Params, neutralPrice: number): Lever[] {
       {
         id: 'fees-bargain',
         label: 'No official doctor fees: Medicare pays the market price',
-        medicareBargains: true,
+        medicareBargains: 'doctors',
       },
       'Medicare gives up its fee schedule and pays doctors what private plans have negotiated for the same service.',
     ),
@@ -403,12 +496,91 @@ export function allLevers(P: Params, neutralPrice: number): Lever[] {
       'Private Medicare plans are paid what the same person would cost in traditional Medicare.',
     ),
     make(
+      'lean',
+      'imported',
+      { id: 'ai-notes', label: 'Software writes the notes', leaner: less?.notes },
+      'A program listens to the visit and drafts the note, and nurses get shorter forms. It saves a doctor 13 minutes in eight hours of appointments and a nurse 18 minutes in a 12-hour shift. In the study doctors used the time for more visits and higher bills. Here it becomes fewer paid hours.',
+    ),
+    make(
+      'lean',
+      'imported',
+      {
+        id: 'short-records',
+        label: 'Records as short as in other countries',
+        leaner: less?.records,
+      },
+      'Whoever treats patients spends a third less time on records. That is how much less it takes in other countries, with the same software. Records here are longer, probably because they also have to justify the bill.',
+    ),
+    make(
+      'lean',
+      'imported',
+      {
+        id: 'lean-offices',
+        label: 'Offices as lean as in the Netherlands',
+        leaner: less?.offices,
+      },
+      'Hospitals in the Netherlands also deal with private insurers that compete. They spend 20% of their costs on administration, against 25% here. The same share of the office work goes in doctors\u2019 offices and everywhere else.',
+    ),
+    make(
+      'lean',
+      'imported',
+      {
+        id: 'fuller-beds',
+        label: 'Fuller hospitals: 80% of beds in use, not 65%',
+        leaner: less?.beds,
+      },
+      'The same patients in fewer hospitals. A building, its machines and much of its staff cost the same whether beds are full or empty. It also means longer trips, less room for an epidemic, and fewer hospitals to choose from.',
+    ),
+    make(
+      'lean',
+      'imported',
+      {
+        id: 'focused-surgery',
+        label: 'Day surgery in places that do nothing else',
+        leaner: less?.surgery,
+      },
+      'Operations without a night in the hospital take a quarter less time in surgery centers. Here hospitals learn to do them the same way. This counts only the lower cost. The lower price of surgery centers is counted under \u201cSame price in a hospital clinic or an office\u201d.',
+    ),
+    make(
+      'lean',
+      'imported',
+      {
+        id: 'better-buying',
+        label: 'Every provider buys supplies as cheaply as the best quarter',
+        leaner: less?.buying,
+      },
+      'Hospitals pay prices for the same item in the same month that are 18% apart. Here everybody pays what the cheapest quarter pays.',
+    ),
+    make(
+      'lean',
+      'imported',
+      allLess,
+      'Shorter records, leaner offices, fuller hospitals, focused surgery and better buying together. Each one saves on what the ones before it have left. A quarter of what providers save reaches payers, as today.',
+    ),
+    make(
       'use',
       'model',
       { id: 'deductibles', label: 'Raise employer deductibles by half', deductibleFactor: 1.5 },
       'Patients pay more of the bill, so they use less care, both needed and unneeded.',
     ),
     make('use', 'model', taxCap, 'Employers respond by offering plans with higher deductibles.'),
+    make(
+      'use',
+      'model',
+      incomeLimit,
+      'No family with private insurance pays more than 7.5% of its income for care in a year. For low incomes that is less than today\u2019s limits, for high ones more. All families together pay about the same as today.',
+    ),
+    make(
+      'use',
+      'model',
+      {
+        id: 'half-until-limit',
+        label: 'Patients pay half of every bill, up to 7.5% of income',
+        patientPart: L.halfUntilLimit.part,
+        yearlyLimit: L.halfUntilLimit,
+      },
+      'A proposal of 2007. There is no deductible and no fixed charge. Patients pay half of each bill until they reach the limit, which is 5% of income below twice the poverty line. Below one and a half times that line, care is free.',
+    ),
     make(
       'use',
       'model',
@@ -444,25 +616,59 @@ export function allLevers(P: Params, neutralPrice: number): Lever[] {
       'Raises what Medicaid pays doctors. More of them may then accept it, which is not counted here.',
     ),
     make(
+      'coverage',
+      'model',
+      bigBills,
+      'Everybody who has private insurance today, or none, gets the same simple plan, paid for by taxes. A family pays its own bills until they reach 10% of what it earns above the poverty line, then 5% of each further bill, and never more than 14.5%. Below the poverty line care is free, and check-ups are free for all. Small bills need no claim. Medicare and Medicaid stay as they are.',
+    ),
+    make(
+      'market',
+      'imported',
+      combine(REPAIRED, 'Repair the market in every way at once', ...repairs),
+      'No hospital system dominates its area or dictates whom an insurer has to take. Prices are public, patients shop, and insurers bargain hard for employers. There are more doctors, quick clinics and wider roles for nurses. Fees no longer rest on advice from a committee of doctors. Billing follows one set of rules, malpractice is reformed, and the extra money for private Medicare plans and part of the tax break for insurance end. None of this sets a price, and patents stay as they are. The range lets every repair work as badly, or as well, as studies allow, all at once.',
+    ),
+    make(
       'market',
       'imported',
       combine(
-        REPAIRED,
-        'Repair the market in every way at once',
+        SAY_NO,
+        'Let buyers say no in every way at once',
         antitrust,
+        openContracts,
         transparency,
         careful,
         shopping,
-        moreDoctors,
-        measured,
-        clinics,
-        roles,
-        billing,
-        advantage,
-        taxCap,
-        malpractice,
+        incomeLimit,
+        usualPrice,
       ),
-      'No hospital system dominates its area. Prices are public, patients shop, and insurers bargain hard for employers. There are more doctors, quick clinics and wider roles for nurses. Fees no longer rest on advice from a committee of doctors. Billing follows one set of rules, malpractice is reformed, and the extra money for private Medicare plans and part of the tax break for insurance end. No law sets a price, and patents stay as they are. The range lets every repair work as badly, or as well, as studies allow, all at once.',
+      'Only the changes that let somebody refuse a price. No hospital system dominates its area or dictates whom an insurer has to take, and insurers bargain hard for employers. Prices are public, and patients who pick a more expensive place for care that can be planned pay the difference. Their yearly limit follows their income. If talks fail, the usual price in the state applies. Medicare\u2019s prices play no part.',
+    ),
+    make(
+      'market',
+      'imported',
+      combine(
+        BIG_MARKET,
+        'Insurance for big bills only, and every repair to the market',
+        // Without employer plans there is no tax break left to limit.
+        ...repairs.filter((policy) => policy !== taxCap),
+        usualPrice,
+        bigBills,
+        { id: '', label: '', billingCost: L.bigBillsBilling * L.simplerBilling },
+      ),
+      'The same plan for big bills in a market with every repair above. If a hospital and an insurer cannot agree, the usual price in the state applies. That is the only new price set by law. The range lets everything work as badly, or as well, as studies allow, all at once.',
+    ),
+    make(
+      'market',
+      'assumed',
+      combine(
+        LEAN_MARKET,
+        'The same care with less, in a repaired market',
+        // One set of billing rules is part of leaner offices.
+        ...repairs.filter((policy) => policy !== billing),
+        allLess,
+        { id: '', label: '', passedOn: L.marketPassThrough },
+      ),
+      'Every repair to the market, and the same care with less. Three quarters of what providers save reaches payers, in place of one quarter. That is what members of private Medicare plans get of an extra dollar where competition is strongest. Nobody has measured it for hospitals. It also takes Medicare and Medicaid to lower what they pay as costs fall. The range lets everything work as badly, or as well, as studies allow, all at once.',
     ),
     make(
       'market',
@@ -538,8 +744,17 @@ export interface LeverResult {
   households: Record<string, number>;
   /** Change in income by who receives it, $. */
   incomes: Record<string, number>;
-  /** Change in the amount of care delivered, share. */
+  /** What providers no longer have to spend for the same care, $. Prices follow only in part. */
+  saved: number;
+  /**
+   * Change in the amount of care that people get, share: what a policy does to patients directly,
+   * and what they do when their part of the bill changes.
+   */
   care: number;
+  /** Why, in a few words that follow "People get more care, ". Empty if it hardly changes. */
+  careWhy: string;
+  /** The same if hospitals and doctors also did less for less pay, or more for more. */
+  careOffered: number;
   /** Money that one kind of care loses and another gains, $. */
   moved: number;
   /** Change in private hospital and physician prices, share. */
@@ -561,6 +776,83 @@ const HOUSEHOLD_CHANNELS: Record<string, string> = {
   'pay replaced by premiums': 'lostWages',
   taxes: 'taxes',
 };
+
+const sum = (list: ArrayLike<number> & Iterable<number>): number => {
+  let all = 0;
+  for (const x of list) all += x;
+  return all;
+};
+
+/** Why people get more or less care, where it is not because of their part of the bill. */
+const CARE_WHY: Record<string, string> = {
+  'quick-clinics': 'because the clinics are so easy to reach',
+  [REPAIRED]: 'mostly because quick clinics are so easy to reach',
+  [LEAN_MARKET]: 'mostly because quick clinics are so easy to reach',
+  'income-limit': 'because families with lower incomes pay less at the counter',
+  'low-value': 'all of it care that does not help them',
+  moderate: 'because care that does not help them is cut',
+  prevention: 'because fewer of them are ill',
+  malpractice: 'because doctors order less just to be safe in court',
+  'cover-uninsured': 'because the uninsured go to the doctor more often once they are covered',
+  strong: 'mostly because the uninsured are covered',
+  'single-payer': 'because everybody is covered and pays little at the counter',
+};
+/** A smaller change than this is none. The page rounds to a tenth of a percent. */
+const HARDLY = 0.0005;
+const whyCare = (id: string, care: number): string =>
+  Math.abs(care) < HARDLY
+    ? ''
+    : (CARE_WHY[id] ?? `because their part of the bill ${care > 0 ? 'shrinks' : 'grows'}`);
+
+/**
+ * The amount of care, $ at what Medicare pays, if hospitals and doctors did less when they are paid
+ * less for it, and more when they are paid more. What a policy saves them, or lets others do, is no
+ * loss to them.
+ */
+function careOffered(study: Study, policy: Policy, outcome: Outcome): number {
+  const { world, outcome: before } = study.base;
+  const { items, params } = world;
+  const { offerResponse, singlePayer } = params.levers;
+  const K = items.length;
+  /** People without insurance count with those who buy their own, which is what they would get. */
+  const joined = (list: Float64Array): Float64Array => {
+    const out = list.slice();
+    for (let k = 0; k < K; k++) {
+      out[COV.nongroup * K + k]! += out[COV.uninsured * K + k]!;
+      out[COV.uninsured * K + k] = 0;
+    }
+    return out;
+  };
+  const [usual, paidUsual] = [amountsOfCare(world, before), paidForCare(world, before)].map(joined);
+  const [amounts, paid] = [amountsOfCare(world, outcome), paidForCare(world, outcome)].map(joined);
+  const response = (side: 'hospital' | 'physician'): number => {
+    const { needed } = afterSavings(params, policy, side);
+    // More doctors share the same work.
+    const hands = side === 'physician' ? (policy.physicianPriceFactor ?? 1) : 1;
+    let [now, asToday, enough] = [0, 0, 0];
+    paid!.forEach((x, at) => {
+      const item = items[at % K]!;
+      if (item.side !== side || !(usual![at]! > 0)) return;
+      // Simple care at cost is done elsewhere, by whoever needs no more for it.
+      const same = policy.simpleCare?.[item.id]
+        ? x
+        : (paidUsual![at]! / usual![at]!) * amounts![at]!;
+      const visits = SHARED_VISITS.has(item.id) ? rolesPrice(policy) : 1;
+      now += x;
+      asToday += same;
+      enough += policy.simpleCare?.[item.id] ? x : same * needed * hands * visits;
+    });
+    const pay = now > asToday ? now / asToday - 1 : Math.min(0, now / enough - 1);
+    return Math.min(singlePayer.supplyLimit, offerResponse * pay);
+  };
+  const by = { hospital: response('hospital'), physician: response('physician') };
+  return sum(
+    amounts!.map((x, at) => {
+      const { side } = items[at % K]!;
+      return side === 'hospital' || side === 'physician' ? x * (1 + by[side]) : x;
+    }),
+  );
+}
 
 /** Score one lever. Pass the `outcome` if the same people have already lived under it. */
 export function runLever(
@@ -604,16 +896,12 @@ export function runLever(
   ends(flows, 1);
   ends(study.flows, -1);
 
-  let before = 0;
-  let after = 0;
   const K = world.items.length;
   // Today's private care at today's prices, and the same care at the new prices.
   const price = { hospital: [0, 0], physician: [0, 0] };
   for (let c = 0; c < outcome.value.length / K; c++)
     for (const item of world.items) {
       const at = c * K + item.index;
-      before += base.outcome.value[at]!;
-      after += outcome.value[at]!;
       if (
         (c === COV.employer || c === COV.nongroup) &&
         (item.side === 'hospital' || item.side === 'physician')
@@ -634,12 +922,14 @@ export function runLever(
   const priceChange = (p: number[]): number => p[1]! / p[0]! - 1;
   const change = accounts.total - base.accounts.total;
   const shifts = world.items.map(() => 0);
-  outcome.spend.forEach((x, at) => {
-    shifts[Math.floor(at / PAYERS.length) % K]! += x - base.outcome.spend[at]!;
-  });
+  const paidToday = paidForCare(world, base.outcome);
+  paidForCare(world, outcome).forEach((x, at) => (shifts[at % K]! += x - paidToday[at]!));
   const [gained, lost] = [1, -1].map((sign) =>
     shifts.reduce((sum, x) => sum + Math.max(0, sign * x), 0),
   ) as [number, number];
+
+  const careToday = sum(amountsOfCare(world, base.outcome));
+  const care = sum(amountsOfCare(world, outcome)) / careToday - 1;
 
   return {
     flows,
@@ -654,7 +944,10 @@ export function runLever(
       percent: change / base.accounts.total,
       households,
       incomes,
-      care: after / before - 1,
+      saved: savingOf(study, lever).saved,
+      care,
+      careWhy: whyCare(policy.id, care),
+      careOffered: careOffered(study, policy, outcome) / careToday - 1,
       // Whole dollars, so rounding errors do not count as money changing hands.
       moved: Math.round(Math.min(gained, lost)),
       privatePrices: {

@@ -30,11 +30,11 @@
     "id": "inpatient",
     "label": "Hospital stay (medical, surgical, psychiatric)",
     "count": 1,
-    "medicare": 35491.4,
-    "paid": 64902.3,
+    "medicare": 35466.7,
+    "paid": 64857.2,
     "by": {
-     "Out of pocket": 3001.59,
-     "Private insurance": 61900.7
+     "Out of pocket": 2997.31,
+     "Private insurance": 61859.9
     },
     "unpaid": 0,
     "billingMinutes": 73
@@ -43,11 +43,11 @@
     "id": "emergency",
     "label": "Emergency visit (treated and released)",
     "count": 1,
-    "medicare": 235.557,
-    "paid": 544.116,
+    "medicare": 235.654,
+    "paid": 544.34,
     "by": {
-     "Out of pocket": 134.306,
-     "Private insurance": 409.81
+     "Out of pocket": 134.2,
+     "Private insurance": 410.14
     },
     "unpaid": 0,
     "billingMinutes": 32
@@ -56,11 +56,11 @@
     "id": "opTests",
     "label": "Hospital outpatient imaging, lab, clinic and therapy",
     "count": 7,
-    "medicare": 573.666,
-    "paid": 1325.12,
+    "medicare": 573.896,
+    "paid": 1325.65,
     "by": {
-     "Out of pocket": 61.2838,
-     "Private insurance": 1263.83
+     "Out of pocket": 61.2635,
+     "Private insurance": 1264.39
     },
     "unpaid": 0,
     "billingMinutes": 84
@@ -69,11 +69,11 @@
     "id": "primaryVisit",
     "label": "Primary-care, urgent-care or nurse-practitioner visit",
     "count": 4,
-    "medicare": 942.395,
-    "paid": 1101.51,
+    "medicare": 942.689,
+    "paid": 1101.86,
     "by": {
-     "Out of pocket": 56.3369,
-     "Private insurance": 1045.17
+     "Out of pocket": 56.2869,
+     "Private insurance": 1045.57
     },
     "unpaid": 0,
     "billingMinutes": 52
@@ -82,11 +82,11 @@
     "id": "specialistVisit",
     "label": "Specialist, emergency or hospital physician visit",
     "count": 4,
-    "medicare": 1165,
-    "paid": 1506.81,
+    "medicare": 1165.37,
+    "paid": 1507.28,
     "by": {
-     "Out of pocket": 136.199,
-     "Private insurance": 1370.61
+     "Out of pocket": 136.078,
+     "Private insurance": 1371.2
     },
     "unpaid": 0,
     "billingMinutes": 52
@@ -95,11 +95,11 @@
     "id": "mentalVisit",
     "label": "Mental-health visit",
     "count": 1,
-    "medicare": 199.954,
-    "paid": 220.305,
+    "medicare": 200.067,
+    "paid": 220.429,
     "by": {
-     "Out of pocket": 34.0498,
-     "Private insurance": 186.255
+     "Out of pocket": 34.0195,
+     "Private insurance": 186.409
     },
     "unpaid": 0,
     "billingMinutes": 12
@@ -108,11 +108,11 @@
     "id": "tests",
     "label": "Office and independent-lab imaging and tests",
     "count": 3,
-    "medicare": 361.584,
-    "paid": 484.991,
+    "medicare": 361.697,
+    "paid": 485.142,
     "by": {
-     "Out of pocket": 22.4298,
-     "Private insurance": 462.561
+     "Out of pocket": 22.4203,
+     "Private insurance": 462.722
     },
     "unpaid": 0,
     "billingMinutes": 24
@@ -121,11 +121,11 @@
     "id": "therapy",
     "label": "Physical therapy, chiropractic, optometry, podiatry",
     "count": 3,
-    "medicare": 241.72,
-    "paid": 266.321,
+    "medicare": 241.897,
+    "paid": 266.517,
     "by": {
      "Out of pocket": 12.3168,
-     "Private insurance": 254.005
+     "Private insurance": 254.2
     },
     "unpaid": 0,
     "billingMinutes": 21
@@ -133,12 +133,12 @@
    {
     "id": "generic",
     "label": "Generic drugs",
-    "count": 36,
-    "medicare": 581.804,
-    "paid": 667.544,
+    "count": 37,
+    "medicare": 597.926,
+    "paid": 686.041,
     "by": {
-     "Out of pocket": 195.012,
-     "Private insurance": 472.531
+     "Out of pocket": 200.251,
+     "Private insurance": 485.79
     },
     "unpaid": 0,
     "billingMinutes": 0
@@ -147,11 +147,11 @@
     "id": "respiratory",
     "label": "Branded inhalers",
     "count": 8,
-    "medicare": 1943.81,
-    "paid": 2865.03,
+    "medicare": 1945.38,
+    "paid": 2867.35,
     "by": {
-     "Out of pocket": 222.871,
-     "Private insurance": 2642.16
+     "Out of pocket": 222.673,
+     "Private insurance": 2644.67
     },
     "unpaid": 0,
     "billingMinutes": 0
@@ -160,11 +160,11 @@
     "id": "hormones",
     "label": "Branded hormones and contraceptives",
     "count": 9,
-    "medicare": 908.557,
-    "paid": 1183.24,
+    "medicare": 909.29,
+    "paid": 1184.19,
     "by": {
-     "Out of pocket": 250.73,
-     "Private insurance": 932.507
+     "Out of pocket": 250.508,
+     "Private insurance": 933.684
     },
     "unpaid": 0,
     "billingMinutes": 0
@@ -173,11 +173,11 @@
     "id": "otherBrand",
     "label": "All other branded drugs",
     "count": 8,
-    "medicare": 1664.08,
-    "paid": 2276.07,
+    "medicare": 1665.42,
+    "paid": 2277.91,
     "by": {
-     "Out of pocket": 222.871,
-     "Private insurance": 2053.2
+     "Out of pocket": 222.673,
+     "Private insurance": 2055.23
     },
     "unpaid": 0,
     "billingMinutes": 0
@@ -206,101 +206,64 @@
     "billingMinutes": 0
    }
   ],
-  "total": 78607.6,
+  "total": 78588.1,
   "outOfPocket": 4886.97,
   "samePerson": [
    {
     "payer": "Traditional Medicare",
-    "amount": 39211.3
+    "amount": 39188
    },
    {
     "payer": "Medicare Advantage",
-    "amount": 37642.8
+    "amount": 37620.5
    },
    {
     "payer": "Medicaid",
-    "amount": 40574.3
+    "amount": 40549.3
    },
    {
     "payer": "Private insurance here",
-    "amount": 70351.5
+    "amount": 70308.5
    }
   ]
  },
  "family": {
-  "person": 254422,
-  "age": 33,
+  "person": 193072,
+  "age": 29,
   "sex": "woman",
   "conditions": [
+   "obesity",
    "depression",
-   "diabetes"
+   "a past cancer",
+   "kidney disease"
   ],
-  "income": 159807,
-  "poverty": 4.54772,
+  "income": 92756.8,
+  "poverty": 3.73117,
   "coverage": "employer",
   "plan": {
-   "insurer": "CVS Aetna",
-   "deductible": 4350,
-   "selfInsured": false,
+   "insurer": "a regional insurer",
+   "deductible": 2231,
+   "selfInsured": true,
    "highDeductible": true
   },
   "market": {
-   "population": 21372600,
-   "systems": 46
+   "population": 7990700,
+   "systems": 29
   },
   "hospital": {
-   "share": 0.161354,
-   "price": 2.28556
+   "share": 0.220508,
+   "price": 2.15268
   },
   "lines": [
-   {
-    "id": "emergency",
-    "label": "Emergency visit (treated and released)",
-    "count": 1,
-    "medicare": 191.37,
-    "paid": 474.991,
-    "by": {
-     "Out of pocket": 147.988,
-     "Private insurance": 327.003
-    },
-    "unpaid": 0,
-    "billingMinutes": 32
-   },
-   {
-    "id": "opSurgery",
-    "label": "Outpatient surgery or procedure (facility)",
-    "count": 1,
-    "medicare": 803.621,
-    "paid": 1994.63,
-    "by": {
-     "Out of pocket": 621.446,
-     "Private insurance": 1373.19
-    },
-    "unpaid": 0,
-    "billingMinutes": 75
-   },
-   {
-    "id": "opTests",
-    "label": "Hospital outpatient imaging, lab, clinic and therapy",
-    "count": 4,
-    "medicare": 1079.51,
-    "paid": 2679.39,
-    "by": {
-     "Out of pocket": 834.79,
-     "Private insurance": 1844.6
-    },
-    "unpaid": 0,
-    "billingMinutes": 48
-   },
    {
     "id": "primaryVisit",
     "label": "Primary-care, urgent-care or nurse-practitioner visit",
     "count": 6,
-    "medicare": 753.044,
-    "paid": 959.766,
+    "medicare": 641.984,
+    "paid": 764.102,
     "by": {
-     "Out of pocket": 209.317,
-     "Private insurance": 750.449
+     "Out of pocket": 129.198,
+     "Private insurance": 634.905
     },
     "unpaid": 0,
     "billingMinutes": 78
@@ -308,64 +271,51 @@
    {
     "id": "specialistVisit",
     "label": "Specialist, emergency or hospital physician visit",
-    "count": 2,
-    "medicare": 450.571,
-    "paid": 635.451,
+    "count": 1,
+    "medicare": 200.186,
+    "paid": 263.654,
     "by": {
-     "Out of pocket": 197.981,
-     "Private insurance": 437.47
+     "Out of pocket": 63.6853,
+     "Private insurance": 199.969
     },
     "unpaid": 0,
-    "billingMinutes": 26
+    "billingMinutes": 13
    },
    {
     "id": "mentalVisit",
     "label": "Mental-health visit",
-    "count": 1,
-    "medicare": 193.991,
-    "paid": 233.058,
+    "count": 14,
+    "medicare": 2882.21,
+    "paid": 3233.64,
     "by": {
-     "Out of pocket": 72.6114,
-     "Private insurance": 160.447
+     "Out of pocket": 781.082,
+     "Private insurance": 2452.56
     },
     "unpaid": 0,
-    "billingMinutes": 12
+    "billingMinutes": 168
    },
    {
     "id": "procedures",
     "label": "Surgeon, anesthesia and procedure fees",
     "count": 1,
-    "medicare": 198.503,
-    "paid": 331.797,
+    "medicare": 313.774,
+    "paid": 489.783,
     "by": {
-     "Out of pocket": 103.374,
-     "Private insurance": 228.423
+     "Out of pocket": 118.307,
+     "Private insurance": 371.477
     },
     "unpaid": 0,
     "billingMinutes": 40
    },
    {
-    "id": "tests",
-    "label": "Office and independent-lab imaging and tests",
-    "count": 7,
-    "medicare": 1508.64,
-    "paid": 2206.47,
-    "by": {
-     "Out of pocket": 687.447,
-     "Private insurance": 1519.03
-    },
-    "unpaid": 0,
-    "billingMinutes": 56
-   },
-   {
     "id": "therapy",
     "label": "Physical therapy, chiropractic, optometry, podiatry",
     "count": 1,
-    "medicare": 53.7784,
-    "paid": 64.6087,
+    "medicare": 94.6047,
+    "paid": 106.14,
     "by": {
-     "Out of pocket": 20.1294,
-     "Private insurance": 44.4793
+     "Out of pocket": 25.6379,
+     "Private insurance": 80.5018
     },
     "unpaid": 0,
     "billingMinutes": 7
@@ -374,11 +324,11 @@
     "id": "birth",
     "label": "Childbirth stay",
     "count": 1,
-    "medicare": 3199.18,
-    "paid": 6286.26,
+    "medicare": 6308.1,
+    "paid": 11674.5,
     "by": {
-     "Out of pocket": 1958.54,
-     "Private insurance": 4327.72
+     "Out of pocket": 2819.96,
+     "Private insurance": 8854.54
     },
     "unpaid": 0,
     "billingMinutes": 73
@@ -386,12 +336,25 @@
    {
     "id": "generic",
     "label": "Generic drugs",
-    "count": 24,
-    "medicare": 417.857,
-    "paid": 479.436,
+    "count": 1,
+    "medicare": 20.9067,
+    "paid": 23.9877,
     "by": {
-     "Out of pocket": 149.373,
-     "Private insurance": 330.063
+     "Out of pocket": 5.7942,
+     "Private insurance": 18.1935
+    },
+    "unpaid": 0,
+    "billingMinutes": 0
+   },
+   {
+    "id": "hormones",
+    "label": "Branded hormones and contraceptives",
+    "count": 9,
+    "medicare": 968.772,
+    "paid": 1261.66,
+    "by": {
+     "Out of pocket": 406.335,
+     "Private insurance": 855.321
     },
     "unpaid": 0,
     "billingMinutes": 0
@@ -399,24 +362,11 @@
    {
     "id": "dental",
     "label": "Dental care",
-    "count": 4,
-    "paid": 1229.56,
-    "by": {
-     "Out of pocket": 344.278,
-     "Private insurance": 885.286
-    },
-    "unpaid": 0,
-    "billingMinutes": 0
-   },
-   {
-    "id": "equipment",
-    "label": "Glasses, hearing aids, wheelchairs, oxygen",
     "count": 2,
-    "medicare": 367.931,
-    "paid": 367.931,
+    "paid": 466.506,
     "by": {
-     "Out of pocket": 176.607,
-     "Private insurance": 191.324
+     "Out of pocket": 130.622,
+     "Private insurance": 335.884
     },
     "unpaid": 0,
     "billingMinutes": 0
@@ -424,33 +374,33 @@
    {
     "id": "otc",
     "label": "Over-the-counter medicines and supplies",
-    "count": 7,
-    "paid": 793.641,
+    "count": 3,
+    "paid": 323.184,
     "by": {
-     "Out of pocket": 793.641
+     "Out of pocket": 323.184
     },
     "unpaid": 0,
     "billingMinutes": 0
    }
   ],
-  "total": 18737,
-  "outOfPocket": 6317.53,
+  "total": 18607.1,
+  "outOfPocket": 4803.81,
   "samePerson": [
    {
     "payer": "Traditional Medicare",
-    "amount": 8432.21
+    "amount": 10440.9
    },
    {
     "payer": "Medicare Advantage",
-    "amount": 8094.92
+    "amount": 10023.2
    },
    {
     "payer": "Medicaid",
-    "amount": 7864.24
+    "amount": 9662.17
    },
    {
     "payer": "Private insurance here",
-    "amount": 15866.4
+    "amount": 16531.8
    }
   ]
  },
@@ -481,12 +431,12 @@
     "id": "inpatient",
     "label": "Hospital stay (medical, surgical, psychiatric)",
     "count": 2,
-    "medicare": 23805.7,
-    "paid": 23805.7,
+    "medicare": 23808.9,
+    "paid": 23808.9,
     "by": {
      "Out of pocket": 160,
      "Private insurance": 3040,
-     "Medicare": 20605.7
+     "Medicare": 20608.9
     },
     "unpaid": 0,
     "billingMinutes": 146
@@ -495,12 +445,12 @@
     "id": "emergency",
     "label": "Emergency visit (treated and released)",
     "count": 1,
-    "medicare": 2569.62,
-    "paid": 2569.62,
+    "medicare": 2572.81,
+    "paid": 2572.81,
     "by": {
-     "Out of pocket": 27.1065,
-     "Private insurance": 515.023,
-     "Medicare": 2027.5
+     "Out of pocket": 27.1243,
+     "Private insurance": 515.361,
+     "Medicare": 2030.33
     },
     "unpaid": 0,
     "billingMinutes": 32
@@ -509,12 +459,12 @@
     "id": "opSurgery",
     "label": "Outpatient surgery or procedure (facility)",
     "count": 3,
-    "medicare": 3102.22,
-    "paid": 3102.22,
+    "medicare": 3106.57,
+    "paid": 3106.57,
     "by": {
-     "Out of pocket": 32.7247,
-     "Private insurance": 621.769,
-     "Medicare": 2447.72
+     "Out of pocket": 32.7515,
+     "Private insurance": 622.278,
+     "Medicare": 2451.54
     },
     "unpaid": 0,
     "billingMinutes": 225
@@ -523,12 +473,12 @@
     "id": "opTests",
     "label": "Hospital outpatient imaging, lab, clinic and therapy",
     "count": 13,
-    "medicare": 1283.67,
-    "paid": 1283.67,
+    "medicare": 1285.34,
+    "paid": 1285.34,
     "by": {
-     "Out of pocket": 13.5412,
-     "Private insurance": 257.283,
-     "Medicare": 1012.85
+     "Out of pocket": 13.5509,
+     "Private insurance": 257.467,
+     "Medicare": 1014.32
     },
     "unpaid": 0,
     "billingMinutes": 156
@@ -537,12 +487,12 @@
     "id": "opDrugs",
     "label": "Drugs infused in a hospital outpatient clinic",
     "count": 1,
-    "medicare": 162.357,
-    "paid": 162.357,
+    "medicare": 162.559,
+    "paid": 162.559,
     "by": {
-     "Out of pocket": 1.71267,
-     "Private insurance": 32.5408,
-     "Medicare": 128.104
+     "Out of pocket": 1.7138,
+     "Private insurance": 32.5621,
+     "Medicare": 128.283
     },
     "unpaid": 0,
     "billingMinutes": 25
@@ -551,12 +501,12 @@
     "id": "primaryVisit",
     "label": "Primary-care, urgent-care or nurse-practitioner visit",
     "count": 8,
-    "medicare": 952.677,
-    "paid": 952.677,
+    "medicare": 954.693,
+    "paid": 954.693,
     "by": {
-     "Out of pocket": 10.0496,
-     "Private insurance": 190.943,
-     "Medicare": 751.685
+     "Out of pocket": 10.065,
+     "Private insurance": 191.235,
+     "Medicare": 753.393
     },
     "unpaid": 0,
     "billingMinutes": 104
@@ -565,12 +515,12 @@
     "id": "specialistVisit",
     "label": "Specialist, emergency or hospital physician visit",
     "count": 8,
-    "medicare": 1356.6,
-    "paid": 1356.6,
+    "medicare": 1359.47,
+    "paid": 1359.47,
     "by": {
-     "Out of pocket": 14.3105,
-     "Private insurance": 271.899,
-     "Medicare": 1070.39
+     "Out of pocket": 14.3324,
+     "Private insurance": 272.315,
+     "Medicare": 1072.82
     },
     "unpaid": 0,
     "billingMinutes": 104
@@ -579,12 +529,12 @@
     "id": "procedures",
     "label": "Surgeon, anesthesia and procedure fees",
     "count": 2,
-    "medicare": 4608.49,
-    "paid": 4608.49,
+    "medicare": 4618.24,
+    "paid": 4618.24,
     "by": {
-     "Out of pocket": 48.614,
-     "Private insurance": 923.667,
-     "Medicare": 3636.21
+     "Out of pocket": 48.6884,
+     "Private insurance": 925.08,
+     "Medicare": 3644.47
     },
     "unpaid": 0,
     "billingMinutes": 80
@@ -592,27 +542,27 @@
    {
     "id": "tests",
     "label": "Office and independent-lab imaging and tests",
-    "count": 11,
-    "medicare": 2381.97,
-    "paid": 2381.97,
+    "count": 12,
+    "medicare": 2544.8,
+    "paid": 2544.8,
     "by": {
-     "Out of pocket": 25.1269,
-     "Private insurance": 477.411,
-     "Medicare": 1879.43
+     "Out of pocket": 26.8289,
+     "Private insurance": 509.75,
+     "Medicare": 2008.22
     },
     "unpaid": 0,
-    "billingMinutes": 88
+    "billingMinutes": 96
    },
    {
     "id": "therapy",
     "label": "Physical therapy, chiropractic, optometry, podiatry",
     "count": 1,
-    "medicare": 54.499,
-    "paid": 54.499,
+    "medicare": 54.6787,
+    "paid": 54.6787,
     "by": {
-     "Out of pocket": 0.5749,
-     "Private insurance": 10.9231,
-     "Medicare": 43.001
+     "Out of pocket": 0.576458,
+     "Private insurance": 10.9527,
+     "Medicare": 43.1495
     },
     "unpaid": 0,
     "billingMinutes": 7
@@ -620,12 +570,12 @@
    {
     "id": "generic",
     "label": "Generic drugs",
-    "count": 122,
-    "medicare": 2066.21,
-    "paid": 2066.21,
+    "count": 123,
+    "medicare": 2084.68,
+    "paid": 2084.68,
     "by": {
-     "Out of pocket": 237.614,
-     "Medicare": 1828.59
+     "Out of pocket": 239.738,
+     "Medicare": 1844.94
     },
     "unpaid": 0,
     "billingMinutes": 0
@@ -634,11 +584,11 @@
     "id": "glp1",
     "label": "GLP-1 diabetes and weight-loss drugs",
     "count": 9,
-    "medicare": 4105.76,
-    "paid": 4105.76,
+    "medicare": 4108.53,
+    "paid": 4108.53,
     "by": {
-     "Out of pocket": 472.162,
-     "Medicare": 3633.6
+     "Out of pocket": 472.481,
+     "Medicare": 3636.05
     },
     "unpaid": 0,
     "billingMinutes": 0
@@ -647,11 +597,11 @@
     "id": "cardio",
     "label": "Branded heart drugs and blood thinners",
     "count": 10,
-    "medicare": 3137.26,
-    "paid": 3137.26,
+    "medicare": 3139.38,
+    "paid": 3139.38,
     "by": {
-     "Out of pocket": 360.785,
-     "Medicare": 2776.47
+     "Out of pocket": 361.028,
+     "Medicare": 2778.35
     },
     "unpaid": 0,
     "billingMinutes": 0
@@ -680,24 +630,24 @@
     "billingMinutes": 0
    }
   ],
-  "total": 50518.3,
-  "outOfPocket": 2147.46,
+  "total": 50731.9,
+  "outOfPocket": 2152.02,
   "samePerson": [
    {
     "payer": "Traditional Medicare",
-    "amount": 40277.8
+    "amount": 40468
    },
    {
     "payer": "Medicare Advantage",
-    "amount": 38666.7
+    "amount": 38849.3
    },
    {
     "payer": "Medicaid",
-    "amount": 39514
+    "amount": 39655.3
    },
    {
     "payer": "Private insurance here",
-    "amount": 75936.5
+    "amount": 76232.8
    }
   ]
  },
@@ -728,11 +678,11 @@
     "id": "emergency",
     "label": "Emergency visit (treated and released)",
     "count": 3,
-    "medicare": 2375.51,
-    "paid": 2518.04,
+    "medicare": 2371.84,
+    "paid": 2514.15,
     "by": {
-     "Out of pocket": 15.1082,
-     "Medicaid": 2502.93
+     "Out of pocket": 15.0849,
+     "Medicaid": 2499.06
     },
     "unpaid": 0,
     "billingMinutes": 96
@@ -741,11 +691,11 @@
     "id": "opSurgery",
     "label": "Outpatient surgery or procedure (facility)",
     "count": 1,
-    "medicare": 225.465,
-    "paid": 238.993,
+    "medicare": 224.995,
+    "paid": 238.494,
     "by": {
-     "Out of pocket": 1.43396,
-     "Medicaid": 237.559
+     "Out of pocket": 1.43097,
+     "Medicaid": 237.063
     },
     "unpaid": 0,
     "billingMinutes": 75
@@ -754,11 +704,11 @@
     "id": "opTests",
     "label": "Hospital outpatient imaging, lab, clinic and therapy",
     "count": 1,
-    "medicare": 99.0346,
-    "paid": 104.977,
+    "medicare": 98.8636,
+    "paid": 104.795,
     "by": {
-     "Out of pocket": 0.62986,
-     "Medicaid": 104.347
+     "Out of pocket": 0.628772,
+     "Medicaid": 104.167
     },
     "unpaid": 0,
     "billingMinutes": 12
@@ -767,11 +717,11 @@
     "id": "primaryVisit",
     "label": "Primary-care, urgent-care or nurse-practitioner visit",
     "count": 12,
-    "medicare": 1644.8,
-    "paid": 1184.26,
+    "medicare": 1636.5,
+    "paid": 1178.28,
     "by": {
-     "Out of pocket": 7.10554,
-     "Medicaid": 1177.15
+     "Out of pocket": 7.06968,
+     "Medicaid": 1171.21
     },
     "unpaid": 0,
     "billingMinutes": 156
@@ -780,11 +730,11 @@
     "id": "specialistVisit",
     "label": "Specialist, emergency or hospital physician visit",
     "count": 5,
-    "medicare": 701.259,
-    "paid": 504.906,
+    "medicare": 697.72,
+    "paid": 502.358,
     "by": {
-     "Out of pocket": 3.02944,
-     "Medicaid": 501.877
+     "Out of pocket": 3.01415,
+     "Medicaid": 499.344
     },
     "unpaid": 0,
     "billingMinutes": 65
@@ -793,24 +743,37 @@
     "id": "mentalVisit",
     "label": "Mental-health visit",
     "count": 5,
-    "medicare": 836.742,
-    "paid": 602.455,
+    "medicare": 828.11,
+    "paid": 596.239,
     "by": {
-     "Out of pocket": 3.61473,
-     "Medicaid": 598.84
+     "Out of pocket": 3.57743,
+     "Medicaid": 592.662
     },
     "unpaid": 0,
     "billingMinutes": 60
    },
    {
+    "id": "tests",
+    "label": "Office and independent-lab imaging and tests",
+    "count": 1,
+    "medicare": 231.96,
+    "paid": 167.011,
+    "by": {
+     "Out of pocket": 1.00207,
+     "Medicaid": 166.009
+    },
+    "unpaid": 0,
+    "billingMinutes": 8
+   },
+   {
     "id": "therapy",
     "label": "Physical therapy, chiropractic, optometry, podiatry",
     "count": 4,
-    "medicare": 321.449,
-    "paid": 231.443,
+    "medicare": 317.082,
+    "paid": 228.299,
     "by": {
-     "Out of pocket": 1.38866,
-     "Medicaid": 230.055
+     "Out of pocket": 1.36979,
+     "Medicaid": 226.929
     },
     "unpaid": 0,
     "billingMinutes": 28
@@ -819,11 +782,11 @@
     "id": "generic",
     "label": "Generic drugs",
     "count": 12,
-    "medicare": 228.296,
-    "paid": 261.94,
+    "medicare": 228.034,
+    "paid": 261.639,
     "by": {
-     "Out of pocket": 1.57164,
-     "Medicaid": 260.368
+     "Out of pocket": 1.56984,
+     "Medicaid": 260.069
     },
     "unpaid": 0,
     "billingMinutes": 0
@@ -832,11 +795,11 @@
     "id": "antiviral",
     "label": "HIV and other branded anti-infectives",
     "count": 9,
-    "medicare": 17468.6,
-    "paid": 11033.6,
+    "medicare": 17448.5,
+    "paid": 11021,
     "by": {
-     "Out of pocket": 66.2018,
-     "Medicaid": 10967.4
+     "Out of pocket": 66.1259,
+     "Medicaid": 10954.9
     },
     "unpaid": 0,
     "billingMinutes": 0
@@ -878,24 +841,24 @@
     "billingMinutes": 0
    }
   ],
-  "total": 19598.5,
-  "outOfPocket": 1243.75,
+  "total": 19730.1,
+  "outOfPocket": 1244.53,
   "samePerson": [
    {
     "payer": "Traditional Medicare",
-    "amount": 6204.26
+    "amount": 6407.07
    },
    {
     "payer": "Medicare Advantage",
-    "amount": 5956.09
+    "amount": 6150.79
    },
    {
     "payer": "Medicaid",
-    "amount": 5385.07
+    "amount": 5529.63
    },
    {
     "payer": "Private insurance here",
-    "amount": 10762.2
+    "amount": 11027.1
    }
   ]
  },

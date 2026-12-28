@@ -1,18 +1,29 @@
 // Runs heavy jobs on separate processor cores.
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads';
 import { cpus } from 'node:os';
+import { type BigBills, compareBigBills } from './bigbills.ts';
+import { compareLimits, type Limits } from './limits.ts';
 import { type Job, runJob, type Variant } from './sensitivity.ts';
+import { newStudy } from './study.ts';
 import { type EarlierYear, earlierYear } from './then.ts';
 
+interface Size {
+  agents: number;
+  seed: number;
+}
 /** What a worker is asked to do. */
 interface Task {
   job?: Job;
-  past?: { agents: number; seed: number };
+  past?: Size;
+  limits?: Size;
+  bigBills?: Size;
 }
 if (!isMainThread) {
-  const { job, past } = (workerData ?? {}) as Task;
+  const { job, past, limits, bigBills } = (workerData ?? {}) as Task;
   if (job) parentPort!.postMessage(runJob(job));
   else if (past) parentPort!.postMessage(earlierYear(past));
+  else if (limits) parentPort!.postMessage(compareLimits(newStudy(limits)));
+  else if (bigBills) parentPort!.postMessage(compareBigBills(newStudy(bigBills)));
 }
 
 const inWorker = <Answer>(task: Task): Promise<Answer> =>
@@ -26,8 +37,15 @@ const inWorker = <Answer>(task: Task): Promise<Answer> =>
   });
 
 /** Simulate 1999 while the rest runs. */
-export const runEarlierYear = ({ agents, seed }: NonNullable<Task['past']>) =>
+export const runEarlierYear = ({ agents, seed }: Size) =>
   inWorker<EarlierYear>({ past: { agents, seed } });
+
+/** Compare the yearly limits while the rest runs. */
+export const runLimits = ({ agents, seed }: Size) => inWorker<Limits>({ limits: { agents, seed } });
+
+/** Try insurance for big bills only while the rest runs. */
+export const runBigBills = ({ agents, seed }: Size) =>
+  inWorker<BigBills>({ bigBills: { agents, seed } });
 
 /** Run every job, using at most half the machine. */
 export async function runJobs(jobs: Job[]): Promise<Variant[][]> {

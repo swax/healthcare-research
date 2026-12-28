@@ -6,7 +6,7 @@
 //   experiment  the model repeats a real trial or natural experiment and predicts its result
 // Misses are listed with the same prominence as hits.
 import { type Baseline, overheadFrom, targetOf } from './accounts.ts';
-import { useFactors } from './care.ts';
+import { careWeight, inHealthPlans, useFactors } from './care.ts';
 import type { Flow } from './flows.ts';
 import { type HospitalReport, marginAt, paidByCase } from './hospitals.ts';
 import { TODAY } from './policy.ts';
@@ -548,20 +548,29 @@ export function validate(
   );
   const rand = randExperiment(base);
   add(
-    'rand-16',
-    'RAND trial: spending when patients pay about 16%, relative to free care',
+    'rand-paid',
+    'RAND trial: what patients who pay 25% of each bill up to a limit pay in all',
     'experiment',
     'percent',
-    rand[0]!,
+    rand[1]!.paid,
+    reported([0.16], 'rand-hie'),
+    'The trial is run on the simulated families. Its limit is set so that patients who pay 95% of each bill pay 31% in all.',
+  );
+  add(
+    'rand-16',
+    'RAND trial: spending when patients pay 25% of each bill up to a limit, relative to free care',
+    'experiment',
+    'percent',
+    rand[1]!.use,
     reported([0.81], 'rand-hie'),
     'The strength of the response was set from this trial.',
   );
   add(
     'rand-31',
-    'RAND trial: spending when patients pay about 31%, relative to free care',
+    'RAND trial: spending when patients pay 95% of each bill up to a limit, relative to free care',
     'experiment',
     'percent',
-    rand[1]!,
+    rand[2]!.use,
     reported([0.69], 'rand-hie'),
   );
   return { checks, closure };
@@ -662,10 +671,10 @@ function jobPlans({ world, calibration }: Baseline): {
     if (pop.age[i]! >= 65) continue;
     let [spent, own] = [0, 0];
     for (const k of year.touched) {
-      const { side } = items[k]!;
-      if (side === 'simple' || side === 'longTerm') continue;
+      const item = items[k]!;
+      if (!inHealthPlans(item)) continue;
       own += year.pay[k * Q + PAY.oop]!;
-      if (side !== 'drug') spent += year.pay[k * Q + PAY.oop]! + year.pay[k * Q + PAY.phi]!;
+      if (!item.drug) spent += year.pay[k * Q + PAY.oop]! + year.pay[k * Q + PAY.phi]!;
     }
     medical.push(spent);
     if (own >= 1000) thousand++;
@@ -858,7 +867,7 @@ export function medicaidLottery(base: Baseline): {
       )
         continue;
       const need = needs.rate[i * K + item.index]!;
-      const price = item.medicareRate * (item.drug?.net ?? 1);
+      const price = item.medicareRate * careWeight(item);
       const [x, y] = [need * before[item.group]!, need * after[item.group]!];
       now[item.id] = (now[item.id] ?? 0) + x;
       then[item.id] = (then[item.id] ?? 0) + y;
@@ -877,27 +886,36 @@ export function medicaidLottery(base: Baseline): {
   };
 }
 
-/** RAND experiment: the same privately insured people at different shares of the bill. */
-function randExperiment(base: Baseline): number[] {
-  const { world } = base;
-  const { pop, cov, items, needs } = world;
-  const K = items.length;
-  const factors = [0, 0.16, 0.31].map((share) => {
-    const f = new Float64Array(GROUPS.length);
-    useFactors(world.params.care, COV.employer, share, f);
-    return f;
-  });
-  const sums = [0, 0, 0];
-  for (let i = 0; i < pop.n; i++) {
-    if (cov.main[i] !== COV.employer || pop.age[i]! >= 65) continue;
-    for (const item of items) {
-      if (item.side === 'longTerm') continue;
-      const x =
-        needs.rate[i * K + item.index]! * item.medicareRate * (item.drug?.net ?? item.ratio);
-      factors.forEach((f, k) => (sums[k]! += x * f[item.group]!));
+/**
+ * The RAND experiment, run on the simulated families with private insurance: free care, and plans
+ * in which patients pay 25% or 95% of every bill up to a yearly limit.
+ */
+export function randExperiment(base: Baseline): { paid: number; use: number }[] {
+  const { calibration, world } = base;
+  const { cov, items, params, pop } = world;
+  const Q = PAYERS.length;
+  const yearlyLimit = { above: [0], share: [params.care.trialLimit] };
+  const plans = [0, 0.25, 0.95].map((patientPart) => {
+    const year = new YearSimulator(
+      world,
+      { ...TODAY, patientPart, yearlyLimit },
+      calibration,
+      false,
+    );
+    let [bills, care, paid] = [0, 0, 0];
+    for (let i = 0; i < pop.n; i++) {
+      if (cov.main[i] !== COV.employer && cov.main[i] !== COV.nongroup) continue;
+      year.run(i);
+      for (const k of year.touched) {
+        if (!inHealthPlans(items[k]!)) continue;
+        care += year.value[k]! * careWeight(items[k]!);
+        paid += year.pay[k * Q + PAY.oop]!;
+        for (let q = 0; q < Q; q++) bills += year.pay[k * Q + q]!;
+      }
     }
-  }
-  return [sums[1]! / sums[0]!, sums[2]! / sums[0]!];
+    return { care, paid: paid / bills };
+  });
+  return plans.map(({ care, paid }) => ({ paid, use: care / plans[0]!.care }));
 }
 
 /** Spending per person by main coverage, for the report. */

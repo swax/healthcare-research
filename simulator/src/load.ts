@@ -10,6 +10,7 @@ import peers from '../params/peers.json' with { type: 'json' };
 import levers from '../params/levers.json' with { type: 'json' };
 import clinic from '../params/clinic.json' with { type: 'json' };
 import states from '../params/states.json' with { type: 'json' };
+import basics from '../params/basics.json' with { type: 'json' };
 import year1999 from '../params/1999.json' with { type: 'json' };
 import evidence from '../params/evidence.json' with { type: 'json' };
 import sources from '../params/sources.json' with { type: 'json' };
@@ -18,6 +19,7 @@ import labor from '../data/labor.json' with { type: 'json' };
 import hospitals from '../data/hospitals.json' with { type: 'json' };
 import followed from '../data/over-time.json' with { type: 'json' };
 import openings from '../data/openings.json' with { type: 'json' };
+import recipes from '../data/recipes.json' with { type: 'json' };
 import calibrationNow from '../data/calibration.json' with { type: 'json' };
 import calibrationThen from '../data/calibration-1999.json' with { type: 'json' };
 import type { Claim, Filing, Filings } from './filings.ts';
@@ -29,11 +31,23 @@ import { listParams, overlay, type Params, type ParamRow, unwrap } from './param
 export type Year = 1999 | 2023;
 
 /** Parameter files exactly as written, with sources and confidence labels. */
-export const raw = { people, coverage, care, markets, finance, peers, levers, clinic, states };
+export const raw = {
+  people,
+  coverage,
+  care,
+  markets,
+  finance,
+  peers,
+  levers,
+  clinic,
+  states,
+  basics,
+};
 /** What was different in 1999, and how to compare it with today. */
 export { year1999 };
 
-export { evidence, sources, nhe, labor, openings };
+/** `recipes` is what Medicare's own lists count for a service: minutes, supplies and machines. */
+export { evidence, sources, nhe, labor, openings, recipes };
 
 /**
  * What happened to hospitals from 2015 to 2024 after extra money or extra costs, what was behind the
@@ -113,9 +127,13 @@ export const savedCalibration = (year: Year): typeof calibrationNow =>
 
 type Jobs = Record<string, Record<string, { jobs: number; wages: number }>>;
 /** Health jobs and pay. For 1999, today's survey scaled back by sector and by kind of worker. */
-export function laborIn(year: Year): { sectors: Jobs } {
+export function laborIn(year: Year): {
+  sectors: Jobs;
+  places?: Jobs;
+  pay?: Record<string, number>;
+} {
   const sectors = labor.sectors as Jobs;
-  if (year !== 1999) return { sectors };
+  if (year !== 1999) return { sectors, places: labor.places as Jobs, pay: labor.pay };
   const jobs = year1999.jobs.v as Record<string, number>;
   const pay = year1999.pay.v as Record<string, number>;
   const back = Object.entries(sectors).map(([sector, kinds]) => [

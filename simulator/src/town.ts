@@ -418,7 +418,8 @@ export function careUnder(base: Baseline, policy: Policy, sample = 40000): CareC
             sums[cell * 3 + part]! * shares[cell * P + x]!;
     return out;
   };
-  const { quickClinics, ...others } = policy;
+  const { quickClinics, ...rest } = policy;
+  const others = quickClinics ? rest : policy;
   const before = tally(TODAY);
   const today = placed(before);
   const after = placed(tally(others));
@@ -435,7 +436,7 @@ export function careUnder(base: Baseline, policy: Policy, sample = 40000): CareC
   }
   const onePlan = policy.singlePayer !== undefined;
   const out: CareChange = {
-    everyone: onePlan || policy.coverUninsured === true,
+    everyone: onePlan || policy.coverUninsured === true || policy.bigBills !== undefined,
     onePlan,
     ratios,
   };

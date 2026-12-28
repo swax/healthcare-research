@@ -2,7 +2,9 @@
 //
 //   npm run sim:derive:labor      # reads references/ (git-ignored), writes simulator/data/labor.json
 //
-// Output: for each provider sector, jobs and annual wages ($ millions) in six groups.
+// Output: for each provider sector, jobs and annual wages ($ millions) in six groups, the same for
+// general hospitals and for doctors' offices alone, and the average pay of the occupations that
+// src/basics.ts needs by the minute.
 // Wages exclude benefits and exclude the income of self-employed owners (many physicians
 // and dentists), which OEWS does not cover. The finance module adds both back explicitly.
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -25,6 +27,11 @@ const SECTORS: Record<string, { file: '4d' | '5d'; naics: string[] }> = {
   otherCare: { file: '4d', naics: ['623200', '621900'] },
   drugMakers: { file: '4d', naics: ['325400'] },
   healthInsurers: { file: '5d', naics: ['524114'] },
+};
+/** Parts of two sectors, for the hours of work behind one day in a hospital and one visit. */
+const PLACES: typeof SECTORS = {
+  generalHospitals: { file: '4d', naics: ['622100'] },
+  doctorsOffices: { file: '4d', naics: ['621100'] },
 };
 
 type Group = 'physicians' | 'nurses' | 'otherClinical' | 'aides' | 'admin' | 'otherStaff';
@@ -72,6 +79,41 @@ const BROAD: Record<string, Group> = {
   '29-9020': 'admin', // health information technologists
 };
 
+/**
+ * Occupations at work in one operation, scan or day on a ward. Their pay is averaged over
+ * hospitals and doctors' offices.
+ */
+const ROLES: Record<string, string> = {
+  orthopedist: '29-1242',
+  surgeon: '29-1249',
+  eyeSurgeon: '29-1241',
+  obstetrician: '29-1218',
+  radiologist: '29-1224',
+  anesthesiologist: '29-1211',
+  emergencyDoctor: '29-1214',
+  internist: '29-1216',
+  familyDoctor: '29-1215',
+  otherDoctor: '29-1229',
+  nursePractitioner: '29-1171',
+  physicianAssistant: '29-1071',
+  nurseAnesthetist: '29-1151',
+  midwife: '29-1161',
+  nurse: '29-1141',
+  practicalNurse: '29-2061',
+  aide: '31-1131',
+  medicalAssistant: '31-9092',
+  surgicalTechnologist: '29-2055',
+  imagingTechnologist: '29-2034',
+  scannerTechnologist: '29-2035',
+  labTechnologist: '29-2010',
+  bloodDrawer: '31-9097',
+  pharmacist: '29-1051',
+  therapist: '29-1123',
+  equipmentPreparer: '31-9093',
+  scheduler: '43-6013',
+  biller: '43-3021',
+};
+
 interface Tally {
   jobs: number;
   wages: number;
@@ -98,8 +140,13 @@ const files = {
   '5d': await readFile('nat5d_6d_M2023_dl.xlsx'),
 };
 
-const result: Record<string, Record<Group, Tally> & { total: Tally }> = {};
-for (const [sector, spec] of Object.entries(SECTORS)) {
+type Row = Record<Group, Tally> & { total: Tally };
+const result: Record<string, Row> = {};
+const roles = Object.fromEntries(
+  Object.keys(ROLES).map((role) => [role, { jobs: 0, wages: 0 }]),
+) as Record<string, Tally>;
+const roleOf = new Map(Object.entries(ROLES).map(([role, code]) => [code, role]));
+for (const [sector, spec] of Object.entries({ ...SECTORS, ...PLACES })) {
   const groups = empty();
   const practitioners: Tally = { jobs: 0, wages: 0 };
   const carved: Tally = { jobs: 0, wages: 0 };
@@ -124,6 +171,10 @@ for (const [sector, spec] of Object.entries(SECTORS)) {
       add(groups[BROAD[code]]);
       add(carved);
     }
+    // One lab occupation is listed twice, as a broad and as a detailed one. The detailed row counts.
+    const role = roleOf.get(code);
+    if (role && kind === 'detailed' && (sector === 'hospital' || sector === 'physician'))
+      add(roles[role]!);
   }
   // Whatever practitioners remain (therapists, technologists, pharmacists...) are other clinical.
   groups.otherClinical.jobs += Math.max(0, practitioners.jobs - carved.jobs);
@@ -135,6 +186,9 @@ for (const [sector, spec] of Object.entries(SECTORS)) {
   };
 }
 
+const only = (list: object): Record<string, Row> =>
+  Object.fromEntries(Object.entries(result).filter(([name]) => name in list));
+
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(
   OUT,
@@ -143,7 +197,12 @@ writeFileSync(
       _generated: 'by simulator/scripts/derive-labor.ts from BLS OEWS May 2023. Do not hand-edit.',
       source: 'bls-oews',
       unit: 'jobs; wages in $ millions (before benefits, employees only)',
-      sectors: result,
+      sectors: only(SECTORS),
+      places: only(PLACES),
+      _pay: 'Average pay in hospitals and doctors\u2019 offices together, $ a year before benefits.',
+      pay: Object.fromEntries(
+        Object.entries(roles).map(([role, t]) => [role, Math.round((1e6 * t.wages) / t.jobs)]),
+      ),
     },
     null,
     2,

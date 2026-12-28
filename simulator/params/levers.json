@@ -1,8 +1,12 @@
 {
   "_about": "Assumptions used only when a policy is switched on. Nothing here affects the picture of today. Where the model has no mechanism of its own, the effect size is imported from published work and the lever is labelled that way.",
-
   "newCoverage": {
-    "v": { "deductible": 700, "max": 2600, "coinsurance": 0.15, "expectedShare": 0.08 },
+    "v": {
+      "deductible": 700,
+      "max": 2600,
+      "coinsurance": 0.15,
+      "expectedShare": 0.08
+    },
     "u": "plan given to people a policy covers: $ deductible, $ yearly limit, share of bills after the deductible, and the share of the bill members expect to pay on average",
     "s": "model",
     "c": "assumption",
@@ -10,10 +14,10 @@
   },
   "singlePayerRange": {
     "v": {
-      "hospitalPrice": [1.0, 1.24],
-      "physicianPrice": [1.0, 1.15],
-      "supplyLimit": [0.0, 0.12],
-      "patientShare": [0.0, 0.08]
+      "hospitalPrice": [1, 1.24],
+      "physicianPrice": [1, 1.15],
+      "supplyLimit": [0, 0.12],
+      "patientShare": [0, 0.08]
     },
     "u": "range tried for the single-payer design",
     "s": "cbo-sp",
@@ -22,14 +26,31 @@
   "outOfNetworkReach": {
     "v": 0.9,
     "lo": 0.5,
-    "hi": 1.0,
+    "hi": 1,
     "u": "how far negotiated prices move toward a legal cap on out-of-network prices",
     "s": "ma-prices",
     "c": "estimate",
     "n": "Medicare Advantage: hospitals must accept Medicare rates out of network, and negotiated prices sit within a few percent of that rate. Commercial patients are less evenly spread, so a little less than full reach is assumed."
   },
+  "openContracts": {
+    "v": {
+      "hospital": 0.043,
+      "physician": 0.013,
+      "part": 0.25
+    },
+    "lo": 0.06,
+    "hi": 1,
+    "u": "fall in private prices, hospitals and doctors, that the White House's economists expect if contracts may no longer keep insurers from sending patients elsewhere, and the part of it counted here",
+    "s": "contract-ban",
+    "c": "estimate",
+    "n": "18% at hospitals and 10% at the doctors they own, for the 24% of people whose area has dominant hospitals with such contracts. For the nation that is 1.6% off premiums. The Congressional Budget Office expects 0.1%, a sixteenth. The middle used here lies four times above the one and four times below the other. lo and hi are for the part."
+  },
   "siteNeutral": {
-    "v": { "opTests": 0.5, "opDrugs": 0.8, "opSurgery": 0.75 },
+    "v": {
+      "opTests": 0.5,
+      "opDrugs": 0.8,
+      "opSurgery": 0.75
+    },
     "lo": 0.8,
     "hi": 1.2,
     "u": "office or surgery-center price as a share of the hospital outpatient price for the same service",
@@ -38,7 +59,11 @@
     "n": "lo and hi multiply the savings."
   },
   "siteNeutralEligible": {
-    "v": { "opTests": 0.42, "opDrugs": 0.48, "opSurgery": 0.26 },
+    "v": {
+      "opTests": 0.42,
+      "opDrugs": 0.48,
+      "opSurgery": 0.26
+    },
     "u": "share of hospital outpatient care that could safely be done elsewhere",
     "s": "crfb-site",
     "c": "calibrated",
@@ -46,7 +71,7 @@
   },
   "costShift": {
     "v": 0.2,
-    "lo": 0.0,
+    "lo": 0,
     "hi": 0.33,
     "u": "part of a change in what Medicare pays hospitals that is passed on to private insurers",
     "s": "frakt11",
@@ -65,7 +90,7 @@
   "moreDoctors": {
     "v": 0.95,
     "lo": 0.9,
-    "hi": 1.0,
+    "hi": 1,
     "u": "private physician prices after a 10% increase in clinicians per person",
     "s": "model",
     "c": "assumption"
@@ -80,7 +105,11 @@
     "n": "Set so that private plans save close to 5% of all they pay for care, the estimate of White and Eguchi. Where it was tried, prices paid fell 32% for lab tests (Robinson and others, 2016) and 20% for cataract surgery, but only part of this care can be planned."
   },
   "quickVisits": {
-    "v": { "child": 0.3, "adult": 0.13, "emergency": 0.12 },
+    "v": {
+      "child": 0.3,
+      "adult": 0.13,
+      "emergency": 0.12
+    },
     "u": "share of children's and of adults' primary-care visits, and of emergency visits, that are for ten simple problems a quick clinic can treat",
     "s": "clinic-problems",
     "c": "reported",
@@ -123,7 +152,7 @@
   "widerRolesFee": {
     "v": 0.85,
     "lo": 0.65,
-    "hi": 1.0,
+    "hi": 1,
     "u": "what they are paid for a visit relative to a doctor",
     "s": "rand-roles",
     "c": "estimate",
@@ -131,10 +160,22 @@
   },
   "simpleCare": {
     "v": {
-      "tests": { "share": 0.7, "cost": 0.75 },
-      "opTests": { "share": 0.42, "cost": 0.5 },
-      "procedures": { "share": 0.4, "cost": 0.8 },
-      "opSurgery": { "share": 0.26, "cost": 0.4 }
+      "tests": {
+        "share": 0.7,
+        "cost": 0.75
+      },
+      "opTests": {
+        "share": 0.42,
+        "cost": 0.5
+      },
+      "procedures": {
+        "share": 0.4,
+        "cost": 0.8
+      },
+      "opSurgery": {
+        "share": 0.26,
+        "cost": 0.4
+      }
     },
     "lo": 0.6,
     "hi": 1.3,
@@ -185,7 +226,7 @@
   "feeFollow": {
     "v": 0.85,
     "lo": 0.55,
-    "hi": 1.0,
+    "hi": 1,
     "u": "percent change in private doctor fees for each percent change in Medicare's",
     "s": "fees-private",
     "c": "estimate",
@@ -199,6 +240,77 @@
     "s": "fees-volume",
     "c": "assumption",
     "n": "The evidence points both ways, so the central case leaves the amount of care alone. Low end: Medicare's actuaries assume doctors make up 30% of a cut by doing more. High end: Clemens and Gottlieb found 3% more care where fees rose 2%."
+  },
+  "offerResponse": {
+    "v": 1,
+    "lo": 0,
+    "hi": 1.5,
+    "u": "percent change in the care that hospitals and doctors offer for each percent change in what they are paid for the same care",
+    "s": "white14",
+    "c": "assumption",
+    "n": "Only for the second number on care that every policy shows. The policies themselves assume 0. Studies are far apart. When Medicare paid hospitals 10% less, people under 65 had about 5% fewer stays (White). As Medicare brings hospitals less than half of their income, that is a little over 1% for each 1% of all their income. Clemens and Gottlieb found 1.5 for doctors. When Oregon limited what its plan for public employees pays hospitals, services and staff stayed the same, but few of their patients are in it."
+  },
+  "priceResponse": {
+    "v": {
+      "perPoint": 0.37,
+      "most": 0.16
+    },
+    "lo": 0,
+    "hi": 0.74,
+    "u": "fall in a private price where patients keep one more cent of each dollar saved at a cheaper place, in %, and the largest fall assumed, as a share",
+    "s": "price-response",
+    "c": "assumption",
+    "n": "In a model of bargaining in Northern Virginia, hospital prices fall 16% if patients pay 24% of the bill instead of 2.4%, or 0.74% per point. That is the high end. The low end is what trials found: patients who paid more used less care, but did not find lower prices. The middle is halfway. lo and hi are for perPoint."
+  },
+  "incomeLimit": {
+    "v": {
+      "above": [0],
+      "share": [0.075]
+    },
+    "u": "most that a family with private insurance pays in a year, as a share of its income, for families above each multiple of the poverty line",
+    "s": "half-until-limit",
+    "c": "assumption",
+    "n": "At this share all families together pay about what they pay today. It is also what Furman proposed for families that are not poor."
+  },
+  "halfUntilLimit": {
+    "v": {
+      "part": 0.5,
+      "above": [0, 1.5, 2],
+      "share": [0, 0.05, 0.075]
+    },
+    "u": "part of every bill that patients pay until they reach the limit, and the limit as above",
+    "s": "half-until-limit",
+    "c": "reported",
+    "n": "Furman's proposal of 2007."
+  },
+  "bigBills": {
+    "v": {
+      "deductible": 0.1,
+      "part": 0.05,
+      "most": 0.145
+    },
+    "u": "what a family pays if insurance is for big bills only, as shares of its income above the poverty line: all bills up to the first number, then this part of each further bill, and at most the last number",
+    "s": "liu16",
+    "c": "reported",
+    "n": "The plan of Hagopian and Goldman (2012), as RAND modeled it. Check-ups are free, as in private plans today."
+  },
+  "bigBillsOverhead": {
+    "v": 0.5,
+    "lo": 0.3,
+    "hi": 0.9,
+    "u": "part that is left of the overhead and profit of the private plans it replaces",
+    "s": "liu16",
+    "c": "assumption",
+    "n": "One standard plan, no employers, no premiums to collect and half as many claims. Low end: the average of the published estimates for one public plan that RAND collected, which run from 0.11 to 0.70. High end: overhead follows the claims only as far as in every other policy here."
+  },
+  "bigBillsBilling": {
+    "v": 0.93,
+    "lo": 0.85,
+    "hi": 1,
+    "u": "part of the billing work of doctors and hospitals that is left if small bills are paid directly",
+    "s": "model",
+    "c": "assumption",
+    "n": "In the simulation the bills below the line cause 15% of all billing work. Half of that is assumed to go. The bills need no claim and no approval, but somebody still has to add them up to see when a family reaches its line. Low end: all of it goes. High end: nothing does."
   },
   "lowValue": {
     "v": {
@@ -220,7 +332,7 @@
   "malpractice": {
     "v": 0.995,
     "lo": 0.99,
-    "hi": 1.0,
+    "hi": 1,
     "u": "use of tests, procedures and stays after liability reform",
     "s": "model",
     "c": "estimate",
@@ -288,6 +400,78 @@
     "u": "employer-plan deductibles after the tax break is capped at the median plan",
     "s": "tax-exclusion",
     "c": "assumption"
+  },
+  "notesDoctors": {
+    "v": 0.028,
+    "lo": 0,
+    "hi": 0.045,
+    "u": "share of a doctor’s working day that software saves by writing the notes",
+    "s": "notes-doctors",
+    "c": "reported",
+    "n": "13.4 minutes in 8 hours. High end: 21.3 minutes, among those who used it for half their notes or more. In the study the time went into more visits and higher bills. Here it is taken to become fewer paid hours. Low end: it does not."
+  },
+  "notesNurses": {
+    "v": 0.025,
+    "lo": 0,
+    "hi": 0.039,
+    "u": "the same for nurses",
+    "s": "notes-nurses",
+    "c": "estimate",
+    "n": "18 minutes in 12 hours, compared before and after at one system."
+  },
+  "shorterRecords": {
+    "v": 0.345,
+    "lo": 0.1,
+    "hi": 0.5,
+    "u": "share of the work on records that is not needed",
+    "s": "records-abroad",
+    "c": "estimate",
+    "n": "90.2 minutes a day in the US against 59.1 abroad, with the same software. The study is about offices. Here the share is used for hospitals as well. Low end: after the rules for notes were loosened in 2021, doctors wrote each one in 11% less time (note-length)."
+  },
+  "leanOffices": {
+    "v": 0.217,
+    "lo": 0.1,
+    "hi": 0.51,
+    "u": "share of the office work of providers that is not needed",
+    "s": "himmelstein14",
+    "c": "estimate",
+    "n": "Administration takes 25.3% of the cost of hospitals here and 19.8% in the Netherlands, where private insurers compete as well. High end: 12.4% in Canada, with one public plan for each province. The same share is used for doctors’ offices and all other providers. Low end: judgement. One electronic format for bills is not enough even for that (minnesota-billing)."
+  },
+  "fullerBeds": {
+    "v": 0.045,
+    "lo": 0.02,
+    "hi": 0.065,
+    "u": "share of the cost of hospitals saved if 80% of beds were in use, in place of 65%",
+    "s": "cms-hcris",
+    "c": "estimate",
+    "n": "Two readings of the same reports disagree. Hospitals that filled up between 2017 and 2024 spent 0.67% more for each 1% more care, which makes 6.5% (src/follow.ts). Full hospitals are only 2.6% cheaper than others in the same year, and Medicare’s advisers found the same in 2012 (beds-and-cost). The value lies in between."
+  },
+  "focusedSurgery": {
+    "v": 0.12,
+    "lo": 0,
+    "hi": 0.25,
+    "u": "share of the cost of day surgery in hospitals saved in places that do nothing else",
+    "s": "surgery-centers",
+    "c": "estimate",
+    "n": "Operations take 25% less time there, and time is about half of the cost. Low end: hospitals that only treat bones and joints were no cheaper than others (joint-hospitals)."
+  },
+  "betterBuying": {
+    "v": 0.12,
+    "lo": 0.03,
+    "hi": 0.3,
+    "u": "share of the price of supplies saved if every provider paid what the cheapest quarter pays",
+    "s": "same-item",
+    "c": "estimate",
+    "n": "Prices for the same item are 18% apart, so the cheapest quarter begins 12% below the middle. Low end: what hospitals saved when they could see what others pay. High end: prices abroad."
+  },
+  "marketPassThrough": {
+    "v": 0.74,
+    "lo": 0.25,
+    "hi": 0.9,
+    "u": "share of what providers save that reaches payers if hospitals and doctors really had to compete",
+    "s": "who-gains",
+    "c": "assumption",
+    "n": "Nobody has measured it for hospitals. This is what members of private Medicare plans get of an extra dollar where competition is strongest. It is 54 cents on average and 13 where it is weakest. Low end: as today (adminPassThrough)."
   },
   "hospitalRisk": {
     "v": -0.05,

@@ -1051,6 +1051,29 @@ globalThis.TownView = (() => {
     }
     const runClinic = () => $('clinic').scrollIntoView();
 
+    /** Whose working day was timed at the hospital and at the doctors. */
+    const TIMED = { [HOSPITAL]: ['nurses', 'nurse'], [DOCTORS]: ['officeDoctors', 'doctor'] };
+    /** Where an hour of their work goes. */
+    function workingHour(id) {
+      if (past() || !TIMED[id]) return '';
+      const [group, trade] = TIMED[id];
+      const { withPatients, onRecords } = sim.basics.workdays.find((w) => w.id === group);
+      const [near, records, rest] = Dots.ofHundred(
+        [withPatients, onRecords, 1 - withPatients - onRecords],
+        60,
+      );
+      return el(
+        'div',
+        {},
+        el(
+          'p',
+          {},
+          `Of an hour that a ${trade} works here, ${near} minutes are spent with patients, ${records} on records and ${rest} on everything else.`,
+        ),
+        button('See what care is made of', () => $('made').scrollIntoView()),
+      );
+    }
+
     function oneSite(id) {
       const { paths } = SITES.find((s) => s.id === id) ?? {
         paths: id === IN ? [IN] : ['end'],
@@ -1069,6 +1092,7 @@ globalThis.TownView = (() => {
         id === CLINIC ? el('p', {}, note, ' ', custom()) : noted(note, page.policy),
         id === CLINIC ? button('Run a clinic yourself', runClinic) : '',
         town.sites.some((s) => s.id === id) ? nowLine : '',
+        workingHour(id),
         pair(THEN.shifts.filter((r) => r.at === id)),
       );
       if (id === OUT) {
@@ -1312,6 +1336,8 @@ globalThis.TownView = (() => {
       const doing = (...kinds) => staff.filter((j) => kinds.includes(j.kind)).length;
       const peers = sim.why.gap.peers / sim.why.gap.us;
       const counter = today.read.channels(page.amountsToday, ['people']);
+      const { hours } = sim.basics.day;
+      const near = sum(hours.map((h) => h.withPatient)) / sum(hours.map((h) => h.paid));
       return [
         {
           title: 'The whole system in one small town',
@@ -1327,7 +1353,7 @@ globalThis.TownView = (() => {
         },
         {
           title: 'Workers are ochre',
-          text: `${staff.length} residents earn a wage in health care. ${doing('nurses')} of them are nurses, and ${doing('admin', 'total')} do office work such as billing, scheduling and insurance. The others are aides, therapists, technicians, doctors and support staff.`,
+          text: `${staff.length} residents earn a wage in health care. ${doing('nurses')} of them are nurses, and ${doing('admin', 'total')} do office work such as billing, scheduling and insurance. The others are aides, therapists, technicians, doctors and support staff. In a hospital ${pct(near)} of the working time is spent with patients.`,
           hour: 7.9,
           shows: (leg) => leg.kind === 'worker',
         },
@@ -1418,6 +1444,7 @@ globalThis.TownView = (() => {
       'brand-peers': 'Cut drug prices',
       'quick-clinics': 'Open quick clinics',
       'cover-uninsured': 'Cover everyone',
+      'big-bills': 'Insure big bills only',
       'single-payer': 'One public plan',
     };
 
@@ -1469,9 +1496,7 @@ globalThis.TownView = (() => {
           p.id === 'quick-clinics'
             ? ` Doctors and hospitals lose $${comma(p.moved)} billion, but the clinics take in more than that.`
             : '',
-          Math.abs(p.care) >= 0.004
-            ? ` People get ${pct(p.care, 1)} ${p.care > 0 ? 'more' : 'less'} care.`
-            : '',
+          ` ${UI.careText(p)}`,
         );
       } else {
         title.textContent = stops[touring ? step : 0].title;

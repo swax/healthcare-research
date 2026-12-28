@@ -15,6 +15,7 @@ import {
   type Step,
   type Tested,
   timing,
+  whenFuller,
   yearly,
 } from '../src/follow.ts';
 import { evidence, nhe, overTime, raw } from '../src/load.ts';
@@ -53,6 +54,8 @@ interface Truth {
   delay?: number;
   /** How much some hospitals keep growing every year, in everything at once. */
   lasting?: number;
+  /** The part of all spending that stays the same if more people come. */
+  fixed?: number;
 }
 /**
  * A made-up country. Money comes from Medicaid, which raises its pay in some states and at some
@@ -62,7 +65,7 @@ interface Truth {
  * patients, longer stays, and mistakes in the reports.
  */
 function madeUp(truth: Truth, seed = 1): Followed[] {
-  const { spent, back, speed = 1, priced = 0, delay = 0, lasting = 0 } = truth;
+  const { spent, back, speed = 1, priced = 0, delay = 0, lasting = 0, fixed = 0 } = truth;
   const rng = new Rng().seed(seed, 2, 3);
   const some = (low: number, high: number): number => low + (high - low) * rng.next();
   const event = (chance: number, low: number, high: number): { from: number; size: number } =>
@@ -97,18 +100,22 @@ function madeUp(truth: Truth, seed = 1): Followed[] {
         extraCosts[year] = costs;
         answer.spending += speed * (spent * money - answer.spending);
         answer.income += speed * (back * costs - answer.income);
-        const care = size * harder * more * ((1 + visits) / 2) * 1.04 ** (year - 2016);
+        const treated = more * ((1 + visits) / 2);
+        const care = size * harder * treated * 1.04 ** (year - 2016);
+        const work = care * (1 - fixed + fixed / treated);
         const slip = (): number => 1 + 0.015 * rng.normal();
         const staff = 1 + costs - temporary + answer.spending;
         return {
           ...{ from: day(year), to: day(year + 1) - 1, medicareStays: 1e3 * more },
-          ...{ medicareBasic: 1e7 * more, stays: 1e4 * more, days: 5e4 * more * longer },
+          // Medicare's basic price shows only part of how much harder the cases got.
+          medicareBasic: 1e7 * more * Math.sqrt(harder),
+          ...{ stays: 1e4 * more, days: 5e4 * more * longer },
           ...{ inpatient: 2 * size * more, outpatient: 2 * size * more * visits },
           medicaid: 2 * size * more * (1 + visits) * medicaid,
           income: care * (1 + money + answer.income) * slip(),
           medicaidIncome: care * Math.max(0.01, 0.8 * medicaid + raise + since(label)),
-          ...{ spending: care * (staff + temporary) * slip(), payroll: (care * staff) / 2 },
-          temporary: care * temporary,
+          ...{ spending: work * (staff + temporary) * slip(), payroll: (work * staff) / 2 },
+          temporary: work * temporary,
         };
       });
       // What private plans paid in three years of claims, which leave some doubt.
@@ -177,6 +184,18 @@ test('in a made-up country the timing shows who follows whom, unless some just k
   assert.ok(sure(growing.costsFollow) && sure(growing.incomeFollows), say(growing));
 });
 
+test('in a made-up country more patients cost as much more as they really do', () => {
+  for (const fixed of [0, 0.4, 0.8]) {
+    const { spending } = whenFuller(
+      madeUp({ spent: 0.6, back: 0, fixed }),
+      [2018, 2019],
+      [2023, 2024],
+    );
+    assert.ok(spending.give < 0.1, say({ fixed, spending }));
+    assert.ok(Math.abs(spending.change - (1 - fixed)) < 0.12, say({ fixed, spending }));
+  }
+});
+
 const { prices, money, costs, years } = overTime;
 const inYearOf = (year: number): (typeof years)[number] => years.find((x) => x.year === year)!;
 const step = ({ path }: Tested, when: number): Step => path.find((x) => x.when === when)!;
@@ -230,6 +249,15 @@ test('what the page says about money and costs is what the hospitals report', ()
   // Costs for temporary staff brought in little, and later not more.
   assert.ok(costs.owners.all.passed.change < 0.3 && holds(costs.owners.all.passed, 0));
   assert.ok(step(costs, 2023).income.change < step(costs, 2021).income.change);
+});
+
+test('a hospital that treats 10% more people spends 6% to 7% more', () => {
+  for (const { cases, spending, payroll } of overTime.fuller) {
+    assert.ok(cases > 2500 && spending.give < 0.05, say({ cases, spending }));
+    assert.ok(spending.change > 0.6 && spending.change < 0.75, say(spending));
+    // Staff are no less fixed than the rest.
+    assert.ok(Math.abs(payroll.change - spending.change) < 0.05, say(payroll));
+  }
 });
 
 test('raises and cuts in what Medicaid pays are counted apart', () => {

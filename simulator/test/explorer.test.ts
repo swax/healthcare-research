@@ -2,10 +2,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import '../explorer/dots.js';
+import { whatCareIsMadeOf } from '../src/basics.ts';
+import type { BigBills } from '../src/bigbills.ts';
 import type { ClaimsReport } from '../src/claims.ts';
 import { pack, type Pack } from '../src/explorer.ts';
 import { balances } from '../src/flows.ts';
-import { allLevers, neutralHospitalPrice, runLever } from '../src/levers.ts';
+import { leversOf, runLever } from '../src/levers.ts';
 import { evidence, loadFilings, loadParams, sources } from '../src/load.ts';
 import { privateDollar } from '../src/hospitals.ts';
 import { refusals } from '../src/refuse.ts';
@@ -71,9 +73,7 @@ const { Dots } = globalThis as unknown as { Dots: DotsApi };
 
 const study = newStudy({ agents: 20000 });
 const wanted = ['cap200', 'quick-clinics', 'single-payer', 'cover-uninsured'];
-const levers = allLevers(study.base.world.params, neutralHospitalPrice(study)).filter((l) =>
-  wanted.includes(l.policy.id),
-);
+const levers = leversOf(study).filter((l) => wanted.includes(l.policy.id));
 const ran = levers.map((l) => runLever(study, l));
 const past = earlierYear({ agents: 20000, seed: 1 });
 const sim = pack({
@@ -93,6 +93,9 @@ const sim = pack({
   claims: {} as ClaimsReport,
   states: {} as StatesReport,
   refuse: refusals(study.base),
+  limits: { designs: [], levels: [] },
+  bigBills: {} as BigBills,
+  basics: whatCareIsMadeOf(study, loadFilings(), () => []),
   portraits: { someone: tracer(study.base)(77) },
   portraitLabels: [{ id: 'someone', label: 'Someone' }],
   validation: validate(study.base, study.hospitals, study.flows, evidence),

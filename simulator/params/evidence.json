@@ -198,6 +198,16 @@
       "s": "cbo-caps26",
       "n": "CBO: $7.4B in 2035. Divided by projected growth of private spending of 5% to 5.5% a year."
     },
+    "fallback200": {
+      "v": [-23, -8],
+      "u": "percent change in private hospital prices if a hospital without a contract gets at most twice Medicare’s price",
+      "s": "fallback-price"
+    },
+    "fallbackUsual": {
+      "v": [-30, -16],
+      "u": "percent change in private hospital prices if it gets the average that private plans in its state pay",
+      "s": "fallback-price"
+    },
     "antitrust": {
       "v": [-3, -1],
       "u": "percent change in commercial prices within ten years",
@@ -272,6 +282,22 @@
       "v": [0.09, 0.09],
       "u": "average cut in the value of the work in those services",
       "s": "medpac-visits-18"
+    },
+    "visitsAll": {
+      "v": [0.027, 0.027],
+      "u": "cut in the value of all doctors' work on the list if only the visits after operations that take place were counted",
+      "s": "visit-values",
+      "n": "$2.6 billion at the rate of 2019. By 18% to 30% for operations with 90 days of visits in their price, by 38% to 40% for procedures with 10 days."
+    },
+    "visitsSurgeons": {
+      "v": [0.206, 0.206],
+      "u": "cut in the value of everything heart surgeons do in that case",
+      "s": "visit-values"
+    },
+    "visitsPrimary": {
+      "v": [0.03, 0.03],
+      "u": "how much more Medicare would pay primary-care doctors in that case, roughly",
+      "s": "visit-values"
     },
     "labTests": {
       "v": [0.319, 0.319],
@@ -444,6 +470,144 @@
       "u": "$ that patients and their insurers would have saved per scan of the leg at the cheapest place within the distance that the patient traveled, share of patients who looked up a price, and part of the differences in price that goes with the doctor who sent them",
       "s": "mri-shopping",
       "n": "50,409 planned scans of 2013, for $851 on average, of which patients paid $307."
+    }
+  },
+  "limits": {
+    "legal": {
+      "v": [12000, 24000],
+      "u": "$ a year that a plan may at most ask of one person and of a family for care in its network, 2027",
+      "s": "legal-limit"
+    },
+    "experiment": {
+      "v": [0.2, 0.3],
+      "u": "how much less was spent on families who paid 25% and 95% of each bill, up to 5, 10 or 15% of their income, than on families with free care",
+      "s": "hie-brief",
+      "n": "The limit was also at most $1,000 a year, about $3,000 at prices of 2005. Families used fewer services, useful and less useful ones alike, and did not find lower prices."
+    },
+    "halfUntilLimit": {
+      "v": [-0.3, -0.13],
+      "u": "change in health spending if families pay half of each bill up to 7.5% of their income",
+      "s": "half-until-limit"
+    },
+    "bargained": {
+      "v": [0.024, 0.037, 0.16],
+      "u": "hospital stays in Northern Virginia: part of the price that patients pay, how much higher prices would be if it were nothing, and how much lower if it were ten times as much",
+      "s": "price-response",
+      "n": "A model of how insurers and hospitals bargain, not something that was tried."
+    },
+    "german": {
+      "v": [0.02, 0.01],
+      "u": "most that a household pays in a year in Germany, as a share of its income, and if somebody in it has a serious long-term illness",
+      "s": "german-limit"
+    },
+    "calpers": {
+      "v": [30000, 0.263, 0.343, 0.48, 0.63],
+      "u": "$ that California’s plan for public workers pays at most for a new knee or hip, fall in the average price in the first year, fall at hospitals that had charged more, and share of patients who went to a cheaper hospital before and after",
+      "s": "calpers"
+    },
+    "referencePrices": {
+      "v": [2014],
+      "u": "year since which a large job plan need not count what patients pay above such a price toward their yearly limit",
+      "s": "reference-rule",
+      "n": "Only for care that can be planned, if enough good hospitals accept the price, and never in an emergency."
+    },
+    "rewards": {
+      "v": [25, 500, 0.021, 0.047],
+      "u": "$ paid to patients of 29 employers who chose a cheaper place, least and most, and fall in the average price of 135 planned services and of MRI scans",
+      "s": "rewards"
+    },
+    "contractsHigh": {
+      "v": [0.18, 0.24, 0.016],
+      "u": "fall in hospital prices where contracts may no longer keep insurers from sending patients elsewhere, share of people with job plans who live there, and fall in premiums for the nation",
+      "s": "contract-ban"
+    },
+    "contractsLow": {
+      "v": [0.001],
+      "u": "the same fall in premiums according to the Congressional Budget Office, 2024",
+      "s": "contract-ban-low"
+    },
+    "medicareBids": {
+      "v": [-0.08, -0.07],
+      "u": "change in what the government and members pay together if private plans and traditional Medicare compete by bids, 2024: standard set by the second-lowest bid, and by the average bid",
+      "s": "medicare-bids",
+      "n": "Hospitals without a contract could still charge no more than Medicare’s price. Without that rule, plans would have to pay more."
+    },
+    "transparencyLaw": {
+      "v": [2028, 2029, 300],
+      "u": "under the law that Congress passed in December 2026: first year in which hospitals and insurers have to publish agreed prices, and services for which hospitals have to show patients a price",
+      "s": "transparency-law"
+    },
+    "transparencyEffect": {
+      "v": [0.0082, 0.19],
+      "u": "yearly fall in prices of cancer care for each 10% more hospitals that published prices by service, and share of hospitals that did, 2021 to 2024",
+      "s": "transparency-effect"
+    }
+  },
+  "bigBills": {
+    "rand": {
+      "v": [-0.087, 0.25],
+      "u": "published estimate of the same plan: change in national spending from less use and from overhead in step with claims; share of their bills that people in the plan pay",
+      "s": "liu16",
+      "n": "For the 203 million people not on Medicare or Medicaid, in 2017. National spending means care of people outside institutions plus administration, $2,438 billion. 11 million people without legal residence stay uninsured there."
+    },
+    "randAll": {
+      "v": [-767, -1766, -71],
+      "u": "the same with average savings on paperwork and prices, $ billions: expected, and the range",
+      "s": "liu16"
+    },
+    "randExtra": {
+      "v": [0.84, -0.044],
+      "u": "share of people who would insure the bills they pay themselves if they were allowed to, and the change in national spending then",
+      "s": "liu16",
+      "n": "176 of 209 million people, and a saving of $107 billion in place of $211 billion."
+    },
+    "fees": {
+      "v": [0.1, 0.95],
+      "u": "share of prescriptions in England that carried a charge in 2019; share of people in France with a second cover for the fees",
+      "s": "basic-coverage"
+    },
+    "cosmetic": {
+      "v": [0.33, 0.54, 2.02],
+      "u": "growth of prices from 1998 to 2018: 19 cosmetic procedures, everything people buy, hospital services",
+      "s": "cosmetic-prices",
+      "n": "The average of the 19 procedures rose by 32% to 34%, depending on how it is weighted."
+    },
+    "pets": {
+      "v": [0.6, 0.5, 0.01],
+      "u": "growth of spending per household from 1996 to 2012, after inflation, on pets' care and on people's own; share of pets with insurance, at most",
+      "s": "pet-care",
+      "n": "Read as about 60% and almost 50%."
+    },
+    "drugDeaths": {
+      "v": [0.33, 0.23, 0.33],
+      "u": "Medicare's drug plan: a price this much higher, drug use this much lower, deaths in a month this much higher",
+      "s": "drug-deaths",
+      "n": "The version of 2021. A later version puts it this way: a budget that is $100 a month smaller raises deaths by 14%."
+    },
+    "sold": {
+      "v": [10600, 21200, 0.01, 0.3],
+      "u": "today's catastrophic plans: deductible in 2026 for one person and for a family, $; share of marketplace members who had one in 2025, at most; share with a bronze plan",
+      "s": "kff-catastrophic"
+    },
+    "directCare": {
+      "v": [150, 300],
+      "u": "$ a month for a membership at a doctor’s practice that can be paid from a health savings account since 2026: for one person, for more than one",
+      "s": "direct-care"
+    },
+    "singapore": {
+      "v": [0.83],
+      "u": "share of hospital admissions in Singapore that were in public hospitals, 2025",
+      "s": "singapore"
+    },
+    "cashPrices": {
+      "v": [0.47],
+      "u": "share of cases in which a hospital’s cash price was no higher than what a typical insurer paid there, for 70 services that can be planned",
+      "s": "cash-prices"
+    },
+    "shoppable": {
+      "v": [0.43, 0.07],
+      "u": "most of private spending that goes to care one can shop for; patients’ own money for such care as a share of all spending",
+      "s": "shoppable"
     }
   },
   "states": {
@@ -648,6 +812,149 @@
       "s": "ai-savings"
     }
   },
+  "basics": {
+    "kneeStaff": {
+      "v": [925, 980],
+      "u": "$ of staff for a new hip or knee, measured by the minute: in the operating room, after it",
+      "s": "knee-staff",
+      "n": "8,647 operations in two hospitals, 2015 to 2020. The surgeon is not included."
+    },
+    "xrayCost": {
+      "v": [13.98, 13.98],
+      "u": "$ that an X-ray of the leg costs, measured by the minute",
+      "s": "xray-cost"
+    },
+    "mriCost": {
+      "v": [249, 0.622],
+      "u": "$ that an MRI scan of the breast costs, measured by the minute, and the share of it that is the machine",
+      "s": "breast-mri"
+    },
+    "cataractCost": {
+      "v": [1486, 412],
+      "u": "$ that a simple cataract operation costs, measured by the minute with the overhead of the operating room, and $ of supplies",
+      "s": "cataract-cost"
+    },
+    "dialysisCost": {
+      "v": [284, 0.37, 0.27],
+      "u": "$ that a dialysis session costs, and the shares of it for staff and for overhead, 2024",
+      "s": "medpac-dialysis",
+      "n": "The smallest fifth of the centers lose 11.6% on Medicare patients. The largest fifth earn 11.3%."
+    },
+    "operatingMinute": {
+      "v": [37.37, 16.43],
+      "u": "$ that a minute in an operating room costs, and the part of it that is overhead of the hospital, California 2014",
+      "s": "operating-minute"
+    },
+    "operatingMinuteNow": {
+      "v": [57.71, 0.54],
+      "u": "$ that the same minute cost in 2022, and how much it had risen since 2014",
+      "s": "operating-minute-22"
+    },
+    "labMinutes": {
+      "v": [1, 2],
+      "u": "minutes of staff time in the lab for a blood count or a metabolic panel",
+      "s": "lab-minutes"
+    },
+    "kneeSupplies": {
+      "v": [2809, 816, 1238],
+      "u": "$ for a new knee at one group of hospitals, 2015 to 2017: the joint, other supplies, staff in the operating room",
+      "s": "knee-supplies"
+    },
+    "jointHospitals": {
+      "v": [1.17, 1.17],
+      "u": "cost of a stay in hospitals that only treat bones and joints, over the cost of the same stay in other hospitals nationwide, 2002",
+      "s": "joint-hospitals",
+      "n": "The difference is too uncertain to be sure of."
+    },
+    "smallProcedures": {
+      "v": [0.037, 0.04],
+      "u": "small procedures with 10 days of visits in their price: share with any visit afterward, and visits for each one on Medicare's list",
+      "s": "later-visits",
+      "n": "1.4 million procedures of all sizes in nine states, July 2017 to June 2018."
+    },
+    "scansPerScanner": {
+      "v": [2385, 3042, 8004],
+      "u": "scans that an MRI scanner makes in a year: US in 2020 and in 2012, France in 2019",
+      "s": "scanner-use"
+    },
+    "stentTender": {
+      "v": [13000, 700],
+      "u": "yuan that a heart stent cost in China before and after a national tender in 2020",
+      "s": "stent-tender",
+      "n": "The same makes from the same firms became 93% cheaper."
+    },
+    "jointTender": {
+      "v": [32000, 5000],
+      "u": "yuan that an artificial knee cost in China before and after a national tender in 2021",
+      "s": "joint-tender"
+    },
+    "lens": {
+      "v": [70, 2],
+      "u": "$ for the lens of a cataract operation before and after an Indian eye hospital began to make its own",
+      "s": "aravind",
+      "n": "Its surgeons each do about 2,000 operations a year. Elsewhere in India it is 300."
+    },
+    "recordsAbroad": {
+      "v": [90.2, 59.1],
+      "u": "minutes a day that a doctor or nurse in an office works in the electronic record: US, other countries, 2019",
+      "s": "records-abroad",
+      "n": "348 US systems and 23 others, all with software of the same company."
+    },
+    "aiNotes": {
+      "v": [16, 13.4, 0.49, 167],
+      "u": "five US systems, for every 8 hours of appointments: minutes saved on notes and on all record work; more visits a week; $ billed more a month",
+      "s": "notes-doctors",
+      "n": "8,581 clinicians, of whom 1,809 used software that listens and writes. Those who used it for half their notes or more saved 21.3 minutes of record work."
+    },
+    "nurseNotes": {
+      "v": [18, 18],
+      "u": "minutes a nurse saves in a 12-hour shift with shorter forms",
+      "s": "notes-nurses"
+    },
+    "noteRules": {
+      "v": [0.081, -0.111],
+      "u": "change in the length of a doctor’s note, and in the minutes it takes to write, May 2020 to April 2023",
+      "s": "note-length",
+      "n": "1.7 billion notes by 166,318 clinicians. In 2021 the AMA and Medicare had made parts of the note optional that used to decide what a visit pays."
+    },
+    "oneFormat": {
+      "v": [40, 60, 37.7],
+      "u": "$ million that one electronic format for every bill saves in Minnesota, least and most, and $ billion that the state spent on health care in 2010",
+      "s": "minnesota-billing",
+      "n": "In force since 2009. The state never counted the savings. The number is its own estimate, made from studies elsewhere."
+    },
+    "surgeryTime": {
+      "v": [31.8, 0.25],
+      "u": "minutes, and share of the time, that an operation without a night in the hospital saves in a surgery center",
+      "s": "surgery-centers"
+    },
+    "sameItem": {
+      "v": [0.18, 0.039, 0.016],
+      "u": "how far US hospitals are apart in what they pay for the same item in the same month (standard deviation over mean); what they save when they can see each other’s prices, on items doctors choose and on ordinary ones",
+      "s": "same-item"
+    },
+    "fullBeds": {
+      "v": [0.024, 0.04],
+      "u": "how much less a stay costs in hospitals with 73% of their beds in use than in those with 57% and with 33%, 2012",
+      "s": "beds-and-cost"
+    },
+    "hospitalOutput": {
+      "v": [0.001, 0.001],
+      "u": "growth a year in what an hour of work produces in private hospitals, 1993 to 2023",
+      "s": "hospital-output",
+      "n": "Better results for patients are not counted."
+    },
+    "businessOutput": {
+      "v": [0.021, 0.028, 0.015, 0.023],
+      "u": "the same for all business: 1990 to 2001, until 2007, until 2019, and since",
+      "s": "business-output"
+    },
+    "whoGains": {
+      "v": [0.54, 0.74, 0.13],
+      "u": "part of an extra dollar that private Medicare plans pass on to members: on average, in the counties with the most competition and in those with the least",
+      "s": "who-gains"
+    }
+  },
   "then": {
     "premiumSingle": {
       "v": [2270, 2270],
@@ -665,7 +972,7 @@
       "s": "aha-costs"
     },
     "medicarePaymentToCost": {
-      "v": [1.0, 1.0],
+      "v": [1, 1],
       "u": "Medicare payments relative to hospital cost",
       "s": "aha-costs"
     },

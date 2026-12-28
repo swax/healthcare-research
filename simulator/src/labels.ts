@@ -141,7 +141,8 @@ const FUNDED: Record<string, Label> = {
   nongroup: ['Own plans', 'people buy it themselves'],
   supplement: ['Supplements', 'Medicare supplements, retiree and dental cover'],
 };
-const BAND: readonly Label[] = [
+/** Income groups, as in INCOME_BANDS. */
+export const BAND: readonly Label[] = [
   ['Below poverty', 'below the poverty line'],
   ['1-2x poverty', '1 to 2 times the poverty line'],
   ['2-4x poverty', '2 to 4 times the poverty line'],

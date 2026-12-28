@@ -1,9 +1,24 @@
 // Turns results into tables, for the terminal and for results/REPORT.md.
+import {
+  type Basics,
+  CARE,
+  careIn,
+  CLOCK,
+  JOBS,
+  PACES,
+  type Part,
+  PARTS,
+  PURPOSES,
+  ROLES,
+  WATCHED,
+} from './basics.ts';
+import { type BigBills, LAST_OF_PLAN, type Outside } from './bigbills.ts';
 import type { Balance } from './flows.ts';
 import type { Change, ClaimsReport } from './claims.ts';
 import type { OverTime, Tested } from './follow.ts';
-import { labelOf } from './labels.ts';
+import { BAND, labelOf } from './labels.ts';
 import type { LeverResult } from './levers.ts';
+import type { Limits } from './limits.ts';
 import type { FactorResult, RootCause, Why } from './rootcause.ts';
 import type { Range } from './sensitivity.ts';
 import type { ParamRow } from './params.ts';
@@ -679,6 +694,340 @@ function refuseTables(r: Refusals): Table[] {
 }
 export const refuse = (r: Refusals): void => show(refuseTables(r));
 
+function limitTables({ designs: list, levels }: Limits): Table[] {
+  const kept = (x: number): string => `$${(100 * x).toFixed(1)}`;
+  const other = levels.map((l) => `${signed(l.change)} at ${percent(l.share)} of income`);
+  return [
+    {
+      title: 'If the most that patients pay in a year followed their income',
+      intro:
+        'Simulated, for the people with private insurance and with the same illnesses each time. "Kept" is what the patient keeps of each $100 saved by going to a place that charges a fifth less.',
+      head: [
+        'What patients pay',
+        '>Change in health spending ($ billions)',
+        '>Spending on these people',
+        '>Amount of care',
+        '>Reach the limit',
+        '>Part of the money spent on them',
+        '>Kept, care that can be planned',
+        '>Kept, hospital stays',
+      ],
+      rows: list.map((d) => [
+        d.label,
+        signed(d.change),
+        percent(d.spending, 1),
+        percent(d.care, 1),
+        percent(d.atLimit, 1),
+        percent(d.reached),
+        kept(d.keeps.planned),
+        kept(d.keeps.stays),
+      ]),
+      foot: `The last design is a proposal of 2007 (Furman). The proposal itself expected spending to fall by 13% to 30%. No limit at all is a thought experiment that shows how much the limit matters. Other limits that follow income would change health spending by ${other.join(' and ')} ($ billions).`,
+    },
+    {
+      title: 'What families pay for care in a year, by income',
+      intro:
+        'Families with somebody in a private plan. Premiums are not included. In brackets the share of families who pay more than a tenth of their income.',
+      head: ['Income', '>Families (millions)', ...list.map((d) => `>${d.label}`)],
+      rows: BAND.map(([, name], b) => [
+        name,
+        (list[0]!.families[b]!.count / 1e6).toFixed(1),
+        ...list.map(({ families }) => {
+          const { paid, heavy } = families[b]!;
+          return `${dollars(paid)} (${percent(heavy, heavy > 0 && heavy < 0.1 ? 1 : 0)})`;
+        }),
+      ]),
+    },
+  ];
+}
+export const limits = (l: Limits): void => show(limitTables(l));
+
+type Evidence = Readonly<Record<string, { v: number[] }>>;
+function bigBillTables(b: BigBills, facts: Evidence): Table[] {
+  const { plan, everybody } = b.outside;
+  const both = (name: string, f: (o: Outside) => string): string[] => [name, f(plan), f(everybody)];
+  const millions = (x: number): string => `${(x / 1e6).toFixed(0)} million`;
+  const times = (x: number): string => `${x.toFixed(2)}x`;
+  const all = ({ counter, premiums, taxes }: BigBills['families'][number]['now']): number =>
+    counter + premiums + taxes;
+  const [randChange, randPaid] = facts.rand!.v as [number, number];
+  const [extraBuyers, extraChange] = facts.randExtra!.v as [number, number];
+  let before = 0;
+  return [
+    {
+      title: 'If insurance paid only for big bills: what families would pay directly',
+      intro:
+        'Simulated. A family pays its own bills until they reach a tenth of its income above the poverty line. Beyond that line it pays 5% of each bill, and never more than 14.5% of that income in a year. Check-ups are free, and so is all care below the poverty line. One plan for everybody would pay what all payers together pay today, on average.',
+      head: ['', '>People with private insurance or none', '>Everybody'],
+      rows: [
+        both('People', (o) => millions(o.people)),
+        both('Families', (o) => millions(o.families)),
+        both('What a family pays before the plan starts, on average', (o) => dollars(o.line)),
+        both('Families whose bills go past that line', (o) => percent(o.past)),
+        both('Families who end up paying the most', (o) => percent(o.most)),
+        both('Their visits to doctors and emergency rooms below the line', (o) =>
+          percent(o.visits),
+        ),
+        both('Their billing work below the line', (o) => percent(o.billing)),
+        both('Their bills below the line', (o) => percent(o.money)),
+        both('What they pay of all their bills', (o) => percent(o.paid)),
+        both('Visits below the line, share of all visits in the country', (o) =>
+          percent(o.ofAllVisits),
+        ),
+        both('Billing work below the line, share of all in the country', (o) =>
+          percent(o.ofAllBilling),
+        ),
+      ],
+      foot: `A family of ${b.example.people} that earns ${dollars(b.example.income)} would pay its first ${dollars(b.example.line)} of bills itself, and at most ${dollars(b.example.most)} in a year. ${b.example.bills.map(({ bill, id, pays }) => `${{ visit: 'A visit to the doctor', stay: 'A stay in the hospital', year: 'A very bad year' }[id]} costs ${dollars(bill)}, and it would pay ${dollars(pays)}.`).join(' ')}`,
+    },
+    {
+      title: 'What the plan would save, step by step',
+      intro:
+        'For people with private insurance or none. Medicare and Medicaid stay as they are. Each line includes the ones above it.',
+      head: ['What changes', '>Adds ($ billions)', '>Health spending ($ billions)'],
+      rows: b.steps.map(({ id, label: name, change }) => {
+        const added = change - before;
+        before = change;
+        return [
+          id === LAST_OF_PLAN ? `${name} (end of the plan itself)` : name,
+          signed(added),
+          signed(change),
+        ];
+      }),
+      foot: `RAND estimated the same plan for 2017: ${percent(randChange, 1)} of national spending from less use and from overhead in step with the claims, with people in the plan paying ${percent(randPaid)} of their bills. Counted the same way, the change here is ${signed(b.asRandCounts)} ($ billions). If extra insurance for the small bills may be sold, RAND expects ${percent(extraBuyers)} of people to buy it, and ${percent(extraChange, 1)} in place of ${percent(randChange, 1)}.`,
+    },
+    {
+      title: 'Who would pay, by income',
+      intro:
+        'Per family and year, for families with somebody in the plan: what they pay at the counter, in premiums (with the pay that employers hold back for them) and in taxes for health care. The taxes that pay for the plan follow income the way taxes do today.',
+      head: [
+        'Income',
+        '>Families (millions)',
+        '>Today: counter',
+        '>premiums',
+        '>taxes',
+        '>With the plan: counter',
+        '>premiums',
+        '>taxes',
+        '>In all',
+        '>Amount of care',
+      ],
+      rows: b.families.map(({ families, now, then, care }, k) => [
+        BAND[k]![1],
+        (families / 1e6).toFixed(1),
+        ...[now, then].flatMap((x) => [x.counter, x.premiums, x.taxes].map(dollars)),
+        percent(all(then) / all(now) - 1),
+        percent(care),
+      ]),
+      foot: `People who have private insurance today would get ${percent(-b.care.insured)} less care, and people without insurance ${percent(b.care.uninsured)} more. Families with a lasting illness (diabetes, heart, lung or kidney disease, a stroke or active cancer) would pay ${dollars(b.illness.ill.then)} at the counter in place of ${dollars(b.illness.ill.now)}, and ${percent(b.illness.ill.past)} of them would go past the line. All other families would pay ${dollars(b.illness.others.then)} in place of ${dollars(b.illness.others.now)}. The ${millions(b.others.people)} people outside the plan would pay ${dollars(b.others.taxes)} more in taxes each. Premiums that are left are for teeth and glasses.`,
+    },
+    {
+      title: 'The same plan for everybody, by the price it pays',
+      intro:
+        'Medicare, Medicaid and the military included. The price of drugs stays what all payers together pay today.',
+      head: [
+        'Prices',
+        '>Hospitals',
+        '>Doctors',
+        '>Change in health spending ($ billions)',
+        '>Hospitals losing over 5% a year, more or fewer',
+      ],
+      rows: b.prices.map((p) => [
+        p.label,
+        times(p.hospital),
+        times(p.physician),
+        signed(p.change),
+        plus(p.atRisk),
+      ]),
+      foot: `Prices are multiples of what Medicare pays. The plan would cost as much as today if it paid hospitals ${times(b.even.hospital)} and doctors ${times(b.even.physician)}. Patients in it keep ${dollars(100 * b.keeps.then.planned)} of each $100 they save on care that can be planned, against ${dollars(100 * b.keeps.now.planned)} today, and $${(100 * b.keeps.then.stays).toFixed(1)} on hospital stays, against $${(100 * b.keeps.now.stays).toFixed(1)}. ${percent(b.keeps.then.pastLimit)} of the money would be spent on people who have reached the most they can pay, against ${percent(b.keeps.now.pastLimit)} today.`,
+    },
+  ];
+}
+export const bigBills = (b: BigBills, facts: Evidence): void => show(bigBillTables(b, facts));
+
+function basicsTables(b: Basics): Table[] {
+  const total = b.purposes.reduce((s, x) => s + x.amount, 0);
+  const care = b.purposes.slice(0, CARE.length).reduce((s, x) => s + x.amount, 0);
+  const hours = (f: (h: Basics['day']['hours'][number]) => number): number =>
+    b.day.hours.reduce((s, x) => s + f(x), 0);
+  /** Cents only where they matter. */
+  const money = (x: number | undefined, of: number): string =>
+    x === undefined ? '-' : of < 100 ? `$${x.toFixed(2)}` : dollars(x);
+  return [
+    {
+      title: 'What a service takes, and what it costs',
+      intro:
+        'The care itself is the minutes that somebody works with the patient or on the picture, the things that are used up at what it costs to make them, and the room or machine. The price is what private plans pay in the middle case.',
+      head: [
+        'Service',
+        `>${PARTS.hands}`,
+        `>${PARTS.things}`,
+        `>${PARTS.room}`,
+        '>The care itself',
+        '>Price',
+        '>Part of the price',
+        '>Medicare pays',
+        '>Private price abroad',
+        '>Private price in a hospital',
+      ],
+      rows: b.services.map((s) => [
+        s.label,
+        ...CARE.map((k) => money(s.parts[k], s.price)),
+        money(careIn(s), s.price),
+        money(s.price, s.price),
+        percent(careIn(s) / s.price, careIn(s) < 0.1 * s.price ? 1 : 0),
+        money(s.medicare, s.price),
+        money(s.abroad, s.price),
+        money(s.inHospital, s.price),
+      ]),
+      foot: 'Built from pay, minutes and purchase prices in params/basics.json. What nobody has timed comes from the lists that Medicare keeps for its fees, in data/recipes.json. Private prices are of 2022, Medicare\u2019s of 2026. The source does not say whether the bill of the surgeon is part of the private prices of operations. Medicare pays for few births, so its price for one is worked out from the private one. Prices abroad are those of private insurers, the middle of three to eight countries.',
+    },
+    {
+      title: 'What the price of each service pays for',
+      head: ['Service', ...Object.values(PARTS).map((x) => `>${x}`), '>Price'],
+      rows: b.services.map((s) => [
+        s.label,
+        ...(Object.keys(PARTS) as Part[]).map((k) => money(s.parts[k], s.price)),
+        money(s.price, s.price),
+      ]),
+    },
+    {
+      title: 'Who works on each service, and for how long',
+      intro:
+        'Minutes with the patient, or on the picture, and minutes of the same people around that: getting ready, records, calls, and on a ward the rest of the shift. Pay includes benefits.',
+      head: [
+        'Service',
+        'Who',
+        '>Minutes with the patient',
+        '>Minutes around that',
+        '>$ a minute',
+        '>In all',
+      ],
+      rows: b.services.flatMap((s) =>
+        s.people.map(([role, main, around, each]) => [
+          s.label,
+          ROLES[role],
+          main.toFixed(main < 10 ? 1 : 0),
+          around > 0 ? around.toFixed(around < 10 ? 1 : 0) : '',
+          `$${each.toFixed(2)}`,
+          money((main + around) * each, s.price),
+        ]),
+      ),
+    },
+    {
+      title: 'Medicare\u2019s list of minutes against the clock',
+      intro:
+        'Medicare keeps a list with the minutes that a doctor needs for every service, and its fees rest on it. A committee of the American Medical Association proposes most of them, from surveys among doctors who do the work, and Medicare decides. This is what the list counts for every 10 minutes that somebody timed.',
+      head: ['Work of a doctor', '>Minutes on the list for 10 that were timed'],
+      rows: (Object.keys(CLOCK) as (keyof typeof CLOCK)[]).map((id) => [
+        CLOCK[id],
+        (10 * b.clock[id]).toFixed(0),
+      ]),
+    },
+    {
+      title: 'What a service would take if Medicare\u2019s lists were right',
+      intro:
+        'Everybody\u2019s work, things at what is paid for them, and rooms and machines. Medicare can pay less than its own lists add up to, because it scales them to a total that hardly changes.',
+      head: [
+        'Service',
+        '>As counted here',
+        '>By Medicare\u2019s lists',
+        '>Medicare pays',
+        '>Private plans pay',
+      ],
+      rows: b.services
+        .filter((s) => s.listed !== undefined)
+        .map((s) => [
+          s.label,
+          money(careIn(s) + s.parts.around + s.parts.sellers, s.price),
+          money(s.listed, s.price),
+          money(s.medicare, s.price),
+          money(s.price, s.price),
+        ]),
+    },
+    {
+      title: 'What an MRI scanner costs per scan, by how many it makes',
+      intro:
+        'Medicare\u2019s list has a scanner that costs the same every year. The more scans it makes, the less each of them has to carry. Only the machine, without the people.',
+      head: ['Scanner', '>Scans a year', '>$ of the machine per scan'],
+      rows: b.paces.map((x) => [PACES[x.id], x.scans.toLocaleString('en-US'), dollars(x.each)]),
+    },
+    {
+      title: 'What all health spending is for',
+      intro: `All health spending of 2023 by what the money is for. The first three lines are the care itself: ${percent(care / total)}. The range shows how far each line moves if the shares of the working day, or the cost of making things, are at the ends of what studies found.`,
+      head: ['Purpose', '>$ billions', '>Share', '>Range'],
+      rows: b.purposes.map((x) => [
+        PURPOSES[x.id],
+        billions(x.amount),
+        percent(x.amount / total, 1),
+        x.high - x.low < 1e9 ? '' : `${billions(x.low)} to ${billions(x.high)}`,
+      ]),
+    },
+    {
+      title: 'The working day of those who treat patients',
+      intro: `What people with a watch, or the record itself, have counted. If work on records took ${percent(b.notNeeded)} less, as in other countries, the last column would be free for patients.`,
+      head: [
+        'Who',
+        '>With patients',
+        '>On records',
+        '>Everything else',
+        '>Minutes a day on records that other countries do without',
+      ],
+      rows: b.workdays
+        .filter((d) => d.measured)
+        .map((d) => [
+          WATCHED[d.id],
+          percent(d.withPatients),
+          percent(d.onRecords),
+          percent(1 - d.withPatients - d.onRecords),
+          (d.onRecords * b.notNeeded * 480).toFixed(0),
+        ]),
+    },
+    {
+      title: 'Hours of paid work for each day of a patient in a hospital',
+      intro: `General hospitals, 2023. Care without a stay counts as days, by what is charged for it: ${(b.day.days / 1e6).toFixed(0)} million days in all.`,
+      head: ['Who', '>Hours paid', '>Of them with the patient'],
+      rows: [
+        ...b.day.hours.map((h) => [
+          JOBS[h.kind],
+          h.paid.toFixed(1),
+          h.withPatient > 0 ? h.withPatient.toFixed(1) : '',
+        ]),
+        ['All', hours((h) => h.paid).toFixed(1), hours((h) => h.withPatient).toFixed(1)],
+      ],
+      foot: 'Doctors with a practice of their own come on top.',
+    },
+    {
+      title: 'What providers could do without for the same care',
+      intro:
+        'What each change would save hospitals, doctors and other providers, $ billions a year, and who would no longer get the money. Jobs are those of providers themselves that this much pay stands for. What payers get back is in the table of levers.',
+      head: [
+        'Change',
+        '>Saved',
+        '>Range',
+        '>Doctors',
+        '>Nurses, clinical staff',
+        '>Office staff',
+        '>Makers of supplies',
+        '>Everyone else',
+        '>Jobs',
+      ],
+      rows: b.savings.map(({ label: name, saved, low, high, from, jobs }) => [
+        name,
+        billions(saved),
+        `${billions(low)} to ${billions(high)}`,
+        billions(add(from, 'doctors')),
+        billions(add(from, 'nurses', 'caregivers')),
+        billions(add(from, 'office')),
+        billions(add(from, 'suppliers')),
+        billions(add(from, 'support', 'buildings', 'untraced')),
+        `${(Math.round(jobs / 1e4) * 1e4).toLocaleString('en-US')}`,
+      ]),
+    },
+  ];
+}
+export const basics = (b: Basics): void => show(basicsTables(b));
+
 type Programs = Readonly<Record<string, readonly number[]>>;
 function statesTables(s: StatesReport, raises: Raises, programs: Programs): Table[] {
   const both = (label: string, f: (g: StateGroup) => string): string[] => [
@@ -801,6 +1150,7 @@ const GROUPS: Record<LeverResult['group'], string> = {
   simple: 'Simple care',
   drugs: 'Drug prices',
   paperwork: 'Paperwork and overhead',
+  lean: 'The same care with less',
   use: 'Amount of care',
   coverage: 'Coverage',
   market: 'Making the market work',
@@ -825,6 +1175,8 @@ function comparable(r: LeverResult): number | undefined {
     case 'ma-parity':
       return -(r.households.taxes ?? 0) / 1e9;
     case 'antitrust':
+    case 'oon-cap':
+    case 'oon-usual':
     case 'transparency':
       return 100 * r.privatePrices.hospital;
     case 'quick-clinics':
@@ -841,6 +1193,8 @@ const EVIDENCE_KEY: Record<string, string> = {
   'low-value': 'lowValue',
   'ma-parity': 'medicareAdvantage',
   antitrust: 'antitrust',
+  'oon-cap': 'fallback200',
+  'oon-usual': 'fallbackUsual',
   transparency: 'transparency',
   'quick-clinics': 'quickClinics',
   'wider-roles': 'widerRoles',
@@ -859,8 +1213,17 @@ function leverTables(
     {
       title: 'What each lever does to national health spending',
       intro:
-        '$ billions per year once prices and costs have settled, at 2023 levels. Negative means lower spending.',
-      head: ['Lever', 'Type', '>Change', '>Range', '>Share', '>Amount of care', 'Effect size from'],
+        '$ billions per year once prices and costs have settled, at 2023 levels. Negative means lower spending. The amount of care is given twice: with what patients do when their part of the bill changes, and if hospitals and doctors also did 1% less for every 1% less in pay, or more for more. Studies disagree on the second.',
+      head: [
+        'Lever',
+        'Type',
+        '>Change',
+        '>Range',
+        '>Share',
+        '>Amount of care',
+        '>If sellers follow their pay',
+        'Effect size from',
+      ],
       rows: rows.map((r) => [
         r.label,
         GROUPS[r.group],
@@ -868,8 +1231,18 @@ function leverTables(
         `${signed(ranges[r.id]!.low)} to ${signed(ranges[r.id]!.high)}`,
         percent(r.percent, 1),
         percent(r.care, 1),
+        percent(r.careOffered, 1),
         { model: 'simulation', imported: 'published work', assumed: 'assumption' }[r.basis],
       ]),
+    },
+    {
+      title: 'How much of what providers save reaches payers',
+      intro:
+        'Some changes let hospitals and doctors do the same care for less. $ billions per year. The rest stays with them as pay, as other spending or as surplus.',
+      head: ['Lever', '>Providers need less', '>Health spending', '>Part that reaches payers'],
+      rows: rows
+        .filter((r) => r.saved > 0 && (r.group === 'paperwork' || r.group === 'lean'))
+        .map((r) => [r.label, signed(-r.saved), signed(r.change), percent(-r.change / r.saved)]),
     },
     {
       title: 'Who keeps the savings',
@@ -1046,12 +1419,15 @@ export function report(r: {
   claims: ClaimsReport;
   overTime: OverTime & { raises: Raises };
   refuse: Refusals;
+  limits: Limits;
+  bigBills: BigBills;
+  basics: Basics;
   states: StatesReport;
   programs: Programs;
   portraits: Record<string, Trace>;
   levers: LeverResult[];
   ranges: Record<string, Range>;
-  evidence: unknown;
+  evidence: { bigBills: Evidence };
   calibration: Calibration;
   then: ThenAndNow;
 }): string {
@@ -1064,6 +1440,9 @@ export function report(r: {
     ...claimsTables(r.claims, r.why.dollar.perPoint),
     ...overTimeTables(r.overTime),
     ...refuseTables(r.refuse),
+    ...limitTables(r.limits),
+    ...bigBillTables(r.bigBills, r.evidence.bigBills),
+    ...basicsTables(r.basics),
     ...statesTables(r.states, r.overTime.raises, r.programs),
     ...leverTables(r.levers, r.ranges, r.evidence),
     ...thenTables(r.then),

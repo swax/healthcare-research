@@ -1,0 +1,769 @@
+{
+ "services": [
+  {
+   "id": "visit",
+   "label": "Visit to the family doctor",
+   "price": 136.2,
+   "medicare": 111.639,
+   "parts": {
+    "hands": 53.9409,
+    "things": 1.939,
+    "room": 3.685,
+    "around": 49.3293,
+    "sellers": 3.601,
+    "rest": 0,
+    "beyond": 23.7048
+   },
+   "people": [
+    [
+     "familyDoctor",
+     18.5,
+     17.3,
+     2.2003
+    ],
+    [
+     "medicalAssistant",
+     23.5,
+     20,
+     0.563202
+    ]
+   ],
+   "things": [
+    [
+     "gloves, paper and other supplies",
+     5.54,
+     1.939
+    ]
+   ],
+   "rooms": [
+    [
+     "examRoom",
+     33.5,
+     3.685
+    ]
+   ],
+   "listed": 115.171
+  },
+  {
+   "id": "bloodTest",
+   "label": "Blood test (metabolic panel)",
+   "price": 8.35,
+   "inHospital": 51,
+   "parts": {
+    "hands": 4.64157,
+    "things": 0.6335,
+    "room": 0.2,
+    "around": 0,
+    "sellers": 1.1765,
+    "rest": 1.69843,
+    "beyond": 0
+   },
+   "people": [
+    [
+     "bloodDrawer",
+     6.1,
+     0,
+     0.558173
+    ],
+    [
+     "labTechnologist",
+     1.5,
+     0,
+     0.824475
+    ]
+   ],
+   "things": [
+    [
+     "needle, tube and chemicals",
+     1.81,
+     0.6335
+    ]
+   ],
+   "rooms": [
+    [
+     "labMachines",
+     1,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "xray",
+   "label": "Chest X-ray",
+   "price": 64,
+   "medicare": 33,
+   "inHospital": 227,
+   "abroad": 44,
+   "parts": {
+    "hands": 9.04214,
+    "things": 0.2065,
+    "room": 1.6,
+    "around": 7.54036,
+    "sellers": 0.3835,
+    "rest": 14.2275,
+    "beyond": 31
+   },
+   "people": [
+    [
+     "radiologist",
+     1.3,
+     0.7,
+     3.46769
+    ],
+    [
+     "imagingTechnologist",
+     4.7,
+     5.3,
+     0.964712
+    ]
+   ],
+   "things": [
+    [
+     "a gown",
+     0.59,
+     0.2065
+    ]
+   ],
+   "rooms": [
+    [
+     "xrayRoom",
+     10,
+     1.6
+    ]
+   ],
+   "listed": 52.5757
+  },
+  {
+   "id": "mri",
+   "label": "MRI scan of a knee",
+   "price": 566,
+   "medicare": 204,
+   "abroad": 454,
+   "parts": {
+    "hands": 84.37,
+    "things": 0.504,
+    "room": 136.62,
+    "around": 39.0352,
+    "sellers": 0.936,
+    "rest": 0,
+    "beyond": 304.535
+   },
+   "people": [
+    [
+     "radiologist",
+     9.4,
+     4.7,
+     3.46769
+    ],
+    [
+     "scannerTechnologist",
+     45.86,
+     20.14,
+     1.12895
+    ]
+   ],
+   "things": [
+    [
+     "a gown, a pillow case and earplugs",
+     1.44,
+     0.504
+    ]
+   ],
+   "rooms": [
+    [
+     "scanner",
+     33,
+     136.62
+    ]
+   ],
+   "listed": 290.961
+  },
+  {
+   "id": "cataract",
+   "label": "Cataract operation on one eye",
+   "price": 2224,
+   "medicare": 1717,
+   "abroad": 2226,
+   "parts": {
+    "hands": 533.6,
+    "things": 145.395,
+    "room": 170.647,
+    "around": 95.0993,
+    "sellers": 270.02,
+    "rest": 502.238,
+    "beyond": 507
+   },
+   "people": [
+    [
+     "eyeSurgeon",
+     51.69,
+     25,
+     2.90285
+    ],
+    [
+     "medicalAssistant",
+     64.61,
+     40,
+     0.563202
+    ],
+    [
+     "nurseAnesthetist",
+     42.9,
+     0,
+     2.81416
+    ],
+    [
+     "surgicalTechnologist",
+     32,
+     0,
+     0.801245
+    ],
+    [
+     "nurse",
+     162.8,
+     0,
+     1.23339
+    ]
+   ],
+   "things": [
+    [
+     "the new lens",
+     170.66,
+     59.731
+    ],
+    [
+     "other supplies",
+     241.44,
+     84.504
+    ],
+    [
+     "supplies for the visits afterward",
+     3.315,
+     1.16025
+    ]
+   ],
+   "rooms": [
+    [
+     "operatingRoom",
+     32,
+     166.4
+    ],
+    [
+     "examRoom",
+     38.61,
+     4.2471
+    ]
+   ]
+  },
+  {
+   "id": "knee",
+   "label": "Knee replacement",
+   "price": 26340,
+   "medicare": 14275,
+   "abroad": 10903,
+   "parts": {
+    "hands": 1922.15,
+    "things": 1742.5,
+    "room": 1000.83,
+    "around": 1086.37,
+    "sellers": 3358.3,
+    "rest": 5164.85,
+    "beyond": 12065
+   },
+   "people": [
+    [
+     "orthopedist",
+     169.93,
+     90,
+     3.40611
+    ],
+    [
+     "medicalAssistant",
+     74.12,
+     40,
+     0.563202
+    ],
+    [
+     "physicianAssistant",
+     131,
+     0,
+     1.68406
+    ],
+    [
+     "nurseAnesthetist",
+     131,
+     0,
+     2.81416
+    ],
+    [
+     "surgicalTechnologist",
+     131,
+     0,
+     0.801245
+    ],
+    [
+     "nurse",
+     373.172,
+     539.028,
+     1.23339
+    ],
+    [
+     "therapist",
+     60,
+     0,
+     1.33596
+    ],
+    [
+     "aide",
+     127.008,
+     175.392,
+     0.527136
+    ]
+   ],
+   "things": [
+    [
+     "the artificial joint",
+     4278,
+     1454.52
+    ],
+    [
+     "other supplies",
+     815.57,
+     285.45
+    ],
+    [
+     "supplies for the visits afterward",
+     7.2267,
+     2.52935
+    ]
+   ],
+   "rooms": [
+    [
+     "operatingRoom",
+     131,
+     681.2
+    ],
+    [
+     "bed",
+     2.1,
+     315
+    ],
+    [
+     "examRoom",
+     42.12,
+     4.6332
+    ]
+   ]
+  },
+  {
+   "id": "birth",
+   "label": "Childbirth without complications",
+   "price": 8655,
+   "medicare": 4555,
+   "abroad": 2588.5,
+   "parts": {
+    "hands": 1644.53,
+    "things": 35,
+    "room": 300,
+    "around": 847.07,
+    "sellers": 65,
+    "rest": 1663.4,
+    "beyond": 4100
+   },
+   "people": [
+    [
+     "obstetrician",
+     247.5,
+     50,
+     2.51685
+    ],
+    [
+     "medicalAssistant",
+     6,
+     0,
+     0.563202
+    ],
+    [
+     "nurse",
+     728.64,
+     513.36,
+     1.23339
+    ],
+    [
+     "anesthesiologist",
+     18,
+     0,
+     3.09837
+    ],
+    [
+     "aide",
+     120.96,
+     167.04,
+     0.527136
+    ]
+   ],
+   "things": [
+    [
+     "supplies and medicine",
+     100,
+     35
+    ]
+   ],
+   "rooms": [
+    [
+     "bed",
+     2,
+     300
+    ]
+   ]
+  },
+  {
+   "id": "dialysis",
+   "label": "One dialysis session",
+   "price": 1185,
+   "medicare": 297,
+   "parts": {
+    "hands": 58.46,
+    "things": 17.85,
+    "room": 51,
+    "around": 0,
+    "sellers": 33.15,
+    "rest": 136.54,
+    "beyond": 888
+   },
+   "people": [
+    [
+     "medicalAssistant",
+     60,
+     0,
+     0.563202
+    ],
+    [
+     "nurse",
+     20,
+     0,
+     1.23339
+    ]
+   ],
+   "things": [
+    [
+     "filters, tubes, drugs and lab tests",
+     51,
+     17.85
+    ]
+   ],
+   "rooms": [
+    [
+     "dialysisStation",
+     1,
+     51
+    ]
+   ]
+  },
+  {
+   "id": "semaglutide",
+   "label": "Ozempic for a month",
+   "price": 861,
+   "medicare": 274,
+   "abroad": 109,
+   "parts": {
+    "hands": 0,
+    "things": 4.73,
+    "room": 0,
+    "around": 0,
+    "sellers": 269.27,
+    "rest": 0,
+    "beyond": 587
+   },
+   "people": [],
+   "things": [
+    [
+     "the drug and its pen",
+     274,
+     4.73
+    ]
+   ],
+   "rooms": []
+  }
+ ],
+ "clock": {
+  "cataract": 0.995025,
+  "visit": 1.07542,
+  "xray": 3.07692,
+  "scans": 2.13,
+  "heartTests": 4,
+  "mammograms": 1.67,
+  "operations": 1.37
+ },
+ "laterVisits": 0.39,
+ "paces": [
+  {
+   "id": "us2020",
+   "scans": 2385,
+   "each": 190.36
+  },
+  {
+   "id": "us2012",
+   "scans": 3042,
+   "each": 149.247
+  },
+  {
+   "id": "list",
+   "scans": 4091,
+   "each": 110.98
+  },
+  {
+   "id": "france",
+   "scans": 8004,
+   "each": 56.7228
+  }
+ ],
+ "purposes": [
+  {
+   "id": "hands",
+   "amount": 583420624080,
+   "low": 414586000000,
+   "high": 857655354280
+  },
+  {
+   "id": "things",
+   "amount": 321366666940,
+   "low": 226164455500,
+   "high": 457091317000
+  },
+  {
+   "id": "room",
+   "amount": 416841815000,
+   "low": 416841815000,
+   "high": 416841815000
+  },
+  {
+   "id": "records",
+   "amount": 426514000000,
+   "low": 304200367280,
+   "high": 534301000000
+  },
+  {
+   "id": "beside",
+   "amount": 622767000000,
+   "low": 240744941520,
+   "high": 913915774640
+  },
+  {
+   "id": "support",
+   "amount": 74290140000,
+   "low": 74290140000,
+   "high": 74290140000
+  },
+  {
+   "id": "offices",
+   "amount": 364450100000,
+   "low": 364450100000,
+   "high": 364450100000
+  },
+  {
+   "id": "bought",
+   "amount": 603354000000,
+   "low": 603354000000,
+   "high": 603354000000
+  },
+  {
+   "id": "sellers",
+   "amount": 785909883060,
+   "low": 650185233000,
+   "high": 881112094500
+  },
+  {
+   "id": "insurers",
+   "amount": 371051000000,
+   "low": 371051000000,
+   "high": 371051000000
+  },
+  {
+   "id": "kept",
+   "amount": 125878687000,
+   "low": 125878687000,
+   "high": 125878687000
+  },
+  {
+   "id": "public",
+   "amount": 229481000000,
+   "low": 229481000000,
+   "high": 229481000000
+  }
+ ],
+ "day": {
+  "days": 363313000,
+  "hours": [
+   {
+    "kind": "nurses",
+    "paid": 9.68322,
+    "withPatient": 3.0018
+   },
+   {
+    "kind": "otherClinical",
+    "paid": 6.30069,
+    "withPatient": 2.83531
+   },
+   {
+    "kind": "aides",
+    "paid": 3.83347,
+    "withPatient": 1.61006
+   },
+   {
+    "kind": "physicians",
+    "paid": 1.02688,
+    "withPatient": 0.174569
+   },
+   {
+    "kind": "admin",
+    "paid": 5.72025,
+    "withPatient": 0
+   },
+   {
+    "kind": "otherStaff",
+    "paid": 2.37601,
+    "withPatient": 0
+   }
+  ]
+ },
+ "workdays": [
+  {
+   "id": "officeDoctors",
+   "withPatients": 0.27,
+   "onRecords": 0.49,
+   "measured": true
+  },
+  {
+   "id": "hospitalDoctors",
+   "withPatients": 0.17,
+   "onRecords": 0.34,
+   "measured": true
+  },
+  {
+   "id": "dentists",
+   "withPatients": 0.6,
+   "onRecords": 0.1,
+   "measured": false
+  },
+  {
+   "id": "nurses",
+   "withPatients": 0.31,
+   "onRecords": 0.25,
+   "measured": true
+  },
+  {
+   "id": "otherClinical",
+   "withPatients": 0.45,
+   "onRecords": 0.2,
+   "measured": false
+  },
+  {
+   "id": "aides",
+   "withPatients": 0.42,
+   "onRecords": 0.04,
+   "measured": true
+  }
+ ],
+ "notNeeded": 0.345,
+ "savings": [
+  {
+   "id": "ai-notes",
+   "label": "Software writes the notes",
+   "saved": 26065739092,
+   "from": {
+    "doctors": 14615200000,
+    "nurses": 11450560500
+   },
+   "jobs": 130839,
+   "low": 0,
+   "high": 41351554260
+  },
+  {
+   "id": "short-records",
+   "label": "Records as short as in other countries",
+   "saved": 147147000000,
+   "from": {
+    "doctors": 76792500000,
+    "nurses": 39504433725,
+    "caregivers": 30850257144
+   },
+   "jobs": 880012,
+   "low": 30420000000,
+   "high": 267151000000
+  },
+  {
+   "id": "lean-offices",
+   "label": "Offices as lean as in the Netherlands",
+   "saved": 128327000000,
+   "from": {
+    "office": 79085671700,
+    "untraced": 49241000000
+   },
+   "jobs": 851935,
+   "low": 59136700000,
+   "high": 301597000000
+  },
+  {
+   "id": "fuller-beds",
+   "label": "Fuller hospitals: 80% of beds in use, not 65%",
+   "saved": 64106568045,
+   "from": {
+    "nurses": 16218900000,
+    "caregivers": 12058800000,
+    "office": 7704460000,
+    "support": 2019510000,
+    "buildings": 7363600000,
+    "untraced": 18741300000
+   },
+   "jobs": 347394,
+   "low": 28491808020,
+   "high": 92598376065
+  },
+  {
+   "id": "focused-surgery",
+   "label": "Day surgery in places that do nothing else",
+   "saved": 19843600000,
+   "from": {
+    "nurses": 5020400000,
+    "caregivers": 3732690000,
+    "office": 2384840000,
+    "support": 625121000,
+    "buildings": 2279330000,
+    "untraced": 5801190000
+   },
+   "jobs": 107533,
+   "low": 0,
+   "high": 41340800000
+  },
+  {
+   "id": "better-buying",
+   "label": "Every provider buys supplies as cheaply as the best quarter",
+   "saved": 56296506000,
+   "from": {
+    "suppliers": 56296506000
+   },
+   "jobs": 0,
+   "low": 14074126500,
+   "high": 140741265000
+  },
+  {
+   "id": "lean",
+   "label": "The same care with less, in every way at once",
+   "saved": 406074000000,
+   "from": {
+    "doctors": 76792500000,
+    "nurses": 58647100000,
+    "caregivers": 45561900000,
+    "office": 86877800000,
+    "support": 2608560000,
+    "suppliers": 56296500000,
+    "buildings": 9511390000,
+    "untraced": 69778200000
+   },
+   "jobs": 2138380,
+   "low": 131011000000,
+   "high": 810311000000
+  }
+ ]
+}

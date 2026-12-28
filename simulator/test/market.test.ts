@@ -73,8 +73,8 @@ test('repairs to the market save less than rules on prices', () => {
   assert.ok(repaired!.change > perfect!.change && perfect!.change > rules!.change);
   // "Rules on prices would save more than twice as much."
   assert.ok(rules!.change < 2 * repaired!.change);
-  // "That is the low end of what the rules would save."
-  assert.ok(Math.abs(repaired!.low / rules!.high - 1) < 0.05, `${repaired!.low}, ${rules!.high}`);
+  between((-1000 * repaired!.change) / sim.total, 0.0375, 0.045, 'about 4%');
+  between(repaired!.low / rules!.change, 0.85, 0.97, 'at best a little less than the rules');
   // Taking the government's list of fees away saves nothing.
   assert.ok(policy('fees-bargain').low > 0);
   const { gap, us } = sim.why.gap;

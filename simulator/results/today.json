@@ -5,7 +5,7 @@
   {
    "node": "people/uninsured",
    "in": 0,
-   "out": 117281000000
+   "out": 117530000000
   },
   {
    "node": "provider/hospital",
@@ -35,22 +35,22 @@
   {
    "node": "payer/private",
    "in": 1511170000000,
-   "out": 1511174000000
+   "out": 1511170000000
   },
   {
    "node": "people/employer",
    "in": 0,
-   "out": 3258590000000
+   "out": 3260270000000
   },
   {
    "node": "people/nongroup",
    "in": 0,
-   "out": 223190000000
+   "out": 221489000000
   },
   {
    "node": "people/medicaid",
    "in": 0,
-   "out": 82309200000
+   "out": 82310300000
   },
   {
    "node": "payer/medicaid",
@@ -65,22 +65,22 @@
   {
    "node": "people/medicare",
    "in": 0,
-   "out": 509395000000
+   "out": 509279000000
   },
   {
    "node": "payer/medicare",
-   "in": 1046385000000,
-   "out": 1046385000000
+   "in": 1046380000000,
+   "out": 1046390000000
   },
   {
    "node": "people/medicareAdvantage",
    "in": 0,
-   "out": 343900000000
+   "out": 343785000000
   },
   {
    "node": "people/military",
    "in": 0,
-   "out": 41748800000
+   "out": 41748100000
   },
   {
    "node": "payer/military",
@@ -119,8 +119,8 @@
   },
   {
    "node": "employers",
-   "in": 1202650000000,
-   "out": 1202650000000
+   "in": 1204140000000,
+   "out": 1204140000000
   },
   {
    "node": "government/federal",
@@ -192,50 +192,50 @@
   {
    "coverage": 0,
    "people": 24850000,
-   "spending": 1748.46,
-   "oop": 1734.25
+   "spending": 1759.73,
+   "oop": 1745.52
   },
   {
    "coverage": 1,
    "people": 157497000,
-   "spending": 8416.63,
-   "oop": 1617.12
+   "spending": 8425.84,
+   "oop": 1617.95
   },
   {
    "coverage": 2,
    "people": 17500000,
-   "spending": 11402.1,
-   "oop": 2284.2
+   "spending": 11311.6,
+   "oop": 2270.94
   },
   {
    "coverage": 3,
    "people": 61000000,
-   "spending": 11566,
-   "oop": 475.26
+   "spending": 11563.2,
+   "oop": 475.253
   },
   {
    "coverage": 4,
    "people": 7000000,
-   "spending": 2672.68,
-   "oop": 263.564
+   "spending": 2672.91,
+   "oop": 263.565
   },
   {
    "coverage": 5,
    "people": 33252000,
-   "spending": 22070.8,
-   "oop": 2827.36
+   "spending": 22098.1,
+   "oop": 2821.32
   },
   {
    "coverage": 6,
    "people": 31948000,
-   "spending": 19388.4,
-   "oop": 2543.71
+   "spending": 19355.7,
+   "oop": 2539.42
   },
   {
    "coverage": 7,
    "people": 4953000,
-   "spending": 8560.2,
-   "oop": 790.838
+   "spending": 8551.47,
+   "oop": 790.576
   }
  ]
 }

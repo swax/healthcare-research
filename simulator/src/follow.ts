@@ -1,5 +1,5 @@
 // What comes first, high prices or high costs? One year cannot tell. So this follows hospitals from
-// 2016 to 2024 and asks four things:
+// 2016 to 2024 and asks five things:
 //
 //   - Prices. Do private prices in insurance claims rise after a hospital's costs rose?
 //   - Extra money. Medicaid sometimes pays a hospital far more, or far less, from one year to the
@@ -7,6 +7,7 @@
 //   - Extra costs. In 2021 and 2022 nurses were scarce, and hospitals had to hire temporary staff at
 //     far higher pay. Does income follow?
 //   - Timing. If one of the two grew, income or spending, does the other grow later?
+//   - Fuller beds. If a hospital treats more people than before, how much more does it spend?
 //
 // Every hospital is compared with itself some years before, for the same amount of care, and that
 // change with the changes at other hospitals in its state. Whatever happens to all hospitals of a
@@ -443,6 +444,46 @@ export function timing(hospitals: readonly Followed[], years: number): Timing {
   return { years, cases: cases.length, afterIncome: after(0), afterSpending: after(1) };
 }
 
+/** What a hospital spends when it treats more people, in % for each 1% more care. */
+export interface Fuller {
+  /** First and last years compared. */
+  from: Years;
+  to: Years;
+  cases: number;
+  spending: Change;
+  payroll: Change;
+}
+/**
+ * If beds, machines and staff were always just enough, 1% more care would cost 1% more. The less it
+ * costs, the more of the hospital was standing ready anyway. Mistakes in the number of patients
+ * would look like that too. So stays, and the days in them, which are counted apart, have to agree.
+ */
+export function whenFuller(hospitals: readonly Followed[], from: Years, to: Years): Fuller {
+  const cases = hospitals.flatMap((h) => {
+    const span = pair(h, from, to);
+    return span?.every((x) => sickness(x) > 0) ? [{ h, a: span[0], b: span[1] }] : [];
+  });
+  const grown = (f: (x: Flows) => number): number[] =>
+    trimmed(cases.map(({ a, b }) => growth(a, b, f)));
+  const sicker = grown(sickness);
+  const after = (f: (x: Flows) => number): Change =>
+    change(
+      fit({
+        effect: grown(f),
+        causes: [grown(allCare), sicker],
+        instead: [grown((x) => x.days * beside(x)), sicker],
+        weight: cases.map(({ a }) => Math.sqrt(a.income / 1e8)),
+        within: cases.map((c) => c.h.state),
+        alike: cases.map((c) => c.h.company),
+      }),
+    );
+  return {
+    ...{ from, to, cases: cases.length },
+    spending: after((x) => x.spending),
+    payroll: after((x) => x.payroll + x.temporary),
+  };
+}
+
 /** Change in private prices, in %, and at how many hospitals. */
 export type Priced = Change & { hospitals: number };
 /** How prices in claims changed from round 4 to round 5, in %, for one unit of a cause. */
@@ -611,6 +652,7 @@ export interface OverTime {
   /** After extra costs for temporary staff, from 2018 and 2019 to 2021 and 2022. */
   costs: Tested;
   timing: Timing[];
+  fuller: Fuller[];
 }
 
 /** The states left out: Maryland sets prices itself, and D.C. has too few hospitals to compare. */
@@ -692,5 +734,10 @@ export function follow(everyone: readonly Followed[]): OverTime {
       ],
     },
     timing: [timing(hospitals, 2), timing(hospitals, 4)],
+    fuller: [
+      whenFuller(hospitals, EARLY, BASE),
+      whenFuller(hospitals, BASE, LATE),
+      whenFuller(hospitals, EARLY, LATE),
+    ],
   };
 }

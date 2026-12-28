@@ -1,11 +1,23 @@
 // Command line entry point. Run `npm run sim` to see the commands.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { calibrate, targetsFor } from './accounts.ts';
+import { type Basics, whatCareIsMadeOf } from './basics.ts';
+import { compareBigBills } from './bigbills.ts';
 import { type ClaimsReport, readClaims } from './claims.ts';
 import { pack, packClaims, packHospitals } from './explorer.ts';
 import { balances, type Flow } from './flows.ts';
 import { privateDollar } from './hospitals.ts';
-import { allLevers, type LeverResult, REPAIRED, type Study } from './levers.ts';
+import {
+  allLevers,
+  BIG_MARKET,
+  LEAN_MARKET,
+  type LeverResult,
+  leversOf,
+  REPAIRED,
+  SAY_NO,
+  type Study,
+} from './levers.ts';
+import { compareLimits } from './limits.ts';
 import {
   changedIn1999,
   evidence,
@@ -31,7 +43,7 @@ import { recordYear, thenAndNow } from './then.ts';
 import { buildTown, type CareChange } from './town.ts';
 import { findPortrait, type Portrait, PORTRAITS, tracer } from './trace.ts';
 import { perPersonByCoverage, validate } from './validate.ts';
-import { runEarlierYear, runJobs } from './worker.ts';
+import { runBigBills, runEarlierYear, runJobs, runLimits } from './worker.ts';
 import { buildWorld } from './world.ts';
 
 const RESULTS = new URL('../results/', import.meta.url);
@@ -43,9 +55,12 @@ const HELP = `Usage: npm run sim -- <command> [--agents N] [--seed N]
   why         why the US pays more: the gap split by price and by income
   hospitals   what real hospitals report about their costs, profits and prices, and which moves first
   refuse      where nobody can say no to a price: patients at their limit, emergencies, sole sellers
+  limits      what patients pay, and keep of a saving, if their yearly limit follows income
+  bigbills    insurance for big bills only: what it saves, who pays, and at which price it works
+  basics      what care is made of: minutes, things and rooms, and what the same care could do without
   states      states that require a permit for a new hospital beside the others, and Medicaid's raises
   then        ${THEN} beside today: how much care, at what price, and who paid
-  levers      34 policies: savings, winners, losers and uncertainty
+  levers      50 policies: savings, winners, losers and uncertainty
   trace [who] one simulated person's year (${PORTRAITS.map((p) => p.id).join(', ')}, or a number)
   calibrate   recompute the correction factors for the full population
   all         everything above, saved to simulator/results/ and to the page in simulator/explorer/
@@ -115,6 +130,9 @@ const why = (base: Study['base']): Why => ({
   dollar: privateDollar(base),
 });
 
+const basics = (study: Study): Basics =>
+  whatCareIsMadeOf(study, loadFilings(), (s) => leversOf(s).filter((l) => l.group === 'lean'));
+
 /** Split the levers into groups of similar size, to run side by side. */
 const parts = (count: number): string[][] => {
   const ids = allLevers(loadParams(), 1).map((l) => l.policy.id);
@@ -140,7 +158,12 @@ async function runLevers(o: Options): Promise<{
     { agents: size, seed: seed + 1 },
     { agents: size, seed: seed + 2 },
     ...(['least', 'most'] as const).map(
-      (repairs): Job => ({ agents: size, seed, repairs, only: [REPAIRED] }),
+      (repairs): Job => ({
+        agents: size,
+        seed,
+        repairs,
+        only: [REPAIRED, SAY_NO, BIG_MARKET, LEAN_MARKET],
+      }),
     ),
     ...(Object.keys(STRUCTURAL) as Structural[]).flatMap((key) =>
       ([0, 1] as const).map(
@@ -189,6 +212,12 @@ async function main(): Promise<void> {
       return print.hospitals(hospitals(), claims(), overTime);
     case 'refuse':
       return print.refuse(refusals(newStudy(o).base));
+    case 'limits':
+      return print.limits(compareLimits(newStudy(o)));
+    case 'bigbills':
+      return print.bigBills(compareBigBills(newStudy(o)), evidence.bigBills);
+    case 'basics':
+      return print.basics(basics(newStudy(o)));
     case 'states':
       return print.states(states(), overTime.raises, loadParams().states.programs);
     case 'then': {
@@ -234,7 +263,7 @@ async function main(): Promise<void> {
       return;
     }
     case 'all': {
-      const running = Promise.all([runLevers(o), runEarlierYear(o)]);
+      const running = Promise.all([runLevers(o), runEarlierYear(o), runLimits(o), runBigBills(o)]);
       const s = newStudy(o);
       const own = {
         today: today(s),
@@ -243,15 +272,16 @@ async function main(): Promise<void> {
         hospitals: hospitals(),
         claims: claims(),
         states: states(),
+        basics: basics(s),
         refuse: refusals(s.base),
         portraits: Object.fromEntries(
           PORTRAITS.map((p) => [p.id, tracer(s.base)(findPortrait(s.base, p.id as Portrait))]),
         ),
       };
       const record = recordYear(s);
-      const [{ results: levers, flows, care, ranges }, past] = await running;
+      const [{ results: levers, flows, care, ranges }, past, limits, bigBills] = await running;
       const compared = thenAndNow(past, record);
-      const everything = { ...own, levers, ranges, then: compared };
+      const everything = { ...own, limits, bigBills, levers, ranges, then: compared };
       for (const [name, data] of Object.entries(everything)) save(`${name}.json`, data);
       save(
         'REPORT.md',

@@ -17,8 +17,8 @@ test('every number names a known source and says how sure it is', () => {
     assert.ok(known.has(r.source), `${r.path}: unknown source "${r.source}"`);
     assert.ok(levels.includes(r.confidence), `${r.path}: unknown confidence "${r.confidence}"`);
   }
-  const { facts, then, levers, fees, shortfall, overTime, market, refuse, states, simple } =
-    evidence;
+  const { facts, then, levers, fees, shortfall, overTime, market } = evidence;
+  const { refuse, limits, bigBills, basics, states, simple } = evidence;
   const groups = {
     facts,
     then,
@@ -28,6 +28,9 @@ test('every number names a known source and says how sure it is', () => {
     overTime,
     market,
     refuse,
+    limits,
+    bigBills,
+    basics,
     states,
     simple,
   };

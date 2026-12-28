@@ -538,6 +538,15 @@ globalThis.Dots = (() => {
     return { payers: walk(into, 0, [4, 3, 2, 1]), receivers: walk(out, 1, [0, 1, 2, 3]) };
   }
 
+  /** Amounts as whole parts of 100, or of another number, that still add up to it. */
+  function ofHundred(amounts, total = 100) {
+    const exact = amounts.map((x) => (total * x) / sum(amounts));
+    const parts = exact.map(Math.floor);
+    const byRest = exact.map((x, k) => [x - parts[k], k]).sort((a, b) => b[0] - a[0]);
+    for (const [, k] of byRest.slice(0, total - sum(parts))) parts[k]++;
+    return parts;
+  }
+
   return {
     amountsUnder,
     columnOf,
@@ -549,6 +558,7 @@ globalThis.Dots = (() => {
     layout,
     moneyDots,
     network,
+    ofHundred,
     patientDots,
     plain,
     ports,

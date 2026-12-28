@@ -24,6 +24,8 @@ import { Rng } from './rng.ts';
 export interface PriceBook {
   /** Hospital price relative to the national commercial average: [hospital][insurer][self-insured]. */
   hospital: Float64Array;
+  /** The same for each hospital, on average over the insurers it deals with. */
+  byHospital: Float64Array;
   /** Physician price relative to the national commercial average: [market][insurer]. */
   physician: Float64Array;
   /** National average commercial hospital price, multiple of Medicare. */
@@ -168,6 +170,41 @@ export function averagePrice(P: Params['markets'], map: MarketMap, prices: Float
   return paid / people;
 }
 
+/** Average of a list of hospital prices in the order of a PriceBook, for each hospital. */
+function averageByHospital(
+  P: Params['markets'],
+  map: MarketMap,
+  prices: Float64Array,
+): Float64Array {
+  const n = P.insurers.length;
+  return Float64Array.from(map.hospitals, ({ id }) => {
+    let people = 0;
+    let paid = 0;
+    for (let x = 0; x < n * 2; x++) {
+      const w = weightOf(P, map, id, Math.floor(x / 2), x % 2);
+      people += w;
+      paid += w * prices[id * n * 2 + x]!;
+    }
+    return paid / people;
+  });
+}
+
+/** What private plans pay hospitals today, on average over the state each hospital is in. */
+export function usualPrices(P: Params['markets'], map: MarketMap, seed: number): number[] {
+  const own = pricesToday(P, map, seed);
+  const usual: number[] = [];
+  for (const list of Map.groupBy(map.hospitals, (h) => stateOf(h.filing)).values()) {
+    let people = 0;
+    let paid = 0;
+    for (const h of list) {
+      people += usersOf(map, h);
+      paid += usersOf(map, h) * own[h.id]!;
+    }
+    for (const h of list) usual[h.id] = paid / people;
+  }
+  return usual;
+}
+
 /** What makes a place dearer or cheaper than its hospitals and insurers explain. */
 const marketLucks = (map: MarketMap, seed: number): number[] => {
   const rng = new Rng();
@@ -201,6 +238,14 @@ export function buildPrices(
       hospital[at] = (cost + (x * average - cost) * buyerDependence) / average;
     });
   }
+  const { openContracts, usualPriceFallback: reach } = policy;
+  if (openContracts) hospital.forEach((x, at) => (hospital[at] = x * openContracts.hospital));
+  if (reach !== undefined) {
+    const usual = usualPrices(P, map, seed);
+    hospital.forEach((x, at) => {
+      hospital[at] = x - reach * Math.max(0, x - usual[Math.floor(at / (insurers * 2))]!);
+    });
+  }
 
   // Physicians: hospital-owned practices charge more; part of the market effect carries over.
   const physician = new Float64Array(map.markets.length * insurers);
@@ -223,9 +268,11 @@ export function buildPrices(
       paid += m.population * share * x;
     });
   }
-  const scale = (people / paid) * (policy.physicianPriceFactor ?? 1);
+  const scale =
+    (people / paid) * (policy.physicianPriceFactor ?? 1) * (openContracts?.physician ?? 1);
   for (let x = 0; x < physician.length; x++) physician[x]! *= scale;
-  return { hospital, physician, averageHospital: average, insurers };
+  const byHospital = averageByHospital(P, map, hospital);
+  return { hospital, byHospital, physician, averageHospital: average, insurers };
 }
 
 /** Average price of an outpatient service when hospitals are paid the office price for it. */

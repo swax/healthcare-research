@@ -1,5 +1,5 @@
 // Runs one policy over the whole simulated country and adds up the results.
-import { QUICK_VISIT } from './care.ts';
+import { careWeight, QUICK_VISIT } from './care.ts';
 import type { Policy } from './policy.ts';
 import { bandOf, COV, COVERAGES, PAY, PAYERS, SECTORS } from './types.ts';
 import type { World } from './world.ts';
@@ -53,6 +53,22 @@ export const spendAt = (
   payer: number,
 ): number =>
   ((coverage * INCOME_BANDS.length + income) * world.items.length + item) * PAYERS.length + payer;
+
+/** Care that people get in a year, at what Medicare pays for it, $: [coverage * items + item]. */
+export const amountsOfCare = ({ items }: World, { value }: Outcome): Float64Array =>
+  value.map((x, at) => x * careWeight(items[at % items.length]!));
+
+/** What is paid for care in a year, $: [coverage * items + item]. */
+export function paidForCare({ items }: World, { spend }: Outcome): Float64Array {
+  const K = items.length;
+  const out = new Float64Array(COVERAGES.length * K);
+  spend.forEach((x, at) => {
+    const row = Math.floor(at / PAYERS.length);
+    const coverage = Math.floor(row / (INCOME_BANDS.length * K));
+    out[coverage * K + (row % K)]! += x;
+  });
+  return out;
+}
 
 export function fundingOf(world: World, i: number): Funding {
   const plan = world.plans.of[i]!;

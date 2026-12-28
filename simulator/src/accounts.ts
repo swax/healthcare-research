@@ -163,6 +163,8 @@ export interface Baseline {
    * is scaled down to them. Mostly out-of-pocket hospital bills, which claims data put higher.
    */
   fit: Float64Array;
+  /** What is left of each line as a whole after that. */
+  lineFit: Float64Array;
   world: World;
   targets: Targets;
   calibration: Calibration;
@@ -178,6 +180,7 @@ export function buildBaseline(world: World, targets: Targets, calibration?: Cali
   const simulated = toAccounts(world, outcome, factors);
   const notSimulated = new Float64Array(simulated.length);
   const fit = new Float64Array(simulated.length).fill(1);
+  const before = linesOf(simulated);
   for (const sector of SECTORS)
     for (const payer of PAYERS) {
       const x = at(sector, payer);
@@ -209,7 +212,35 @@ export function buildBaseline(world: World, targets: Targets, calibration?: Cali
     investment: (targets.research + targets.structures) * M,
     total: targets.nhe * M,
   };
-  return { fit, world, targets, calibration: factors, outcome, accounts, overheadFactor };
+  const lineFit = linesOf(simulated).map((x, s) => (x === before[s] ? 1 : x / before[s]!));
+  return { fit, lineFit, world, targets, calibration: factors, outcome, accounts, overheadFactor };
+}
+
+/** What all payers together spend on each line, $. */
+function linesOf(accounts: Float64Array): Float64Array {
+  const Q = PAYERS.length;
+  return Float64Array.from(SECTORS, (_, s) => sumOf(accounts.subarray(s * Q, (s + 1) * Q)));
+}
+
+/**
+ * The correction to use under a policy. It holds for a line as a whole. Patients owe more for
+ * hospital care than the accounts say they pay, so if each payer kept its own correction, half of
+ * any bill that a policy moves from a plan to a patient would vanish and look like a saving.
+ */
+export function fitUnder(base: Baseline, outcome: Outcome): Float64Array {
+  if (outcome === base.outcome) return base.fit;
+  const simulated = toAccounts(base.world, outcome, base.calibration);
+  const lines = linesOf(simulated);
+  const fit = base.fit.slice();
+  SECTORS.forEach((sector, s) => {
+    const own = at(sector, 'oop');
+    if (base.lineFit[s] === 1 || !(simulated[own]! > 0)) return;
+    let others = 0;
+    for (const payer of PAYERS)
+      if (payer !== 'oop') others += simulated[at(sector, payer)]! * fit[at(sector, payer)]!;
+    fit[own] = Math.max(0, base.lineFit[s]! * lines[s]! - others) / simulated[own]!;
+  });
+  return fit;
 }
 
 export const sumOf = (list: ArrayLike<number>): number => {
@@ -221,9 +252,17 @@ export const sumOf = (list: ArrayLike<number>): number => {
 /** National accounts under a policy, holding the not-simulated part at today's level. */
 export function accountsUnder(base: Baseline, outcome: Outcome, policy: Policy): NationalAccounts {
   const { world, calibration, overheadFactor, accounts } = base;
-  const simulated = toAccounts(world, outcome, calibration).map((x, k) => x * base.fit[k]!);
+  const fit = fitUnder(base, outcome);
+  const simulated = toAccounts(world, outcome, calibration).map((x, k) => x * fit[k]!);
   const raw = overheadFrom(world, outcome);
   const S = policy.singlePayer;
+  /** Private plans and what is left of them, once one plan pays the big bills. */
+  const replaced = (left: number): number => {
+    const today = overheadFrom(world, base.outcome).byFunding;
+    const supplements = today[FUNDING.indexOf('supplement')]!;
+    const own = sumOf(today) - supplements;
+    return (supplements + left * own) * overheadFactor.private;
+  };
   // Overhead only partly follows the size of the claims; the rest is per member.
   const follows = world.params.finance.insurer.overheadFollowsClaims;
   const moved = (proportional: number, now: number): number => now + follows * (proportional - now);
@@ -236,7 +275,9 @@ export function accountsUnder(base: Baseline, outcome: Outcome, policy: Policy):
         other: accounts.overhead.other,
       }
     : {
-        private: moved(raw.private * overheadFactor.private, accounts.overhead.private),
+        private: policy.bigBills
+          ? replaced(policy.bigBills.overhead)
+          : moved(raw.private * overheadFactor.private, accounts.overhead.private),
         medicare:
           moved(raw.medicare * overheadFactor.medicare, accounts.overhead.medicare) *
           (policy.medicareAdvantageParity ? world.params.levers.advantageParity : 1),

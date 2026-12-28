@@ -200,9 +200,10 @@ function settleBooks(
 
   // Each payer's patients, spread over the hospitals the way the reports say. People who get a
   // private plan under a policy keep going where uninsured people go today.
-  const joined = policy.coverUninsured
-    ? units.private - nationalBooks(base, base.outcome).units.private
-    : 0;
+  const joined =
+    policy.coverUninsured || (policy.bigBills && !policy.singlePayer)
+      ? units.private - nationalBooks(base, base.outcome).units.private
+      : 0;
   const all = Object.fromEntries(BOOKS.map((b) => [b, sum(hospitals, (h) => h.care[b])])) as Record<
     Book,
     number

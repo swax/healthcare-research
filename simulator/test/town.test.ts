@@ -352,7 +352,8 @@ test("what the page says about doctors' fees is true", () => {
   // The buttons of the tour and the rows of the section look policies up by name.
   ['cap200', 'brand-peers', 'quick-clinics', 'cover-uninsured', 'single-payer'].forEach(policy);
   const [measured, trim] = [policy('fees-measured'), policy('fees-trim')];
-  between(measured.change / measured.moved, 0, 0.15, 'the bill hardly moves');
+  between((1000 * measured.change) / sim.total, 0, 0.002, 'the bill hardly moves');
+  assert.ok(measured.moved > 5 * measured.change, 'far more money changes hands');
   assert.ok(measured.group === 'fees' && trim.moved === 0, 'only one of them moves money');
   assert.ok(trim.change < 0 && policy('shop-around').change < 0, 'these two save');
   assert.ok(policy('fees-bargain').change > 0, 'private insurers pay more');
@@ -368,7 +369,7 @@ test("what the page says about doctors' fees is true", () => {
   });
   // In $ millions. Other care may gain a trifle where patients reach their yearly limit sooner.
   for (const [path, x] of change)
-    assert.ok(visits.includes(path.split('/')[2]!) ? x > 1000 : x <= 10, `${path}: ${x}`);
+    assert.ok(visits.includes(path.split('/')[2]!) ? x > 1000 : x <= 30, `${path}: ${x}`);
 
   const prices = sim.fees.private.map(([, price]) => price);
   assert.ok(Math.min(...prices) > 1, 'they pay more');

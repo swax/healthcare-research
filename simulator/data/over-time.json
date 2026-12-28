@@ -570,6 +570,65 @@
    }
   }
  ],
+ "fuller": [
+  {
+   "from": [
+    2016,
+    2017
+   ],
+   "to": [
+    2018,
+    2019
+   ],
+   "cases": 2943,
+   "spending": {
+    "change": 0.622,
+    "give": 0.0479
+   },
+   "payroll": {
+    "change": 0.604,
+    "give": 0.0629
+   }
+  },
+  {
+   "from": [
+    2018,
+    2019
+   ],
+   "to": [
+    2023,
+    2024
+   ],
+   "cases": 2749,
+   "spending": {
+    "change": 0.671,
+    "give": 0.0447
+   },
+   "payroll": {
+    "change": 0.696,
+    "give": 0.0567
+   }
+  },
+  {
+   "from": [
+    2016,
+    2017
+   ],
+   "to": [
+    2023,
+    2024
+   ],
+   "cases": 2715,
+   "spending": {
+    "change": 0.716,
+    "give": 0.0384
+   },
+   "payroll": {
+    "change": 0.727,
+    "give": 0.0546
+   }
+  }
+ ],
  "raises": {
   "medicaid": {
    "judged": 6040,

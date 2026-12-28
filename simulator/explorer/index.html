@@ -5,7 +5,7 @@
     <title>Health cost simulator</title>
     <meta
       name="claude:search"
-      content="An interactive explainer of why American health care costs so much. The country is a small town of 1,000 people, like a city-building game: patients, workers, bills and coins move between homes, employers, insurers, a hospital and clinics. The reader follows one resident, compares prices for the same care, switches to 1999, tries 34 policy changes, runs a small clinic to see what a visit has to cost and looks up what any real hospital reports about its beds, patients and money. It also covers who sets each price, price fixing, the AMA committee (RUC) that advises on doctors' fees, whether a failing market is to blame, and why technology has not made care cheaper. A second view shows the money as moving dots."
+      content="An interactive explainer of why American health care costs so much. The country is a small town of 1,000 people, like a city-building game: patients, workers, bills and coins move between homes, employers, insurers, a hospital and clinics. The reader follows one resident, compares prices for the same care, switches to 1999, tries 50 policy changes, runs a small clinic to see what a visit has to cost and looks up what any real hospital reports about its beds, patients and money. It also takes the price of nine services apart into minutes of work, materials, machines and what is added on top. It covers who sets each price, price fixing, the AMA committee (RUC) that advises on doctors' fees, whether a failing market is to blame, what would let buyers say no to a price, what if insurance paid only for big bills, and why technology has not made care cheaper. A second view shows the money as moving dots."
     />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1026,6 +1026,16 @@
         background: none;
         border: 2px solid var(--quiet);
       }
+      /* Dots and bars that sit on the dark ground of the page */
+      #made,
+      #say-no {
+        color-scheme: dark;
+        --mark: var(--money);
+        --quiet: var(--soft);
+        --hair: var(--rule);
+        --tint: var(--sea);
+        --tintink: var(--sky);
+      }
       .paper .go {
         border-color: currentColor;
       }
@@ -1212,6 +1222,132 @@
         color: var(--on);
       }
 
+      /* What care is made of */
+      #made small {
+        color: var(--soft);
+      }
+      #made .tabs button {
+        border-color: var(--rule);
+      }
+      #made .tabs button[aria-pressed='true'] {
+        background: #fff;
+        border-color: #fff;
+        color: var(--sea);
+      }
+      #made .hundred {
+        grid-template-columns: repeat(25, minmax(0, 1fr));
+        max-width: 560px;
+      }
+      #made .parts {
+        display: grid;
+        margin: 12px 0 16px;
+      }
+      #made .parts b {
+        margin-left: auto;
+      }
+      #made .parts,
+      #made .verdict-line {
+        max-width: 560px;
+      }
+      #made-shares {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        gap: 0 48px;
+      }
+      #made .hollow {
+        background: none;
+        border: 2px solid var(--c);
+      }
+      .spots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        grid-column: 1/-1;
+        padding: 5px 0;
+      }
+      .spots i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--c);
+      }
+      .spots .sheet {
+        border-radius: 2px;
+      }
+      #made .price {
+        padding: 5px 0;
+      }
+      #made h4 {
+        margin: 0 0 4px;
+        font-size: 24px;
+        font-weight: 300;
+      }
+      #made-dollar {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+        gap: 26px 48px;
+        margin-top: 18px;
+      }
+      #made-day {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .ward-room {
+        flex: var(--n) 1 calc(var(--n) * 17px + 28px);
+        min-width: 148px;
+        padding: 12px 14px;
+        border-radius: 6px;
+        background: var(--box);
+      }
+      .ward-room b {
+        display: block;
+        font-size: 24px;
+        font-weight: 300;
+        line-height: 1.2;
+      }
+      .people {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 6px 5px;
+        margin: 10px 0 8px;
+      }
+      .people .gone::before,
+      .people .gone::after {
+        background: none;
+        border: 1px dashed var(--soft);
+      }
+      /* The patient, under a blanket */
+      .bed {
+        position: relative;
+        width: 58px;
+        height: 24px;
+        margin-right: 6px;
+        border-bottom: 3px solid var(--soft);
+        border-left: 3px solid var(--soft);
+      }
+      .bed::before,
+      .bed::after {
+        content: '';
+        position: absolute;
+        bottom: 1px;
+      }
+      .bed::before {
+        left: 3px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #e2b78f;
+      }
+      .bed::after {
+        left: 15px;
+        right: 0;
+        height: 11px;
+        border-radius: 5px 3px 0 0;
+        background: var(--patients);
+      }
+
       /* Real hospitals */
       .search {
         position: relative;
@@ -1376,6 +1512,10 @@
       .lever summary::before,
       .lever[open] > summary::before {
         content: none;
+      }
+      .lever summary small {
+        display: block;
+        color: var(--soft);
       }
       .lever summary:hover {
         background: var(--deep);
@@ -1985,6 +2125,26 @@
           <small>The notch marks the $100 that Medicare pays.</small>
         </div>
       </div>
+      <h3 style="margin-top: 36px">The list against the clock</h3>
+      <p>
+        The list also counts the minutes a doctor needs for each service. The committee proposes
+        those too, from surveys among doctors who do the work. Where somebody timed the work, the
+        list had mostly counted too much, above all for reading pictures. Filled dots are ten
+        minutes by the clock. Hollow dots are what the list counts on top.
+      </p>
+      <div class="reasons" id="fee-clock"></div>
+      <h3 style="margin-top: 36px">Visits that are paid for but do not take place</h3>
+      <p>
+        What Medicare pays for an operation includes the visits afterward. For a year, doctors in
+        nine states had to report them. Each dot is one of 100 visits on the list, and filled ones
+        took place.
+      </p>
+      <div class="reasons" id="fee-visits"></div>
+      <p style="margin-top: 22px">
+        If only those were counted, heart surgeons would get about a fifth less from Medicare, and
+        primary-care doctors about <span data-n="visitsPrimary"></span> more. Minutes that nobody
+        works do not raise the total. They take money from everybody else on the list.
+      </p>
       <h3 style="margin-top: 36px">What would happen without the committee</h3>
       <p>
         Each dot is $1 billion a year for the whole country. Filled dots are extra spending, hollow
@@ -2115,6 +2275,123 @@
       <button class="go" id="clinic-town">Open quick clinics in the town</button>
     </section>
 
+    <section id="made">
+      <h2>What care is made of</h2>
+      <p>
+        Take a price apart. What does the care itself take: minutes of somebody's work, things that
+        are used up, a room and a machine? Everything else in the price is added on top. Pick a
+        service.
+      </p>
+      <div class="tabs" id="made-pick">
+        <button aria-pressed="false" data-v="visit">Doctor visit</button
+        ><button aria-pressed="false" data-v="bloodTest">Blood test</button
+        ><button aria-pressed="false" data-v="xray">X-ray</button
+        ><button aria-pressed="false" data-v="mri">MRI scan</button
+        ><button aria-pressed="false" data-v="cataract">Cataract</button
+        ><button aria-pressed="true" data-v="knee">New knee</button
+        ><button aria-pressed="false" data-v="birth">Birth</button
+        ><button aria-pressed="false" data-v="dialysis">Dialysis</button
+        ><button aria-pressed="false" data-v="semaglutide">Ozempic</button>
+      </div>
+      <div class="two" id="made-tool">
+        <div>
+          <h3 id="made-what"></h3>
+          <div class="cost" id="made-price"></div>
+          <div class="line hundred" id="made-line" aria-hidden="true"></div>
+          <small
+            >This is what private plans pay. Each dot is 1% of it. Filled ones are the care
+            itself.</small
+          >
+          <ul class="parts" id="made-parts"></ul>
+          <p class="verdict-line" id="made-say" aria-live="polite"></p>
+          <h3 style="margin-top: 26px">Who pays how much</h3>
+          <ul class="multi" id="made-others"></ul>
+          <small>The notch marks what the care itself takes.</small>
+        </div>
+        <div>
+          <h3>Who and what it takes</h3>
+          <div id="made-takes"></div>
+          <small id="made-each"></small>
+          <p style="margin-top: 10px"><small id="made-from"></small></p>
+        </div>
+      </div>
+      <h3 style="margin-top: 40px">How much of each price is the care itself</h3>
+      <p>
+        The rest is not all profit. It also pays for offices, for nights and for empty beds. But
+        where sellers have to compete, as independent labs do, the price stays closer to the care.
+        The notch marks the whole price.
+      </p>
+      <ul class="multi" id="made-shares"></ul>
+
+      <h3 style="margin-top: 48px">A machine costs the same whether it runs or not</h3>
+      <p>
+        An MRI scanner costs about <span data-n="scannerYear"></span> a year. The more scans it
+        makes, the less of that each one has to carry. Each dot is 100 scans a year. The amount is
+        for the machine alone, without the people.
+      </p>
+      <div class="reasons" id="made-scanner"></div>
+
+      <h3 style="margin-top: 48px">One patient, one day in the hospital</h3>
+      <p>
+        Each figure is one hour of paid work for one patient. Doctors with a practice of their own
+        come on top.
+      </p>
+      <div class="tabs" id="made-day-pick">
+        <button aria-pressed="true" data-v="now">Today</button
+        ><button aria-pressed="false" data-v="lean">With shorter records and leaner offices</button>
+      </div>
+      <div id="made-day"></div>
+      <p style="margin-top: 14px" id="made-day-say" aria-live="polite"></p>
+      <p>
+        An hour of hospital work brings hardly more than it did 30 years ago. It grew by
+        <span data-n="workGrew"></span> a year, and in all business by about 2%. Better results for
+        patients are not counted.
+      </p>
+
+      <h3 style="margin-top: 48px">What $100 of health spending is for</h3>
+      <p>
+        The care itself is about a quarter of the bill, and paper takes almost as much. Not all of
+        the rest is waste. Somebody has to clean the room, and be there at night in case something
+        happens. Each dot is $1, and filled ones are the care itself.
+      </p>
+      <div id="made-dollar"></div>
+
+      <h3 style="margin-top: 48px">What the same care could do without</h3>
+      <p>
+        Each of these already works in another country or at other hospitals. Each dot is $1 billion
+        a year that hospitals and doctors would no longer need: gold for work, blue for supplies,
+        white squares for buildings and services they buy.
+      </p>
+      <div class="reasons" id="made-ways"></div>
+      <div class="two" style="margin-top: 26px">
+        <p>
+          Not every tool that saves time saves money. Software that writes the notes saved
+          <span data-n="notesMinutes"></span> minutes in eight hours of appointments. Its users saw
+          a few more patients and billed <span data-n="notesBilled"></span> more a month. And after
+          the rules for notes were loosened in 2021, a note took
+          <span data-n="notesQuicker"></span> less time but got
+          <span data-n="notesLonger"></span> longer.
+        </p>
+        <p>
+          Every dollar saved is somebody's income. The five changes stand for about
+          <span data-n="leanJobs"></span> jobs, one in eight at hospitals, doctors' offices and
+          other providers. The time could also go to patients. Then nobody pays less, but there is
+          more care for the same money.
+        </p>
+      </div>
+
+      <h3 style="margin-top: 48px">Would anybody pay less?</h3>
+      <p>
+        Hospitals and doctors would need <span data-n="leanSaved"></span> a year less, but only
+        <span data-n="leanPaid"></span> of it would reach whoever pays. More comes through where
+        sellers have to compete. Each hollow dot is $1 billion a year that payers would save.
+      </p>
+      <div class="reasons" id="made-payers"></div>
+      <button class="go" style="margin-top: 22px" id="made-town">
+        Open the same care with less in the town
+      </button>
+    </section>
+
     <section id="market" class="tint">
       <h2>Is it a market that fails?</h2>
       <p>
@@ -2173,9 +2450,9 @@
       <div class="reasons" id="market-rows"></div>
       <p style="margin-top: 22px">
         Even if every repair worked as well as the most hopeful studies say, it would save
-        <span data-n="repairedBest"></span>. That is the low end of what the rules would save.
-        Repairs help where buyers can choose. They cannot give a town a second hospital, and an
-        emergency patient cannot shop.
+        <span data-n="repairedBest"></span>, a little less than the rules are expected to. Repairs
+        help where buyers can choose. They cannot give a town a second hospital, and an emergency
+        patient cannot shop.
       </p>
       <p>
         The market is not the whole story either. The government's own prices are far above what
@@ -2224,6 +2501,246 @@
         workers or more, <span data-n="narrowOffered"></span> offer a plan that leaves many
         hospitals out.
       </p>
+    </section>
+
+    <section id="say-no">
+      <h2>What would let buyers say no</h2>
+      <h3>What if the yearly limit followed income?</h3>
+      <p>
+        By law a private plan can ask a patient for only so much in a year. In
+        <span data-n="limitYear"></span> this out-of-pocket maximum is at most
+        <span data-n="limitPerson"></span> for one person and <span data-n="limitFamily"></span> for
+        a family. In most plans it has nothing to do with income. Whoever has reached it gains
+        nothing from a lower price. So would a limit that follows income bring competition back? Say
+        you go to a place that charges $100 less. This is what stays with you. Each dot is $1.
+        Hollow dots are what your plan saves.
+      </p>
+      <div class="reasons" id="kept-rows"></div>
+      <p style="margin-top: 22px">
+        <b>Not much would change.</b> Once the deductible is paid, the plan covers most of every
+        bill anyway. And the more patients have to pay, the sooner they reach it. If they paid half
+        of every bill, <span data-n="halfReached"></span> of the money would be spent on people at
+        their limit, instead of <span data-n="nowReached"></span>. In 1999 deductibles were far
+        lower, so patients had even less reason to compare hospitals. Still, prices were lower. What
+        has gone since is the insurer's power to leave a hospital out.
+      </p>
+      <div class="two" style="margin-top: 36px">
+        <div>
+          <h3>It would be fairer, though</h3>
+          <p>
+            All families together would pay about what they pay today. Those with low incomes would
+            pay less, and those with high incomes more. Today
+            <span data-n="heavyNow"></span> of families between one and two times the poverty line
+            pay more than a tenth of their income. Then nobody would.
+          </p>
+          <p>
+            Germany has such a limit, at <span data-n="german"></span> of a household's income a
+            year. It is there to be fair. Prices are held down in other ways.
+          </p>
+        </div>
+        <div>
+          <h3>What a family pays for care in a year, if it is at most 7.5% of income</h3>
+          <ul class="multi" id="paid-by-income"></ul>
+          <small
+            >Families with private insurance, without premiums. The notch marks what they pay
+            today.</small
+          >
+        </div>
+      </div>
+      <h3 style="margin-top: 44px">Stronger ways to say no</h3>
+      <p>
+        Each works on one of the reasons above. Each dot is $1 billion a year for the whole country.
+        All of these are savings.
+      </p>
+      <div class="reasons" id="say-no-rows"></div>
+      <div class="two" style="margin-top: 44px">
+        <div>
+          <h3>Is a limit on prices price fixing?</h3>
+          <p>
+            Not in the legal sense. Price fixing is competitors agreeing on a price. A limit is set
+            by a law, or by one buyer for itself, to keep prices down. But it is a price from the
+            government and not from a market. It brings no competition. If it is too low, hospitals
+            close. If it is too high, cheap hospitals raise their prices up to it, as some did in
+            Oregon.
+          </p>
+          <p>
+            Care costs a hospital about <span data-n="careCost"></span> where Medicare pays $100. A
+            limit of twice Medicare's price leaves it <span data-n="overCost"></span> on top of that
+            cost. A price only for when talks fail is milder. Both sides can still agree on
+            anything.
+          </p>
+        </div>
+        <div>
+          <h3>Could Medicare stop setting prices?</h3>
+          <p>
+            Not as a first step. If it paid what private plans pay today, health care would cost
+            <span data-n="marketMedicare"></span> more a year. That price is so high because buyers
+            cannot refuse it. So the power to say no has to come before official prices go.
+          </p>
+          <p>
+            It can work where sellers have to bid. Medicare's prices for medical equipment fell
+            <span data-n="equipmentFell"></span> that way.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="big-bills" class="paper">
+      <h2>What if insurance paid only for big bills?</h2>
+      <div class="two">
+        <div>
+          <p>
+            Today insurance pays most of every bill, down to the one for a sore throat. An old idea
+            would make this far simpler. Families pay for ordinary care themselves, at posted prices
+            and without a claim, and one plan pays for the big bills.
+          </p>
+          <p>
+            <a href="https://www.rand.org/pubs/rgs_dissertations/RGSD375.html">RAND</a> has worked
+            out such a plan. Everybody with private insurance or none is in it, without signing up.
+            A family pays its own bills until they reach a line, a tenth of what it earns above the
+            poverty line. That is <span data-n="planLine"></span> a year on average. Beyond it the
+            family pays <span data-n="planPart"></span> of each bill, and never more than
+            <span data-n="planMost"></span> of that income. Check-ups are free, and the poor pay
+            nothing. Taxes pay the rest.
+          </p>
+          <p>
+            <b>Much would go away:</b> insurance through jobs, the plans people buy themselves,
+            premiums, and claims for small bills. Medicare and Medicaid would stay as they are.
+          </p>
+        </div>
+        <div>
+          <h3>What a family of four that earns <span data-n="exampleIncome"></span> would pay</h3>
+          <table class="stack" id="plan-example">
+            <thead>
+              <tr>
+                <th>If its only bill is</th>
+                <th class="n">The bill</th>
+                <th class="n">It pays</th>
+                <th class="n">The plan pays</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <h3 style="margin-top: 44px">What would leave insurance</h3>
+      <p>
+        Filled dots are what families would pay for themselves. Hollow dots are left to the plan.
+      </p>
+      <div class="reasons" id="outside-rows"></div>
+      <p style="margin-top: 22px">
+        <b>Most visits could work as in a shop, but most of the money could not.</b> A few very ill
+        people account for most of it. A single stay in the hospital takes most families past their
+        line, and in a year <span data-n="planPast"></span> of families get there. Beyond the line
+        patients have little reason to ask for the price, just as today.
+      </p>
+      <h3 style="margin-top: 44px">What it would save</h3>
+      <p>
+        Each dot is $1 billion a year for the whole country. The plan alone saves mostly paperwork,
+        and care that people go without. Bringing down the price of the big bills takes more.
+      </p>
+      <div class="reasons" id="plan-steps"></div>
+      <div class="two" style="margin-top: 44px">
+        <div>
+          <h3>Who would pay</h3>
+          <p>
+            Taxes for health care rise with income, and premiums hardly do. So families with low and
+            middle incomes would pay less in all, and those with high incomes a little more.
+          </p>
+          <p>
+            A lasting illness costs more, though. Families with diabetes, cancer, a stroke, or
+            heart, lung or kidney disease would pay <span data-n="illThen"></span> a year at the
+            counter instead of <span data-n="illNow"></span>, year after year. And the
+            <span data-n="outsiders"></span> million people on Medicare, Medicaid or military plans
+            would pay about <span data-n="outsiderTax"></span> more in taxes each, for a plan they
+            are not in.
+          </p>
+        </div>
+        <div>
+          <h3>What a family pays in a year with the plan, in all</h3>
+          <ul class="multi" id="plan-by-income"></ul>
+          <small
+            >At the counter, in premiums and the raises lost to them, and in taxes for health care.
+            The notch marks what the same families pay today.</small
+          >
+        </div>
+      </div>
+      <h3 style="margin-top: 44px">And if everybody were in the plan?</h3>
+      <p>
+        One plan in place of Medicare, Medicaid and private insurance would be simpler still. Then
+        everything hangs on what it pays for the big bills. Here each dot is $10 billion a year.
+        Hollow dots are savings.
+      </p>
+      <div class="reasons" id="plan-prices"></div>
+      <p style="margin-top: 22px">
+        It would cost as much as today if it paid hospitals <span data-n="evenPrice"></span> times
+        what Medicare pays. Repairs to the market do not quite bring prices down that far.
+      </p>
+      <div class="two" style="margin-top: 44px">
+        <div>
+          <h3>What speaks for it</h3>
+          <p>
+            <b>Where patients pay for themselves, prices can stay calm.</b> From 1998 to 2018 the
+            prices of 19 cosmetic procedures
+            <a href="https://fee.org/articles/why-cosmetic-procedures-are-getting-cheaper/">rose</a>
+            by <span data-n="cosmeticRose"></span>. Everything people buy rose by
+            <span data-n="allRose"></span>, and hospital services by
+            <span data-n="hospitalRose"></span>.
+          </p>
+          <p>
+            <b>Cash prices are often no higher today.</b> For 70 services that can be planned, a
+            hospital's price for patients who pay cash was no higher than what a typical insurer
+            paid there in
+            <span data-n="cashNoHigher"></span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/37011313/">of cases</a>.
+          </p>
+          <p>
+            <b>A first step has been taken.</b> Since 2026 people with a simple plan can pay for a
+            membership at a doctor's practice
+            <a href="https://www.irs.gov/pub/irs-drop/n-26-05.pdf">from a tax-free account</a>, up
+            to <span data-n="directCare"></span> a month for one person.
+          </p>
+        </div>
+        <div>
+          <h3>What stands in the way</h3>
+          <p>
+            <b>People want the small bills insured too.</b> If that stays legal, RAND expects
+            <span data-n="extraBuyers"></span> of them to buy extra insurance, and half of the
+            savings to go. Its plan forbids it. In England only
+            <span data-n="englandCharged"></span> of prescriptions
+            <a
+              href="https://www.brookings.edu/wp-content/uploads/2023/10/20231026_THP_EinavFinkelstein_Proposal.pdf"
+              >carry a charge</a
+            >, because so many people are exempt.
+          </p>
+          <p>
+            <b>People also skip care they need.</b> When Medicare's drug plan charged a third more,
+            members took <span data-n="fewerDrugs"></span> fewer drugs, and
+            <a
+              href="https://www.nber.org/bh-20212/higher-prescription-drug-cost-sharing-raises-mortality-among-medicare-beneficiaries"
+              >more of them died</a
+            >.
+          </p>
+          <p>
+            <b>Paying in cash is no guarantee.</b> Almost no pet is insured, and still spending on
+            their care
+            <a
+              href="https://economics.mit.edu/research/publications/american-pet-health-care-also-uniquely-inefficient"
+              >grew</a
+            >
+            faster than spending on ours.
+          </p>
+        </div>
+      </div>
+      <p style="margin-top: 22px">
+        <b>The opposite idea is just as simple.</b> Two economists
+        <a
+          href="https://www.brookings.edu/articles/designing-us-health-insurance-from-scratch-a-proposal-for-universal-basic-coverage/"
+          >would give everybody basic care for free</a
+        >, under a fixed budget, and leave everything beyond it to the market. The two ideas differ
+        in where the market is: in the ordinary care, or in the extras.
+      </p>
+      <button class="go" id="plan-town">See the plan in the town</button>
     </section>
 
     <section id="states" class="tint">
@@ -2316,6 +2833,15 @@
         Change in national health spending a year, in billions of dollars, once prices and costs
         have settled. White lines show how far the answer moves when the main assumptions change.
         Open a row to see who pays less and whose income falls. Every saving is somebody's income.
+      </p>
+      <p>
+        The small line is how much care people would get. Patients use more when their part of the
+        bill shrinks and less when it grows. Where two numbers are given, one of them also lets
+        hospitals and doctors do 1% less for every 1% less in pay, or more for more. Studies
+        disagree on whether they do. When Medicare cut what it pays hospitals, they also treated
+        fewer people under 65, who are not even on Medicare. When Oregon capped what its plan for
+        public employees pays them, a study found no cut in services. Waiting, quality, hospitals
+        that close and drugs that are never developed are not counted.
       </p>
       <div id="lever-list"></div>
     </section>
@@ -2424,6 +2950,7 @@
     <script src="townview.js"></script>
     <script src="mapview.js"></script>
     <script src="clinic.js"></script>
+    <script src="basics.js"></script>
     <script src="lookup.js"></script>
     <script src="sections.js"></script>
     <script src="app.js"></script>

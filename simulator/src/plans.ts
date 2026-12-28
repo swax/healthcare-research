@@ -6,9 +6,10 @@
 import type { CoverageMap } from './coverage.ts';
 import type { MarketMap } from './markets.ts';
 import type { Params } from './params.ts';
+import type { Policy } from './policy.ts';
 import { DRAW, type Population } from './population.ts';
 import { inverseNormal, pick, Rng } from './rng.ts';
-import { COV } from './types.ts';
+import { bandOf, COV } from './types.ts';
 
 export interface Plan {
   /** Employer number, or -1 for a plan bought directly. */
@@ -106,6 +107,65 @@ export function assignPlans(
     if (holder >= 0) of[i] = of[holder]!;
   }
   return { plans, of };
+}
+
+/** A family's income in $, and as a multiple of the poverty line. */
+export interface Home {
+  income: number;
+  fpl: number;
+}
+/** What a family earns above the poverty line, $. */
+export const spareIncome = ({ income, fpl }: Home): number =>
+  fpl > 1 ? income * (1 - 1 / fpl) : 0;
+
+/** What a plan asks of a member once a policy has changed it. */
+export interface Terms {
+  /** $ per person per year, and for a whole family. */
+  deductible: number;
+  familyDeductible: number;
+  /** Most a person pays in a year, and most a whole family does, $. */
+  max: number;
+  familyMax: number;
+  coinsurance: number;
+  /** Everything except prevention counts toward the deductible and the percentage after it. */
+  allBills: boolean;
+}
+
+/** Insurance for big bills only: everything counts, and the family is counted as one. */
+export function bigBillTerms(rule: NonNullable<Policy['bigBills']>, home: Home): Terms {
+  const spare = spareIncome(home);
+  const [first, most] = [rule.deductible * spare, rule.most * spare];
+  return {
+    deductible: first,
+    familyDeductible: first,
+    max: most,
+    familyMax: most,
+    coinsurance: rule.part,
+    allBills: true,
+  };
+}
+
+export function termsUnder(plan: Plan, policy: Policy, home: Home): Terms {
+  const { bigBills, patientPart, yearlyLimit } = policy;
+  if (bigBills) return bigBillTerms(bigBills, home);
+  const factor = plan.employer >= 0 ? (policy.deductibleFactor ?? 1) : 1;
+  const deductible = patientPart === undefined ? plan.deductible * factor : 0;
+  const usual = Math.max(plan.max, deductible);
+  // A limit that follows income holds for the family as a whole.
+  const most =
+    yearlyLimit === undefined
+      ? undefined
+      : yearlyLimit === 'none'
+        ? Infinity
+        : yearlyLimit.share[bandOf(yearlyLimit.above, home.fpl)]! * home.income;
+  return {
+    deductible,
+    familyDeductible: 2 * deductible,
+    max: most ?? usual,
+    familyMax: most ?? 2 * usual,
+    coinsurance: patientPart ?? plan.coinsurance,
+    allBills: patientPart !== undefined || plan.highDeductible,
+  };
 }
 
 /** What one person pays of a year's bills that run through the deductible. */

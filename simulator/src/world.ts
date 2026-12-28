@@ -5,10 +5,18 @@ import { assignCoverage, type CoverageMap } from './coverage.ts';
 import type { Filings } from './filings.ts';
 import { buildMarkets, marketAt, type MarketMap } from './markets.ts';
 import type { Params } from './params.ts';
-import { assignPlans, averageShare, type PlanMap, typicalYears } from './plans.ts';
+import {
+  assignPlans,
+  averageShare,
+  bigBillTerms,
+  type PlanMap,
+  termsUnder,
+  typicalYears,
+} from './plans.ts';
+import { type Policy, TODAY } from './policy.ts';
 import { buildPopulation, DRAW, type Population } from './population.ts';
 import { pick, Rng } from './rng.ts';
-import { COV, EXTRA } from './types.ts';
+import { bandOf, COV, EXTRA } from './types.ts';
 
 export interface World {
   params: Params;
@@ -38,51 +46,119 @@ export interface WorldOptions {
   seed?: number;
 }
 
-/** Share of the bill people expect to pay, given how they are covered. */
+/** Whether somebody is in the plan for big bills: people with private insurance or none, or all. */
+export const inBigBills = (cov: CoverageMap, policy: Policy, i: number): boolean => {
+  const main = cov.main[i]!;
+  return (
+    policy.bigBills !== undefined &&
+    (policy.singlePayer !== undefined ||
+      main === COV.employer ||
+      main === COV.nongroup ||
+      main === COV.uninsured)
+  );
+};
+
+/**
+ * Share of the bill people expect to pay, given how they are covered. In a private plan a family's
+ * deductible and limit hold for its members together. So what counts is the family's usual year:
+ * what people of its members' ages need, and how far years lie apart.
+ */
 export function expectedShares(
   P: Params,
   pop: Population,
   cov: CoverageMap,
   plans: PlanMap,
-  deductibleFactor = 1,
+  policy: Policy = TODAY,
+  /** What care costs, if today is 1. The cheaper it is, the more of it stays below a deductible. */
+  priceLevel = 1,
 ): Float32Array {
   const C = P.coverage;
-  const years = typicalYears(C.typicalYear.mean, C.typicalYear.cv);
-  const perPlan = new Map<string, number>();
-  const planShare = plans.plans.map((plan) => {
-    const factor = plan.employer >= 0 ? deductibleFactor : 1;
-    const terms = {
-      deductible: plan.deductible * factor,
-      max: Math.max(plan.max, plan.deductible * factor),
-      coinsurance: plan.coinsurance,
-    };
-    const [through, flat] = plan.highDeductible ? [1, 0] : [C.sharedBills, C.copayShare];
-    const key = `${Math.round(terms.deductible / 50)}|${terms.max}|${terms.coinsurance}|${through}`;
-    let share = perPlan.get(key);
-    if (share === undefined) perPlan.set(key, (share = averageShare(terms, years, through, flat)));
+  const { household, households } = pop;
+  const { byAge, cv, mean } = C.typicalYear;
+  const isMember = (i: number): boolean =>
+    policy.bigBills
+      ? inBigBills(cov, policy, i)
+      : cov.main[i] === COV.employer || cov.main[i] === COV.nongroup;
+  const members = new Uint8Array(households.n);
+  const bills = new Float64Array(households.n);
+  const squares = new Float64Array(households.n);
+  for (let i = 0; i < pop.n; i++) {
+    if (!isMember(i)) continue;
+    const h = household[i]!;
+    const usual = byAge[bandOf(P.care.bands, pop.age[i]!)]!;
+    members[h]!++;
+    bills[h]! += usual;
+    squares[h]! += usual * usual;
+  }
+
+  const years = new Map<number, Float64Array>();
+  const known = new Map<string, number>();
+  /** In steps of 2%, so that families that are alike need one calculation. */
+  const rounded = (x: number): number => Math.exp(Math.round(50 * Math.log(x)) / 50);
+  const shareInPlan = (i: number): number => {
+    const h = household[i]!;
+    const home = { income: households.income[h]!, fpl: households.fpl[h]! };
+    const terms = policy.bigBills
+      ? bigBillTerms(policy.bigBills, home)
+      : termsUnder(plans.plans[plans.of[i]!]!, policy, home);
+    const { allBills, coinsurance } = terms;
+    const alone = members[h] === 1;
+    const usual = priceLevel * mean * bills[h]!;
+    const deductible = rounded((alone ? terms.deductible : terms.familyDeductible) / usual);
+    const max = rounded((alone ? terms.max : terms.familyMax) / usual);
+    const spread = rounded((cv * Math.sqrt(squares[h]!)) / bills[h]!);
+    const key = [deductible, max, spread, coinsurance, allBills].join('|');
+    let share = known.get(key);
+    if (share === undefined) {
+      let typical = years.get(spread);
+      if (!typical) years.set(spread, (typical = typicalYears(1, spread)));
+      // Flat charges stay the same in dollars when care gets cheaper.
+      const [through, flat] = allBills ? [1, 0] : [C.sharedBills, C.copayShare / priceLevel];
+      share = averageShare({ deductible, max, coinsurance }, typical, through, flat);
+      known.set(key, share);
+    }
     return share;
-  });
+  };
+
   const out = new Float32Array(pop.n);
   const M = C.medicareExpectedShare;
   const extra = [M.none, M.medigap, M.retiree, M.medicaid];
   for (let i = 0; i < pop.n; i++) {
     const main = cov.main[i]!;
-    out[i] =
-      main === COV.employer || main === COV.nongroup
-        ? planShare[plans.of[i]!]!
-        : main === COV.uninsured
-          ? P.care.uninsuredEffectiveShare
-          : main === COV.medicare
-            ? extra[cov.extra[i]!]!
-            : main === COV.medicareAdvantage
-              ? cov.extra[i] === EXTRA.medicaid
-                ? 0.005
-                : C.medicareAdvantageSharing
-              : main === COV.military
-                ? C.militarySharing
-                : C.medicaidSharing;
+    out[i] = isMember(i)
+      ? shareInPlan(i)
+      : main === COV.uninsured
+        ? P.care.uninsuredEffectiveShare
+        : main === COV.medicare
+          ? extra[cov.extra[i]!]!
+          : main === COV.medicareAdvantage
+            ? cov.extra[i] === EXTRA.medicaid
+              ? 0.005
+              : C.medicareAdvantageSharing
+            : main === COV.military
+              ? C.militarySharing
+              : C.medicaidSharing;
   }
   return out;
+}
+
+/** It takes a pass over everyone, so it is found once for each world. */
+const needsOfInsured = new WeakMap<World, Float64Array>();
+
+/** What all people with private insurance need of each kind of care in a year. */
+export function insuredNeeds(world: World): Float64Array {
+  const before = needsOfInsured.get(world);
+  if (before) return before;
+  const { cov, items, needs, pop } = world;
+  const K = items.length;
+  const medical = items.filter((x) => x.kind === 'service' || x.drug);
+  const units = new Float64Array(K);
+  for (let i = 0; i < pop.n; i++) {
+    if (cov.main[i] !== COV.employer && cov.main[i] !== COV.nongroup) continue;
+    for (const { index } of medical) units[index]! += needs.rate[i * K + index]!;
+  }
+  needsOfInsured.set(world, units);
+  return units;
 }
 
 export function buildWorld(params: Params, filings: Filings, options: WorldOptions = {}): World {

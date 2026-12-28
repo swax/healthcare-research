@@ -2,13 +2,14 @@
 // one at a time, and every lever is run again. The span of answers is the range reported.
 import type { Flow } from './flows.ts';
 import {
-  allLevers,
-  type Lever,
+  BIG_BILLS,
+  BIG_MARKET,
+  LEAN_MARKET,
   type LeverResult,
-  neutralHospitalPrice,
+  leversOf,
   REPAIRED,
   runLever,
-  type Study,
+  SAY_NO,
 } from './levers.ts';
 import { raw } from './load.ts';
 import type { Params } from './params.ts';
@@ -19,16 +20,33 @@ const PRICE_LEVERS = [
   'cap200',
   'cap150',
   'oon-cap',
+  'oon-usual',
   'all-payer',
+  'no-official-prices',
   'site-neutral',
   'antitrust',
+  'open-contracts',
   'transparency',
   'careful-insurers',
   'shop-around',
 ];
 
+const FEES = ['physician-cap', 'more-doctors', 'fees-measured', 'fees-trim', 'fees-bargain'];
 const SIMPLE = ['quick-clinics', 'wider-roles', 'simple-at-cost'];
-const MARKET = [REPAIRED, 'perfect-market'];
+const DRUGS = ['brand-halfway', 'brand-peers', 'brand-medicare'];
+const MARKET = [REPAIRED, SAY_NO, BIG_MARKET, LEAN_MARKET, 'perfect-market'];
+/** Levers that let providers do the same care with less. */
+const LEAN = [
+  'ai-notes',
+  'short-records',
+  'lean-offices',
+  'fuller-beds',
+  'focused-surgery',
+  'better-buying',
+  'lean',
+];
+/** Levers that change what patients pay. */
+const TERMS = ['deductibles', 'tax-cap', 'income-limit', 'half-until-limit', BIG_BILLS];
 
 /** Assumptions about today's system. Changing one means rebuilding the country. */
 export const STRUCTURAL = {
@@ -38,6 +56,7 @@ export const STRUCTURAL = {
       'quick-clinics',
       'simple-at-cost',
       'cover-uninsured',
+      BIG_BILLS,
       ...MARKET,
       'single-payer',
       'moderate',
@@ -51,8 +70,10 @@ export const STRUCTURAL = {
     levers: [
       'physician-cap',
       'fees-bargain',
+      'no-official-prices',
       ...SIMPLE,
       'cover-uninsured',
+      BIG_BILLS,
       ...MARKET,
       'single-payer',
       'strong',
@@ -62,10 +83,27 @@ export const STRUCTURAL = {
     set: scalePhysicianMultiple,
   },
   priceSensitivity: {
-    levers: ['deductibles', 'tax-cap', 'cover-uninsured', REPAIRED, 'single-payer', 'strong'],
+    levers: [
+      ...PRICE_LEVERS,
+      ...FEES,
+      ...SIMPLE,
+      ...DRUGS,
+      ...TERMS,
+      'cover-uninsured',
+      ...MARKET,
+      'single-payer',
+      'moderate',
+      'strong',
+    ],
     label: 'How strongly patients cut back when they pay more',
     range: [raw.care.priceSensitivity.lo, raw.care.priceSensitivity.hi],
     set: (P: Params, x: number): void => void (P.care.priceSensitivity = x),
+  },
+  beyondTested: {
+    levers: [...TERMS, BIG_MARKET],
+    label: 'How fast patients cut back once they pay most of the bill',
+    range: [raw.care.beyondTested.lo, raw.care.beyondTested.hi],
+    set: (P: Params, x: number): void => void (P.care.beyondTested.slower = x),
   },
   concentrationSlope: {
     levers: ['antitrust'],
@@ -119,11 +157,30 @@ const KNOBS: { levers: 'all' | string[]; booksOnly?: true; knob: Knob }[] = [
     },
   },
   {
-    levers: ['oon-cap'],
+    levers: ['oon-cap', 'oon-usual'],
     knob: {
       label: 'How strongly the fallback price pulls negotiated prices',
+      most: 1,
       range: [raw.levers.outOfNetworkReach.lo, raw.levers.outOfNetworkReach.hi],
       set: (P, x) => void (P.levers.outOfNetworkReach = x),
+    },
+  },
+  {
+    levers: ['open-contracts'],
+    knob: {
+      label: 'Which official estimate of free contracts is right',
+      most: 1,
+      range: [raw.levers.openContracts.lo, raw.levers.openContracts.hi],
+      set: (P, x) => void (P.levers.openContracts.part = x),
+    },
+  },
+  {
+    levers: TERMS,
+    knob: {
+      label: 'Whether prices fall when patients keep more of a saving',
+      most: 1,
+      range: [raw.levers.priceResponse.lo, raw.levers.priceResponse.hi],
+      set: (P, x) => void (P.levers.priceResponse.perPoint = x),
     },
   },
   {
@@ -138,7 +195,25 @@ const KNOBS: { levers: 'all' | string[]; booksOnly?: true; knob: Knob }[] = [
     },
   },
   {
-    levers: ['cover-uninsured', 'single-payer', 'strong'],
+    levers: [BIG_BILLS],
+    knob: {
+      label: 'How much overhead is left when insurers pay only big bills',
+      most: 0,
+      range: [raw.levers.bigBillsOverhead.lo, raw.levers.bigBillsOverhead.hi],
+      set: (P, x) => void (P.levers.bigBillsOverhead = x),
+    },
+  },
+  {
+    levers: [BIG_BILLS],
+    knob: {
+      label: 'How much billing work is left when small bills need no claim',
+      most: 0,
+      range: [raw.levers.bigBillsBilling.lo, raw.levers.bigBillsBilling.hi],
+      set: (P, x) => void (P.levers.bigBillsBilling = x),
+    },
+  },
+  {
+    levers: ['cover-uninsured', BIG_BILLS, 'single-payer', 'strong'],
     knob: {
       label: 'How much emergency and hospital use changes when coverage does',
       range: [raw.care.extraUseStays.lo, raw.care.extraUseStays.hi],
@@ -277,9 +352,94 @@ const KNOBS: { levers: 'all' | string[]; booksOnly?: true; knob: Knob }[] = [
     },
   },
   {
-    levers: ['simpler-billing', 'moderate', 'strong'],
+    levers: ['ai-notes'],
     knob: {
-      label: 'How much of what providers save on billing reaches prices',
+      label: 'How much time software saves doctors',
+      most: 1,
+      range: [raw.levers.notesDoctors.lo, raw.levers.notesDoctors.hi],
+      set: (P, x) => void (P.levers.notesDoctors = x),
+    },
+  },
+  {
+    levers: ['ai-notes'],
+    knob: {
+      label: 'How much time shorter forms save nurses',
+      most: 1,
+      range: [raw.levers.notesNurses.lo, raw.levers.notesNurses.hi],
+      set: (P, x) => void (P.levers.notesNurses = x),
+    },
+  },
+  {
+    levers: ['short-records', 'lean'],
+    knob: {
+      label: 'How much of the work on records is not needed',
+      most: 1,
+      range: [raw.levers.shorterRecords.lo, raw.levers.shorterRecords.hi],
+      set: (P, x) => void (P.levers.shorterRecords = x),
+    },
+  },
+  {
+    levers: ['short-records', 'lean'],
+    knob: {
+      label: 'How much of the working day goes to records',
+      most: 1,
+      range: [0, 1],
+      set: (P, x) => {
+        for (const [who, day] of Object.entries(P.basics.time))
+          day.onRecords =
+            raw.basics.time[who as keyof typeof raw.basics.time].onRecords[x ? 'hi' : 'lo'];
+      },
+    },
+  },
+  {
+    levers: ['lean-offices', 'lean'],
+    knob: {
+      label: 'How much office work is not needed',
+      most: 1,
+      range: [raw.levers.leanOffices.lo, raw.levers.leanOffices.hi],
+      set: (P, x) => void (P.levers.leanOffices = x),
+    },
+  },
+  {
+    levers: ['fuller-beds', 'lean'],
+    knob: {
+      label: 'How much cheaper full hospitals are',
+      most: 1,
+      range: [raw.levers.fullerBeds.lo, raw.levers.fullerBeds.hi],
+      set: (P, x) => void (P.levers.fullerBeds = x),
+    },
+  },
+  {
+    levers: ['focused-surgery', 'lean'],
+    knob: {
+      label: 'How much cheaper focused surgery is',
+      most: 1,
+      range: [raw.levers.focusedSurgery.lo, raw.levers.focusedSurgery.hi],
+      set: (P, x) => void (P.levers.focusedSurgery = x),
+    },
+  },
+  {
+    levers: ['better-buying', 'lean'],
+    knob: {
+      label: 'How much providers can save on supplies',
+      most: 1,
+      range: [raw.levers.betterBuying.lo, raw.levers.betterBuying.hi],
+      set: (P, x) => void (P.levers.betterBuying = x),
+    },
+  },
+  {
+    levers: [LEAN_MARKET],
+    knob: {
+      label: 'How much of what providers save reaches payers where they compete',
+      most: 1,
+      range: [raw.levers.marketPassThrough.lo, raw.levers.marketPassThrough.hi],
+      set: (P, x) => void (P.levers.marketPassThrough = x),
+    },
+  },
+  {
+    levers: ['simpler-billing', ...LEAN, BIG_BILLS, 'moderate', 'strong'],
+    knob: {
+      label: 'How much of what providers save reaches prices',
       most: 1,
       range: [raw.levers.adminPassThrough.lo, raw.levers.adminPassThrough.hi],
       set: (P, x) => void (P.levers.adminPassThrough = x),
@@ -341,9 +501,6 @@ function moveRepairs(P: Params, to: 'least' | 'most'): void {
   for (const { most, range, set } of all)
     if (most !== undefined) set(P, range[to === 'most' ? most : 1 - most]!);
 }
-
-const leversOf = (study: Study): Lever[] =>
-  allLevers(study.base.world.params, neutralHospitalPrice(study));
 
 export interface Variant {
   assumption: string;

@@ -13,14 +13,15 @@
 // The first follows from the simulated people and their plans, the others from what they bought and
 // from the real hospitals around them. What counts as an emergency or as too large to leave out is a
 // judgement, so each part comes with a range.
-import type { Baseline } from './accounts.ts';
+import { type Baseline, fitUnder } from './accounts.ts';
 import { raw } from './load.ts';
 import type { MarketMap } from './markets.ts';
 import type { Params } from './params.ts';
-import { TODAY } from './policy.ts';
+import { type Policy, TODAY } from './policy.ts';
 import { makersPart } from './setters.ts';
+import { simulate } from './simulate.ts';
 import { PAYERS, SECTORS } from './types.ts';
-import { groupOf, owedOn, sectorWeights, SHOPPABLE, YearSimulator } from './year.ts';
+import { CHEAPER, groupOf, owedOn, sectorWeights, SHOPPABLE, YearSimulator } from './year.ts';
 
 export const REASONS = ['limit', 'emergency', 'maker', 'owner'] as const;
 export type Reason = (typeof REASONS)[number];
@@ -69,7 +70,6 @@ export interface Room {
   oneInsurer: number;
 }
 
-const CHEAPER = 0.2;
 /** Always an emergency. Of hospital stays only some are. Births are counted apart from stays. */
 const EMERGENCIES: ReadonlySet<string> = new Set(['emergency', 'ambulance']);
 
@@ -115,13 +115,19 @@ export function roomElsewhere(map: MarketMap, P: Params['markets']['refuse']): R
   return { all: short(1), half: short(0.5), oneInsurer: short(P.oneInsurer) };
 }
 
-export function refusals(base: Baseline): Refusals {
-  const { world, calibration, fit } = base;
+/** Pass the `outcome` if the same people have already lived under the policy. */
+export function refusals(
+  base: Baseline,
+  policy: Policy = TODAY,
+  outcome = policy === TODAY ? base.outcome : simulate(base.world, policy, base.calibration),
+): Refusals {
+  const { world, calibration } = base;
+  const fit = fitUnder(base, outcome);
   const { items, map, pop } = world;
   const P = world.params.markets.refuse;
   const [K, Q, S] = [items.length, PAYERS.length, SECTORS.length];
   const { split } = sectorWeights(items, calibration);
-  const year = new YearSimulator(world, TODAY, calibration);
+  const year = new YearSimulator(world, policy, calibration);
   const scenes = views(P);
   const tally = scenes.map(() => ({
     atLimit: 0,

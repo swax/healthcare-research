@@ -5,6 +5,18 @@
 // amounts it changes, which keeps the file small enough to open from disk. The earlier year is a
 // country of its own, with its own list of routes and all amounts in today's dollars.
 import {
+  type Basics,
+  CLOCK,
+  JOBS,
+  PACES,
+  PARTS,
+  PURPOSES,
+  ROLES,
+  ROOMS,
+  WATCHED,
+} from './basics.ts';
+import type { BigBills } from './bigbills.ts';
+import {
   clinicDay,
   type ClinicDay,
   type Clinician,
@@ -20,6 +32,7 @@ import type { OverTime } from './follow.ts';
 import { type Flow, countPeople, type PeopleRow, providerPath } from './flows.ts';
 import { labelOf } from './labels.ts';
 import type { LeverResult, Study } from './levers.ts';
+import type { Limits } from './limits.ts';
 import { evidence, overTime } from './load.ts';
 import type { Params } from './params.ts';
 import { type Judged, onRecord, type Raises } from './raises.ts';
@@ -60,6 +73,9 @@ export interface Parts {
   claims: ClaimsReport;
   states: StatesReport;
   refuse: Refusals;
+  limits: Limits;
+  bigBills: BigBills;
+  basics: Basics;
   portraits: Record<string, Trace>;
   portraitLabels: readonly { id: string; label: string }[];
   validation: Validation;
@@ -96,13 +112,27 @@ export interface Pack {
   /** What real hospitals report, in groups, and what insurance claims show about their prices. */
   hospitals: Pick<Reported, 'comparisons'> & { claims: ClaimsReport };
   /** What moves first, prices or costs, with published facts on the same question. */
-  overTime: Pick<OverTime, 'years' | 'prices' | 'money' | 'costs' | 'timing'> & {
+  overTime: Pick<OverTime, 'years' | 'prices' | 'money' | 'costs' | 'timing' | 'fuller'> & {
     facts: Record<string, number[]>;
   };
   /** Published cases in which sellers agreed on prices, and what competition does to drug prices. */
   market: Record<string, number[]>;
   /** Where nobody can say no to a price, and what happened where somebody could. */
   refuse: Refusals & { facts: Record<string, number[]> };
+  /** What patients pay if their yearly limit follows income, with published facts on ways to say no. */
+  limits: Limits & { facts: Record<string, number[]> };
+  /** Insurance for big bills only, with published facts on plans of that kind. */
+  bigBills: BigBills & { facts: Record<string, number[]> };
+  /** What care is made of, the names of its parts, and published facts on doing it with less. */
+  basics: Basics & {
+    names: Record<
+      'parts' | 'purposes' | 'roles' | 'jobs' | 'workdays' | 'clock' | 'paces',
+      Record<string, string>
+    >;
+    /** Rooms and machines: name, and what their use is counted in. */
+    rooms: Record<string, readonly [name: string, unit: string]>;
+    facts: Record<string, number[]>;
+  };
   /** States with and without a permit for new hospitals, and taxes on hospitals. */
   states: StatesReport & { facts: Record<string, number[]> };
   /** What was behind Medicaid's raises. The programs on record are listed by state. */
@@ -157,7 +187,12 @@ interface PackedPolicy {
   low: number;
   high: number;
   driver: string;
+  /** $ billions that providers no longer need for the same care. */
+  saved: number;
+  /** Change in the care people get, why, and the same if sellers follow their pay. Shares. */
   care: number;
+  careWhy: string;
+  careOffered: number;
   /** $ billions that go from some kinds of care to others. */
   moved: number;
   hospitalMargin: number;
@@ -396,7 +431,10 @@ export function pack(parts: Parts): Pack {
       low: round(ranges[l.id]!.low / 1e9, 7),
       high: round(ranges[l.id]!.high / 1e9, 7),
       driver: ranges[l.id]!.driver,
-      care: round(l.care, 3),
+      saved: round(l.saved / 1e9, 7),
+      care: round(l.care, 4),
+      careWhy: l.careWhy,
+      careOffered: round(l.careOffered, 4),
       moved: round(l.moved / 1e9, 3),
       hospitalMargin: round(l.hospitals.margin, 3),
       atRisk: [l.hospitals.atRisk, ...l.hospitals.atRiskRange],
@@ -429,10 +467,27 @@ export function pack(parts: Parts): Pack {
       money: overTime.money,
       costs: overTime.costs,
       timing: overTime.timing,
+      fuller: overTime.fuller,
       facts: facts(evidence.overTime),
     },
     market: facts(evidence.market),
     refuse: { ...parts.refuse, facts: facts(evidence.refuse) },
+    limits: { ...parts.limits, facts: facts(evidence.limits) },
+    bigBills: { ...parts.bigBills, facts: facts(evidence.bigBills) },
+    basics: {
+      ...parts.basics,
+      names: {
+        parts: PARTS,
+        purposes: PURPOSES,
+        roles: ROLES,
+        jobs: JOBS,
+        workdays: WATCHED,
+        clock: CLOCK,
+        paces: PACES,
+      },
+      rooms: ROOMS,
+      facts: facts(evidence.basics),
+    },
     states: { ...parts.states, facts: facts(evidence.states) },
     raises: raisesPack(overTime.raises, base.world.params.states.programs),
     portraits: parts.portraitLabels.map(({ id, label }) => {

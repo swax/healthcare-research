@@ -1,0 +1,130 @@
+{
+  "_generated": "by simulator/scripts/derive-recipes.ts from the files behind Medicare’s fees for doctors in 2026. Do not hand-edit.",
+  "source": ["fee-staff", "fee-minutes"],
+  "unit": "minutes; $ for things and machines",
+  "services": {
+    "visit": {
+      "complete": true,
+      "hands": {
+        "familyDoctor": 25,
+        "medicalAssistant": 23.5
+      },
+      "around": {
+        "familyDoctor": 13.5,
+        "medicalAssistant": 20
+      },
+      "use": {
+        "examRoom": 33.5
+      },
+      "things": [["gloves, paper and other supplies", 5.54]],
+      "machines": 0.42
+    },
+    "xray": {
+      "complete": true,
+      "hands": {
+        "radiologist": 4,
+        "imagingTechnologist": 9
+      },
+      "around": {
+        "radiologist": 2,
+        "imagingTechnologist": 10
+      },
+      "use": {
+        "xrayRoom": 13
+      },
+      "things": [["a gown", 0.59]],
+      "machines": 12.85
+    },
+    "mri": {
+      "complete": true,
+      "hands": {
+        "radiologist": 20,
+        "scannerTechnologist": 45.86
+      },
+      "around": {
+        "radiologist": 10,
+        "scannerTechnologist": 20.14
+      },
+      "use": {
+        "scanner": 33
+      },
+      "things": [["a gown, a pillow case and earplugs", 1.44]],
+      "machines": 110.98
+    },
+    "cataract": {
+      "complete": false,
+      "hands": {
+        "eyeSurgeon": 20,
+        "medicalAssistant": 26
+      },
+      "around": {
+        "eyeSurgeon": 25,
+        "medicalAssistant": 40
+      },
+      "use": {},
+      "things": [],
+      "machines": 0,
+      "later": {
+        "hands": {
+          "eyeSurgeon": 81,
+          "medicalAssistant": 99
+        },
+        "use": {
+          "examRoom": 99
+        },
+        "things": [["supplies for the visits afterward", 8.5]],
+        "machines": 13.63
+      }
+    },
+    "knee": {
+      "complete": false,
+      "hands": {
+        "orthopedist": 97,
+        "medicalAssistant": 32
+      },
+      "around": {
+        "orthopedist": 90,
+        "medicalAssistant": 40
+      },
+      "use": {},
+      "things": [],
+      "machines": 0,
+      "later": {
+        "hands": {
+          "orthopedist": 187,
+          "medicalAssistant": 108
+        },
+        "use": {
+          "examRoom": 108
+        },
+        "things": [["supplies for the visits afterward", 18.53]],
+        "machines": 1.69
+      }
+    },
+    "birth": {
+      "complete": false,
+      "hands": {
+        "obstetrician": 247.5,
+        "medicalAssistant": 6
+      },
+      "around": {
+        "obstetrician": 50
+      },
+      "use": {},
+      "things": [],
+      "machines": 0
+    }
+  },
+  "scanner": {
+    "price": 1559014,
+    "years": 5,
+    "minutes": 135000
+  },
+  "_technicians": "What technicians and therapists do with the minutes that the list gives them. Every service counts once, however common it is.",
+  "technicians": {
+    "services": 330,
+    "withPatients": 0.7,
+    "gettingReady": 0.12,
+    "onRecords": 0.17
+  }
+}

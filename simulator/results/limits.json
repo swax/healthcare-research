@@ -1,0 +1,174 @@
+{
+ "designs": [
+  {
+   "id": "today",
+   "label": "Today’s plans",
+   "change": 0,
+   "spending": 0,
+   "care": 0,
+   "atLimit": 0.0596525,
+   "reached": 0.492985,
+   "keeps": {
+    "planned": 0.0589774,
+    "stays": 0.00481852
+   },
+   "families": [
+    {
+     "count": 745000,
+     "paid": 1344.34,
+     "heavy": 0.310067
+    },
+    {
+     "count": 8721000,
+     "paid": 1469.24,
+     "heavy": 0.152505
+    },
+    {
+     "count": 28207000,
+     "paid": 1895.52,
+     "heavy": 0.0531428
+    },
+    {
+     "count": 18356000,
+     "paid": 2149.56,
+     "heavy": 0.00321421
+    },
+    {
+     "count": 30060000,
+     "paid": 2289.33,
+     "heavy": 0
+    }
+   ]
+  },
+  {
+   "id": "income",
+   "label": "The limit is 7.5% of income",
+   "change": 3957980000,
+   "spending": 0.00264009,
+   "care": 0.0043989,
+   "atLimit": 0.0668697,
+   "reached": 0.378479,
+   "keeps": {
+    "planned": 0.0703158,
+    "stays": 0.0156558
+   },
+   "families": [
+    {
+     "count": 745000,
+     "paid": 730.817,
+     "heavy": 0
+    },
+    {
+     "count": 8721000,
+     "paid": 1138.12,
+     "heavy": 0
+    },
+    {
+     "count": 28207000,
+     "paid": 1777.14,
+     "heavy": 0
+    },
+    {
+     "count": 18356000,
+     "paid": 2276.62,
+     "heavy": 0
+    },
+    {
+     "count": 30060000,
+     "paid": 2593.81,
+     "heavy": 0
+    }
+   ]
+  },
+  {
+   "id": "none",
+   "label": "No limit at all",
+   "change": -63600900000,
+   "spending": -0.0491547,
+   "care": -0.0301664,
+   "atLimit": 0,
+   "reached": 0,
+   "keeps": {
+    "planned": 0.105807,
+    "stays": 0.0753702
+   },
+   "families": [
+    {
+     "count": 745000,
+     "paid": 1665.23,
+     "heavy": 0.304698
+    },
+    {
+     "count": 8721000,
+     "paid": 1801.6,
+     "heavy": 0.155945
+    },
+    {
+     "count": 28207000,
+     "paid": 2295.45,
+     "heavy": 0.0840217
+    },
+    {
+     "count": 18356000,
+     "paid": 2514.1,
+     "heavy": 0.0293092
+    },
+    {
+     "count": 30060000,
+     "paid": 2702.01,
+     "heavy": 0.00788423
+    }
+   ]
+  },
+  {
+   "id": "half",
+   "label": "Half of every bill, up to 7.5% of income",
+   "change": -111512000000,
+   "spending": -0.0851295,
+   "care": -0.0558878,
+   "atLimit": 0.198889,
+   "reached": 0.702569,
+   "keeps": {
+    "planned": 0.142506,
+    "stays": 0.0114241
+   },
+   "families": [
+    {
+     "count": 745000,
+     "paid": 0,
+     "heavy": 0
+    },
+    {
+     "count": 8721000,
+     "paid": 774.13,
+     "heavy": 0
+    },
+    {
+     "count": 28207000,
+     "paid": 2431.32,
+     "heavy": 0
+    },
+    {
+     "count": 18356000,
+     "paid": 3432.75,
+     "heavy": 0
+    },
+    {
+     "count": 30060000,
+     "paid": 4667.62,
+     "heavy": 0
+    }
+   ]
+  }
+ ],
+ "levels": [
+  {
+   "share": 0.05,
+   "change": 37147200000
+  },
+  {
+   "share": 0.1,
+   "change": -14311000000
+  }
+ ]
+}

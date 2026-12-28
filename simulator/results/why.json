@@ -8,23 +8,23 @@
     {
      "factor": "privatePrice",
      "label": "Private insurers pay hospitals and doctors more than Medicare does",
-     "amount": 945.54,
-     "low": 814.045,
-     "high": 1022.09
+     "amount": 945.865,
+     "low": 814.462,
+     "high": 1022.35
     },
     {
      "factor": "publicPrice",
      "label": "Medicare's own rates are above public prices abroad",
-     "amount": 2328.32,
-     "low": 1852.78,
-     "high": 2670.35
+     "amount": 2328.09,
+     "low": 1852.5,
+     "high": 2670.07
     },
     {
      "factor": "drugs",
      "label": "Brand-name drugs cost more",
-     "amount": 1019.86,
-     "low": 894.01,
-     "high": 1131.77
+     "amount": 1020.22,
+     "low": 894.351,
+     "high": 1132.17
     },
     {
      "factor": "payerAdmin",
@@ -36,9 +36,9 @@
     {
      "factor": "volume",
      "label": "Different amounts and kinds of care",
-     "amount": 122.147,
-     "low": -313.995,
-     "high": 540.238
+     "amount": 122.205,
+     "low": -314.279,
+     "high": 539.996
     },
     {
      "factor": "longTerm",
@@ -48,53 +48,53 @@
      "high": -206.456
     }
    ],
-   "unexplained": 1305.73,
-   "unexplainedLow": 868.845,
-   "unexplainedHigh": 1975.06
+   "unexplained": 1305.21,
+   "unexplainedLow": 868.37,
+   "unexplainedHigh": 1974.68
   },
   "income": {
    "factors": [
     {
      "factor": "wages",
      "label": "Everyone earns more in America, health workers included",
-     "amount": 1096.52,
-     "low": 885.496,
-     "high": 1342.63
+     "amount": 1096.53,
+     "low": 885.48,
+     "high": 1342.66
     },
     {
      "factor": "doctorPremium",
      "label": "Doctors' pay beyond that",
-     "amount": 445.664,
-     "low": 256.254,
-     "high": 583.081
+     "amount": 445.674,
+     "low": 256.269,
+     "high": 583.098
     },
     {
      "factor": "providerAdmin",
      "label": "Paperwork inside hospitals and practices",
      "amount": 670.207,
-     "low": 516.458,
-     "high": 760.567
+     "low": 516.451,
+     "high": 760.509
     },
     {
      "factor": "supplies",
      "label": "Devices, supplies, buildings and equipment cost more",
-     "amount": 349.082,
-     "low": 121.462,
-     "high": 478.402
+     "amount": 349.088,
+     "low": 121.458,
+     "high": 478.422
     },
     {
      "factor": "surplus",
      "label": "Surplus and profit of hospitals and practices",
-     "amount": 232.016,
-     "low": 142.646,
-     "high": 297.472
+     "amount": 232.014,
+     "low": 142.643,
+     "high": 297.467
     },
     {
      "factor": "drugs",
      "label": "Brand-name drugs cost more",
-     "amount": 941.291,
-     "low": 822.276,
-     "high": 1047.49
+     "amount": 941.537,
+     "low": 822.5,
+     "high": 1047.73
     },
     {
      "factor": "payerAdmin",
@@ -106,9 +106,9 @@
     {
      "factor": "volume",
      "label": "Different amounts and kinds of care",
-     "amount": 70.8697,
-     "low": -408.959,
-     "high": 503.692
+     "amount": 70.8736,
+     "low": -408.287,
+     "high": 503.838
     },
     {
      "factor": "longTerm",
@@ -118,9 +118,9 @@
      "high": -206.456
     }
    ],
-   "unexplained": 1915.94,
+   "unexplained": 1915.67,
    "unexplainedLow": 1443.43,
-   "unexplainedHigh": 2535.83
+   "unexplainedHigh": 2535.48
   },
   "closure": [
    {
@@ -128,14 +128,14 @@
     "label": "Hospitals, doctors, dentists",
     "us": 8223.18,
     "peers": 3369.64,
-    "model": 4290.97
+    "model": 4290.56
    },
    {
     "category": "drugsAndGoods",
     "label": "Drugs and medical goods",
     "us": 1826.88,
     "peers": 1071.38,
-    "model": 1343.22
+    "model": 1343.11
    },
    {
     "category": "administration",
@@ -174,7 +174,7 @@
   {
    "id": "full-cost",
    "label": "Medicare pays all that its patients' care costs",
-   "price": 2.11758
+   "price": 2.11752
   },
   {
    "id": "competition",
@@ -203,12 +203,12 @@
   }
  ],
  "dollar": {
-  "paid": 557333000000,
-  "own": 304016000000,
-  "medicare": 116541000000,
-  "medicaid": 47981600000,
-  "uninsured": 18959500000,
-  "left": 69833900000,
-  "perPoint": 0.0254159
+  "paid": 557098000000,
+  "own": 303700000000,
+  "medicare": 116556000000,
+  "medicaid": 47974000000,
+  "uninsured": 19050700000,
+  "left": 69817300000,
+  "perPoint": 0.0254513
  }
 }

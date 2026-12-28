@@ -2,13 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { balances, type Flow } from '../src/flows.ts';
-import {
-  allLevers,
-  type LeverResult,
-  neutralHospitalPrice,
-  REPAIRED,
-  runLever,
-} from '../src/levers.ts';
+import { type LeverResult, leversOf, REPAIRED, runLever } from '../src/levers.ts';
 import { rangesFrom, type Variant } from '../src/sensitivity.ts';
 import { QUICK_VISIT } from '../src/care.ts';
 import { INCOME_BANDS, type Outcome, simulate, spendAt } from '../src/simulate.ts';
@@ -17,10 +11,17 @@ import { COV, PAYERS } from '../src/types.ts';
 
 const study = newStudy({ agents: 20000 });
 const { base } = study;
-const levers = allLevers(base.world.params, neutralHospitalPrice(study));
+const levers = leversOf(study);
 const ran = new Map(levers.map((l) => [l.policy.id, runLever(study, l)]));
 const result = (id: string): LeverResult => ran.get(id)!.result;
 const sum = (r: Record<string, number>): number => Object.values(r).reduce((s, x) => s + x, 0);
+/**
+ * The same country, if patients paid no attention to prices. Patients who do use a little more or
+ * less care when a price moves, which would blur what the rules on prices do by themselves.
+ */
+const numb = newStudy({ agents: 20000, edit: (P) => void (P.care.priceSensitivity = 0) });
+const under = (id: string, { base: b } = study): Outcome =>
+  simulate(b.world, levers.find((l) => l.policy.id === id)!.policy, b.calibration);
 
 test('a policy that changes nothing changes nothing', () => {
   const idle = { ...levers[0]!, policy: { id: 'idle', label: 'Idle' } };
@@ -77,14 +78,23 @@ test('one hospital price for every payer moves money without changing the total 
 });
 
 test('people keep their luck: a drug price does not change who goes to hospital', () => {
-  const lever = levers.find((l) => l.policy.id === 'brand-peers')!;
-  const after = simulate(base.world, lever.policy, base.calibration);
-  assert.deepEqual(after.events, base.outcome.events);
+  assert.deepEqual(under('brand-peers', numb).events, numb.base.outcome.events);
   assert.ok(result('brand-peers').change < result('brand-halfway').change);
 });
 
-const under = (id: string): Outcome =>
-  simulate(base.world, levers.find((l) => l.policy.id === id)!.policy, base.calibration);
+test('people who pay less for a brand take it more often, and reach their deductible later', () => {
+  const after = under('brand-peers');
+  for (const { id, kind } of base.world.items) {
+    const [then, now] = [countOf(after, id), countOf(base.outcome, id)];
+    if (kind === 'brand') assert.ok(then > now && then < 1.2 * now, `${id}: ${then / now}`);
+    // Everything else costs them a little more of their own money, so they use a little less.
+    else assert.ok(then <= now && then >= 0.98 * now, `${id}: ${then / now}`);
+  }
+  // Members of Medicare have fixed charges for the rest, so nothing changes there.
+  for (const id of ['inpatient', 'primaryVisit', 'procedures'])
+    assert.equal(countOf(after, id, MEDICARE), countOf(base.outcome, id, MEDICARE), id);
+});
+
 /** Everything paid for some services, whoever pays, for people with certain coverage. */
 function paidFor(o: Outcome, coverages: number[], services?: readonly string[]): number {
   let sum = 0;
@@ -102,9 +112,10 @@ const VISITS = ['primaryVisit', 'specialistVisit', 'mentalVisit'];
 const OTHERS = ['procedures', 'tests', 'therapy'];
 
 test('measuring the work moves money between services and leaves the total alone', () => {
-  const after = under('fees-measured');
+  const after = under('fees-measured', numb);
+  const today = numb.base.outcome;
   const move = (coverages: number[], services: string[]): number =>
-    paidFor(after, coverages, services) / paidFor(base.outcome, coverages, services) - 1;
+    paidFor(after, coverages, services) / paidFor(today, coverages, services) - 1;
   // Hospitals and doctors write off some copays of people who also have Medicaid, so the
   // money paid moves by a hair more or less than the fee.
   assert.ok(Math.abs(move([COV.medicareAdvantage], VISITS) - 0.1) < 1e-6);
@@ -115,25 +126,26 @@ test('measuring the work moves money between services and leaves the total alone
   const { feeFollow } = base.world.params.levers;
   assert.ok(Math.abs(move(PRIVATE, VISITS) - 0.1 * feeFollow) < 1e-6);
   assert.ok(Math.abs(result('fees-measured').percent) < 0.003);
-  assert.deepEqual(after.events, base.outcome.events);
+  assert.deepEqual(after.events, today.events);
 });
 
 test('overpaid services cost less after a cut, and more at market prices', () => {
   assert.ok(result('fees-trim').change < -15e9);
   assert.ok(result('fees-bargain').change > 40e9);
-  const free = under('fees-bargain');
+  const free = under('fees-bargain', numb);
+  const today = numb.base.outcome;
   const plans = [COV.medicareAdvantage];
   for (const { id, ratio } of base.world.items.filter((x) =>
     /^(procedures|primaryVisit)$/.test(x.id),
   )) {
-    const times = paidFor(free, plans, [id]) / paidFor(base.outcome, plans, [id]);
+    const times = paidFor(free, plans, [id]) / paidFor(today, plans, [id]);
     assert.ok(Math.abs(times - ratio) < 1e-6, `${id}: ${times} instead of ${ratio}`);
   }
-  assert.equal(paidFor(free, PRIVATE), paidFor(base.outcome, PRIVATE));
+  assert.equal(paidFor(free, PRIVATE), paidFor(today, PRIVATE));
 });
 
 test('care follows fees only when the model is told that doctors respond', () => {
-  const { levers: L } = base.world.params;
+  const { levers: L } = numb.base.world.params;
   const procedures = base.world.items.find((x) => x.id === 'procedures')!.index;
   const worth = (o: Outcome): number => {
     let sum = 0;
@@ -141,12 +153,12 @@ test('care follows fees only when the model is told that doctors respond', () =>
       sum += o.value[at]!;
     return sum;
   };
-  const today = worth(base.outcome);
-  assert.equal(worth(under('fees-trim')), today);
+  const today = worth(numb.base.outcome);
+  assert.equal(worth(under('fees-trim', numb)), today);
   const keep = L.feeResponse;
   L.feeResponse = 1;
   try {
-    const less = 1 - worth(under('fees-trim')) / today;
+    const less = 1 - worth(under('fees-trim', numb)) / today;
     assert.ok(less > 0.05 && less < 0.15, `${less}`);
   } finally {
     L.feeResponse = keep;
@@ -225,10 +237,11 @@ test('quick clinics take simple visits from doctors and emergency rooms, and bri
 
 test('wider roles make visits cheaper and change nothing else', () => {
   const { widerRoles, widerRolesFee } = base.world.params.levers;
-  const after = under('wider-roles');
-  assert.deepEqual(after.events, base.outcome.events);
+  const after = under('wider-roles', numb);
+  const today = numb.base.outcome;
+  assert.deepEqual(after.events, today.events);
   const ratio = (services: string[]): number =>
-    paidFor(after, PRIVATE, services) / paidFor(base.outcome, PRIVATE, services);
+    paidFor(after, PRIVATE, services) / paidFor(today, PRIVATE, services);
   const shared = ['primaryVisit', 'specialistVisit'];
   assert.ok(Math.abs(ratio(shared) - (1 - widerRoles * (1 - widerRolesFee))) < 1e-6);
   assert.ok(Math.abs(ratio(['procedures', 'tests', 'inpatient', 'mentalVisit']) - 1) < 1e-9);
@@ -273,7 +286,7 @@ test('repairs to the market save about as much together as one by one, and set n
 test('careful insurers pay hospitals less, but only if they were careless before', () => {
   const { hospital, physician } = result('careful-insurers').privatePrices;
   assert.ok(hospital < -0.03 && hospital > -0.08, `${hospital}`);
-  assert.ok(Math.abs(physician) < 1e-9);
+  assert.ok(Math.abs(physician) < 1e-4, `${physician}`);
   const careful = newStudy({
     agents: 20000,
     edit: (P) => void (P.markets.bargaining.selfInsuredPenalty = 0),

@@ -27,14 +27,6 @@ globalThis.UI = (() => {
   const words = (m) =>
     Math.abs(m) >= 1e6 ? `$${(m / 1e6).toFixed(1)} trillion` : `$${bn(m)} billion`;
   const usd = (x) => `${x <= -0.5 ? '\u2212' : ''}$${comma(Math.abs(x))}`;
-  /** Amounts as whole parts of 100, or of another number, that still add up to it. */
-  function ofHundred(amounts, total = 100) {
-    const exact = amounts.map((x) => (total * x) / Dots.sum(amounts));
-    const parts = exact.map(Math.floor);
-    const byRest = exact.map((x, k) => [x - parts[k], k]).sort((a, b) => b[0] - a[0]);
-    for (const [, k] of byRest.slice(0, total - Dots.sum(parts))) parts[k]++;
-    return parts;
-  }
   const pct = (x, digits = 0) => `${(100 * Math.abs(x)).toFixed(digits)}%`;
   const list = (items) =>
     items.length < 2
@@ -212,6 +204,7 @@ globalThis.UI = (() => {
     simple: 'Simple care',
     drugs: 'Drug prices',
     paperwork: 'Paperwork and overhead',
+    lean: 'The same care with less',
     use: 'Amount of care',
     coverage: 'Coverage',
     market: 'Making the market work',
@@ -221,10 +214,49 @@ globalThis.UI = (() => {
   /** How sure the model is about a policy. */
   function rangeText(p) {
     const [a, b] = [Math.abs(p.low), Math.abs(p.high)].sort((x, y) => x - y);
-    const b0 = (x) => (x >= 10 ? comma(x) : x.toFixed(1).replace(/\.0$/, ''));
+    const b0 = (x) => (x >= 10 ? comma(x) : x < 0.3 ? '0' : x.toFixed(1).replace(/\.0$/, ''));
     if (p.low < -0.5 && p.high > 0.5)
       return `anywhere from $${b0(-p.low)} billion less to $${b0(p.high)} billion more`;
     return `likely $${b0(a)} to $${b0(b)} billion`;
+  }
+
+  const HARDLY = 0.0005; // rounds to 0.0%
+  const moreOrLess = (x) => (x > 0 ? 'more' : 'less');
+  /** A share in %, with one digit. */
+  const tenth = (x) => Math.sign(x) * Number((100 * Math.abs(x)).toFixed(1));
+  /**
+   * How much care people get under a policy: from what patients do, and if hospitals and doctors
+   * respond to their pay as well.
+   */
+  function careText(p) {
+    const same = 'about as much care as today';
+    const { care, careWhy, careOffered, group } = p;
+    const why = careWhy && `, ${careWhy}`;
+    const text = [
+      Math.abs(care) < HARDLY
+        ? `People get ${same}.`
+        : `People get ${pct(care, 1)} ${moreOrLess(care)} care${why}.`,
+    ];
+    if (tenth(careOffered) !== tenth(care)) {
+      const way = moreOrLess(careOffered - care);
+      const then =
+        Math.abs(careOffered) < HARDLY ? same : `${pct(careOffered, 1)} ${moreOrLess(careOffered)}`;
+      text.push(
+        `If hospitals and doctors also did 1% ${way} for every 1% ${way} in pay, it would be ${then}.`,
+      );
+    }
+    if (group === 'drugs') text.push('Drugs that would no longer be developed are not counted.');
+    return text.join(' ');
+  }
+  /** Both numbers in a few words: "2.5% less to 0.1% more care". */
+  function careRange({ care, careOffered }) {
+    const [least, most] = [care, careOffered].map(tenth).sort((a, b) => a - b);
+    const size = (x) => (x === 0 ? '0' : `${Math.abs(x).toFixed(1)}%`);
+    if (least === most)
+      return most === 0 ? 'as much care as today' : `${size(most)} ${moreOrLess(most)} care`;
+    if (least < 0 && most > 0) return `${size(least)} less to ${size(most)} more care`;
+    const [small, large] = most > 0 ? [least, most] : [most, least];
+    return `${size(small)} to ${size(large)} ${moreOrLess(large)} care`;
   }
 
   /** A pile of dots. */
@@ -234,6 +266,12 @@ globalThis.UI = (() => {
       { class: `peb ${kind}`, 'aria-hidden': 'true' },
       Array.from({ length: Math.max(0, Math.round(n)) }, () => el('span')),
     );
+  /** The same with hollow dots after the filled ones. */
+  function pebblesAnd(filled, hollow) {
+    const dots = pebbles(filled + hollow);
+    for (const dot of [...dots.children].slice(filled)) dot.className = 'no';
+    return dots;
+  }
   /** One line of a dot chart: what it is, how much, how sure, and the same as dots. */
   const dotRow = (label, note, amount, more, dots) =>
     el(
@@ -252,17 +290,17 @@ globalThis.UI = (() => {
 
   /**
    * Fill a list with a bar under each line and a notch at what to compare with. A row is its name,
-   * the length of its bar, the same in words, and whether it stands out.
+   * the length of its bar, the same in words, whether it stands out, and a notch of its own.
    */
   function meters(id, notch, rows) {
-    const longest = Math.max(...rows.map((r) => r[1]));
+    const longest = Math.max(...rows.map((r) => Math.max(r[1], r[4] ?? 0)));
     $(id).append(
-      ...rows.map(([name, x, amount, hot]) =>
+      ...rows.map(([name, x, amount, hot, own = notch]) =>
         el(
           'li',
           {
             class: hot ? 'hot' : '',
-            style: `--w:${(100 * x) / longest}%;--cost:${(100 * notch) / longest}%`,
+            style: `--w:${(100 * x) / longest}%;--cost:${(100 * own) / longest}%`,
           },
           el('span', {}, el('span', {}, name), el('b', {}, amount)),
           el('div', { class: 'meter' }),
@@ -302,6 +340,8 @@ globalThis.UI = (() => {
     bars,
     bn,
     calm,
+    careRange,
+    careText,
     channels,
     comma,
     dotRow,
@@ -319,9 +359,10 @@ globalThis.UI = (() => {
     meters,
     noted,
     NOTES,
-    ofHundred,
+    ofHundred: Dots.ofHundred,
     pct,
     pebbles,
+    pebblesAnd,
     policyRow,
     rangeText,
     reader,

@@ -74,28 +74,28 @@
   {
    "id": "posted",
    "label": "A government posts it",
-   "then": 2405.2,
-   "now": 4029.08,
+   "then": 2402.24,
+   "now": 4031.05,
    "onList": {
-    "then": 420.523,
-    "now": 681.603
+    "then": 419.342,
+    "now": 682.51
    }
   },
   {
    "id": "bargained",
    "label": "An insurer bargains for it",
-   "then": 1825.52,
-   "now": 3093.43,
+   "then": 1827.93,
+   "now": 3093.26,
    "onList": {
-    "then": 812.524,
-    "now": 1255.41
+    "then": 814.296,
+    "now": 1255.33
    }
   },
   {
    "id": "compared",
    "label": "Buyers can compare and go elsewhere",
-   "then": 1149.94,
-   "now": 1726.1,
+   "then": 1148.2,
+   "now": 1726.01,
    "onList": {
     "then": 0,
     "now": 0
@@ -104,8 +104,8 @@
   {
    "id": "patent",
    "label": "Only one company may sell it",
-   "then": 637.651,
-   "now": 1505.68,
+   "then": 637.562,
+   "now": 1505.99,
    "onList": {
     "then": 0,
     "now": 0
@@ -114,11 +114,11 @@
   {
    "id": "linked",
    "label": "An insurer bargains, with Medicare’s price to fall back on",
-   "then": 210.122,
-   "now": 880.329,
+   "then": 212.499,
+   "now": 878.309,
    "onList": {
-    "then": 62.0045,
-    "now": 306.339
+    "then": 63.0305,
+    "now": 305.266
    }
   },
   {
@@ -146,22 +146,22 @@
   {
    "setter": "compared",
    "label": "A generic drug, many makers",
-   "change": -0.383486
+   "change": -0.383429
   },
   {
    "setter": "posted",
    "label": "A doctor visit, Medicare posts the price",
-   "change": 0.177429
+   "change": 0.177773
   },
   {
    "setter": "bargained",
    "label": "A doctor visit, an insurer bargains",
-   "change": 0.305917
+   "change": 0.306072
   },
   {
    "setter": "posted",
    "label": "A hospital stay, Medicare posts the price",
-   "change": 0.322877
+   "change": 0.320316
   },
   {
    "setter": "compared",
@@ -171,12 +171,12 @@
   {
    "setter": "bargained",
    "label": "A hospital stay, an insurer bargains",
-   "change": 1.19396
+   "change": 1.1919
   },
   {
    "setter": "patent",
    "label": "A brand-name drug, one maker",
-   "change": 3.76995
+   "change": 3.77035
   }
  ],
  "shifts": [
@@ -185,7 +185,7 @@
    "at": "provider/hospital",
    "label": "Hospital stays per 1,000 people",
    "unit": "number",
-   "then": 95.405,
+   "then": 95.5627,
    "now": 71.4172
   },
   {
@@ -193,88 +193,88 @@
    "at": "provider/hospital",
    "label": "A stay, paid by job insurance",
    "unit": "dollars",
-   "then": 17700,
-   "now": 38833.1
+   "then": 17677.6,
+   "now": 38747.6
   },
   {
    "id": "stayMedicare",
    "at": "provider/hospital",
    "label": "A stay, paid by Medicare",
    "unit": "dollars",
-   "then": 15365.1,
-   "now": 20326.1
+   "then": 15374.2,
+   "now": 20298.8
   },
   {
    "id": "daySurgery",
    "at": "provider/hospital",
    "label": "Day surgeries per 1,000 people",
    "unit": "number",
-   "then": 166.939,
-   "now": 342.201
+   "then": 167.663,
+   "now": 341.811
   },
   {
    "id": "emergency",
    "at": "provider/hospital",
    "label": "Emergency visits per 1,000 people",
    "unit": "number",
-   "then": 281.545,
-   "now": 390.654
+   "then": 284.72,
+   "now": 392.648
   },
   {
    "id": "visits",
    "at": "provider/physician",
    "label": "Doctor visits per person",
    "unit": "number",
-   "then": 5.38514,
-   "now": 7.19346
+   "then": 5.41875,
+   "now": 7.20117
   },
   {
    "id": "visitJob",
    "at": "provider/physician",
    "label": "A primary-care visit, paid by job insurance",
    "unit": "dollars",
-   "then": 105.592,
-   "now": 137.894
+   "then": 105.584,
+   "now": 137.901
   },
   {
    "id": "visitMedicare",
    "at": "provider/physician",
    "label": "The same visit, paid by Medicare",
    "unit": "dollars",
-   "then": 91.6966,
-   "now": 107.966
+   "then": 91.6326,
+   "now": 107.922
   },
   {
    "id": "fills",
    "at": "provider/drugs",
    "label": "Prescriptions per person",
    "unit": "number",
-   "then": 9.54139,
-   "now": 18.9593
+   "then": 9.5832,
+   "now": 18.9452
   },
   {
    "id": "generic",
    "at": "provider/drugs",
    "label": "Prescriptions that are generic",
    "unit": "percent",
-   "then": 0.466351,
-   "now": 0.875709
+   "then": 0.46633,
+   "now": 0.875672
   },
   {
    "id": "brand",
    "at": "provider/drugs",
    "label": "An average brand-name prescription",
    "unit": "dollars",
-   "then": 94.9177,
-   "now": 452.753
+   "then": 94.9101,
+   "now": 452.754
   },
   {
    "id": "genericPrice",
    "at": "provider/drugs",
    "label": "An average generic prescription",
    "unit": "dollars",
-   "then": 32.9157,
-   "now": 20.293
+   "then": 32.9162,
+   "now": 20.2952
   },
   {
    "id": "dental",
@@ -321,8 +321,8 @@
    "at": "payer/private",
    "label": "A family plan through a job, per year",
    "unit": "dollars",
-   "then": 11426.5,
-   "now": 22027.6
+   "then": 11460.6,
+   "now": 22020.9
   },
   {
    "id": "deductible",
@@ -393,24 +393,24 @@
    "at": "people/uninsured",
    "label": "Care they use, each",
    "unit": "dollars",
-   "then": 1672.57,
-   "now": 1748.46
+   "then": 1709.21,
+   "now": 1759.73
   },
   {
    "id": "uninsuredPays",
    "at": "people/uninsured",
    "label": "What they pay in all, each",
    "unit": "dollars",
-   "then": 2680.98,
-   "now": 4719.55
+   "then": 2712.79,
+   "now": 4729.57
   },
   {
    "id": "uninsuredCounter",
    "at": "people/uninsured",
    "label": "Paid at the counter, each",
    "unit": "dollars",
-   "then": 1487.23,
-   "now": 1577.36
+   "then": 1519.03,
+   "now": 1587.38
   },
   {
    "id": "employerPeople",
@@ -425,24 +425,24 @@
    "at": "people/employer",
    "label": "Care they use, each",
    "unit": "dollars",
-   "then": 4223.25,
-   "now": 8416.63
+   "then": 4231.93,
+   "now": 8425.84
   },
   {
    "id": "employerPays",
    "at": "people/employer",
    "label": "What they pay in all, each",
    "unit": "dollars",
-   "then": 9921.46,
-   "now": 20689.8
+   "then": 9928.98,
+   "now": 20700.5
   },
   {
    "id": "employerCounter",
    "at": "people/employer",
    "label": "Paid at the counter, each",
    "unit": "dollars",
-   "then": 850.885,
-   "now": 1579.86
+   "then": 849.468,
+   "now": 1581.1
   },
   {
    "id": "nongroupPeople",
@@ -457,24 +457,24 @@
    "at": "people/nongroup",
    "label": "Care they use, each",
    "unit": "dollars",
-   "then": 5878.56,
-   "now": 11402.1
+   "then": 5776.63,
+   "now": 11311.6
   },
   {
    "id": "nongroupPays",
    "at": "people/nongroup",
    "label": "What they pay in all, each",
    "unit": "dollars",
-   "then": 8213.24,
-   "now": 12753.7
+   "then": 8102.68,
+   "now": 12656.5
   },
   {
    "id": "nongroupCounter",
    "at": "people/nongroup",
    "label": "Paid at the counter, each",
    "unit": "dollars",
-   "then": 1642.05,
-   "now": 2081.26
+   "then": 1624.07,
+   "now": 2071.02
   },
   {
    "id": "medicaidPeople",
@@ -489,24 +489,24 @@
    "at": "people/medicaid",
    "label": "Care they use, each",
    "unit": "dollars",
-   "then": 8943.8,
-   "now": 11566
+   "then": 8988.68,
+   "now": 11563.2
   },
   {
    "id": "medicaidPays",
    "at": "people/medicaid",
    "label": "What they pay in all, each",
    "unit": "dollars",
-   "then": 789.529,
-   "now": 1349.33
+   "then": 789.282,
+   "now": 1349.35
   },
   {
    "id": "medicaidCounter",
    "at": "people/medicaid",
    "label": "Paid at the counter, each",
    "unit": "dollars",
-   "then": 371.72,
-   "now": 483.782
+   "then": 371.472,
+   "now": 483.799
   },
   {
    "id": "chipPeople",
@@ -521,24 +521,24 @@
    "at": "people/chip",
    "label": "Care they use, each",
    "unit": "dollars",
-   "then": 2024.89,
-   "now": 2672.68
+   "then": 2024.9,
+   "now": 2672.91
   },
   {
    "id": "chipPays",
    "at": "people/chip",
    "label": "What they pay in all, each",
    "unit": "dollars",
-   "then": 1330.6,
-   "now": 3017.25
+   "then": 1329.89,
+   "now": 3017.24
   },
   {
    "id": "chipCounter",
    "at": "people/chip",
    "label": "Paid at the counter, each",
    "unit": "dollars",
-   "then": 167.645,
-   "now": 326.381
+   "then": 166.937,
+   "now": 326.374
   },
   {
    "id": "medicarePeople",
@@ -553,24 +553,24 @@
    "at": "people/medicare",
    "label": "Care they use, each",
    "unit": "dollars",
-   "then": 16285.5,
-   "now": 22070.8
+   "then": 16230.8,
+   "now": 22098.1
   },
   {
    "id": "medicarePays",
    "at": "people/medicare",
    "label": "What they pay in all, each",
    "unit": "dollars",
-   "then": 9030.51,
-   "now": 15319.2
+   "then": 8997.25,
+   "now": 15315.7
   },
   {
    "id": "medicareCounter",
    "at": "people/medicare",
    "label": "Paid at the counter, each",
    "unit": "dollars",
-   "then": 2877.06,
-   "now": 2685.98
+   "then": 2850.59,
+   "now": 2681.47
   },
   {
    "id": "medicareAdvantagePeople",
@@ -585,24 +585,24 @@
    "at": "people/medicareAdvantage",
    "label": "Care they use, each",
    "unit": "dollars",
-   "then": 15831,
-   "now": 19388.4
+   "then": 15930.9,
+   "now": 19355.7
   },
   {
    "id": "medicareAdvantagePays",
    "at": "people/medicareAdvantage",
    "label": "What they pay in all, each",
    "unit": "dollars",
-   "then": 6644.24,
-   "now": 10764.4
+   "then": 6648.52,
+   "now": 10760.8
   },
   {
    "id": "medicareAdvantageCounter",
    "at": "people/medicareAdvantage",
    "label": "Paid at the counter, each",
    "unit": "dollars",
-   "then": 2822.88,
-   "now": 2366.95
+   "then": 2826.97,
+   "now": 2363.32
   },
   {
    "id": "militaryPeople",
@@ -617,32 +617,32 @@
    "at": "people/military",
    "label": "Care they use, each",
    "unit": "dollars",
-   "then": 5313.29,
-   "now": 8560.2
+   "then": 5363.6,
+   "now": 8551.47
   },
   {
    "id": "militaryPays",
    "at": "people/military",
    "label": "What they pay in all, each",
    "unit": "dollars",
-   "then": 4234.96,
-   "now": 8429
+   "then": 4234.02,
+   "now": 8428.85
   },
   {
    "id": "militaryCounter",
    "at": "people/military",
    "label": "Paid at the counter, each",
    "unit": "dollars",
-   "then": 546.495,
-   "now": 858.505
+   "then": 545.562,
+   "now": 858.354
   }
  ],
- "agesAlone": -0.0814922,
+ "agesAlone": -0.082485,
  "hospital": {
   "spending": 0.721112,
-  "care": 0.0974588,
-  "privatePrices": 0.370073,
-  "privatePricesLow": 0.238334
+  "care": 0.0941536,
+  "privatePrices": 0.370177,
+  "privatePricesLow": 0.238504
  },
  "checks": [
   {
@@ -650,11 +650,11 @@
    "label": "Private insurance claims, share of the national accounts",
    "kind": "held out",
    "unit": "percent",
-   "model": 1.00215,
+   "model": 1.00039,
    "low": 1,
    "high": 1,
    "source": "nhe",
-   "gap": 0.00215025,
+   "gap": 0.000392524,
    "verdict": "match"
   },
   {
@@ -662,11 +662,11 @@
    "label": "Private hospital claims, share of the national accounts",
    "kind": "held out",
    "unit": "percent",
-   "model": 1.00586,
+   "model": 1.00404,
    "low": 1,
    "high": 1,
    "source": "nhe",
-   "gap": 0.00585735,
+   "gap": 0.00403822,
    "verdict": "match"
   },
   {
@@ -674,11 +674,11 @@
    "label": "Medicare claims, share of the national accounts",
    "kind": "held out",
    "unit": "percent",
-   "model": 0.983245,
+   "model": 0.985058,
    "low": 1,
    "high": 1,
    "source": "nhe",
-   "gap": 0.016755,
+   "gap": 0.0149425,
    "verdict": "match"
   },
   {
@@ -686,12 +686,12 @@
    "label": "Medicaid claims, share of the national accounts",
    "kind": "held out",
    "unit": "percent",
-   "model": 0.768189,
+   "model": 0.774704,
    "low": 1,
    "high": 1,
    "source": "nhe",
    "note": "Part of what Medicaid paid hospitals in 1999 was lump sums that belong to no patient, so bills cannot explain it.",
-   "gap": 0.231811,
+   "gap": 0.225296,
    "verdict": "miss"
   },
   {
@@ -699,11 +699,11 @@
    "label": "Payments at the counter, share of the national accounts",
    "kind": "tuned",
    "unit": "percent",
-   "model": 0.997418,
+   "model": 1.00009,
    "low": 1,
    "high": 1,
    "source": "nhe",
-   "gap": 0.00258222,
+   "gap": 0.0000936293,
    "verdict": "match"
   },
   {
@@ -711,11 +711,11 @@
    "label": "Employer premium, one person",
    "kind": "held out",
    "unit": "dollars",
-   "model": 2081.32,
+   "model": 2090,
    "low": 2270,
    "high": 2270,
    "source": "kff-ehbs-99",
-   "gap": 0.0831208,
+   "gap": 0.0792962,
    "verdict": "close"
   },
   {
@@ -723,11 +723,11 @@
    "label": "Employer premium, family",
    "kind": "held out",
    "unit": "dollars",
-   "model": 6247.4,
+   "model": 6266.04,
    "low": 5742,
    "high": 5742,
    "source": "kff-ehbs-99",
-   "gap": 0.0880173,
+   "gap": 0.0912644,
    "verdict": "close"
   },
   {
@@ -735,11 +735,11 @@
    "label": "Private payments relative to hospital cost",
    "kind": "tuned",
    "unit": "percent",
-   "model": 1.24097,
+   "model": 1.24126,
    "low": 1.151,
    "high": 1.151,
    "source": "aha-costs",
-   "gap": 0.0781709,
+   "gap": 0.0784199,
    "verdict": "close"
   },
   {
@@ -747,11 +747,11 @@
    "label": "Medicare payments relative to hospital cost",
    "kind": "tuned",
    "unit": "percent",
-   "model": 1.03637,
+   "model": 1.03618,
    "low": 1,
    "high": 1,
    "source": "aha-costs",
-   "gap": 0.0363661,
+   "gap": 0.0361766,
    "verdict": "match"
   },
   {
@@ -763,7 +763,7 @@
    "low": 0.957,
    "high": 0.957,
    "source": "aha-costs",
-   "gap": 0.0525276,
+   "gap": 0.0525282,
    "verdict": "close"
   },
   {
@@ -771,11 +771,11 @@
    "label": "Hospital margin, 25th percentile",
    "kind": "tuned",
    "unit": "percent",
-   "model": -0.0311193,
+   "model": -0.0311069,
    "low": -0.024,
    "high": -0.024,
    "source": "medpac-02",
-   "gap": 0.0711926,
+   "gap": 0.0710686,
    "verdict": "close"
   },
   {
@@ -783,11 +783,11 @@
    "label": "Hospital margin, 75th percentile",
    "kind": "tuned",
    "unit": "percent",
-   "model": 0.0740204,
+   "model": 0.0740328,
    "low": 0.07,
    "high": 0.07,
    "source": "medpac-02",
-   "gap": 0.0402041,
+   "gap": 0.0403281,
    "verdict": "match"
   },
   {
@@ -880,11 +880,11 @@
    "label": "Hospital stays per 100 people",
    "kind": "tuned",
    "unit": "number",
-   "model": 9.5405,
+   "model": 9.55627,
    "low": 11.66,
    "high": 11.66,
    "source": "stays-99",
-   "gap": 0.181775,
+   "gap": 0.180423,
    "verdict": "close"
   },
   {
@@ -892,11 +892,11 @@
    "label": "Hospital stays per 100 people 65 and over",
    "kind": "tuned",
    "unit": "number",
-   "model": 35.5476,
+   "model": 35.5645,
    "low": 37.04,
    "high": 37.04,
    "source": "stays-99",
-   "gap": 0.0402924,
+   "gap": 0.0398341,
    "verdict": "match"
   },
   {
@@ -904,12 +904,12 @@
    "label": "Emergency visits per 100 people",
    "kind": "held out",
    "unit": "number",
-   "model": 28.1545,
+   "model": 28.472,
    "low": 37.8,
    "high": 37.8,
    "source": "emergency-99",
    "note": "The model counts only visits that do not end in a hospital stay. It leaves out visits paid by workers’ compensation and other small programs.",
-   "gap": 0.255172,
+   "gap": 0.246771,
    "verdict": "miss"
   },
   {
@@ -917,11 +917,11 @@
    "label": "Emergency visits per 100 privately insured people",
    "kind": "tuned",
    "unit": "number",
-   "model": 15.8589,
+   "model": 15.782,
    "low": 20.5,
    "high": 20.5,
    "source": "emergency-99",
-   "gap": 0.226397,
+   "gap": 0.230147,
    "verdict": "miss"
   },
   {
@@ -929,11 +929,11 @@
    "label": "Emergency visits per 100 Medicaid members",
    "kind": "tuned",
    "unit": "number",
-   "model": 63.0324,
+   "model": 64.5612,
    "low": 64.3,
    "high": 64.3,
    "source": "emergency-99",
-   "gap": 0.0197142,
+   "gap": 0.00406145,
    "verdict": "match"
   },
   {
@@ -941,11 +941,11 @@
    "label": "Emergency visits per 100 Medicare members",
    "kind": "tuned",
    "unit": "number",
-   "model": 42.5102,
+   "model": 42.5485,
    "low": 42.6,
    "high": 42.6,
    "source": "emergency-99",
-   "gap": 0.00210789,
+   "gap": 0.00120964,
    "verdict": "match"
   },
   {
@@ -953,11 +953,11 @@
    "label": "Emergency visits per 100 uninsured people",
    "kind": "tuned",
    "unit": "number",
-   "model": 40.9592,
+   "model": 42.326,
    "low": 40.4,
    "high": 40.4,
    "source": "emergency-99",
-   "gap": 0.013842,
+   "gap": 0.0476734,
    "verdict": "match"
   },
   {
@@ -965,11 +965,11 @@
    "label": "Prescriptions per person",
    "kind": "tuned",
    "unit": "number",
-   "model": 9.54139,
+   "model": 9.5832,
    "low": 10.1,
    "high": 10.1,
    "source": "drugs-99",
-   "gap": 0.0553079,
+   "gap": 0.0511686,
    "verdict": "close"
   }
  ]

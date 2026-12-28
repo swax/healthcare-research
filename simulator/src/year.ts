@@ -2,12 +2,14 @@
 //
 // The same code produces the national totals and the "follow one person" trace, so the
 // story told about an individual is exactly what was added up for the country.
-import { type Item, QUICK_VISIT, useFactors } from './care.ts';
+import { feltShare, inHealthPlans, type Item, QUICK_VISIT, useFactors, YES_OR_NO } from './care.ts';
+import type { End } from './flows.ts';
 import type { Params } from './params.ts';
-import type { Plan } from './plans.ts';
-import type { Policy } from './policy.ts';
+import { bigBillTerms, type Home, type Plan, termsUnder } from './plans.ts';
+import { type Policy, TODAY } from './policy.ts';
 import { DRAW } from './population.ts';
 import {
+  averagePrice,
   buildPrices,
   commercialMultiple,
   hospitalIndex,
@@ -28,7 +30,7 @@ import {
   type Sector,
   SECTORS,
 } from './types.ts';
-import { expectedShares, type World } from './world.ts';
+import { expectedShares, insuredNeeds, type World } from './world.ts';
 
 /** Groups of people whose spending is scaled separately when matching the national accounts. */
 export const CALIBRATION_GROUPS = [
@@ -82,9 +84,6 @@ export function sectorWeights(
 /** Kinds of care whose use responds to coverage. The rest is fixed by circumstance. */
 const RESPONSIVE = new Set(['service', 'generic', 'brand', 'skilled', 'homeHealth']);
 
-/** Long-lasting care a person either gets all year or does not get. */
-const YES_OR_NO = new Set(['nursing', 'community', 'homeAide']);
-
 /** Care that can be planned, so that patients could compare prices first. */
 export const SHOPPABLE: ReadonlySet<string> = new Set([
   'opSurgery',
@@ -107,20 +106,45 @@ const COPAY: Readonly<Record<string, 'primaryVisit' | 'specialistVisit'>> = {
   mentalVisit: 'specialistVisit',
 };
 
+/**
+ * What patients pay the same for, whatever its price. Ordinary private plans charge fixed amounts
+ * for visits and drugs, and traditional Medicare for a stay. Medicaid, CHIP and military plans
+ * charge next to nothing for anything.
+ */
+type Fixed = 'nothing' | 'visitsAndDrugs' | 'stays' | 'everything';
+const isFixed: Record<Fixed, (item: Item) => boolean> = {
+  nothing: () => false,
+  visitsAndDrugs: ({ drug, id }) => drug !== undefined || id in COPAY,
+  stays: ({ id, kind }) => id === 'inpatient' || kind === 'birth' || kind === 'homeHealth',
+  everything: () => true,
+};
+
+/** Where person i pays, and how. */
+interface Counter {
+  coverage: number;
+  fixed: Fixed;
+  /** Whether the plan charges the list price of a drug as long as its deductible is not used up. */
+  listed: boolean;
+  /** What private plans pay in this person's hospital and doctors' offices, if the average is 1. */
+  hospital: number;
+  physician: number;
+}
+
 /** Chronic conditions a prevention policy works on. */
 const PREVENTABLE: Condition[] = ['obesity', 'diabetes', 'hypertension', 'heartDisease'];
 
-/**
- * What providers have to spend on the same care, and what they charge for it, once a policy saves
- * them billing work or liability premiums. Both are shares of what they take in today.
- */
-export function afterSavings(
-  P: Params,
-  policy: Policy,
-  sector: Sector,
-): { needed: number; price: number } {
+/** What a policy that saves providers work or materials does to one kind of provider. */
+export interface Savings {
+  /** What the same care still takes, and what they charge for it, as shares of today's income. */
+  needed: number;
+  price: number;
+  /** Who no longer gets the difference, as shares of today's income. */
+  less: Partial<Record<End, number>>;
+}
+
+export function afterSavings(P: Params, policy: Policy, sector: Sector): Savings {
   if (sector === 'rx' || sector === 'dme' || sector === 'nondurable')
-    return { needed: 1, price: 1 };
+    return { needed: 1, price: 1, less: {} };
   const B = P.finance.billing;
   const share =
     sector === 'hospital'
@@ -130,9 +154,12 @@ export function afterSavings(
         : B.otherShare;
   const billing = share * (1 - (policy.billingCost ?? 1));
   const premiums = policy.malpracticeReform ? P.levers.malpracticePremiums : 0;
+  const less = { ...policy.leaner?.[sector] };
+  const saved = billing + Object.values(less).reduce((sum, x) => sum + x, 0);
+  less.office = (less.office ?? 0) + billing + premiums;
   // A single public plan sets its prices itself. Other payers get back part of what is saved.
-  const passed = policy.singlePayer ? 0 : P.levers.adminPassThrough;
-  return { needed: 1 - billing - premiums, price: 1 - passed * billing - premiums };
+  const passed = policy.singlePayer ? 0 : (policy.passedOn ?? P.levers.adminPassThrough);
+  return { needed: 1 - saved - premiums, price: 1 - passed * saved - premiums, less };
 }
 
 /** A year of bills under a private plan, before they are divided. */
@@ -154,6 +181,48 @@ const sharedOf = (b: Bill, pool: number): number => {
 };
 /** What a patient would have to pay for a year if the plan had no yearly limit. */
 export const owedOn = (b: Bill): number => b.copays + sharedOf(b, b.pool);
+
+/** A cheaper place is one that charges this much less. */
+export const CHEAPER = 0.2;
+
+/**
+ * What patients with private insurance keep of each dollar saved at a cheaper place, on average:
+ * for care that can be planned and for hospital stays.
+ */
+interface Kept {
+  planned: number;
+  stays: number;
+}
+/** It takes a pass over everyone, so it is found once for each world and policy. */
+const keptIn = new WeakMap<World, WeakMap<Policy, Kept>>();
+
+function keptBy(world: World, policy: Policy, calibration: Calibration): Kept {
+  const known = keptIn.get(world) ?? new WeakMap<Policy, Kept>();
+  keptIn.set(world, known);
+  const before = known.get(policy);
+  if (before) return before;
+  const year = new YearSimulator(world, policy, calibration, false);
+  const kept: Kept = { planned: 0, stays: 0 };
+  const paid: Kept = { planned: 0, stays: 0 };
+  for (let i = 0; i < world.pop.n; i++) {
+    if (groupOf(year.coverageOf(i)) !== 'private') continue;
+    year.run(i);
+    for (const k of year.touched) {
+      const { id } = world.items[k]!;
+      const kind = SHOPPABLE.has(id) ? 'planned' : id === 'inpatient' ? 'stays' : undefined;
+      if (!kind) continue;
+      const price = year.priceOf(k);
+      paid[kind] += price;
+      kept[kind] += price * year.patientKeeps(k, CHEAPER);
+    }
+  }
+  const found = { planned: kept.planned / paid.planned, stays: kept.stays / paid.stays };
+  known.set(policy, found);
+  return found;
+}
+
+/** Today's prices, to compare a policy's with. They are the same for every policy. */
+const pricedToday = new WeakMap<World, YearSimulator>();
 
 /** What moves to quick clinics. The lists have one entry per kind of care. */
 interface Clinics {
@@ -189,8 +258,16 @@ export class YearSimulator {
   #params: Params;
   #averageCost: number;
   #weights: Float64Array;
+  /** Share of the bill that people expect to pay: at today's prices, and at the policy's. */
   #shares: Float32Array;
+  #sharesThen: Float32Array;
   #factors = new Float64Array(GROUPS.length);
+  /** The country at today's prices, if patients respond to different ones. */
+  #before: YearSimulator | null = null;
+  /** What different prices do to one person's use, for each kind of care. */
+  #reaction: Float64Array;
+  /** The kinds of care whose price patients feel, by what they pay the same for in any case. */
+  #felt: Record<Fixed, Item[]>;
   #useFactor: Float64Array;
   /** Price change for every payer when providers spend less on billing or liability cover. */
   readonly priceFactor: Float64Array;
@@ -207,7 +284,16 @@ export class YearSimulator {
   #familyPaid: Float32Array;
   #defaultPlan: Plan;
 
-  constructor(world: World, policy: Policy, calibration: Calibration) {
+  constructor(
+    world: World,
+    policy: Policy,
+    calibration: Calibration,
+    /**
+     * Whether prices move when a policy changes what patients keep of a dollar saved, and patients
+     * respond to the prices they find.
+     */
+    settled = true,
+  ) {
     this.world = world;
     this.policy = policy;
     const P = (this.#params = world.params);
@@ -220,15 +306,25 @@ export class YearSimulator {
     this.#gross = new Float64Array(K);
     this.#copay = new Float64Array(K);
     this.#pooled = new Float64Array(K);
+    this.#reaction = new Float64Array(K).fill(1);
+    const felt = (fixed: Fixed): Item[] =>
+      world.items.filter((item) => RESPONSIVE.has(item.kind) && !isFixed[fixed](item));
+    this.#felt = {
+      nothing: felt('nothing'),
+      visitsAndDrugs: felt('visitsAndDrugs'),
+      stays: felt('stays'),
+      everything: [],
+    };
     this.#familyDeductible = new Float32Array(world.pop.n);
     this.#familyPaid = new Float32Array(world.pop.n);
     this.#averageCost = 1 - P.finance.hospital.medicareMargin;
     this.#weights = sectorWeights(world.items, calibration).total;
     this.book = buildPrices(P.markets, world.map, policy, this.#averageCost, world.seed);
-    this.#shares =
-      policy.deductibleFactor === undefined
-        ? world.patientShare
-        : expectedShares(P, world.pop, world.cov, world.plans, policy.deductibleFactor);
+    const newTerms =
+      policy.deductibleFactor !== undefined ||
+      policy.yearlyLimit !== undefined ||
+      policy.patientPart !== undefined ||
+      policy.bigBills !== undefined;
     this.#defaultPlan = {
       employer: -1,
       selfInsured: false,
@@ -270,7 +366,64 @@ export class YearSimulator {
         0,
       ),
     );
+    // One public plan sets its prices, whatever patients keep of a dollar saved.
+    if (settled && newTerms && !policy.singlePayer) this.#compete(calibration);
+    const { cov, plans, pop } = world;
+    const sharesAt = (level: number): Float32Array =>
+      newTerms || level !== 1
+        ? expectedShares(P, pop, cov, plans, policy, level)
+        : world.patientShare;
+    this.#sharesThen = sharesAt(policy === TODAY ? 1 : this.#priceLevel());
+    this.#shares = settled ? sharesAt(1) : this.#sharesThen;
+    if (settled && policy !== TODAY) {
+      this.#before = pricedToday.get(world) ?? new YearSimulator(world, TODAY, calibration);
+      pricedToday.set(world, this.#before);
+    }
     if (policy.singlePayer) this.#rationToSupply(policy.singlePayer.supplyLimit);
+  }
+
+  /** Patients who keep more of what a cheaper place saves push prices down, and the reverse. */
+  #compete(calibration: Calibration): void {
+    const { most, perPoint } = this.#params.levers.priceResponse;
+    const now = keptBy(this.world, TODAY, calibration);
+    const then = keptBy(this.world, this.policy, calibration);
+    const factor = (kind: 'planned' | 'stays'): number =>
+      1 - Math.min(most, perPoint * (then[kind] - now[kind]));
+    for (const { id, index } of this.world.items) {
+      if (SHOPPABLE.has(id)) this.#fees[index]!.private *= factor('planned');
+      else if (id === 'inpatient') this.#fees[index]!.private *= factor('stays');
+    }
+  }
+
+  /** What the usual care of people with private insurance costs under this policy, if today is 1. */
+  #priceLevel(): number {
+    const { book, policy, world } = this;
+    const { levers, markets } = this.#params;
+    const insured = insuredNeeds(world);
+    const average = {
+      hospital: averagePrice(markets, world.map, book.hospital),
+      physician: (policy.physicianPriceFactor ?? 1) * (policy.openContracts?.physician ?? 1),
+    };
+    let [today, now] = [0, 0];
+    for (const item of world.items) {
+      const { drug, index: k, medicareRate, side } = item;
+      const units = insured[k]!;
+      if (units === 0) continue;
+      const unit = drug ? drug.list : medicareRate;
+      const relative = side === 'hospital' || side === 'physician' ? average[side] : 1;
+      const price = policy.singlePayer
+        ? this.#planPrice(item)
+        : drug
+          ? this.#netShare(item, false)
+          : this.#paid(
+              item,
+              commercialMultiple(levers, item, relative, policy) * this.#fees[k]!.private,
+            );
+      today += units * unit * (drug ? drug.net : item.ratio);
+      now += units * unit * price * this.priceFactor[k]!;
+    }
+    const level = now / today;
+    return Math.abs(level - 1) < 1e-9 ? 1 : level;
   }
 
   #openClinics(extra: number): Clinics {
@@ -300,15 +453,17 @@ export class YearSimulator {
   /** Coverage this person has under the policy being run. */
   coverageOf(i: number): number {
     const c = this.world.cov.main[i]!;
-    return c === COV.uninsured && this.policy.coverUninsured ? COV.nongroup : c;
+    const { bigBills, coverUninsured, singlePayer } = this.policy;
+    return c === COV.uninsured && (coverUninsured || (bigBills && !singlePayer)) ? COV.nongroup : c;
   }
 
-  #patientShare(i: number): number {
+  #patientShare(i: number, shares = this.#shares): number {
     const S = this.policy.singlePayer;
+    if (this.policy.bigBills) return shares[i]!;
     if (S) return S.patientShare;
     if (this.policy.coverUninsured && this.world.cov.main[i] === COV.uninsured)
       return this.#params.levers.newCoverage.expectedShare;
-    return this.#shares[i]!;
+    return shares[i]!;
   }
 
   #setFactors(i: number): void {
@@ -316,6 +471,91 @@ export class YearSimulator {
     const coverage = this.policy.singlePayer ? COV.employer : this.coverageOf(i);
     const today = this.world.cov.main[i]!;
     useFactors(this.#params.care, coverage, this.#patientShare(i), this.#factors, today);
+    if (this.#before) this.#react(i, this.#before);
+  }
+
+  /**
+   * What the prices under this policy do to the care that person i uses. Whoever pays part of a bill
+   * pays less if the bill is smaller, and then uses more care, as with a better plan. Fixed charges
+   * do not follow the price. Neither do deductibles and yearly limits, so patients pay a larger
+   * share of smaller bills.
+   */
+  #react(i: number, before: YearSimulator): void {
+    this.#reaction.fill(1);
+    const now = this.#counterOf(i);
+    const items = this.#felt[now.fixed];
+    if (items.length === 0) return;
+    const { care } = this.#params;
+    const then = before.#counterOf(i);
+    const usual = feltShare(care, this.#patientShare(i));
+    const share = this.#patientShare(i, this.#sharesThen);
+    for (const item of items) {
+      const price = this.#priceAt(now, item) / before.#priceAt(then, item);
+      const change = feltShare(care, share * price) - usual;
+      if (change !== 0)
+        this.#reaction[item.index] = Math.exp(
+          -care.priceSensitivity * care.sensitivityByGroup[item.group]! * change,
+        );
+    }
+  }
+
+  #counterOf(i: number): Counter {
+    const { book, policy, world } = this;
+    const coverage = this.coverageOf(i);
+    const out: Counter = { coverage, fixed: 'nothing', listed: false, hospital: 1, physician: 1 };
+    const group = groupOf(coverage);
+    const h = world.pop.household[i]!;
+    const office = world.marketOf[h]! * book.insurers;
+    if (group === 'private') {
+      const plan = world.plans.plans[world.plans.of[i]!] ?? this.#defaultPlan;
+      const insurer = world.insurerOf[i]!;
+      const { allBills } = termsUnder(plan, policy, this.#homeOf(i));
+      if (!allBills) out.fixed = 'visitsAndDrugs';
+      out.listed = allBills && this.#drugsListed();
+      out.hospital =
+        book.hospital[hospitalIndex(book, world.hospitalOf[h]!, insurer, plan.selfInsured)]!;
+      out.physician = book.physician[office + insurer]!;
+    } else if (group === 'uninsured') out.physician = book.physician[office]!;
+    else if (coverage === COV.medicare) out.fixed = 'stays';
+    else if (group !== 'medicare') out.fixed = 'everything';
+    if (group === 'medicare' && policy.medicareBargains === 'all')
+      out.hospital = this.#hospitalOf(i);
+    // One public plan has no fixed charges. People who pay next to nothing today are not asked to
+    // look at prices then either.
+    if (policy.singlePayer && out.fixed !== 'everything') out.fixed = 'nothing';
+    return out;
+  }
+
+  /** The price that a patient's part of the bill is worked out from: of list prices, or Medicare's. */
+  #priceAt({ coverage, hospital, listed, physician }: Counter, item: Item): number {
+    const { policy } = this;
+    const { drug, id, index, kind, side } = item;
+    const factor = this.priceFactor[index]!;
+    if (policy.singlePayer) return factor * this.#planPrice(item);
+    const medicare = groupOf(coverage) === 'medicare';
+    if (drug)
+      return coverage === COV.uninsured
+        ? kind === 'brand'
+          ? drug.net
+          : 1
+        : listed
+          ? 1
+          : this.#netShare(item, medicare);
+    const { levers, markets } = this.#params;
+    const fees = this.#fees[index]!;
+    if (medicare) {
+      const usual = coverage === COV.medicare ? 1 : markets.publicPrices.medicareAdvantage;
+      const neutral = policy.siteNeutral && side === 'hospital';
+      return (
+        factor *
+        this.#paid(item, this.#medicareHospital(hospital, item, usual) * fees.medicare) *
+        (neutral ? siteNeutralFactor(levers, id) : 1)
+      );
+    }
+    const relative = side === 'hospital' ? hospital : side === 'physician' ? physician : 1;
+    return (
+      factor * this.#paid(item, commercialMultiple(levers, item, relative, policy) * fees.private)
+    );
   }
 
   /** If demand outruns what doctors and hospitals can deliver, everyone gets a bit less. */
@@ -333,7 +573,7 @@ export class YearSimulator {
         if (item.kind !== 'service') continue;
         const x = needs.rate[i * K + item.index]! * item.medicareRate;
         before += x * now[item.group]!;
-        after += x * this.#factors[item.group]!;
+        after += x * this.#factors[item.group]! * this.#reaction[item.index]!;
       }
     }
     const scale = Math.min(1, ((1 + limit) * before) / after);
@@ -368,7 +608,7 @@ export class YearSimulator {
       if (!(expected > 0)) continue;
       const item = items[k]!;
       if (clinics?.at !== k) {
-        if (RESPONSIVE.has(item.kind)) expected *= this.#factors[item.group]!;
+        if (RESPONSIVE.has(item.kind)) expected *= this.#factors[item.group]! * this.#reaction[k]!;
         expected *= this.#useFactor[k]!;
         if (spared) expected *= spared[item.group]!;
       }
@@ -468,7 +708,7 @@ export class YearSimulator {
         this.#add(k, PAY.oop, v * (1 - share));
       }
     }
-    if (this.policy.singlePayer) this.#payPublicPlan();
+    if (this.policy.singlePayer) this.#payPublicPlan(i);
     else if (coverage === COV.employer || coverage === COV.nongroup) this.#payPrivate(i);
     else if (coverage === COV.medicare) this.#payMedicare(i);
     else if (coverage === COV.medicareAdvantage) this.#payAdvantage(i);
@@ -487,9 +727,33 @@ export class YearSimulator {
     return uniform !== undefined && item.side === 'hospital' ? uniform : multiple;
   }
 
-  /** Long-stay, community and small items were already settled. */
-  #isMedical(item: Item): boolean {
-    return !YES_OR_NO.has(item.kind) && item.kind !== 'simple';
+  /**
+   * Price that Medicare or a private Medicare plan pays for hospital care. If Medicare bargains, it
+   * is what private plans pay there, given as `relative`: the price of that hospital if the average
+   * is 1.
+   */
+  #medicareHospital(relative: number, item: Item, multiple: number): number {
+    return this.policy.medicareBargains === 'all' && item.side === 'hospital'
+      ? commercialMultiple(this.#params.levers, item, relative, this.policy)
+      : this.#publicHospital(item, multiple);
+  }
+
+  /** What private plans pay the hospital of person i, relative to the average. */
+  #hospitalOf(i: number): number {
+    const { hospitalOf, pop } = this.world;
+    return this.book.byHospital[hospitalOf[pop.household[i]!]!]!;
+  }
+
+  /** Whether patients who pay a drug themselves pay its list price, as today, or what insurers pay. */
+  #drugsListed(): boolean {
+    const { bigBills, brandPrice, patientPart } = this.policy;
+    return brandPrice === undefined && patientPart === undefined && bigBills === undefined;
+  }
+
+  #homeOf(i: number): Home {
+    const { household, households } = this.world.pop;
+    const h = household[i]!;
+    return { income: households.income[h]!, fpl: households.fpl[h]! };
   }
 
   #payPrivate(i: number): void {
@@ -499,10 +763,9 @@ export class YearSimulator {
     const planIndex = world.plans.of[i]!;
     const plan = planIndex >= 0 ? world.plans.plans[planIndex]! : this.#defaultPlan;
     const holder = planIndex >= 0 ? world.cov.holder[i]! : i;
-    const factor = plan.employer >= 0 ? (policy.deductibleFactor ?? 1) : 1;
-    const deductible = plan.deductible * factor;
-    const max = Math.max(plan.max, deductible);
     const h = world.pop.household[i]!;
+    const terms = termsUnder(plan, policy, this.#homeOf(i));
+    const { allBills, coinsurance, deductible, familyMax, max } = terms;
     const insurer = world.insurerOf[i]!;
     const hospital =
       book.hospital[hospitalIndex(book, world.hospitalOf[h]!, insurer, plan.selfInsured)]!;
@@ -512,7 +775,7 @@ export class YearSimulator {
     let pool = 0;
     for (const k of this.touched) {
       const item = world.items[k]!;
-      if (!this.#isMedical(item)) continue;
+      if (!inHealthPlans(item)) continue;
       const n = this.events[k]!;
       let copay = 0;
       let pooled = 0;
@@ -527,7 +790,7 @@ export class YearSimulator {
             : item.drug.tier === 'brand'
               ? C.copays.brandDrug
               : C.copays.specialtyDrug;
-        if (plan.highDeductible) pooled = Math.max(gross, policy.brandPrice ? gross : list);
+        if (allBills) pooled = Math.max(gross, this.#drugsListed() ? list : gross);
         else copay = Math.min(flat * n, list);
       } else {
         const relative =
@@ -542,12 +805,12 @@ export class YearSimulator {
         if (visit) {
           const free = item.id === 'primaryVisit' ? C.preventiveShare : 0;
           const flat = C.copays[visit];
-          if (plan.highDeductible) pooled = gross * (1 - free);
+          if (allBills) pooled = gross * (1 - free);
           else copay = Math.min(flat * n, gross) * (1 - free);
-        } else if (item.id === 'emergency' && !plan.highDeductible) {
+        } else if (item.id === 'emergency' && !allBills) {
           copay = Math.min(C.copays.emergency * n, gross);
           pooled = (gross - copay) * C.sharedBills;
-        } else pooled = gross * (plan.highDeductible ? 1 : C.sharedBills);
+        } else pooled = gross * (allBills ? 1 : C.sharedBills);
       }
       this.#gross[k] = gross;
       this.#copay[k] = copay;
@@ -556,25 +819,33 @@ export class YearSimulator {
       pool += pooled;
     }
 
+    // What follows income holds for the household, even if it has two plans.
+    const first = world.pop.households.start[h]!;
+    const pot = policy.bigBills ? first : holder;
+    const purse = policy.bigBills || policy.yearlyLimit ? first : holder;
     const dedLeft = Math.min(
       deductible,
-      Math.max(0, 2 * deductible - this.#familyDeductible[holder]!),
+      Math.max(0, terms.familyDeductible - this.#familyDeductible[pot]!),
     );
-    const limit = Math.min(max, Math.max(0, 2 * max - this.#familyPaid[holder]!));
-    Object.assign(this.bill, { copays, pool, deductible: dedLeft, limit });
-    this.bill.coinsurance = plan.coinsurance;
+    const limit = Math.min(max, Math.max(0, familyMax - this.#familyPaid[purse]!));
+    Object.assign(this.bill, { copays, pool, deductible: dedLeft, limit, coinsurance });
     const shared = sharedOf(this.bill, pool);
     const owed = copays + shared;
     const paid = Math.min(owed, limit);
-    this.#familyDeductible[holder]! += Math.min(pool, dedLeft);
-    this.#familyPaid[holder]! += paid;
+    this.#familyDeductible[pot]! += Math.min(pool, dedLeft);
+    this.#familyPaid[purse]! += paid;
     const scale = owed > 0 ? paid / owed : 0;
     for (const k of this.touched) {
-      if (!this.#isMedical(world.items[k]!)) continue;
+      if (!inHealthPlans(world.items[k]!)) continue;
       const oop = (this.#copay[k]! + (pool > 0 ? (this.#pooled[k]! / pool) * shared : 0)) * scale;
       this.#add(k, PAY.oop, oop);
       this.#add(k, PAY.phi, this.#gross[k]! - oop);
     }
+  }
+
+  /** What the last person simulated, if privately insured, and their plan paid for service k, $. */
+  priceOf(k: number): number {
+    return this.#gross[k]!;
   }
 
   /**
@@ -594,18 +865,22 @@ export class YearSimulator {
     const { world, policy } = this;
     const C = this.#params.coverage;
     const second = world.cov.extra[i]!;
+    const hospital = this.#hospitalOf(i);
     let partB = 0;
     let drugs = 0;
     for (const k of this.touched) {
       const item = world.items[k]!;
-      if (!this.#isMedical(item)) continue;
+      if (!inHealthPlans(item)) continue;
       let gross = this.value[k]!;
       let share = 0; // the member's part, before any second coverage
       if (item.drug) {
         gross *= this.#netShare(item, true);
         drugs += gross;
       } else {
-        gross *= this.#paid(item, this.#publicHospital(item, 1) * this.#fees[k]!.medicare);
+        gross *= this.#paid(
+          item,
+          this.#medicareHospital(hospital, item, 1) * this.#fees[k]!.medicare,
+        );
         if (policy.siteNeutral && item.side === 'hospital')
           gross *= siteNeutralFactor(this.#params.levers, item.id);
         if (item.id === 'inpatient' || item.kind === 'birth')
@@ -624,7 +899,7 @@ export class YearSimulator {
     const D = C.otherDrugCover;
     for (const k of this.touched) {
       const item = world.items[k]!;
-      if (!this.#isMedical(item)) continue;
+      if (!inHealthPlans(item)) continue;
       const gross = this.#gross[k]!;
       let share = this.#copay[k]!;
       if (item.drug && !C.medicareDrugPlan) {
@@ -660,17 +935,21 @@ export class YearSimulator {
     const { world, policy } = this;
     const C = this.#params.coverage;
     const price = this.#params.markets.publicPrices.medicareAdvantage;
+    const hospital = this.#hospitalOf(i);
     let medical = 0;
     let drugs = 0;
     for (const k of this.touched) {
       const item = world.items[k]!;
-      if (!this.#isMedical(item)) continue;
+      if (!inHealthPlans(item)) continue;
       let gross = this.value[k]!;
       if (item.drug) {
         gross *= this.#netShare(item, true);
         drugs += gross;
       } else {
-        gross *= this.#paid(item, this.#publicHospital(item, price) * this.#fees[k]!.medicare);
+        gross *= this.#paid(
+          item,
+          this.#medicareHospital(hospital, item, price) * this.#fees[k]!.medicare,
+        );
         if (policy.siteNeutral && item.side === 'hospital')
           gross *= siteNeutralFactor(this.#params.levers, item.id);
         medical += gross;
@@ -684,7 +963,7 @@ export class YearSimulator {
     const drugShare = free ? 0 : Math.min(C.partDMax, drugs * C.partDSharing);
     for (const k of this.touched) {
       const item = world.items[k]!;
-      if (!this.#isMedical(item)) continue;
+      if (!inHealthPlans(item)) continue;
       const gross = this.#gross[k]!;
       if (item.drug && free && !C.medicareDrugPlan) {
         this.#add(k, PAY.medicaid, gross);
@@ -713,7 +992,7 @@ export class YearSimulator {
       coverage === COV.military ? P.coverage.militarySharing : P.coverage.medicaidSharing;
     for (const k of this.touched) {
       const item = this.world.items[k]!;
-      if (!this.#isMedical(item)) continue;
+      if (!inHealthPlans(item)) continue;
       let gross: number;
       if (item.drug) {
         const deal = medicaid && item.kind === 'brand' ? P.care.medicaidDrugNet : 1;
@@ -747,7 +1026,7 @@ export class YearSimulator {
     const market = this.world.marketOf[h]!;
     for (const k of this.touched) {
       const item = this.world.items[k]!;
-      if (!this.#isMedical(item)) continue;
+      if (!inHealthPlans(item)) continue;
       if (item.drug) {
         this.#add(
           k,
@@ -773,23 +1052,45 @@ export class YearSimulator {
     }
   }
 
-  /** One public plan: same price for everyone, small cost sharing. */
-  #payPublicPlan(): void {
+  /** What one public plan pays: a share of a drug's list price, else a multiple of Medicare's. */
+  #planPrice({ drug, kind, side }: Item): number {
     const S = this.policy.singlePayer!;
+    if (drug) return drug.net * (kind === 'brand' ? S.brandPrice : 1);
+    return side === 'hospital' ? S.hospitalPrice : side === 'physician' ? S.physicianPrice : 1;
+  }
+
+  /** One public plan: same price for everyone. Patients pay a small share, or only small bills. */
+  #payPublicPlan(i: number): void {
+    const S = this.policy.singlePayer!;
+    const { bigBills } = this.policy;
+    let pool = 0;
     for (const k of this.touched) {
       const item = this.world.items[k]!;
-      if (!this.#isMedical(item)) continue;
-      let gross = this.value[k]!;
-      if (item.drug)
-        gross =
-          this.#units[k]! *
-          item.drug.list *
-          item.drug.net *
-          (item.kind === 'brand' ? S.brandPrice : 1);
-      else if (item.side === 'hospital') gross *= S.hospitalPrice;
-      else if (item.side === 'physician') gross *= S.physicianPrice;
-      this.#add(k, PAY.oop, gross * S.patientShare);
-      this.#add(k, PAY.medicare, gross * (1 - S.patientShare));
+      if (!inHealthPlans(item)) continue;
+      const listed = item.drug ? this.#units[k]! * item.drug.list : this.value[k]!;
+      const gross = listed * this.#planPrice(item);
+      this.#gross[k] = gross;
+      this.#pooled[k] =
+        item.id === 'primaryVisit' ? gross * (1 - this.#params.coverage.preventiveShare) : gross;
+      pool += this.#pooled[k]!;
+    }
+    let share = S.patientShare;
+    if (bigBills) {
+      const { coinsurance, deductible, max } = bigBillTerms(bigBills, this.#homeOf(i));
+      const first = this.world.pop.households.start[this.world.pop.household[i]!]!;
+      const left = Math.max(0, deductible - this.#familyDeductible[first]!);
+      const limit = Math.max(0, max - this.#familyPaid[first]!);
+      Object.assign(this.bill, { copays: 0, pool, deductible: left, limit, coinsurance });
+      const paid = Math.min(limit, sharedOf(this.bill, pool));
+      this.#familyDeductible[first]! += Math.min(pool, left);
+      this.#familyPaid[first]! += paid;
+      share = pool > 0 ? paid / pool : 0;
+    }
+    for (const k of this.touched) {
+      if (!inHealthPlans(this.world.items[k]!)) continue;
+      const oop = share * (bigBills ? this.#pooled[k]! : this.#gross[k]!);
+      this.#add(k, PAY.oop, oop);
+      this.#add(k, PAY.medicare, this.#gross[k]! - oop);
     }
   }
 }

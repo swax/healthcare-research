@@ -1,0 +1,711 @@
+{
+  "_about": "What care is made of: minutes of somebody's time with the patient, things that are used up, and rooms and machines. src/basics.ts turns the minutes into dollars with today's pay and puts the total beside the price. What nobody has timed comes from Medicare's own lists, in data/recipes.json. Nothing here affects the picture of today. The policies of the group 'lean' use the shares of the working day.",
+
+  "doctorHours": {
+    "v": 2240,
+    "lo": 1840,
+    "hi": 2660,
+    "u": "hours a doctor works in a year",
+    "s": "doctor-hours",
+    "c": "estimate",
+    "n": "48.6 hours a week in 2021, by the monthly survey of the census, over the 46 weeks a year that everybody else is there. High end: 57.8 hours a week, by the survey of the American Medical Association for 2024."
+  },
+  "laterVisits": {
+    "v": 0.39,
+    "lo": 0.3,
+    "hi": 1,
+    "u": "visits after an operation that take place, for each one on Medicare's list",
+    "s": "later-visits",
+    "c": "reported",
+    "n": "Operations with 90 days of visits in their price, in nine states, July 2017 to June 2018. After small procedures with 10 days it is 0.04."
+  },
+  "listTime": {
+    "scans": {
+      "v": 2.13,
+      "u": "minutes on Medicare's list for each minute that a doctor took to read a CT or MRI scan, in the middle of those timed",
+      "s": "fee-rule",
+      "c": "reported",
+      "n": "The Urban Institute for Medicare, 2016, from electronic records and by watching."
+    },
+    "heartTests": {
+      "v": 4,
+      "u": "the same for heart tests from outside the body, such as an ultrasound",
+      "s": "fee-rule",
+      "c": "reported"
+    },
+    "mammograms": {
+      "v": 1.67,
+      "u": "the same for mammograms",
+      "s": "fee-rule",
+      "c": "reported"
+    },
+    "operations": {
+      "v": 1.37,
+      "lo": 1,
+      "hi": 1.37,
+      "u": "the same for operations, on average",
+      "s": "fee-rule",
+      "c": "estimate",
+      "n": "They were 27% shorter than on the list, by the time on the bills of anesthesiologists. Low end: a study of 293 operations found errors in both directions, but no general exaggeration."
+    }
+  },
+
+  "time": {
+    "officeDoctors": {
+      "withPatients": {
+        "v": 0.27,
+        "lo": 0.22,
+        "hi": 0.52,
+        "u": "share of the working day with a patient",
+        "s": "sinsky16",
+        "c": "reported",
+        "n": "57 doctors in four specialties, watched for 430 hours. High end: of the 35.8 minutes that a visit takes a family doctor in Texas, 18.5 are spent in the room (young18)."
+      },
+      "onRecords": {
+        "v": 0.49,
+        "lo": 0.37,
+        "hi": 0.55,
+        "u": "share of the working day on records and desk work",
+        "s": "sinsky16",
+        "c": "reported",
+        "n": "Another one to two hours a night are not counted."
+      }
+    },
+    "hospitalDoctors": {
+      "withPatients": {
+        "v": 0.17,
+        "lo": 0.12,
+        "hi": 0.28,
+        "u": "share of the working day with a patient",
+        "s": "tipping10",
+        "c": "reported",
+        "n": "24 doctors in one teaching hospital, each watched for two shifts."
+      },
+      "onRecords": {
+        "v": 0.34,
+        "lo": 0.28,
+        "hi": 0.43,
+        "u": "share of the working day on records",
+        "s": "tipping10",
+        "c": "reported"
+      }
+    },
+    "dentists": {
+      "withPatients": {
+        "v": 0.6,
+        "lo": 0.4,
+        "hi": 0.8,
+        "u": "share of the working day with a patient",
+        "s": "model",
+        "c": "assumption"
+      },
+      "onRecords": {
+        "v": 0.1,
+        "lo": 0.05,
+        "hi": 0.2,
+        "u": "share of the working day on records",
+        "s": "model",
+        "c": "assumption"
+      }
+    },
+    "nurses": {
+      "withPatients": {
+        "v": 0.31,
+        "lo": 0.21,
+        "hi": 0.42,
+        "u": "share of the shift caring for a patient directly",
+        "s": "baker19",
+        "c": "reported",
+        "n": "91 hours on three wards of one hospital. An older study of 767 nurses in 36 hospitals found them in patients' rooms 31% of the time."
+      },
+      "onRecords": {
+        "v": 0.25,
+        "lo": 0.2,
+        "hi": 0.31,
+        "u": "share of the shift on records",
+        "s": "baker19",
+        "c": "reported",
+        "n": "27.5% in the study of 36 hospitals."
+      }
+    },
+    "otherClinical": {
+      "withPatients": {
+        "v": 0.45,
+        "lo": 0.3,
+        "hi": 0.65,
+        "u": "share of the working day with a patient: therapists, technicians, hygienists",
+        "s": "model",
+        "c": "assumption",
+        "n": "No study found. Set a little above aides."
+      },
+      "onRecords": {
+        "v": 0.2,
+        "lo": 0.1,
+        "hi": 0.3,
+        "u": "share of the working day on records",
+        "s": "model",
+        "c": "assumption",
+        "n": "Medicare's list of tasks gives technicians and therapists 17 minutes of records, results and calls for every 70 with a patient. At 45% of the day with patients that would be 11%, near the low end."
+      }
+    },
+    "aides": {
+      "withPatients": {
+        "v": 0.42,
+        "lo": 0.31,
+        "hi": 0.52,
+        "u": "share of the shift caring for a patient directly",
+        "s": "baker19",
+        "c": "reported",
+        "n": "91 hours on the same three wards."
+      },
+      "onRecords": {
+        "v": 0.04,
+        "lo": 0.02,
+        "hi": 0.06,
+        "u": "share of the shift on records",
+        "s": "baker19",
+        "c": "reported"
+      }
+    }
+  },
+
+  "ward": {
+    "nurse": {
+      "v": 372,
+      "u": "minutes of a registered nurse for each day that a patient spends on a ward",
+      "s": "cimiotti22",
+      "c": "reported",
+      "n": "6.2 hours, 1,958 hospitals, 2018. This is all of the nurse's paid time, not just the time in the room."
+    },
+    "aide": {
+      "v": 144,
+      "u": "the same for an aide",
+      "s": "rand-nursing",
+      "c": "reported",
+      "n": "2.4 hours, 799 hospitals in 11 states, 1997. No newer count was found."
+    }
+  },
+
+  "toMake": {
+    "brandDrugs": {
+      "v": 0.237,
+      "lo": 0.15,
+      "hi": 0.35,
+      "u": "cost of making the goods as a share of what the makers of brand drugs take in",
+      "s": "drug-dollar",
+      "c": "reported"
+    },
+    "genericDrugs": {
+      "v": 0.502,
+      "lo": 0.4,
+      "hi": 0.6,
+      "u": "the same for makers of generic drugs",
+      "s": "drug-dollar",
+      "c": "reported"
+    },
+    "implants": {
+      "v": 0.34,
+      "lo": 0.1,
+      "hi": 0.4,
+      "u": "cost of making an artificial joint as a share of its price",
+      "s": "knee-implants",
+      "c": "reported",
+      "n": "Of $5,000 the makers spend $1,683 on the goods, $1,952 on selling and offices, and $327 on research, and keep $656. Low end: a national tender in China brought the price of a knee down to 16% of what it had been, so making one costs less than that there."
+    },
+    "supplies": {
+      "v": 0.35,
+      "lo": 0.25,
+      "hi": 0.5,
+      "u": "cost of making devices and supplies as a share of their price",
+      "s": "device-maker",
+      "c": "estimate",
+      "n": "34.7% at Medtronic, the largest maker of devices. What wholesalers add is not counted, so the true share is lower."
+    }
+  },
+
+  "rooms": {
+    "examRoom": {
+      "v": 0.11,
+      "lo": 0.07,
+      "hi": 0.2,
+      "u": "$ a minute for space, equipment and cleaning",
+      "s": "model",
+      "c": "assumption",
+      "n": "From the walk-in clinic in clinic.json: $27,000 a year over two rooms and 2,000 hours."
+    },
+    "operatingRoom": {
+      "v": 5.2,
+      "lo": 2.9,
+      "hi": 8,
+      "u": "$ a minute for the equipment, leases, power and upkeep of an operating room",
+      "s": "operating-minute",
+      "c": "estimate",
+      "n": "$3.37 in 302 California hospitals in 2014, plus the 54% by which the cost of the whole minute rose until 2022. The building is not included."
+    },
+    "scanner": {
+      "v": 4.14,
+      "lo": 3,
+      "hi": 5.5,
+      "u": "$ a minute for an MRI scanner",
+      "s": "scanner-minute",
+      "c": "reported",
+      "n": "2020 dollars: the machine $2.70, installing it $0.09, upkeep $0.54, energy $0.81."
+    },
+    "xrayRoom": {
+      "v": 0.16,
+      "lo": 0.1,
+      "hi": 0.4,
+      "u": "$ a minute for an X-ray machine",
+      "s": "berthelot22",
+      "c": "reported",
+      "n": "A hospital in Quebec, 2016 dollars."
+    },
+    "labMachines": {
+      "v": 0.2,
+      "lo": 0.1,
+      "hi": 0.5,
+      "u": "$ per blood test for the machines of the lab",
+      "s": "lab-company",
+      "c": "estimate",
+      "n": "Labcorp is one of the two large lab companies. Wear of its buildings and machines took 2.4% of the income of its lab business in 2025. Here that share is taken of the price of the test."
+    },
+    "dialysisStation": {
+      "v": 51,
+      "lo": 40,
+      "hi": 70,
+      "u": "$ a session for the machine and the building",
+      "s": "medpac-dialysis",
+      "c": "reported",
+      "n": "18% of $284."
+    },
+    "bed": {
+      "v": 150,
+      "lo": 100,
+      "hi": 350,
+      "u": "$ a day for a bed on a ward: the building, furniture, heat and upkeep",
+      "s": "model",
+      "c": "assumption",
+      "n": "High end: everything that hospitals spend on buildings, equipment and interest, over all their patient days."
+    }
+  },
+
+  "services": {
+    "visit": {
+      "label": "Visit to the family doctor",
+      "people": {
+        "v": { "familyDoctor": 18.5 },
+        "u": "minutes with the patient",
+        "s": "young18",
+        "c": "reported",
+        "n": "982 visits in Texas: 16.5 minutes face to face and 2.0 on the record while in the room. Medicare's list counts 25, for a mix of the two most common kinds of visits."
+      },
+      "around": {
+        "v": { "familyDoctor": 17.3 },
+        "u": "minutes on records and other work outside the visit",
+        "s": "young18",
+        "c": "reported",
+        "n": "Medicare's list counts 13.5."
+      },
+      "things": {
+        "v": [],
+        "u": "$ paid",
+        "s": "fee-staff",
+        "c": "reported",
+        "n": "From Medicare's list, as are the minutes of the assistant."
+      },
+      "use": {
+        "v": {},
+        "u": "minutes",
+        "s": "fee-staff",
+        "c": "reported",
+        "n": "From Medicare's list, as long as the exam table is in use."
+      }
+    },
+    "bloodTest": {
+      "label": "Blood test (metabolic panel)",
+      "people": {
+        "v": { "bloodDrawer": 6.1, "labTechnologist": 1.5 },
+        "u": "minutes",
+        "s": "berthelot22",
+        "c": "reported",
+        "n": "Drawing the blood: 165 patients in Quebec. In the lab: one to two minutes."
+      },
+      "things": {
+        "v": [["needle, tube and chemicals", 1.81, "supplies"]],
+        "u": "$ paid",
+        "s": "lab-company",
+        "c": "estimate",
+        "n": "Labcorp spent 21.7% of the income of its lab business on supplies in 2025. Here that share is taken of the price of the test."
+      },
+      "use": { "v": { "labMachines": 1 }, "u": "tests", "s": "model", "c": "assumption" },
+      "private": {
+        "v": 8.35,
+        "u": "$, middle price of private plans at an independent lab, 2022",
+        "s": "hcci-labs",
+        "c": "reported"
+      },
+      "inHospital": {
+        "v": 51,
+        "u": "$, middle price of private plans for the same test at a hospital, 2022",
+        "s": "hcci-labs",
+        "c": "reported"
+      }
+    },
+    "xray": {
+      "label": "Chest X-ray",
+      "people": {
+        "v": { "imagingTechnologist": 4.7, "radiologist": 1.3 },
+        "u": "minutes with the patient, and to read the picture",
+        "s": "xray-cost",
+        "c": "reported",
+        "n": "Appointments of 10 minutes for X-rays of the leg. On Medicare's list the technologist spends 9 of 19 minutes with the patient, so that share of the 10 is counted here. In Quebec a chest X-ray took 5.1 minutes. The list counts 4 minutes to read the picture."
+      },
+      "around": {
+        "v": { "imagingTechnologist": 5.3, "radiologist": 0.7 },
+        "u": "minutes for getting the room ready and for the computer, and of the radiologist before and after",
+        "s": "xray-cost",
+        "c": "estimate",
+        "n": "The rest of the 10 minutes. The 2 minutes of the radiologist on Medicare's list are shortened like the reading."
+      },
+      "things": {
+        "v": [],
+        "u": "$ paid",
+        "s": "fee-staff",
+        "c": "reported",
+        "n": "From Medicare's list."
+      },
+      "use": { "v": { "xrayRoom": 10 }, "u": "minutes", "s": "xray-cost", "c": "reported" },
+      "private": {
+        "v": 64,
+        "u": "$, middle price of private plans, 2022",
+        "s": "ifhp",
+        "c": "reported"
+      },
+      "medicare": {
+        "v": 33,
+        "u": "$ in a doctor's office, 2026",
+        "s": "medicare-prices",
+        "c": "reported"
+      },
+      "inHospital": {
+        "v": 227,
+        "u": "$, private plans, for an X-ray or a similar scan in a hospital clinic, 2022",
+        "s": "hcci-sites",
+        "c": "reported"
+      },
+      "abroad": {
+        "v": {
+          "Australia": 34,
+          "Germany": 57,
+          "Greece": 32,
+          "New Zealand": 89,
+          "South Africa": 44,
+          "Spain": 7,
+          "Britain": 151
+        },
+        "u": "$, middle price of private insurers, 2022",
+        "s": "ifhp",
+        "c": "reported"
+      }
+    },
+    "mri": {
+      "label": "MRI scan of a knee",
+      "people": {
+        "v": { "radiologist": 9.4 },
+        "u": "minutes to read the scan",
+        "s": "fee-minutes",
+        "c": "estimate",
+        "n": "Medicare's list counts 20, which is 2.13 times as long as it took for CT and MRI scans in the middle of those timed (fee-rule). The minutes of the technologist are from Medicare's list. They are one sum there, split here like those for a scan of the lower leg."
+      },
+      "around": {
+        "v": { "radiologist": 4.7 },
+        "u": "minutes of the radiologist before and after",
+        "s": "fee-minutes",
+        "c": "estimate",
+        "n": "The list counts 10. Shortened like the reading."
+      },
+      "things": {
+        "v": [],
+        "u": "$ paid",
+        "s": "fee-staff",
+        "c": "reported",
+        "n": "From Medicare's list. No dye is needed."
+      },
+      "use": {
+        "v": {},
+        "u": "minutes",
+        "s": "fee-staff",
+        "c": "reported",
+        "n": "From Medicare's list: 33 minutes in the scanner."
+      },
+      "private": {
+        "v": 566,
+        "u": "$, middle price of private plans, 2022",
+        "s": "ifhp",
+        "c": "reported"
+      },
+      "medicare": {
+        "v": 204,
+        "u": "$ in an imaging center, 2026",
+        "s": "medicare-prices",
+        "c": "reported"
+      },
+      "abroad": {
+        "v": {
+          "Australia": 325,
+          "Germany": 190,
+          "Greece": 613,
+          "New Zealand": 904,
+          "South Africa": 454,
+          "Spain": 113,
+          "Britain": 527
+        },
+        "u": "$, middle price of private insurers, 2022",
+        "s": "ifhp",
+        "c": "reported"
+      }
+    },
+    "cataract": {
+      "label": "Cataract operation on one eye",
+      "people": {
+        "v": {
+          "eyeSurgeon": 20.1,
+          "nurseAnesthetist": 42.9,
+          "surgicalTechnologist": 32,
+          "nurse": 162.8
+        },
+        "u": "minutes",
+        "s": "cataract-cost",
+        "c": "reported",
+        "n": "13,904 simple cases at the University of Michigan. The nurse: 86.6 minutes before, 32.0 in the operating room and 44.2 after. The surgeon's work before and after, the visits and the staff of the surgeon's office come on top, from Medicare's list."
+      },
+      "things": {
+        "v": [
+          ["the new lens", 170.66, "supplies"],
+          ["other supplies", 241.44, "supplies"]
+        ],
+        "u": "$ paid",
+        "s": "cataract-cost",
+        "c": "reported"
+      },
+      "use": {
+        "v": { "operatingRoom": 32 },
+        "u": "minutes",
+        "s": "cataract-cost",
+        "c": "reported"
+      },
+      "private": {
+        "v": 2224,
+        "u": "$, middle price of private plans, 2022",
+        "s": "ifhp",
+        "c": "reported"
+      },
+      "medicare": {
+        "v": 1717,
+        "u": "$ in a surgery center, doctor included, 2026",
+        "s": "medicare-prices",
+        "c": "reported",
+        "n": "$2,819 in a hospital."
+      },
+      "abroad": {
+        "v": {
+          "Australia": 2660,
+          "Germany": 823,
+          "Greece": 2368,
+          "New Zealand": 2247,
+          "South Africa": 1983,
+          "Spain": 2226,
+          "Britain": 2149
+        },
+        "u": "$, middle price of private insurers, 2022",
+        "s": "ifhp",
+        "c": "reported"
+      }
+    },
+    "knee": {
+      "label": "Knee replacement",
+      "people": {
+        "v": {
+          "physicianAssistant": 131,
+          "nurseAnesthetist": 131,
+          "surgicalTechnologist": 131,
+          "nurse": 131,
+          "therapist": 60
+        },
+        "u": "minutes",
+        "s": "knee-minutes",
+        "c": "estimate",
+        "n": "131 minutes in the operating room, 1,795 knees at one hospital. The surgeon's 97 minutes at the table, the work before and after, the visits and the staff of the surgeon's office are from Medicare's list. The hour of physical therapy is judgement. The days on the ward come on top."
+      },
+      "things": {
+        "v": [
+          ["the artificial joint", 4278, "implants"],
+          ["other supplies", 815.57, "supplies"]
+        ],
+        "u": "$ paid",
+        "s": "knee-implants",
+        "c": "reported",
+        "n": "303 hospitals, 2023, cement included. The other supplies are from a study of 2,426 knees."
+      },
+      "use": {
+        "v": { "operatingRoom": 131, "bed": 2.1 },
+        "u": "minutes in the operating room, days on the ward",
+        "s": "knee-minutes",
+        "c": "reported"
+      },
+      "private": {
+        "v": 26340,
+        "u": "$, middle price of private plans, 2022",
+        "s": "ifhp",
+        "c": "reported"
+      },
+      "medicare": {
+        "v": 14275,
+        "u": "$ in a hospital, without a night there, doctor included, 2026",
+        "s": "medicare-prices",
+        "c": "reported",
+        "n": "$10,552 in a surgery center."
+      },
+      "abroad": {
+        "v": {
+          "Australia": 13609,
+          "Austria": 9006,
+          "Germany": 8522,
+          "Greece": 12243,
+          "New Zealand": 18230,
+          "South Africa": 9563,
+          "Spain": 6600,
+          "Britain": 15216
+        },
+        "u": "$, middle price of private insurers, 2022",
+        "s": "ifhp",
+        "c": "reported"
+      }
+    },
+    "birth": {
+      "label": "Childbirth without complications",
+      "people": {
+        "v": { "nurse": 498, "anesthesiologist": 18 },
+        "u": "minutes",
+        "s": "birth-cost",
+        "c": "estimate",
+        "n": "23 hospital births in Australia: 8.3 hours of a midwife and 0.3 for pain relief. A nurse stands in for the midwife here. The obstetrician's time is from Medicare's list, 248 minutes with the mother and 50 around that. In Australia, where midwives do most of the work, it was 48. The two days that federal law makes insurers pay for come on top."
+      },
+      "things": {
+        "v": [["supplies and medicine", 100, "supplies"]],
+        "u": "$ paid",
+        "s": "birth-cost",
+        "c": "assumption",
+        "n": "About $35 was measured for the birth itself. The rest is judgement."
+      },
+      "use": {
+        "v": { "bed": 2 },
+        "u": "days",
+        "s": "newborns-act",
+        "c": "reported",
+        "n": "The room for the birth itself is not counted. It would add about $50."
+      },
+      "private": {
+        "v": 8655,
+        "u": "$, middle price of private plans, 2022",
+        "s": "ifhp",
+        "c": "reported"
+      },
+      "medicare": {
+        "v": 4555,
+        "u": "$",
+        "s": "hcci",
+        "c": "estimate",
+        "n": "Medicare pays for few births. This is the private price over 1.9, the ratio used for all hospital stays."
+      },
+      "abroad": {
+        "v": {
+          "Australia": 5318,
+          "Germany": 1361,
+          "Greece": 3775,
+          "South Africa": 1810,
+          "Spain": 2175,
+          "Britain": 3002
+        },
+        "u": "$, middle price of private insurers, 2022",
+        "s": "ifhp",
+        "c": "reported"
+      }
+    },
+    "dialysis": {
+      "label": "One dialysis session",
+      "people": {
+        "v": { "medicalAssistant": 60, "nurse": 20 },
+        "u": "minutes",
+        "s": "model",
+        "c": "assumption",
+        "n": "Four hours, with one technician for four patients and one nurse for twelve."
+      },
+      "things": {
+        "v": [["filters, tubes, drugs and lab tests", 51, "supplies"]],
+        "u": "$ paid",
+        "s": "medpac-dialysis",
+        "c": "reported",
+        "n": "18% of $284."
+      },
+      "use": {
+        "v": { "dialysisStation": 1 },
+        "u": "sessions",
+        "s": "medpac-dialysis",
+        "c": "reported"
+      },
+      "private": {
+        "v": 1185,
+        "u": "$",
+        "s": "medpac-dialysis",
+        "c": "estimate",
+        "n": "At one of the two largest companies, private plans bring 33% of the income from 11% of the patients. That is four times as much per patient as public programs pay."
+      },
+      "medicare": {
+        "v": 297,
+        "u": "$, all payments for a session, 2024",
+        "s": "medpac-dialysis",
+        "c": "estimate",
+        "n": "A cost of $284 and a margin of 4.5%."
+      }
+    },
+    "semaglutide": {
+      "label": "Ozempic for a month",
+      "people": {
+        "v": {},
+        "u": "minutes",
+        "s": "model",
+        "c": "assumption",
+        "n": "The pharmacist's few minutes are left out."
+      },
+      "things": {
+        "v": [["the drug and its pen", 274, 4.73]],
+        "u": "$ paid, and $ it costs to make",
+        "s": "ozempic-cost",
+        "c": "reported",
+        "n": "Between $0.89 and $4.73 a month, with a normal profit and tax for whoever makes it. The research that led to it is not included. What is paid is Medicare's price."
+      },
+      "use": { "v": {}, "u": "none", "s": "model", "c": "assumption" },
+      "private": {
+        "v": 861,
+        "u": "$, middle price of private plans, 2022",
+        "s": "ifhp",
+        "c": "reported",
+        "n": "Insurers get part of it back from the maker. How much is secret."
+      },
+      "medicare": {
+        "v": 274,
+        "u": "$, agreed price from January 2027 on",
+        "s": "ozempic-medicare",
+        "c": "reported",
+        "n": "The list price was $959 in 2024."
+      },
+      "abroad": {
+        "v": { "Germany": 85, "Greece": 109, "Spain": 140 },
+        "u": "$, middle price of private insurers, 2022",
+        "s": "ifhp",
+        "c": "reported"
+      }
+    }
+  }
+}

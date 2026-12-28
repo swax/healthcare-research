@@ -8,6 +8,7 @@ globalThis.MapView = (() => {
     bars,
     bn,
     calm,
+    careText,
     channels,
     comma,
     el,
@@ -692,9 +693,7 @@ globalThis.MapView = (() => {
             `National spending ${move}${move === 'barely changes' ? '' : ` by $${comma(Math.abs(p.change))} billion a year, ${pct((p.change * 1000) / sim.total, 1)}`}`,
           ),
           ` (${rangeText(p)}).`,
-          Math.abs(p.care) >= 0.004
-            ? ` People get ${pct(p.care, 1)} ${p.care > 0 ? 'more' : 'less'} care.`
-            : '',
+          ` ${careText(p)}`,
           ' Dashed outlines show today\u2019s size, and people stay in the group they belong to today. ',
         );
       } else if (!state.blind)

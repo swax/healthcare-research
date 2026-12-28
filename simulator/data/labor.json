@@ -273,5 +273,98 @@
         "wages": 37997
       }
     }
+  },
+  "places": {
+    "generalHospitals": {
+      "physicians": {
+        "jobs": 202760,
+        "wages": 46197
+      },
+      "nurses": {
+        "jobs": 1911980,
+        "wages": 185999
+      },
+      "otherClinical": {
+        "jobs": 1244090,
+        "wages": 99744
+      },
+      "aides": {
+        "jobs": 756930,
+        "wages": 32572
+      },
+      "admin": {
+        "jobs": 1129480,
+        "wages": 85673
+      },
+      "otherStaff": {
+        "jobs": 469150,
+        "wages": 22557
+      },
+      "total": {
+        "jobs": 5714370,
+        "wages": 472750
+      }
+    },
+    "doctorsOffices": {
+      "physicians": {
+        "jobs": 423060,
+        "wages": 126561
+      },
+      "nurses": {
+        "jobs": 460270,
+        "wages": 44726
+      },
+      "otherClinical": {
+        "jobs": 418020,
+        "wages": 34508
+      },
+      "aides": {
+        "jobs": 525110,
+        "wages": 22275
+      },
+      "admin": {
+        "jobs": 987150,
+        "wages": 55853
+      },
+      "otherStaff": {
+        "jobs": 28750,
+        "wages": 1513
+      },
+      "total": {
+        "jobs": 2842350,
+        "wages": 285429
+      }
+    }
+  },
+  "_pay": "Average pay in hospitals and doctors’ offices together, $ a year before benefits.",
+  "pay": {
+    "orthopedist": 381484,
+    "surgeon": 356541,
+    "eyeSurgeon": 325119,
+    "obstetrician": 281887,
+    "radiologist": 388381,
+    "anesthesiologist": 347017,
+    "emergencyDoctor": 309011,
+    "internist": 246631,
+    "familyDoctor": 246434,
+    "otherDoctor": 291943,
+    "nursePractitioner": 128457,
+    "physicianAssistant": 130930,
+    "nurseAnesthetist": 218791,
+    "midwife": 135527,
+    "nurse": 95892,
+    "practicalNurse": 57018,
+    "aide": 40983,
+    "medicalAssistant": 43787,
+    "surgicalTechnologist": 62294,
+    "imagingTechnologist": 75003,
+    "scannerTechnologist": 87772,
+    "labTechnologist": 64100,
+    "bloodDrawer": 43396,
+    "pharmacist": 145503,
+    "therapist": 103866,
+    "equipmentPreparer": 48590,
+    "scheduler": 43295,
+    "biller": 46167
   }
 }

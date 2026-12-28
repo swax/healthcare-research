@@ -25,7 +25,8 @@
     "sim:derive:hospitals": "node simulator/scripts/derive-hospitals.ts",
     "sim:derive:rand": "node simulator/scripts/derive-rand.ts",
     "sim:derive:over-time": "node simulator/scripts/derive-over-time.ts",
-    "sim:derive:openings": "node simulator/scripts/derive-openings.ts"
+    "sim:derive:openings": "node simulator/scripts/derive-openings.ts",
+    "sim:derive:recipes": "node simulator/scripts/derive-recipes.ts"
   },
   "engines": {
     "node": ">=22.6"

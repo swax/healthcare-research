@@ -32,13 +32,29 @@ _The town: 1,000 residents who together look like the country. Open
 - For $66 of each $100 spent on privately insured patients, **something keeps the patient or the insurer from saying
   no to the price**. Where a buyer got the power to walk away, mostly by law, prices were often a quarter to a half
   lower.
+- **A yearly limit on what patients pay that follows income would be fairer, but would not bring competition.** Even
+  without any limit, patients would keep only about $11 of each $100 they save. More helps if the plan names a fair
+  price, if no contract ties the insurer's hands, and if a hospital without a contract gets only the usual price.
+- **Insurance for big bills only would be much simpler and save about 4%.** Families would pay for most visits
+  themselves. But two thirds of the money is in the big bills, and there patients cannot bring the price down. With
+  every repair to the market it would save about 8%.
+- **The care itself is about a quarter of the bill:** the minutes of work, the things used up at what it costs to
+  make them, the rooms and machines. Records, offices and insurers take almost as much, and makers and sellers add
+  another sixth.
+- **The same care could take about $406 billion a year less** (131 to 810), with habits that already work in other
+  countries or other hospitals. But only about $86 billion of it would reach whoever pays, because prices do not
+  follow costs. More would where hospitals have to compete.
 - States that require a permit for a new hospital get far fewer of them, but **private plans do not pay more
   there**. When states suddenly raise Medicaid's pay to hospitals, most of the money is federal, and a tax on the
   hospitals often covers the state's part.
-- The AMA committee that advises on doctors' fees decides how money is divided among doctors. Replacing
-  it would hardly change the total.
+- The committee of the American Medical Association that advises on doctors' fees decides how money is divided among
+  doctors. Its list mostly counts more minutes than doctors need, above all for reading pictures. Replacing it would hardly
+  change the total.
 - A quick visit to a nurse practitioner has to cost only about $50. But **easy care brings more patients**, so
   quick clinics alone save nothing. Paying all simple care what it has to cost would save about 4%.
+- **Lower prices need not mean less care.** Patients use a little more when their part of the bill shrinks. If hospitals
+  and doctors did less for less pay, which studies disagree on, a limit of twice Medicare's price would mean up to 2.5%
+  less care.
 - No single change closes the gap. The strongest package tried saves about 11%, and every dollar saved
   is somebody's income.
 
@@ -56,8 +72,9 @@ _The town: 1,000 residents who together look like the country. Open
   takes in and what it keeps, beside the others in its area. On a computer with RAND's file it also shows
   what private plans pay the hospital and who owns it.
 - **Below that:** why the US pays more, the same care at four prices, who sets doctors' fees, a small clinic to
-  run yourself, why technology has not made care cheaper, whether it is a market that fails, where buyers cannot
-  say no, what states do to hospital prices, 34 changes compared, and how far to trust all this.
+  run yourself, why technology has not made care cheaper, what care is made of, whether it is a market that fails,
+  where buyers cannot say no and what would let them, insurance for big bills only, what states do to hospital prices,
+  50 changes compared, and how far to trust all this.
 
 ## Running it
 
@@ -68,31 +85,34 @@ npm run sim                        # list the commands
 npm run sim -- today               # who pays and who receives
 npm run sim -- why                 # why the US pays more
 npm run sim -- then                # 1999 beside today
-npm run sim -- levers              # 34 changes, with ranges
+npm run sim -- levers              # 50 changes, with ranges
+npm run sim -- basics              # what care takes, what is added on top, and what could go
 npm run sim -- hospitals           # what real hospitals report and are paid, and what moves first
 npm run sim -- refuse              # where nobody can say no to a price
+npm run sim -- limits              # if the most patients pay in a year followed their income
+npm run sim -- bigbills            # if insurance paid only for big bills
 npm run sim -- states              # states with and without permits, and Medicaid's raises
 npm run sim -- validate            # the model against published numbers
 npm run sim -- trace senior        # one simulated person's year
-npm run sim -- all                 # everything, saved to results/ and to the page (about a minute and a half)
+npm run sim -- all                 # everything, saved to results/ and to the page (about two minutes)
 ```
 
 Add `--agents 50000` for a faster, rougher run, or `--seed 2` for a different set of people.
 
 ## What is where
 
-| Path                                             | What it holds                                                                                                                  |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| [`FINDINGS.md`](FINDINGS.md)                     | what the simulator says and how far to trust it                                                                                |
-| [`docs/MODEL.md`](docs/MODEL.md)                 | how it works, its limits, and how to change it                                                                                 |
-| [`results/REPORT.md`](results/REPORT.md)         | every result table (generated)                                                                                                 |
-| [`results/PARAMETERS.md`](results/PARAMETERS.md) | every input with its source and how sure it is (generated)                                                                     |
-| `params/`                                        | **the inputs to edit**, one JSON file per subject                                                                              |
-| `data/`                                          | national accounts, jobs and wages, hospitals' reports and how they changed since 2016, new hospitals, saved correction factors |
-| `src/`                                           | the model                                                                                                                      |
-| `explorer/`                                      | the page; `data.js` and `hospitals.js` are generated                                                                           |
-| `test/`                                          | tests, run by `npm test` in the main folder                                                                                    |
-| `scripts/`                                       | rebuild `data/` from the downloaded CMS and BLS files                                                                          |
+| Path                                             | What it holds                                                                                                                                                                |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`FINDINGS.md`](FINDINGS.md)                     | what the simulator says and how far to trust it                                                                                                                              |
+| [`docs/MODEL.md`](docs/MODEL.md)                 | how it works, its limits, and how to change it                                                                                                                               |
+| [`results/REPORT.md`](results/REPORT.md)         | every result table (generated)                                                                                                                                               |
+| [`results/PARAMETERS.md`](results/PARAMETERS.md) | every input with its source and how sure it is (generated)                                                                                                                   |
+| `params/`                                        | **the inputs to edit**, one JSON file per subject                                                                                                                            |
+| `data/`                                          | national accounts, jobs and wages, hospitals' reports and how they changed since 2016, new hospitals, the minutes and supplies on Medicare's lists, saved correction factors |
+| `src/`                                           | the model                                                                                                                                                                    |
+| `explorer/`                                      | the page; `data.js` and `hospitals.js` are generated                                                                                                                         |
+| `test/`                                          | tests, run by `npm test` in the main folder                                                                                                                                  |
+| `scripts/`                                       | rebuild `data/` from the downloaded CMS and BLS files                                                                                                                        |
 
 ## What it is not
 

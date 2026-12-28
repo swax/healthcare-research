@@ -324,6 +324,11 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3922464",
     "year": 2014
   },
+  "white14": {
+    "title": "White, Cutting Medicare Hospital Prices Leads to a Spillover Reduction in Hospital Discharges for the Nonelderly (Health Services Research, 2014)",
+    "url": "https://www.rand.org/pubs/external_publications/EP51825.html",
+    "year": 2014
+  },
   "himmelstein": {
     "title": "Himmelstein, Campbell, Woolhandler, Health Care Administrative Costs in the United States and Canada, 2017, Annals 2020",
     "url": "https://pubmed.ncbi.nlm.nih.gov/31905376/",
@@ -787,6 +792,62 @@
     "title": "Healthcare Dive on price ratios between job plans and private Medicare plans of the same insurer at the same hospital (2026; a study in Health Affairs)",
     "url": "https://www.healthcaredive.com/news/Trends-in-Price-Ratios-Between-Commercial-Medicare-Advantage-Plans/877785/"
   },
+  "half-until-limit": {
+    "title": "Furman, The Promise of Progressive Cost Consciousness in Health-care Reform (Hamilton Project, April 2007)",
+    "url": "https://www.brookings.edu/wp-content/uploads/2016/06/200704hamilton.pdf"
+  },
+  "hie-brief": {
+    "title": "RAND, The Health Insurance Experiment: A Classic RAND Study Speaks to the Current Health Care Reform Debate (2006)",
+    "url": "https://www.rand.org/pubs/research_briefs/RB9174.html"
+  },
+  "price-response": {
+    "title": "Gowrisankaran, Nevo and Town, Mergers When Prices Are Negotiated: Evidence from the Hospital Industry (working paper of the article in the American Economic Review, 2015)",
+    "url": "https://wwws.law.northwestern.edu/research-faculty/clbe/events/antitrust/documents/town_hospital_merger_negotiated_prices.pdf"
+  },
+  "legal-limit": {
+    "title": "CMS, Premium Adjustment Percentage, Maximum Annual Limitation on Cost Sharing, and Required Contribution Percentage for the 2027 Benefit Year (January 2026)",
+    "url": "https://www.cms.gov/files/document/2027-papi-parameters-guidance-2026-01-29.pdf"
+  },
+  "german-limit": {
+    "title": "German Federal Ministry of Health, Belastungsgrenze (limit on co-payments), as of April 2026",
+    "url": "https://www.bundesgesundheitsministerium.de/service/begriffe-von-a-z/b/belastungsgrenze"
+  },
+  "calpers": {
+    "title": "Berkeley Center for Health Technology, Reference Pricing for Joint Replacement",
+    "url": "https://bcht.berkeley.edu/reference-pricing-joint-replacement"
+  },
+  "reference-rule": {
+    "title": "US Departments of Labor, Health and Human Services, and the Treasury, FAQs about Affordable Care Act Implementation, Part XXI (October 10, 2014)",
+    "url": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/faqs/aca-part-21"
+  },
+  "rewards": {
+    "title": "RAND, Paying Patients to Use Lower-Price Health Providers Can Result in Savings (press release on Whaley and others, Health Affairs, March 2019)",
+    "url": "https://www.rand.org/news/press/2019/03/04.html"
+  },
+  "contract-ban": {
+    "title": "White House Council of Economic Advisers, Effects of Banning Hospitals' Anti-Steering, Anti-Tiering and All-or-Nothing Contracts (June 2026)",
+    "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/Effects-of-Banning-Hospitals-Anti-Steering-Anti-Tiering-and-All-or-Nothing-Contracts.pdf"
+  },
+  "contract-ban-low": {
+    "title": "Bipartisan Policy Center, Improving Health Care Affordability by Slowing Hospital and Physician Spending (December 2026), which quotes the Congressional Budget Office",
+    "url": "https://bipartisanpolicy.org/report/improving-health-care-affordability-by-slowing-hospital-and-physician-spending/"
+  },
+  "fallback-price": {
+    "title": "RAND, Limiting Out-of-Network Payments to Hospitals Could Produce Cost Savings Similar to Single-Payer Options (press release on Duffy, Whaley and White, March 2020)",
+    "url": "https://www.rand.org/news/press/2020/03/12.html"
+  },
+  "medicare-bids": {
+    "title": "CBO, A Premium Support System for Medicare: Updated Analysis of Illustrative Options (October 2017)",
+    "url": "https://collections.nlm.nih.gov/txt/nlm:nlmuid-101714413-pdf"
+  },
+  "transparency-law": {
+    "title": "Health Care Extenders and Improvement Act, H.R. 11321, title VII (December 2026)",
+    "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11321ih/html/BILLS-119hr11321ih.htm"
+  },
+  "transparency-effect": {
+    "title": "Healthcare Dive, Hospital price transparency cuts costs, but limitations signal more work (March 4, 2026), on a study in Value in Health",
+    "url": "https://www.healthcaredive.com/news/Hospital-price-transparency-cuts-costs-but-limitations-signal-more-work/883658/"
+  },
   "oregon-cap": {
     "title": "Murray, Whaley, Fuse Brown and Ryan, How Payment Caps Can Reduce Hospital Prices and Spending: Lessons from the Oregon State Employee Plan (Milbank Memorial Fund, July 2024)",
     "url": "https://www.milbank.org/publications/how-payment-caps-can-reduce-hospital-prices-and-spending-lessons-from-the-oregon-state-employee-plan/"
@@ -810,6 +871,298 @@
   "narrow-plans": {
     "title": "Gruber and McKnight, Controlling Health Care Costs Through Limited Network Insurance Plans: Evidence from Massachusetts State Employees (2014)",
     "url": "https://ideas.repec.org/p/nbr/nberwo/20462.html"
+  },
+  "elasticity-review": {
+    "title": "Ringel, Hosek, Vollaard and Mahnovski, The Elasticity of Demand for Health Care: A Review of the Literature (RAND, 2002)",
+    "url": "https://www.rand.org/pubs/monograph_reports/MR1355.html"
+  },
+  "liu16": {
+    "title": "Liu, Exploring Single-Payer Alternatives for Health Care Reform (RAND, 2016)",
+    "url": "https://www.rand.org/pubs/rgs_dissertations/RGSD375.html"
+  },
+  "basic-coverage": {
+    "title": "Einav and Finkelstein, Designing US Health Insurance from Scratch: A Proposal for Universal Basic Coverage (Hamilton Project, October 2023)",
+    "url": "https://www.brookings.edu/wp-content/uploads/2023/10/20231026_THP_EinavFinkelstein_Proposal.pdf"
+  },
+  "cosmetic-prices": {
+    "title": "Perry, Why Cosmetic Procedures Are Getting Cheaper (Foundation for Economic Education, 2019), with figures of the American Society for Aesthetic Plastic Surgery and the Bureau of Labor Statistics",
+    "url": "https://fee.org/articles/why-cosmetic-procedures-are-getting-cheaper/"
+  },
+  "pet-care": {
+    "title": "Einav, Finkelstein and Gupta, Is American Pet Health Care (Also) Uniquely Inefficient? (American Economic Review: Papers and Proceedings, 2017)",
+    "url": "https://economics.mit.edu/research/publications/american-pet-health-care-also-uniquely-inefficient"
+  },
+  "drug-deaths": {
+    "title": "NBER, Higher Prescription Drug Cost-Sharing Raises Mortality among Medicare Beneficiaries (2021), on Chandra, Flack and Obermeyer",
+    "url": "https://www.nber.org/bh-20212/higher-prescription-drug-cost-sharing-raises-mortality-among-medicare-beneficiaries"
+  },
+  "kff-catastrophic": {
+    "title": "KFF, Policy Changes Bring Renewed Focus on High-Deductible Health Plans (January 2026)",
+    "url": "https://kff.org/patient-consumer-protections/policy-changes-bring-renewed-focus-on-high-deductible-health-plans"
+  },
+  "direct-care": {
+    "title": "Internal Revenue Service, Notice 2026-05 on health savings accounts, bronze and catastrophic plans, and direct primary care",
+    "url": "https://www.irs.gov/pub/irs-drop/n-26-05.pdf"
+  },
+  "singapore": {
+    "title": "Ministry of Health, Singapore, Hospital Admissions and Outpatient Attendances (2025)",
+    "url": "https://www.moh.gov.sg/others/resources-and-statistics/admissions-and-outpatient-attendances/"
+  },
+  "cash-prices": {
+    "title": "Comparison of hospital cash prices with the prices of insurers for 70 services that can be planned (Health Affairs, 2023)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37011313/"
+  },
+  "shoppable": {
+    "title": "Health Care Cost Institute, Spending on Shoppable Services in Health Care (2016)",
+    "url": "https://healthcostinstitute.org/hcci-research/spending-on-shoppable-services-in-health-care"
+  },
+  "sinsky16": {
+    "title": "Sinsky and others, Allocation of Physician Time in Ambulatory Practice: A Time and Motion Study in 4 Specialties (Annals of Internal Medicine, 2016)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27595430/",
+    "year": 2016
+  },
+  "young18": {
+    "title": "Young and others, A Time-Motion Study of Primary Care Physicians' Work in the Electronic Health Record Era (Family Medicine, 2018)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29432623/",
+    "year": 2018
+  },
+  "tipping10": {
+    "title": "Tipping and others, Where Did the Day Go? A Time-Motion Study of Hospitalists (Journal of Hospital Medicine, 2010)",
+    "url": "https://cdn.mdedge.com/files/s3fs-public/pdfs/journals/790_ftp.pdf",
+    "year": 2010
+  },
+  "baker19": {
+    "title": "Baker, Magee and Smith, Understanding Nursing Workflow for Inpatient Education Delivery: Time and Motion Study (JMIR Nursing, 2019)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34345775/",
+    "year": 2017
+  },
+  "cimiotti22": {
+    "title": "Cimiotti and others, Association of Registered Nurse Staffing With Mortality Risk of Medicare Beneficiaries Hospitalized With Sepsis (JAMA Health Forum, 2022)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35977257/",
+    "year": 2018
+  },
+  "rand-nursing": {
+    "title": "Needleman and others, Nurse-Staffing Levels and the Quality of Care in Hospitals (RAND external publication; data of 1997)",
+    "url": "https://www.rand.org/pubs/external_publications/EP51676.html",
+    "year": 1997
+  },
+  "drug-dollar": {
+    "title": "USC Schaeffer Center, The Flow of Money Through the Pharmaceutical Distribution System (spreadsheet)",
+    "url": "https://schaeffer.usc.edu/wp-content/uploads/2024/10/The-Flow-of-Money-Through-the-Pharmaceutical-Distribution-System_Final_Spreadsheet.pdf"
+  },
+  "knee-implants": {
+    "title": "American Association of Hip and Knee Surgeons, 2024 hip and knee implant review: prices at 303 hospitals in 2023, and what makers spend",
+    "url": "https://www.aahks.org/wp-content/uploads/2024/09/2024-Hip-and-Knee.pdf",
+    "year": 2023
+  },
+  "device-maker": {
+    "title": "Medtronic, results for fiscal year 2025 (filed with the Securities and Exchange Commission)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001613103/000161310325000078/exhibit991-fy25q4earningsr.htm",
+    "year": 2025
+  },
+  "operating-minute": {
+    "title": "Childers and Maggard-Gibbons, Understanding Costs of Care in the Operating Room (JAMA Surgery, 2018)",
+    "url": "https://jamanetwork.com/journals/jamasurgery/fullarticle/2673385",
+    "year": 2014
+  },
+  "operating-minute-22": {
+    "title": "Costs, Charges and Revenue of Hospital Operating Rooms in California (JAMA Surgery, 2026)",
+    "url": "https://www.citedrive.com/en/discovery/costs-charges-and-revenue-of-hospital-operating-rooms-in-california/",
+    "year": 2022
+  },
+  "fee-staff": {
+    "title": "CMS, the staff, supplies and equipment behind Medicare's fees for doctors in 2026",
+    "url": "https://www.cms.gov/files/zip/cy-2026-pfs-final-rule-direct-pe-inputs.zip",
+    "year": 2026
+  },
+  "fee-minutes": {
+    "title": "CMS, the minutes of the doctor behind Medicare's fees in 2026",
+    "url": "https://www.cms.gov/files/zip/cy-2026-pfs-final-rule-physician-work-time-updated-01-08-2026.zip",
+    "year": 2026
+  },
+  "fee-rule": {
+    "title": "CMS, final rule on Medicare's fees for doctors in 2026 (Federal Register, November 5, 2025), with the studies that timed doctors' work",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2025-11-05/html/2025-19787.htm",
+    "year": 2025
+  },
+  "later-visits": {
+    "title": "RAND, Claims-Based Reporting of Post-Operative Visits for Procedures with 10- or 90-Day Global Periods (2021)",
+    "url": "https://www.rand.org/pubs/research_reports/RR2846.html",
+    "year": 2018
+  },
+  "visit-values": {
+    "title": "RAND, Using Claims-Based Estimates of Post-Operative Visits to Revalue Procedures with 10- and 90-Day Global Periods (2021)",
+    "url": "https://www.rand.org/pubs/research_reports/RR3035.html",
+    "year": 2021
+  },
+  "doctor-hours": {
+    "title": "Goldman and Barnett, Changes in Physician Work Hours and Implications for Workforce Capacity and Work-Life Balance, 2001-2021 (JAMA Internal Medicine, 2023)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36534376/",
+    "year": 2021
+  },
+  "scanner-minute": {
+    "title": "Cost-efficient analysis of a portable low field magnetic resonance imaging system for prostate cancer diagnosis (Frontiers in Urology, 2022): costs per minute of an ordinary scanner",
+    "url": "https://www.frontiersin.org/journals/urology/articles/10.3389/fruro.2022.966862/full",
+    "year": 2020
+  },
+  "berthelot22": {
+    "title": "Berthelot and others, Adaptation of time-driven activity-based costing to the evaluation of the efficiency of ambulatory care provided in the emergency department (JACEP Open, 2022)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9292471/fullTextXML",
+    "year": 2016
+  },
+  "lab-company": {
+    "title": "Labcorp, annual report for 2025",
+    "url": "https://fortune.com/company-assets/808/quartr/annual-report-10-k-10912-2026-02-24-06-48-52.pdf",
+    "year": 2025
+  },
+  "lab-minutes": {
+    "title": "Healthcare Financial Management Association, on the cost of common lab tests at one hospital (2018)",
+    "url": "https://www.hfma.org/operations-management/quality-improvement/59162/",
+    "year": 2018
+  },
+  "medpac-dialysis": {
+    "title": "MedPAC March 2026 Report to the Congress, chapter 5 (outpatient dialysis services)",
+    "url": "https://www.medpac.gov/wp-content/uploads/2026/03/Mar26_Ch5_MedPAC_Report_To_Congress_SEC.pdf",
+    "year": 2024
+  },
+  "xray-cost": {
+    "title": "Luk and others, Sustainable Diagnostics: A Comparative Analysis of Radiation, Carbon Emissions, and the Cost of Weightbearing CT, Radiography, and Standard CT in Weber B Ankle Fracture Imaging (Foot & Ankle Orthopaedics, 2026)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13824615/fullTextXML",
+    "year": 2026
+  },
+  "cataract-cost": {
+    "title": "Portney and others, Comparison of Incremental Costs and Medicare Reimbursement for Simple vs Complex Cataract Surgery Using Time-Driven Activity-Based Costing (JAMA Ophthalmology, 2023)",
+    "url": "https://jamanetwork.com/journals/jamaophthalmology/fullarticle/2802374",
+    "year": 2021
+  },
+  "knee-minutes": {
+    "title": "Fang and others, Total Knee Arthroplasty Hospital Costs by Time-Driven Activity-Based Costing: Robotic vs Conventional (Arthroplasty Today, 2022)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8666607/fullTextXML",
+    "year": 2021
+  },
+  "knee-supplies": {
+    "title": "Yayac and others, The Use of Cementless Components Does Not Significantly Increase Procedural Costs in Total Knee Arthroplasty (Journal of Arthroplasty, 2020)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31662281/",
+    "year": 2017
+  },
+  "knee-staff": {
+    "title": "Lizcano and others, Determinants of High Facility Costs in Total Joint Arthroplasty Patients: A Time-driven Activity-based Costing Analysis (Journal of the American Academy of Orthopaedic Surgeons, 2023)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37364254/",
+    "year": 2020
+  },
+  "birth-cost": {
+    "title": "Scarf and others, The cost of vaginal birth at home, in a birth centre or in a hospital setting in New South Wales: A micro-costing study (Women and Birth, 2019)",
+    "url": "https://opus.lib.uts.edu.au/bitstream/10453/135811/4/BD487A66-B507-4770-9E54-FF45BB4A1C47%20am.pdf",
+    "year": 2019
+  },
+  "newborns-act": {
+    "title": "US Department of Labor, Newborns' and Mothers' Health Protection Act: questions and answers",
+    "url": "https://www.dol.gov/node/25148"
+  },
+  "ozempic-cost": {
+    "title": "Barber and others, Estimated Sustainable Cost-Based Prices for Diabetes Medicines (JAMA Network Open, 2024)",
+    "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2816824",
+    "year": 2023
+  },
+  "ozempic-medicare": {
+    "title": "Academy of Managed Care Pharmacy, on the prices Medicare agreed for 2027 (November 2025)",
+    "url": "https://www.amcp.org/sites/default/files/2025-12/Federal%20Update_CMS%20Releases%20IPAY%202027%20Negotiated%20Prices.pdf",
+    "year": 2027
+  },
+  "ifhp": {
+    "title": "International Federation of Health Plans and Health Care Cost Institute, International Health Cost Comparison Report 2024 (middle prices of private insurers, 2022)",
+    "url": "https://healthcostinstitute.org/images/pdfs/iFHP%20Cost%20Comparison%20Report%20final%20160125.pdf",
+    "year": 2022
+  },
+  "medicare-prices": {
+    "title": "Medicare, Procedure Price Lookup (2026)",
+    "url": "https://www.medicare.gov/procedure-price-lookup/",
+    "year": 2026
+  },
+  "breast-mri": {
+    "title": "Ali and others, Prospective Evaluation of the Cost of Performing Breast Imaging Examinations Using a Time-Driven Activity-Based Costing Method (Journal of Breast Imaging, 2023)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38416918/",
+    "year": 2023
+  },
+  "scanner-use": {
+    "title": "Martella, Lenzi and Gianino, Diagnostic Technology: Trends of Use and Availability in a 10-Year Period among Sixteen OECD Countries (Healthcare, 2023)",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10378781/fullTextXML",
+    "year": 2020
+  },
+  "stent-tender": {
+    "title": "China, National Health Commission, on the national tender for heart stents (Xinhua, November 2020)",
+    "url": "https://en.nhc.gov.cn/2020-11/06/c_82076.htm",
+    "year": 2020
+  },
+  "joint-tender": {
+    "title": "People's Daily Online, on the national tenders for artificial joints (Xinhua, May 2024)",
+    "url": "https://en.people.cn/n3/2024/0523/c90000-20173166.html",
+    "year": 2024
+  },
+  "aravind": {
+    "title": "Bridgespan Group, Aravind Eye Hospital (2017)",
+    "url": "https://www.bridgespan.org/insights/audacious-philanthropy-case-studies/aravind-eye-hospital",
+    "year": 2017
+  },
+  "records-abroad": {
+    "title": "Holmgren and others, Assessment of Electronic Health Record Use Between US and Non-US Health Systems (JAMA Internal Medicine, 2021)",
+    "url": "https://jamanetwork.com/journals/jamainternalmedicine/article-abstract/2774129",
+    "year": 2019
+  },
+  "notes-doctors": {
+    "title": "Rotenstein and others, Changes in Clinician Time Expenditure and Visit Quantity With Adoption of Artificial Intelligence-Powered Scribes: A Multisite Study (JAMA, 2026)",
+    "url": "https://jamanetwork.com/journals/jama/fullarticle/10.1001/jama.2026.2253",
+    "year": 2026
+  },
+  "notes-nurses": {
+    "title": "Healthcare Dive, on shorter record forms for nurses at UCHealth in Colorado (February 2022)",
+    "url": "https://www.healthcaredive.com/news/Epic-EHR-Optimization-Enhances-Nursing-Clinical-Documentation-Workflows/880717/",
+    "year": 2022
+  },
+  "surgery-centers": {
+    "title": "Munnich and Parente, Procedures take less time at ambulatory surgery centers, keeping costs down and ability to meet demand up (Health Affairs, 2014)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24799572/",
+    "year": 2014
+  },
+  "joint-hospitals": {
+    "title": "MedPAC, Report to the Congress: Physician-Owned Specialty Hospitals (March 2005)",
+    "url": "https://www.medpac.gov/wp-content/uploads/import_data/scrape_files/docs/default-source/reports/Mar05_SpecHospitals.pdf",
+    "year": 2002
+  },
+  "same-item": {
+    "title": "Grennan and Swanson, Transparency and Negotiated Prices: The Value of Information in Hospital-Supplier Bargaining (Journal of Political Economy, 2020)",
+    "url": "https://faculty.wharton.upenn.edu/wp-content/uploads/2018/02/TransparencyNegotiatedPrices_GrennanSwanson_webearly.pdf",
+    "year": 2014
+  },
+  "beds-and-cost": {
+    "title": "MedPAC March 2015 Report to the Congress, online appendix 3-A (when volume declines, what happens to cost per discharge?)",
+    "url": "https://www.medpac.gov/wp-content/uploads/import_data/scrape_files/docs/default-source/reports/chapter-3-online-only-appendixes-hospital-inpatient-and-outpatient-services-march-2015-report-.pdf",
+    "year": 2012
+  },
+  "hospital-output": {
+    "title": "BLS, Labor productivity in hospitals, 1993 to 2023",
+    "url": "https://www.bls.gov/productivity/highlights/hospitals-labor-productivity.htm",
+    "year": 2023
+  },
+  "business-output": {
+    "title": "BLS, Labor productivity by sector for selected periods",
+    "url": "https://www.bls.gov/productivity/charts/long-term-labor-productivity-by-sector-for-selected-periods.htm",
+    "year": 2026
+  },
+  "who-gains": {
+    "title": "Cabral, Geruso and Mahoney, Do Larger Health Insurance Subsidies Benefit Patients or Producers? Evidence from Medicare Advantage (American Economic Review, 2018), as told by the American Economic Association",
+    "url": "https://www.aeaweb.org/research/medicare-advantage-spending-insurance-reform-corporate-profits",
+    "year": 2018
+  },
+  "note-length": {
+    "title": "Epic Research, Two Years After Coding Changes Sought to Decrease Documentation, Notes Remain ‘Bloated’ (July 2023)",
+    "url": "https://media.epic.com/epicresearch/wordpressmedia/pdfs/two-years-after-coding-changes-sought-to-decrease-documentation-notes-remain-bloated.pdf",
+    "year": 2023
+  },
+  "minnesota-billing": {
+    "title": "Minnesota Department of Health, Center for Health Care Purchasing Improvement, annual reports for 2015 and 2011",
+    "url": "https://www.lrl.mn.gov/docs/2016/mandated/160850.pdf",
+    "year": 2015
   },
   "model": {
     "title": "Modelling choice made for this simulator; see simulator/docs/MODEL.md",

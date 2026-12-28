@@ -30,6 +30,7 @@ import type { ClaimsReport } from './claims.ts';
 import type { Filing, Filings } from './filings.ts';
 import type { OverTime } from './follow.ts';
 import { type Flow, countPeople, type PeopleRow, providerPath } from './flows.ts';
+import type { Growth } from './growth.ts';
 import { labelOf } from './labels.ts';
 import type { LeverResult, Study } from './levers.ts';
 import type { Limits } from './limits.ts';
@@ -75,6 +76,7 @@ export interface Parts {
   refuse: Refusals;
   limits: Limits;
   bigBills: BigBills;
+  growth: Growth;
   basics: Basics;
   portraits: Record<string, Trace>;
   portraitLabels: readonly { id: string; label: string }[];
@@ -123,6 +125,8 @@ export interface Pack {
   limits: Limits & { facts: Record<string, number[]> };
   /** Insurance for big bills only, with published facts on plans of that kind. */
   bigBills: BigBills & { facts: Record<string, number[]> };
+  /** Why spending grew since the earlier year and what would bring it back, with published facts. */
+  growth: Growth & { facts: Record<string, number[]> };
   /** What care is made of, the names of its parts, and published facts on doing it with less. */
   basics: Basics & {
     names: Record<
@@ -474,6 +478,7 @@ export function pack(parts: Parts): Pack {
     refuse: { ...parts.refuse, facts: facts(evidence.refuse) },
     limits: { ...parts.limits, facts: facts(evidence.limits) },
     bigBills: { ...parts.bigBills, facts: facts(evidence.bigBills) },
+    growth: { ...parts.growth, facts: facts(evidence.growth) },
     basics: {
       ...parts.basics,
       names: {

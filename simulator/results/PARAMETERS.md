@@ -634,6 +634,17 @@ Published findings that the results are compared with are not listed here. They 
 | `finance.costStructure` | see file | share of sector revenue spent on drugs, devices and supplies; on buildings, equipment and interest; and kept as surplus. Labor comes from BLS and the remainder is purchased services. Profit of dentists who own their practice is counted as their income, not as surplus. | estimate | medpac-02 |
 | `finance.drugChain` | {brandMakers: 0.7, genericMakers: 0.06, pharmacies: 0.21, wholesalersPbms: 0.03} | split of net retail drug spending. From memory of a KFF chartbook: makers kept about three quarters of the retail price. | estimate | model |
 
+To compare the two years:
+
+| Input | Value | Meaning | Confidence | Source |
+| --- | --- | --- | --- | --- |
+| `toToday` | 1.829 | 2023 dollars that buy what $1 bought in 1999. Consumer prices: 166.6 in 1999, 304.7 in 2023. | reported | cpi |
+| `jobs` | see file | jobs in 1999 for each job in 2023, by sector. Hospitals, doctors' offices with outpatient centers, home health and nursing homes are from the survey of employers. The rest is from memory. Each sector keeps today's mix of occupations. | estimate | jobs-99 |
+| `pay` | see file | yearly pay in 1999 for each $ in 2023, by kind of worker. Nurses $44,470 against $94,480, aides $17,860 against $39,610. The other kinds follow average health pay per hour, $13.49 against $28.92, less a little for a mix that has moved toward better-paid work. | estimate | pay-99 |
+| `economy` | {then: 9631.172, now: 27825.886} | all that the country produced in 1999 and in 2023, $ billions of that year | reported | gdp |
+| `diabetesCost` | 12,517 | 2023 dollars a year that a person with diabetes costs more because of it. $12,022 in 2022. The study gives no margin of error in its summary. A quarter more or less is assumed. | reported | diabetes-22 |
+| `obesityCost` | 2,218 | 2023 dollars a year that an adult with obesity costs more because of it. $1,861 in 2019, give or take $200. The study did not take out diabetes and other illnesses that obesity leads to, so they are part of it. | reported | obesity-21 |
+
 ## Sources
 
 - **nhe**: [CMS National Health Expenditure Accounts, NHE by type of service and source of funds, 1960-2024](https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical)
@@ -714,6 +725,9 @@ Published findings that the results are compared with are not listed here. They 
 - **doctor-fees-99**: [Direct Research for MedPAC, Medicare physician payment rates compared to rates paid by the average private insurer, 1999-2001](https://www.medpac.gov/wp-content/uploads/./import_data/scrape_files/docs/default-source/contractor-reports/Aug03_PhysPayRates-cont-Rpt.pdf)
 - **medicaid-fees-98**: [Zuckerman et al., Changes in Medicaid Physician Fees, 1998-2003, Health Affairs 2004](https://www.healthaffairs.org/doi/abs/10.1377/hlthaff.W4.374)
 - **drugs-99**: [KFF, Prescription Drug Trends (September 2000)](https://www.kff.org/wp-content/uploads/2000/09/3065-fs-prescription-drug-trends.pdf)
+- **jobs-99**: [BLS Current Employment Statistics through FRED: hospital jobs (doctors' offices, outpatient centers, home health and nursing homes are the neighboring series)](https://fred.stlouisfed.org/series/CES6562200001)
+- **pay-99**: [BLS Occupational Employment Statistics 1999: health practitioners](https://webarchive.library.unt.edu/web/20090510025203/http://www.bls.gov/oes/1999/oes_29He.htm)
+- **cpi**: [Minneapolis Fed, consumer price index, annual averages (BLS)](https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-)
 - **bls-doctor**: [BLS, Occupational Employment and Wages, May 2023: family medicine physicians](https://www.bls.gov/oes/2023/may/oes291215.htm)
 - **bls-nurse**: [BLS, Occupational Employment and Wages, May 2023: nurse practitioners](https://www.bls.gov/oes/2023/may/oes291171.htm)
 - **bls-assistant**: [BLS, Occupational Employment and Wages, May 2023: medical assistants](https://www.bls.gov/oes/2023/may/oes319092.htm)
@@ -777,4 +791,7 @@ Published findings that the results are compared with are not listed here. They 
 - **surgery-centers**: [Munnich and Parente, Procedures take less time at ambulatory surgery centers, keeping costs down and ability to meet demand up (Health Affairs, 2014)](https://pubmed.ncbi.nlm.nih.gov/24799572/)
 - **same-item**: [Grennan and Swanson, Transparency and Negotiated Prices: The Value of Information in Hospital-Supplier Bargaining (Journal of Political Economy, 2020)](https://faculty.wharton.upenn.edu/wp-content/uploads/2018/02/TransparencyNegotiatedPrices_GrennanSwanson_webearly.pdf)
 - **who-gains**: [Cabral, Geruso and Mahoney, Do Larger Health Insurance Subsidies Benefit Patients or Producers? Evidence from Medicare Advantage (American Economic Review, 2018), as told by the American Economic Association](https://www.aeaweb.org/research/medicare-advantage-spending-insurance-reform-corporate-profits)
+- **gdp**: [US Bureau of Economic Analysis, gross domestic product by year (Federal Reserve Bank of St. Louis, GDPA)](https://fred.stlouisfed.org/data/GDPA.txt)
+- **diabetes-22**: [American Diabetes Association, Economic Costs of Diabetes in the U.S. in 2022, Diabetes Care 2024](https://doi.org/10.2337/dci23-0085)
+- **obesity-21**: [Ward et al., Association of body mass index with health care expenditures in the United States by age and sex, PLOS ONE 2021](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0247307)
 - **model**: [Modelling choice made for this simulator; see simulator/docs/MODEL.md](../docs/MODEL.md)

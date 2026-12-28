@@ -290,7 +290,8 @@ globalThis.UI = (() => {
 
   /**
    * Fill a list with a bar under each line and a notch at what to compare with. A row is its name,
-   * the length of its bar, the same in words, whether it stands out, and a notch of its own.
+   * the length of its bar, the same in words, whether it stands out ('base' if it is only there to
+   * compare with), and a notch of its own.
    */
   function meters(id, notch, rows) {
     const longest = Math.max(...rows.map((r) => Math.max(r[1], r[4] ?? 0)));
@@ -299,7 +300,7 @@ globalThis.UI = (() => {
         el(
           'li',
           {
-            class: hot ? 'hot' : '',
+            class: hot === 'base' ? hot : hot ? 'hot' : '',
             style: `--w:${(100 * x) / longest}%;--cost:${(100 * own) / longest}%`,
           },
           el('span', {}, el('span', {}, name), el('b', {}, amount)),

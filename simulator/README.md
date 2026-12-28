@@ -26,6 +26,9 @@ _The town: 1,000 residents who together look like the country. Open
   they never got.
 - In today's dollars the country spent $8,342 per person in 1999 and $14,572 in 2023, **mostly because
   each stay, visit and prescription costs more**.
+- **The dollars of 1999 are out of reach, but its share of the economy is not.** That takes a quarter less than today.
+  Known changes to prices, paperwork, drugs and chronic illness save about a fifth together, whether the market, the law or
+  one public plan holds prices down.
 - **It is partly a market that fails, and mostly not a market.** Only $12 of each $100 is spent where buyers can
   compare and go elsewhere. Repairing the market in every way at once would close about a tenth of the gap, and
   rules on prices about a quarter.
@@ -74,7 +77,7 @@ _The town: 1,000 residents who together look like the country. Open
 - **Below that:** why the US pays more, the same care at four prices, who sets doctors' fees, a small clinic to
   run yourself, why technology has not made care cheaper, what care is made of, whether it is a market that fails,
   where buyers cannot say no and what would let them, insurance for big bills only, what states do to hospital prices,
-  50 changes compared, and how far to trust all this.
+  why care costs more than in 1999 and four ways back, 50 changes compared, and how far to trust all this.
 
 ## Running it
 
@@ -85,6 +88,7 @@ npm run sim                        # list the commands
 npm run sim -- today               # who pays and who receives
 npm run sim -- why                 # why the US pays more
 npm run sim -- then                # 1999 beside today
+npm run sim -- growth              # why spending rose since 1999, and what would bring that back
 npm run sim -- levers              # 50 changes, with ranges
 npm run sim -- basics              # what care takes, what is added on top, and what could go
 npm run sim -- hospitals           # what real hospitals report and are paid, and what moves first

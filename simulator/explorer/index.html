@@ -1008,6 +1008,13 @@
       .paper .multi .meter::before {
         background: var(--mark);
       }
+      .paper .multi li.base .meter::before {
+        background: var(--quiet);
+        opacity: 0.55;
+      }
+      .multi small {
+        display: block;
+      }
       .paper .multi .meter::after {
         background: var(--paper);
         box-shadow: 0 0 0 1px var(--ink);
@@ -2825,6 +2832,117 @@
           >
         </div>
       </div>
+    </section>
+
+    <section id="since-1999" class="paper">
+      <h2>Why it costs so much more than in 1999, and the way back</h2>
+      <p>
+        After inflation, health care cost <span data-n="spentThen"></span> per person in 1999 and
+        <span data-n="spentNow"></span> in 2023. Part of that is no loss: the country also became
+        richer, and <span data-n="keptPace"></span> of the difference only kept pace with it. The
+        rest takes a larger part of the economy, <span data-n="shareNow"></span> in place of
+        <span data-n="shareThen"></span>. Each dot is $50 per person a year. The two lists describe
+        the same dollars.
+      </p>
+      <div class="tabs" id="rise-tabs">
+        <button aria-pressed="true" data-v="causes">By cause</button
+        ><button aria-pressed="false" data-v="received">By who receives it</button>
+      </div>
+      <div class="reasons" id="rise"></div>
+      <p style="margin-top: 22px">
+        About <span data-n="toWorkers"></span> of the extra money went to people who work in health
+        care. Half of that is because more people work there: of 1,000 Americans,
+        <span data-n="workersThen"></span> did in 1999 and <span data-n="workersNow"></span> in
+        2023. Higher pay is most of the other half.
+      </p>
+      <button class="go" id="town-of-1999">See the town of 1999</button>
+
+      <h3 style="margin-top: 44px">Can it be turned back?</h3>
+      <p>
+        Nobody can make the country younger, and few would give up insurance or the added care. But
+        four of the causes could be turned back, at least in principle. They are the main reason why
+        health care takes a larger part of the economy: with all four as in 1999 it would take
+        <span data-n="reversedShare"></span>. All dots together show what that needs, and the filled
+        ones how far one change gets.
+      </p>
+      <div class="reasons" id="turn-back"></div>
+
+      <h3 style="margin-top: 44px">Four ways back</h3>
+      <p>
+        Spending per person after each step, with all the steps before it. The notch marks what the
+        share of the economy from 1999 would be today, <span data-n="sameShare"></span>.
+      </p>
+      <div class="tabs" id="way-tabs"></div>
+      <div class="two" style="margin-top: 16px">
+        <div>
+          <ul class="multi" id="way-steps"></ul>
+          <small id="way-end"></small>
+        </div>
+        <div>
+          <p id="way-plain" style="margin-top: 0"></p>
+          <p>
+            <b>The dollars of 1999 are out of reach.</b> That would take
+            <span data-n="dollarCut"></span> less than today. None of the four ways gets there, even
+            if everything works as well as studies allow.
+          </p>
+          <p>
+            <b>The share of the economy is within reach, but it takes time.</b> It needs
+            <span data-n="shareCut"></span> less. The four ways save about a fifth. After that,
+            spending per person would have to grow no faster than prices for another
+            <span data-n="yearsAfter"></span> years. Without any of them it would take
+            <span data-n="yearsAlone"></span> such years.
+          </p>
+          <p>
+            <b>No cut lasts if spending keeps running ahead.</b> The government
+            <a
+              href="https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/nhe-fact-sheet"
+              >expects</a
+            >
+            it to grow by <span data-n="spendingGrows"></span> a year until 2034, and the economy by
+            <span data-n="economyGrows"></span>. At that pace a cut of a fifth is used up in
+            <span data-n="usedUp"></span> years.
+          </p>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 44px">Has anybody done it?</h3>
+      <ul class="misses">
+        <li>
+          <b>America held it steady once</b>
+          <p>
+            From 1993 to 1999 health care's part of the economy
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4194743/">went</a>
+            from <span data-n="flatFrom"></span> to <span data-n="flatTo"></span>, as measured then.
+            Insurers could leave out hospitals that were too expensive, Congress cut what Medicare
+            pays, and the economy boomed. The authors of the official accounts called most of it a
+            one-time saving. Patients and doctors did not like the insurers' power, and it ended.
+          </p>
+        </li>
+        <li>
+          <b>Finland did more with less</b>
+          <p>
+            In a deep recession it
+            <a href="https://ideas.repec.org/a/eee/socmed/v56y2003i7p1517-1530.html">cut</a>
+            health spending by <span data-n="finlandCut"></span>, and its hospitals still admitted
+            over <span data-n="finlandMore"></span> more patients. From 1993 to 2000 health care's
+            part of the economy
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4194835/">fell</a>
+            from <span data-n="finlandFrom"></span> to <span data-n="finlandTo"></span>, a fifth
+            less. The better-off gained a little more of the added operations.
+          </p>
+        </li>
+        <li>
+          <b>Canada saved, and people noticed</b>
+          <p>
+            The federal government cut the money it sends to the provinces, which run health care
+            there. Within five years its part of the economy fell from
+            <span data-n="canadaFrom"></span> to <span data-n="canadaTo"></span>. But fewer
+            Canadians thought that their health care needed only minor changes,
+            <span data-n="viewTo"></span> instead of <span data-n="viewFrom"></span> ten years
+            earlier. Then spending grew again.
+          </p>
+        </li>
+      </ul>
     </section>
 
     <section id="levers">

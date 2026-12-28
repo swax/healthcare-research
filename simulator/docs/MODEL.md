@@ -14,7 +14,7 @@ For readers who want to check the model or change it. What it says is in
 - [Where the money goes](#where-the-money-goes), [who sets the price](#who-sets-the-price) and [who can say
   no](#who-can-say-no)
 - [Why the US pays more](#why-the-us-pays-more)
-- [The simulated 1999](#the-simulated-1999)
+- [The simulated 1999](#the-simulated-1999) and [why spending grew since](#why-spending-grew-since-1999)
 - [What simple care has to cost](#what-simple-care-has-to-cost)
 - [Levers](#levers) and [ranges](#ranges)
 - [Checks](#checks)
@@ -41,7 +41,7 @@ the same year again under other rules.
 | 7. Hospitals | Revenue, cost and margin of every hospital                  | `hospitals.ts`, `reported.ts`, `claims.ts`, `follow.ts`                                               |
 | 8. Money     | The route of every dollar, and who set its price            | `flows.ts`, `setters.ts`                                                                              |
 | 9. Questions | Why the US pays more, what levers do, how sure we can be    | `rootcause.ts`, `refuse.ts`, `limits.ts`, `bigbills.ts`, `levers.ts`, `validate.ts`, `sensitivity.ts` |
-| 10. 1999     | The same steps with the inputs of 1999, next to today       | `then.ts`                                                                                             |
+| 10. 1999     | 1999 beside today, why spending grew, and four ways back    | `then.ts`, `growth.ts`                                                                                |
 | 11. A clinic | What a short visit has to cost, from pay, rent and supplies | `clinic.ts`                                                                                           |
 | 12. Recipes  | What services take in minutes, materials and machines       | `basics.ts`                                                                                           |
 | 13. Pictures | The town and the money map                                  | `town.ts`, `explorer.ts`, and `../explorer/`                                                          |
@@ -69,8 +69,8 @@ and a label for how sure we are.
 
 Some also have a low and a high value, used for the [ranges](#ranges). `evidence.json` holds the
 published findings the results are compared with, and `levers.json` holds numbers that matter only once
-a policy is switched on. `1999.json` lists the inputs that had another value in 1999. A few constants
-that only shape a curve sit in the code, next to where they are used.
+a policy is switched on. `1999.json` lists the inputs that had another value in 1999, and a few that only serve to
+compare the two years. A few constants that only shape a curve sit in the code, next to where they are used.
 
 `data/` holds seven derived files: the national accounts by service and payer (`nhe.json`), jobs and wages by
 employer (`labor.json`), what every hospital reports (`hospitals.json`), what happened to hospitals since 2016
@@ -648,6 +648,66 @@ accounts of 1999.
 The report holds the simulated 1999 against 27 numbers recorded at the time. Nothing was set to hit 12 of
 them.
 
+## Why spending grew since 1999
+
+`growth.ts` splits the rise in spending per person into causes that add up, and then tries four ways back. All
+amounts are in 2023 dollars.
+
+**One table for each year.** People are sorted into 18 age groups, by whether they have obesity, diabetes, both or
+neither, and by eight kinds of insurance. For each group the table has the number of people, the care they need, the
+part of it they go and get, and the price. The price has two parts: what Medicare pays, and how many times that is paid.
+
+**Switches.** Seven parts of the table are switched from 1999 to 2023:
+
+| Switch                                | What changes                                                                                        |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| People are older                      | The number of people in each age group                                                              |
+| More people have obesity and diabetes | How common both are at each age                                                                     |
+| More people are insured               | Who has which insurance, and how much of the care they need it lets them get                        |
+| More care, or costlier care           | Need at a given age and state of health, Medicare's prices, and what each plan pays except as below |
+| Newer drugs at higher prices          | The same for drugs, whether from a pharmacy or given in a hospital or clinic                        |
+| Private plans pay more                | How many times Medicare's price private plans pay hospitals and doctors                             |
+| Not explained                         | How far the bills fall short of the national accounts                                               |
+
+They are switched in all 5,040 orders, and each gets the average of what it adds (its Shapley value, as in [why the US
+pays more](#why-the-us-pays-more)). So no cause gains by its place in the list, and a dollar that two of them bring about
+together is shared. Two more causes, running the insurance and public health, research and buildings, are read off the
+national accounts.
+
+- **Need, use and price cannot always be told apart.** For doctors the services of both years are counted in different
+  units. So more care and costlier care are one cause.
+- **Being sick is kept apart from being insured.** People on Medicaid are often sicker than others of their age. When more
+  people join it in the table, they do not become sicker. They only get more or less of what they need.
+- **An illness counts for its own cost.** Simulated people with diabetes or obesity are often ill in other ways too. So
+  what they cost more than others of their age is set to what two studies found, $12,517 and $2,218 a year. For
+  diabetes that is 1.2 times what the simulated people cost more, for obesity 0.3 times.
+- **Groups with fewer than 20 simulated people** use the numbers of the next age group.
+
+**How sure.** The split is repeated with ten other readings of the numbers, one at a time: lower and higher private
+prices for hospitals and for doctors today, higher ones for hospitals in 1999, lower and higher costs of the two
+illnesses, patients who respond less or more to prices, and other random people. These runs use 100,000 people. The range
+is how far they move a cause.
+
+**What could be turned back.** Today's spending is worked out again with one cause as in 1999, and then with four of
+them at once: drugs, private prices, the cost of insurance, and obesity and diabetes. This differs a little from the
+cause's part of the rise, because causes strengthen each other.
+
+**The four ways** combine [levers](#levers) and run like any policy, with one step added at a time.
+
+| Step | Let the market work                                                                                                    | Limit prices by law                                                                                                                        | One public plan                                | If competition were perfect                                                                     |
+| ---- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| 1    | Insurance for big bills only, and every repair to the market                                                           | The 1.5 × cap, the same price in clinics and offices, a 1.1 × cap on doctor fees, no extra Medicare Advantage payments, malpractice reform | One public plan                                | A perfect market for private patients, no extra Medicare Advantage payments, malpractice reform |
+| 2    | The same care with less, in every way at once. 74% of what providers save reaches payers, as in private Medicare plans | The same                                                                                                                                   | The same                                       | The same                                                                                        |
+| 3    | A quarter less low-value care                                                                                          | The same                                                                                                                                   | The same                                       | The same                                                                                        |
+| 4    | Brand prices at the level of other countries                                                                           | The same                                                                                                                                   | The same, instead of the plan's own drug price | The same                                                                                        |
+| 5    | A fifth less chronic illness                                                                                           | The same                                                                                                                                   | The same                                       | The same                                                                                        |
+
+Billing work that the first step already saves is not saved again by the second. The last line of each way is run twice
+more with every assumption at the end where it saves least, and where it saves most.
+
+**Years until the share is back.** The economy grew by 1.1% a year per person after inflation from 1999 to 2023. If
+spending per person only follows prices from now on, its share falls by that much a year.
+
 ## What simple care has to cost
 
 `clinic.ts` adds up a small walk-in clinic: one person who sees patients, one medical assistant and two
@@ -978,6 +1038,9 @@ insurers or services inside.
 - How much less hospitals and doctors would do for less pay is a judgement between studies that disagree.
 - How much of a saving would reach payers in a market that works is taken from private Medicare plans. Nobody has measured it
   for hospitals.
+- The split of the rise since 1999 knows two illnesses that became more common, obesity and diabetes. Where others became
+  rarer, that shows up as less care for the same person.
+- The four ways back add up what studies found one change at a time. Nobody has seen them together.
 - 73 of the 125 inputs for 1999 are estimates, and half of those rest on judgement: drugs by class,
   copays, plans that people bought themselves, and prices of therapy, infusions and home health. They
   decide who used what at which price. The totals come from the accounts.

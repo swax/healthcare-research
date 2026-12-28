@@ -7,6 +7,7 @@ import type { BigBills } from '../src/bigbills.ts';
 import type { ClaimsReport } from '../src/claims.ts';
 import { pack, type Pack } from '../src/explorer.ts';
 import { balances } from '../src/flows.ts';
+import type { Growth } from '../src/growth.ts';
 import { leversOf, runLever } from '../src/levers.ts';
 import { evidence, loadFilings, loadParams, sources } from '../src/load.ts';
 import { privateDollar } from '../src/hospitals.ts';
@@ -95,6 +96,7 @@ const sim = pack({
   refuse: refusals(study.base),
   limits: { designs: [], levels: [] },
   bigBills: {} as BigBills,
+  growth: {} as Growth,
   basics: whatCareIsMadeOf(study, loadFilings(), () => []),
   portraits: { someone: tracer(study.base)(77) },
   portraitLabels: [{ id: 'someone', label: 'Someone' }],

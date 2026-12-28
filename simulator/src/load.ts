@@ -70,6 +70,10 @@ export function changedIn1999(): ParamRow[] {
   return listParams(overlay(raw, year1999.changes)).filter((r) => changed.has(r.path));
 }
 
+/** What is needed to compare 1999 with today, and is no input to either year. */
+export const comparing1999 = (): ParamRow[] =>
+  listParams({ ...year1999, _about: undefined, changes: undefined });
+
 type Cell = string | number | null;
 /** Rows of a table as objects. Empty cells are left out. */
 const named = (columns: string[][], rows: Cell[][]): Record<string, Cell>[] =>

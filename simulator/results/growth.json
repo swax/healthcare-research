@@ -1,0 +1,528 @@
+{
+ "perPerson": {
+  "then": 8342.08,
+  "now": 14572
+ },
+ "economy": {
+  "then": 63137.7,
+  "now": 82325.1
+ },
+ "received": {
+  "doctors": {
+   "then": 917.231,
+   "now": 1544.29
+  },
+  "nurses": {
+   "then": 911.287,
+   "now": 1355.09
+  },
+  "caregivers": {
+   "then": 1132.63,
+   "now": 1931.09
+  },
+  "office": {
+   "then": 630.627,
+   "now": 1078.25
+  },
+  "support": {
+   "then": 576.025,
+   "now": 898.731
+  },
+  "drugCompanies": {
+   "then": 524.593,
+   "now": 922.25
+  },
+  "suppliers": {
+   "then": 1240.63,
+   "now": 2251.24
+  },
+  "buildings": {
+   "then": 849.87,
+   "now": 1233.26
+  },
+  "owners": {
+   "then": 197.144,
+   "now": 474.894
+  },
+  "untraced": {
+   "then": 910.491,
+   "now": 1785.07
+  },
+  "insurers/running": {
+   "then": 411.274,
+   "now": 984.044
+  },
+  "insurers/profit": {
+   "then": 40.279,
+   "now": 113.74
+  }
+ },
+ "workers": {
+  "then": 42.0497,
+  "now": 54.0541
+ },
+ "causes": [
+  {
+   "id": "drugs",
+   "label": "Newer drugs at higher prices",
+   "amount": 1123.49,
+   "low": 1097.13,
+   "high": 1145.67,
+   "undone": -1207.25,
+   "places": {
+    "provider/hospital": 293.119,
+    "provider/physician": 230.886,
+    "provider/other": 0,
+    "provider/longTerm": 0,
+    "provider/drugs": 599.482
+   }
+  },
+  {
+   "id": "ages",
+   "label": "People are older",
+   "amount": 1108.99,
+   "low": 1075.03,
+   "high": 1126.66,
+   "undone": -1201.67,
+   "places": {
+    "provider/hospital": 441.929,
+    "provider/physician": 228.502,
+    "provider/other": 82.2581,
+    "provider/longTerm": 234.473,
+    "provider/drugs": 121.828
+   }
+  },
+  {
+   "id": "care",
+   "label": "More care, or costlier care, for the same person",
+   "amount": 975.669,
+   "low": 688.705,
+   "high": 1523.07,
+   "undone": -913.119,
+   "places": {
+    "provider/hospital": -161.019,
+    "provider/physician": 205.827,
+    "provider/other": 580.485,
+    "provider/longTerm": 350.377,
+    "provider/drugs": 0
+   }
+  },
+  {
+   "id": "markup",
+   "label": "Private plans pay more for the same care",
+   "amount": 895.189,
+   "low": 552.76,
+   "high": 1141.93,
+   "undone": -940.358,
+   "places": {
+    "provider/hospital": 704.355,
+    "provider/physician": 169.32,
+    "provider/other": 11.2486,
+    "provider/longTerm": 10.2642,
+    "provider/drugs": 0
+   }
+  },
+  {
+   "id": "illness",
+   "label": "More people have obesity and diabetes",
+   "amount": 649.843,
+   "low": 527.024,
+   "high": 771.406,
+   "undone": -752.041,
+   "places": {
+    "provider/hospital": 254.682,
+    "provider/physician": 103.29,
+    "provider/other": 21.8832,
+    "provider/longTerm": 199.471,
+    "provider/drugs": 70.5166
+   }
+  },
+  {
+   "id": "overhead",
+   "label": "Running the insurance",
+   "amount": 646.231,
+   "low": 646.231,
+   "high": 646.231,
+   "undone": -646.231,
+   "places": {
+    "end/insurers": 646.231
+   }
+  },
+  {
+   "id": "others",
+   "label": "Public health, research and buildings",
+   "amount": 337.77,
+   "low": 337.77,
+   "high": 337.77,
+   "undone": -337.77,
+   "places": {
+    "provider/publicHealth": 200.421,
+    "provider/investment": 137.349
+   }
+  },
+  {
+   "id": "cover",
+   "label": "More people are insured",
+   "amount": 50.9501,
+   "low": 12.1163,
+   "high": 106.427,
+   "undone": 121.116,
+   "places": {
+    "provider/hospital": 170.758,
+    "provider/physician": -83.4645,
+    "provider/other": 7.58236,
+    "provider/longTerm": -25.1775,
+    "provider/drugs": -18.7479
+   }
+  },
+  {
+   "id": "unknown",
+   "label": "Not explained",
+   "amount": 441.75,
+   "low": 206.478,
+   "high": 550.243,
+   "undone": -361.125,
+   "places": {
+    "provider/hospital": 156.979,
+    "provider/physician": 419.633,
+    "provider/other": 16.4328,
+    "provider/longTerm": 31.136,
+    "provider/drugs": -182.43
+   }
+  }
+ ],
+ "reversible": [
+  "drugs",
+  "markup",
+  "overhead",
+  "illness"
+ ],
+ "against": [
+  {
+   "cause": "illness",
+   "id": "prevention",
+   "label": "A fifth less obesity, diabetes and heart disease",
+   "total": -429.05,
+   "own": -429.05,
+   "care": -0.0416882,
+   "careOffered": -0.041674
+  },
+  {
+   "cause": "care",
+   "id": "lean",
+   "label": "The same care with less, in every way at once",
+   "total": -254.485,
+   "own": -254.485,
+   "care": 0.000895566,
+   "careOffered": 0.000895566
+  },
+  {
+   "cause": "care",
+   "id": "low-value",
+   "label": "Stop a quarter of low-value care",
+   "total": -100.007,
+   "own": -100.007,
+   "care": -0.00787711,
+   "careOffered": -0.00789151
+  },
+  {
+   "cause": "drugs",
+   "id": "brand-peers",
+   "label": "Brand-drug prices at the level of other countries",
+   "total": -655.385,
+   "own": -655.385,
+   "care": 0.00336848,
+   "careOffered": 0.00330366
+  },
+  {
+   "cause": "markup",
+   "id": "working-market",
+   "label": "Repair the market in every way at once",
+   "total": -619.818,
+   "own": -619.818,
+   "care": 0.00839324,
+   "careOffered": -0.00821053
+  },
+  {
+   "cause": "markup",
+   "id": "cap150",
+   "label": "Cap private hospital prices at 1.5 x Medicare",
+   "total": -606.346,
+   "own": -606.346,
+   "care": 0.00155224,
+   "careOffered": -0.0488751
+  },
+  {
+   "cause": "overhead",
+   "id": "big-bills",
+   "label": "Insurance for big bills only",
+   "total": -573.689,
+   "own": -213.268,
+   "care": -0.0270974,
+   "careOffered": -0.0225835
+  },
+  {
+   "cause": "overhead",
+   "id": "single-payer",
+   "label": "One public plan for everyone",
+   "total": -969.1,
+   "own": -707.376,
+   "care": 0.0525022,
+   "careOffered": 0.0177944
+  }
+ ],
+ "reversed": 11203.9,
+ "sameShare": 10877.2,
+ "yearly": 0.0111179,
+ "years": 26.4483,
+ "ways": [
+  {
+   "id": "market",
+   "label": "Let the market work",
+   "plain": "Buyers can say no, sellers compete, and people under 65 pay most small bills themselves. The law still sets two prices: what a hospital gets if it cannot agree with an insurer, and what a brand-name drug costs, because a patent rules out competition.",
+   "steps": [
+    {
+     "label": "Insurance for big bills only, and every repair to the market",
+     "change": -392649000000,
+     "percent": -0.0797204,
+     "care": -0.0178672,
+     "careOffered": -0.0327175,
+     "atRisk": 117
+    },
+    {
+     "label": "The same care takes less work and fewer things, and most of the saving reaches payers",
+     "change": -613175000000,
+     "percent": -0.124494,
+     "care": -0.0154162,
+     "careOffered": -0.0219168,
+     "atRisk": -7
+    },
+    {
+     "label": "A quarter of the care that does not help patients stops",
+     "change": -637606000000,
+     "percent": -0.129455,
+     "care": -0.0229104,
+     "careOffered": -0.0291393,
+     "atRisk": -5
+    },
+    {
+     "label": "Brand-name drugs cost what other rich countries pay",
+     "change": -839069000000,
+     "percent": -0.170358,
+     "care": -0.0148271,
+     "careOffered": -0.0211006,
+     "atRisk": 0
+    },
+    {
+     "label": "A fifth less obesity, diabetes, high blood pressure and heart disease, so people need less care",
+     "change": -950327000000,
+     "percent": -0.192947,
+     "care": -0.0566684,
+     "careOffered": -0.0632669,
+     "atRisk": -8
+    }
+   ],
+   "least": {
+    "change": -407901000000,
+    "percent": -0.0828172,
+    "care": -0.0269462,
+    "careOffered": -0.0269462,
+    "atRisk": -182
+   },
+   "most": {
+    "change": -1492450000000,
+    "percent": -0.303016,
+    "care": -0.0771553,
+    "careOffered": -0.0996404,
+    "atRisk": 123
+   },
+   "years": 7.06025
+  },
+  {
+   "id": "rules",
+   "label": "Limit prices by law",
+   "plain": "The same care also costs the same in a clinic and in a hospital, private Medicare plans get no extra money, and lawsuits against doctors are limited.",
+   "steps": [
+    {
+     "label": "Private plans pay hospitals at most 1.5 times what Medicare pays, and doctors 1.1 times",
+     "change": -366249000000,
+     "percent": -0.0743604,
+     "care": 0.00189068,
+     "careOffered": -0.084618,
+     "atRisk": 701
+    },
+    {
+     "label": "The same care takes less work and fewer things, and most of the saving reaches payers",
+     "change": -589909000000,
+     "percent": -0.119771,
+     "care": 0.00439587,
+     "careOffered": -0.0592181,
+     "atRisk": 325
+    },
+    {
+     "label": "A quarter of the care that does not help patients stops",
+     "change": -614846000000,
+     "percent": -0.124834,
+     "care": -0.00351995,
+     "careOffered": -0.0658764,
+     "atRisk": 322
+    },
+    {
+     "label": "Brand-name drugs cost what other rich countries pay",
+     "change": -830757000000,
+     "percent": -0.16867,
+     "care": -0.000288346,
+     "careOffered": -0.061954,
+     "atRisk": 324
+    },
+    {
+     "label": "A fifth less obesity, diabetes, high blood pressure and heart disease, so people need less care",
+     "change": -940190000000,
+     "percent": -0.190889,
+     "care": -0.0420423,
+     "careOffered": -0.102229,
+     "atRisk": 301
+    }
+   ],
+   "least": {
+    "change": -509436000000,
+    "percent": -0.103432,
+    "care": -0.0202446,
+    "careOffered": -0.0518827,
+    "atRisk": 135
+   },
+   "most": {
+    "change": -1408860000000,
+    "percent": -0.286044,
+    "care": -0.0586188,
+    "careOffered": -0.148176,
+    "atRisk": 369
+   },
+   "years": 7.29058
+  },
+  {
+   "id": "one",
+   "label": "One public plan for everybody",
+   "plain": "Everybody is covered and pays a small part of each bill. Hospitals get what care costs them on average.",
+   "steps": [
+    {
+     "label": "The government pays all bills and sets all prices",
+     "change": -327556000000,
+     "percent": -0.0665044,
+     "care": 0.0525022,
+     "careOffered": 0.0177944,
+     "atRisk": 37
+    },
+    {
+     "label": "The same care takes less work and fewer things, and most of the saving reaches payers",
+     "change": -692447000000,
+     "percent": -0.140589,
+     "care": 0.052489,
+     "careOffered": 0.0199658,
+     "atRisk": 0
+    },
+    {
+     "label": "A quarter of the care that does not help patients stops",
+     "change": -719570000000,
+     "percent": -0.146096,
+     "care": 0.0439673,
+     "careOffered": 0.0122191,
+     "atRisk": -2
+    },
+    {
+     "label": "Brand-name drugs cost what other rich countries pay",
+     "change": -849011000000,
+     "percent": -0.172377,
+     "care": 0.0460293,
+     "careOffered": 0.0142811,
+     "atRisk": -2
+    },
+    {
+     "label": "A fifth less obesity, diabetes, high blood pressure and heart disease, so people need less care",
+     "change": -969270000000,
+     "percent": -0.196793,
+     "care": 0.00266965,
+     "careOffered": -0.0293426,
+     "atRisk": -6
+    }
+   ],
+   "least": {
+    "change": -146141000000,
+    "percent": -0.0296714,
+    "care": 0.0442981,
+    "careOffered": 0.0708122,
+    "atRisk": -585
+   },
+   "most": {
+    "change": -1673660000000,
+    "percent": -0.339808,
+    "care": -0.0498288,
+    "careOffered": -0.152409,
+    "atRisk": 558
+   },
+   "years": 6.62819
+  },
+  {
+   "id": "perfect",
+   "label": "If competition were perfect",
+   "plain": "Nobody knows a way to get there. This shows the most that competition among hospitals and doctors could do. Private Medicare plans get no extra money, and lawsuits against doctors are limited.",
+   "steps": [
+    {
+     "label": "Private plans pay hospitals what care costs them, and doctors what Medicare pays",
+     "change": -475732000000,
+     "percent": -0.0965889,
+     "care": 0.0031588,
+     "careOffered": -0.111879,
+     "atRisk": 965
+    },
+    {
+     "label": "The same care takes less work and fewer things, and most of the saving reaches payers",
+     "change": -688769000000,
+     "percent": -0.139842,
+     "care": 0.00573211,
+     "careOffered": -0.0877904,
+     "atRisk": 548
+    },
+    {
+     "label": "A quarter of the care that does not help patients stops",
+     "change": -712493000000,
+     "percent": -0.144659,
+     "care": -0.0022154,
+     "careOffered": -0.0941189,
+     "atRisk": 545
+    },
+    {
+     "label": "Brand-name drugs cost what other rich countries pay",
+     "change": -927134000000,
+     "percent": -0.188238,
+     "care": 0.000928362,
+     "careOffered": -0.0899556,
+     "atRisk": 546
+    },
+    {
+     "label": "A fifth less obesity, diabetes, high blood pressure and heart disease, so people need less care",
+     "change": -1034560000000,
+     "percent": -0.21005,
+     "care": -0.0408827,
+     "careOffered": -0.129535,
+     "atRisk": 531
+    }
+   ],
+   "least": {
+    "change": -611644000000,
+    "percent": -0.124183,
+    "care": -0.0194966,
+    "careOffered": -0.0788448,
+    "atRisk": 261
+   },
+   "most": {
+    "change": -1480490000000,
+    "percent": -0.300587,
+    "care": -0.057332,
+    "careOffered": -0.172367,
+    "atRisk": 530
+   },
+   "years": 5.12301
+  }
+ ]
+}

@@ -1290,6 +1290,97 @@ Simulated, in 2023 dollars.
 | Emergency visits per 100 uninsured people | 42.33 | 40.40 | match |
 | Prescriptions per person | 9.58 | 10.10 | close |
 
+## Why spending per person rose from 1999 to 2023
+
+Simulated, in 2023 dollars. Spending per person rose from $8,342 to $14,572. The parts add up to the whole rise. The range is how far other readings of the inputs move a part. Two parts are read off the national accounts, so no reading moves them. The last column is what today's spending would change by if only this cause were as in 1999.
+
+| Cause | $ per person | Of each $100 | Range | Hospitals | Doctors and clinics | Prescription drugs | Nursing, home and community care | Dentists, therapists, equipment | Elsewhere | Without it, today |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Newer drugs at higher prices | $1,123 | $18 | $1,097 to $1,146 | $293 | $231 | $599 | $0 | $0 | $0 | -$1,207 |
+| People are older | $1,109 | $18 | $1,075 to $1,127 | $442 | $229 | $122 | $234 | $82 | $0 | -$1,202 |
+| More care, or costlier care, for the same person | $976 | $16 | $689 to $1,523 | -$161 | $206 | $0 | $350 | $580 | $0 | -$913 |
+| Private plans pay more for the same care | $895 | $14 | $553 to $1,142 | $704 | $169 | $0 | $10 | $11 | $0 | -$940 |
+| More people have obesity and diabetes | $650 | $10 | $527 to $771 | $255 | $103 | $71 | $199 | $22 | $0 | -$752 |
+| Running the insurance | $646 | $10 | does not move | $0 | $0 | $0 | $0 | $0 | $646 | -$646 |
+| Public health, research and buildings | $338 | $5 | does not move | $0 | $0 | $0 | $0 | $0 | $338 | -$338 |
+| More people are insured | $51 | $1 | $12 to $106 | $171 | -$83 | -$19 | -$25 | $8 | $0 | $121 |
+| Not explained | $442 | $7 | $206 to $550 | $157 | $420 | -$182 | $31 | $16 | $0 | -$361 |
+
+Health care took 13.2% of the economy in 1999 and 17.7% in 2023. At the share of 1999 it would cost $10,877 per person today, so $2,535 of the rise only kept pace with a richer country. If four of the causes were all as in 1999 (newer drugs at higher prices; private plans pay more for the same care; running the insurance; more people have obesity and diabetes), it would take 13.6%.
+
+## Who received the extra money since 1999
+
+Per person of the whole population, in 2023 dollars.
+
+|  | 1999 | 2023 | Change | Of each $100 |
+| --- | ---: | ---: | ---: | ---: |
+| Suppliers and pharmacies | $1,241 | $2,251 | $1,011 | $16 |
+| Purchased services we cannot trace | $910 | $1,785 | $875 | $14 |
+| Other clinical staff and aides | $1,133 | $1,931 | $798 | $13 |
+| Doctors and dentists | $917 | $1,544 | $627 | $10 |
+| Insurer and program running costs | $411 | $984 | $573 | $9 |
+| Office and billing staff | $631 | $1,078 | $448 | $7 |
+| Nurses | $911 | $1,355 | $444 | $7 |
+| Drug makers | $525 | $922 | $398 | $6 |
+| Buildings, equipment and interest | $850 | $1,233 | $383 | $6 |
+| Support staff, public health and research | $576 | $899 | $323 | $5 |
+| Surplus of providers and drug middlemen | $197 | $475 | $278 | $4 |
+| Insurer profit | $40 | $114 | $73 | $1 |
+
+Of every 1,000 people, 42 worked in health care in 1999 and 54 in 2023.
+
+## What works against the causes of the rise
+
+Each change is tried alone, in 2023 dollars per person. The second column is what today’s spending would change by if the cause were as in 1999, and the fourth how much of that the change brings about. For insurance that is only what insurers and programs spend on themselves.
+
+| Cause | As in 1999 | Change | Against this cause | All it does | Amount of care | If hospitals and doctors do less for less pay |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| More people have obesity and diabetes | -$752 | A fifth less obesity, diabetes and heart disease | -$429 | -$429 | -4.2% | -4.2% |
+| More care, or costlier care, for the same person | -$913 | The same care with less, in every way at once | -$254 | -$254 | 0.1% | 0.1% |
+| More care, or costlier care, for the same person | -$913 | Stop a quarter of low-value care | -$100 | -$100 | -0.8% | -0.8% |
+| Newer drugs at higher prices | -$1,207 | Brand-drug prices at the level of other countries | -$655 | -$655 | 0.3% | 0.3% |
+| Private plans pay more for the same care | -$940 | Repair the market in every way at once | -$620 | -$620 | 0.8% | -0.8% |
+| Private plans pay more for the same care | -$940 | Cap private hospital prices at 1.5 x Medicare | -$606 | -$606 | 0.2% | -4.9% |
+| Running the insurance | -$646 | Insurance for big bills only | -$213 | -$574 | -2.7% | -2.3% |
+| Running the insurance | -$646 | One public plan for everyone | -$707 | -$969 | 5.3% | 1.8% |
+
+## Four ways back toward the cost of 1999
+
+Each step adds to those before it. In 1999 spending was $8,342 per person, 42.8% less than today. At that year's share of the economy it would be $10,877, 25.4% less.
+
+| Way | Step | $ billions a year | Change | Per person | Share of the economy | Amount of care | If hospitals and doctors do less for less pay | More hospitals losing over 5% |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Let the market work | Insurance for big bills only, and every repair to the market | -393 | -8.0% | $13,410 | 16.3% | -1.8% | -3.3% | +117 |
+| Let the market work | The same care takes less work and fewer things, and most of the saving reaches payers | -613 | -12.4% | $12,758 | 15.5% | -1.5% | -2.2% | -7 |
+| Let the market work | A quarter of the care that does not help patients stops | -638 | -12.9% | $12,686 | 15.4% | -2.3% | -2.9% | -5 |
+| Let the market work | Brand-name drugs cost what other rich countries pay | -839 | -17.0% | $12,090 | 14.7% | -1.5% | -2.1% | 0 |
+| Let the market work | A fifth less obesity, diabetes, high blood pressure and heart disease, so people need less care | -950 | -19.3% | $11,760 | 14.3% | -5.7% | -6.3% | -8 |
+| Let the market work | All of it, if everything works as badly as studies allow | -408 | -8.3% | $13,365 | 16.2% | -2.7% | -2.7% | -182 |
+| Let the market work | All of it, if everything works as well as studies allow | -1492 | -30.3% | $10,156 | 12.3% | -7.7% | -10.0% | +123 |
+| Limit prices by law | Private plans pay hospitals at most 1.5 times what Medicare pays, and doctors 1.1 times | -366 | -7.4% | $13,488 | 16.4% | 0.2% | -8.5% | +701 |
+| Limit prices by law | The same care takes less work and fewer things, and most of the saving reaches payers | -590 | -12.0% | $12,827 | 15.6% | 0.4% | -5.9% | +325 |
+| Limit prices by law | A quarter of the care that does not help patients stops | -615 | -12.5% | $12,753 | 15.5% | -0.4% | -6.6% | +322 |
+| Limit prices by law | Brand-name drugs cost what other rich countries pay | -831 | -16.9% | $12,114 | 14.7% | 0% | -6.2% | +324 |
+| Limit prices by law | A fifth less obesity, diabetes, high blood pressure and heart disease, so people need less care | -940 | -19.1% | $11,790 | 14.3% | -4.2% | -10.2% | +301 |
+| Limit prices by law | All of it, if everything works as badly as studies allow | -509 | -10.3% | $13,065 | 15.9% | -2.0% | -5.2% | +135 |
+| Limit prices by law | All of it, if everything works as well as studies allow | -1409 | -28.6% | $10,404 | 12.6% | -5.9% | -14.8% | +369 |
+| One public plan for everybody | The government pays all bills and sets all prices | -328 | -6.7% | $13,603 | 16.5% | 5.3% | 1.8% | +37 |
+| One public plan for everybody | The same care takes less work and fewer things, and most of the saving reaches payers | -692 | -14.1% | $12,523 | 15.2% | 5.2% | 2.0% | 0 |
+| One public plan for everybody | A quarter of the care that does not help patients stops | -720 | -14.6% | $12,443 | 15.1% | 4.4% | 1.2% | -2 |
+| One public plan for everybody | Brand-name drugs cost what other rich countries pay | -849 | -17.2% | $12,060 | 14.6% | 4.6% | 1.4% | -2 |
+| One public plan for everybody | A fifth less obesity, diabetes, high blood pressure and heart disease, so people need less care | -969 | -19.7% | $11,704 | 14.2% | 0.3% | -2.9% | -6 |
+| One public plan for everybody | All of it, if everything works as badly as studies allow | -146 | -3.0% | $14,140 | 17.2% | 4.4% | 7.1% | -585 |
+| One public plan for everybody | All of it, if everything works as well as studies allow | -1674 | -34.0% | $9,620 | 11.7% | -5.0% | -15.2% | +558 |
+| If competition were perfect | Private plans pay hospitals what care costs them, and doctors what Medicare pays | -476 | -9.7% | $13,164 | 16.0% | 0.3% | -11.2% | +965 |
+| If competition were perfect | The same care takes less work and fewer things, and most of the saving reaches payers | -689 | -14.0% | $12,534 | 15.2% | 0.6% | -8.8% | +548 |
+| If competition were perfect | A quarter of the care that does not help patients stops | -712 | -14.5% | $12,464 | 15.1% | -0.2% | -9.4% | +545 |
+| If competition were perfect | Brand-name drugs cost what other rich countries pay | -927 | -18.8% | $11,829 | 14.4% | 0.1% | -9.0% | +546 |
+| If competition were perfect | A fifth less obesity, diabetes, high blood pressure and heart disease, so people need less care | -1035 | -21.0% | $11,511 | 14.0% | -4.1% | -13.0% | +531 |
+| If competition were perfect | All of it, if everything works as badly as studies allow | -612 | -12.4% | $12,762 | 15.5% | -1.9% | -7.9% | +261 |
+| If competition were perfect | All of it, if everything works as well as studies allow | -1480 | -30.1% | $10,192 | 12.4% | -5.7% | -17.2% | +530 |
+
+If spending per person only followed prices from now on, health care would take the share of 1999 again in 26 years, because the economy grows by 1.1% a year per person. After all steps it would still take 7, 7, 7, 5 years, in the order of the table.
+
 ## One year in the life of person 13814
 
 A simulated 51-year-old man with obesity, diabetes and asthma. Household income $97,880 (3.3 times the poverty line). Plan: a regional insurer, deductible $1,178.

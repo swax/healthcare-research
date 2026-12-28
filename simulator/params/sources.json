@@ -1164,6 +1164,56 @@
     "url": "https://www.lrl.mn.gov/docs/2016/mandated/160850.pdf",
     "year": 2015
   },
+  "gdp": {
+    "title": "US Bureau of Economic Analysis, gross domestic product by year (Federal Reserve Bank of St. Louis, GDPA)",
+    "url": "https://fred.stlouisfed.org/data/GDPA.txt",
+    "year": 2025
+  },
+  "diabetes-22": {
+    "title": "American Diabetes Association, Economic Costs of Diabetes in the U.S. in 2022, Diabetes Care 2024",
+    "url": "https://doi.org/10.2337/dci23-0085",
+    "year": 2022
+  },
+  "obesity-21": {
+    "title": "Ward et al., Association of body mass index with health care expenditures in the United States by age and sex, PLOS ONE 2021",
+    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0247307",
+    "year": 2019
+  },
+  "dieleman-17": {
+    "title": "Dieleman et al., Factors Associated With Increases in US Health Care Spending, 1996-2013, JAMA 2017",
+    "url": "https://doi.org/10.1001/jama.2017.15927",
+    "year": 2013
+  },
+  "woolhandler-03": {
+    "title": "Woolhandler, Campbell, Himmelstein, Costs of Health Care Administration in the United States and Canada, New England Journal of Medicine 2003",
+    "url": "https://doi.org/10.1056/NEJMsa022033",
+    "year": 1999
+  },
+  "cowan-01": {
+    "title": "Cowan et al., National Health Expenditures, 1999, Health Care Financing Review 2001",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4194743/",
+    "year": 1999
+  },
+  "keskimaki-03": {
+    "title": "Keskimäki, How did Finland's economic recession in the early 1990s affect socio-economic equity in the use of hospital care?, Social Science & Medicine 2003",
+    "url": "https://ideas.repec.org/a/eee/socmed/v56y2003i7p1517-1530.html",
+    "year": 1996
+  },
+  "huber-03": {
+    "title": "Huber and Orosz, Health Expenditure Trends in OECD Countries, 1990-2001, Health Care Financing Review 2003",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4194835/",
+    "year": 2001
+  },
+  "stay-base-99": {
+    "title": "Medicare, rates for hospital stays in fiscal year 1999, Federal Register, July 31, 1998 (63 FR 41019)",
+    "url": "https://www.govinfo.gov/content/pkg/FR-1998-07-31/html/98-20459.htm",
+    "year": 1999
+  },
+  "stay-base-23": {
+    "title": "Wisconsin Hospital Association, brief on Medicare’s final rule for hospital stays in fiscal year 2023",
+    "url": "https://www.wha.org/getmedia/39a2ef31-8953-4494-a538-4cfac51eecac/2023IPPSFinalRuleSummary.pdf",
+    "year": 2023
+  },
   "model": {
     "title": "Modelling choice made for this simulator; see simulator/docs/MODEL.md",
     "url": "../docs/MODEL.md",

@@ -16,6 +16,7 @@ import { type BigBills, LAST_OF_PLAN, type Outside } from './bigbills.ts';
 import type { Balance } from './flows.ts';
 import type { Change, ClaimsReport } from './claims.ts';
 import type { OverTime, Tested } from './follow.ts';
+import type { Growth, Step } from './growth.ts';
 import { BAND, labelOf } from './labels.ts';
 import type { LeverResult } from './levers.ts';
 import type { Limits } from './limits.ts';
@@ -83,7 +84,7 @@ const signed = (x: number, digits = 0): string => {
   return x > 0 && Number(text) !== 0 ? `+${text}` : text;
 };
 const dollars = (x: number): string =>
-  `${x < 0 ? '-' : ''}$${Math.abs(Math.round(x)).toLocaleString('en-US')}`;
+  `${Math.round(x) < 0 ? '-' : ''}$${Math.abs(Math.round(x)).toLocaleString('en-US')}`;
 const plus = (x: number): string => `${x > 0 ? '+' : ''}${x}`;
 const percent = (x: number, digits = 0): string =>
   `${(100 * x).toFixed(digits)}%`.replace(/^-0(\.0+)?%$/, '0%');
@@ -278,6 +279,128 @@ function thenTables(t: ThenAndNow): Table[] {
   ];
 }
 export const then = (t: ThenAndNow): void => show(thenTables(t));
+
+function growthTables(g: Growth): Table[] {
+  const { against, perPerson, economy, causes, reversible, reversed, received, workers, ways } = g;
+  const rise = perPerson.now - perPerson.then;
+  const share = (x: number): string => percent(x / economy.now, 1);
+  const part = (x: number): string => `$${((100 * x) / rise).toFixed(0)}`.replace('$-', '-$');
+  const places = [
+    ['provider/hospital', 'Hospitals'],
+    ['provider/physician', 'Doctors and clinics'],
+    ['provider/drugs', 'Prescription drugs'],
+    ['provider/longTerm', 'Nursing, home and community care'],
+    ['provider/other', 'Dentists, therapists, equipment'],
+  ] as const;
+  const cause = (id: string): Growth['causes'][number] => causes.find((c) => c.id === id)!;
+  const step = (way: string, name: string, s: Step): string[] => {
+    const after = perPerson.now * (1 + s.percent);
+    return [
+      way,
+      name,
+      signed(s.change),
+      percent(s.percent, 1),
+      dollars(after),
+      share(after),
+      percent(s.care, 1),
+      percent(s.careOffered, 1),
+      plus(s.atRisk),
+    ];
+  };
+  return [
+    {
+      title: 'Why spending per person rose from 1999 to 2023',
+      intro: `Simulated, in 2023 dollars. Spending per person rose from ${dollars(perPerson.then)} to ${dollars(perPerson.now)}. The parts add up to the whole rise. The range is how far other readings of the inputs move a part. Two parts are read off the national accounts, so no reading moves them. The last column is what today's spending would change by if only this cause were as in 1999.`,
+      head: [
+        'Cause',
+        '>$ per person',
+        '>Of each $100',
+        '>Range',
+        ...places.map(([, name]) => `>${name}`),
+        '>Elsewhere',
+        '>Without it, today',
+      ],
+      rows: causes.map((c) => {
+        const at = places.map(([id]) => c.places[id] ?? 0);
+        return [
+          c.label,
+          dollars(c.amount),
+          part(c.amount),
+          c.low === c.high ? 'does not move' : `${dollars(c.low)} to ${dollars(c.high)}`,
+          ...at.map(dollars),
+          dollars(c.amount - at.reduce((sum, x) => sum + x, 0)),
+          dollars(c.undone),
+        ];
+      }),
+      foot: `Health care took ${percent(perPerson.then / economy.then, 1)} of the economy in 1999 and ${share(perPerson.now)} in 2023. At the share of 1999 it would cost ${dollars(g.sameShare)} per person today, so ${dollars(g.sameShare - perPerson.then)} of the rise only kept pace with a richer country. If four of the causes were all as in 1999 (${reversible.map((id) => cause(id).label.toLowerCase()).join('; ')}), it would take ${share(reversed)}.`,
+    },
+    {
+      title: 'Who received the extra money since 1999',
+      intro: 'Per person of the whole population, in 2023 dollars.',
+      head: ['', '>1999', '>2023', '>Change', '>Of each $100'],
+      rows: Object.entries(received)
+        .map(([id, x]) => ({ id, ...x, change: x.now - x.then }))
+        .sort((a, b) => b.change - a.change)
+        .map((x) => [
+          labelOf(`end/${x.id}`)[1],
+          dollars(x.then),
+          dollars(x.now),
+          dollars(x.change),
+          part(x.change),
+        ]),
+      foot: `Of every 1,000 people, ${workers.then.toFixed(0)} worked in health care in 1999 and ${workers.now.toFixed(0)} in 2023.`,
+    },
+    ...(against.length
+      ? [
+          {
+            title: 'What works against the causes of the rise',
+            intro:
+              'Each change is tried alone, in 2023 dollars per person. The second column is what today\u2019s spending would change by if the cause were as in 1999, and the fourth how much of that the change brings about. For insurance that is only what insurers and programs spend on themselves.',
+            head: [
+              'Cause',
+              '>As in 1999',
+              'Change',
+              '>Against this cause',
+              '>All it does',
+              '>Amount of care',
+              '>If hospitals and doctors do less for less pay',
+            ],
+            rows: against.map((x) => [
+              cause(x.cause).label,
+              dollars(cause(x.cause).undone),
+              x.label,
+              dollars(x.own),
+              dollars(x.total),
+              percent(x.care, 1),
+              percent(x.careOffered, 1),
+            ]),
+          },
+        ]
+      : []),
+    {
+      title: 'Four ways back toward the cost of 1999',
+      intro: `Each step adds to those before it. In 1999 spending was ${dollars(perPerson.then)} per person, ${percent(1 - perPerson.then / perPerson.now, 1)} less than today. At that year's share of the economy it would be ${dollars(g.sameShare)}, ${percent(1 - g.sameShare / perPerson.now, 1)} less.`,
+      head: [
+        'Way',
+        'Step',
+        '>$ billions a year',
+        '>Change',
+        '>Per person',
+        '>Share of the economy',
+        '>Amount of care',
+        '>If hospitals and doctors do less for less pay',
+        '>More hospitals losing over 5%',
+      ],
+      rows: ways.flatMap((w) => [
+        ...w.steps.map((s) => step(w.label, s.label, s)),
+        step(w.label, 'All of it, if everything works as badly as studies allow', w.least),
+        step(w.label, 'All of it, if everything works as well as studies allow', w.most),
+      ]),
+      foot: `If spending per person only followed prices from now on, health care would take the share of 1999 again in ${g.years.toFixed(0)} years, because the economy grows by ${percent(g.yearly, 1)} a year per person. After all steps it would still take ${ways.map((w) => w.years.toFixed(0)).join(', ')} years, in the order of the table.`,
+    },
+  ];
+}
+export const growth = (g: Growth): void => show(growthTables(g));
 
 function whyTables({ gap: r, prices, dollar }: Why): Table[] {
   const table = (title: string, intro: string, part: RootCause['price']): Table => {
@@ -1421,6 +1544,7 @@ export function report(r: {
   refuse: Refusals;
   limits: Limits;
   bigBills: BigBills;
+  growth: Growth;
   basics: Basics;
   states: StatesReport;
   programs: Programs;
@@ -1446,6 +1570,7 @@ export function report(r: {
     ...statesTables(r.states, r.overTime.raises, r.programs),
     ...leverTables(r.levers, r.ranges, r.evidence),
     ...thenTables(r.then),
+    ...growthTables(r.growth),
     ...Object.values(r.portraits).flatMap(traceTables),
   ];
   return [
@@ -1463,6 +1588,8 @@ export function parameters(
   sources: Record<string, { title: string; url: string }>,
   /** Inputs that are different in the simulated 1999. */
   then: ParamRow[],
+  /** What it takes to compare the two years. */
+  between: ParamRow[],
 ): string {
   const cell = (x: string): string => x.replaceAll('|', '\\|');
   const show = (v: unknown): string => {
@@ -1497,7 +1624,7 @@ export function parameters(
   };
   const count = (c: string): number => rows.filter((r) => r.confidence === c).length;
   const cited = Object.entries(sources).filter(([id]) =>
-    [...rows, ...then].some((r) => r.source === id),
+    [...rows, ...then, ...between].some((r) => r.source === id),
   );
   return [
     '# Every input to the simulator',
@@ -1523,6 +1650,9 @@ export function parameters(
     `${then.length} inputs with another value in the simulated 1999, in dollars of that year. All others are the same in both years.`,
     '',
     ...table(then, 0),
+    'To compare the two years:',
+    '',
+    ...table(between, 0),
     '## Sources',
     '',
     ...cited.map(([id, s]) => `- **${id}**: [${s.title}](${s.url})`),

@@ -6,6 +6,7 @@ import { compareBigBills } from './bigbills.ts';
 import { type ClaimsReport, readClaims } from './claims.ts';
 import { pack, packClaims, packHospitals } from './explorer.ts';
 import { balances, type Flow } from './flows.ts';
+import { worksAgainst } from './growth.ts';
 import { privateDollar } from './hospitals.ts';
 import {
   allLevers,
@@ -20,6 +21,7 @@ import {
 import { compareLimits } from './limits.ts';
 import {
   changedIn1999,
+  comparing1999,
   evidence,
   hasClaims,
   labor,
@@ -43,7 +45,7 @@ import { recordYear, thenAndNow } from './then.ts';
 import { buildTown, type CareChange } from './town.ts';
 import { findPortrait, type Portrait, PORTRAITS, tracer } from './trace.ts';
 import { perPersonByCoverage, validate } from './validate.ts';
-import { runBigBills, runEarlierYear, runJobs, runLimits } from './worker.ts';
+import { runBigBills, runEarlierYear, runGrowth, runJobs, runLimits } from './worker.ts';
 import { buildWorld } from './world.ts';
 
 const RESULTS = new URL('../results/', import.meta.url);
@@ -60,6 +62,7 @@ const HELP = `Usage: npm run sim -- <command> [--agents N] [--seed N]
   basics      what care is made of: minutes, things and rooms, and what the same care could do without
   states      states that require a permit for a new hospital beside the others, and Medicaid's raises
   then        ${THEN} beside today: how much care, at what price, and who paid
+  growth      what made spending grow since ${THEN}, and what it would take to get back
   levers      50 policies: savings, winners, losers and uncertainty
   trace [who] one simulated person's year (${PORTRAITS.map((p) => p.id).join(', ')}, or a number)
   calibrate   recompute the correction factors for the full population
@@ -225,6 +228,8 @@ async function main(): Promise<void> {
       const now = recordYear(newStudy(o));
       return print.then(thenAndNow(await running, now));
     }
+    case 'growth':
+      return print.growth(await runGrowth(o, SIDE_AGENTS));
     case 'levers': {
       const { results, ranges } = await runLevers(o);
       return print.levers(results, ranges, evidence);
@@ -263,7 +268,14 @@ async function main(): Promise<void> {
       return;
     }
     case 'all': {
-      const running = Promise.all([runLevers(o), runEarlierYear(o), runLimits(o), runBigBills(o)]);
+      // The longest first, so that none is left over at the end.
+      const running = Promise.all([
+        runBigBills(o),
+        runLimits(o),
+        runLevers(o),
+        runGrowth(o, SIDE_AGENTS),
+        runEarlierYear(o),
+      ]);
       const s = newStudy(o);
       const own = {
         today: today(s),
@@ -279,9 +291,11 @@ async function main(): Promise<void> {
         ),
       };
       const record = recordYear(s);
-      const [{ results: levers, flows, care, ranges }, past, limits, bigBills] = await running;
+      const [bigBills, limits, { results: levers, flows, care, ranges }, split, past] =
+        await running;
+      const growth = { ...split, against: worksAgainst(split.perPerson.now, levers) };
       const compared = thenAndNow(past, record);
-      const everything = { ...own, limits, bigBills, levers, ranges, then: compared };
+      const everything = { ...own, limits, bigBills, growth, levers, ranges, then: compared };
       for (const [name, data] of Object.entries(everything)) save(`${name}.json`, data);
       save(
         'REPORT.md',
@@ -293,7 +307,10 @@ async function main(): Promise<void> {
           calibration: s.base.calibration,
         }),
       );
-      save('PARAMETERS.md', print.parameters(listParams(raw), sources, changedIn1999()));
+      save(
+        'PARAMETERS.md',
+        print.parameters(listParams(raw), sources, changedIn1999(), comparing1999()),
+      );
       const page = pack({
         ...everything,
         study: s,

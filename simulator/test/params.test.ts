@@ -1,12 +1,20 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { changedIn1999, evidence, labor, nhe, raw, sources, year1999 } from '../src/load.ts';
+import {
+  changedIn1999,
+  comparing1999,
+  evidence,
+  labor,
+  nhe,
+  raw,
+  sources,
+  year1999,
+} from '../src/load.ts';
 import { type Confidence, listParams } from '../src/params.ts';
 
 const rows = listParams(raw);
-const { toToday, jobs, pay } = year1999;
-const rows1999 = [...changedIn1999(), ...listParams({ toToday, jobs, pay })];
+const rows1999 = [...changedIn1999(), ...comparing1999()];
 const known = new Set(Object.keys(sources));
 
 test('every number names a known source and says how sure it is', () => {
@@ -18,7 +26,7 @@ test('every number names a known source and says how sure it is', () => {
     assert.ok(levels.includes(r.confidence), `${r.path}: unknown confidence "${r.confidence}"`);
   }
   const { facts, then, levers, fees, shortfall, overTime, market } = evidence;
-  const { refuse, limits, bigBills, basics, states, simple } = evidence;
+  const { refuse, limits, bigBills, basics, states, simple, growth } = evidence;
   const groups = {
     facts,
     then,
@@ -33,6 +41,7 @@ test('every number names a known source and says how sure it is', () => {
     basics,
     states,
     simple,
+    growth,
   };
   for (const [group, list] of Object.entries(groups))
     for (const [key, x] of Object.entries(list))
@@ -58,7 +67,7 @@ test('the central value lies inside its own range', () => {
     return Object.entries(node).reduce((n, [k, x]) => n + walk(x, `${path}.${k}`), 0);
   };
   assert.ok(walk(raw, 'params') > 25);
-  walk(year1999.changes, '1999');
+  walk(year1999, '1999');
 });
 
 test('the range tried for private hospital prices reaches every published reading', () => {

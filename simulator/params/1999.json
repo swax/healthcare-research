@@ -623,5 +623,29 @@
     "s": "pay-99",
     "c": "estimate",
     "n": "Nurses $44,470 against $94,480, aides $17,860 against $39,610. The other kinds follow average health pay per hour, $13.49 against $28.92, less a little for a mix that has moved toward better-paid work."
+  },
+  "economy": {
+    "v": { "then": 9631.172, "now": 27825.886 },
+    "u": "all that the country produced in 1999 and in 2023, $ billions of that year",
+    "s": "gdp",
+    "c": "reported"
+  },
+  "diabetesCost": {
+    "v": 12517,
+    "lo": 9388,
+    "hi": 15646,
+    "u": "2023 dollars a year that a person with diabetes costs more because of it",
+    "s": "diabetes-22",
+    "c": "reported",
+    "n": "$12,022 in 2022. The study gives no margin of error in its summary. A quarter more or less is assumed."
+  },
+  "obesityCost": {
+    "v": 2218,
+    "lo": 1974,
+    "hi": 2447,
+    "u": "2023 dollars a year that an adult with obesity costs more because of it",
+    "s": "obesity-21",
+    "c": "reported",
+    "n": "$1,861 in 2019, give or take $200. The study did not take out diabetes and other illnesses that obesity leads to, so they are part of it."
   }
 }

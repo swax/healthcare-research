@@ -82,7 +82,13 @@ export function sectorWeights(
 }
 
 /** Kinds of care whose use responds to coverage. The rest is fixed by circumstance. */
-const RESPONSIVE = new Set(['service', 'generic', 'brand', 'skilled', 'homeHealth']);
+export const RESPONSIVE: ReadonlySet<string> = new Set([
+  'service',
+  'generic',
+  'brand',
+  'skilled',
+  'homeHealth',
+]);
 
 /** Care that can be planned, so that patients could compare prices first. */
 export const SHOPPABLE: ReadonlySet<string> = new Set([
@@ -157,8 +163,9 @@ export function afterSavings(P: Params, policy: Policy, sector: Sector): Savings
   const less = { ...policy.leaner?.[sector] };
   const saved = billing + Object.values(less).reduce((sum, x) => sum + x, 0);
   less.office = (less.office ?? 0) + billing + premiums;
-  // A single public plan sets its prices itself. Other payers get back part of what is saved.
-  const passed = policy.singlePayer ? 0 : (policy.passedOn ?? P.levers.adminPassThrough);
+  // Payers get back part of what is saved. A single public plan sets its prices itself, so they only
+  // follow if the policy says so.
+  const passed = policy.passedOn ?? (policy.singlePayer ? 0 : P.levers.adminPassThrough);
   return { needed: 1 - saved - premiums, price: 1 - passed * saved - premiums, less };
 }
 

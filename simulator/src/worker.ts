@@ -2,6 +2,18 @@
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads';
 import { cpus } from 'node:os';
 import { type BigBills, compareBigBills } from './bigbills.ts';
+import {
+  type Growth,
+  growthFrom,
+  type Luck,
+  type Split,
+  splitsUnder,
+  type Step,
+  takeWays,
+  TOGETHER,
+  type WayId,
+  WAYS,
+} from './growth.ts';
 import { compareLimits, type Limits } from './limits.ts';
 import { type Job, runJob, type Variant } from './sensitivity.ts';
 import { newStudy } from './study.ts';
@@ -17,16 +29,20 @@ interface Task {
   past?: Size;
   limits?: Size;
   bigBills?: Size;
+  splits?: Size & { ids: string[] };
+  ways?: Size & { ids: WayId[]; luck: Luck };
 }
 if (!isMainThread) {
-  const { job, past, limits, bigBills } = (workerData ?? {}) as Task;
+  const { job, past, limits, bigBills, splits, ways } = (workerData ?? {}) as Task;
   if (job) parentPort!.postMessage(runJob(job));
   else if (past) parentPort!.postMessage(earlierYear(past));
   else if (limits) parentPort!.postMessage(compareLimits(newStudy(limits)));
   else if (bigBills) parentPort!.postMessage(compareBigBills(newStudy(bigBills)));
+  else if (splits) parentPort!.postMessage(splitsUnder(splits, splits.ids));
+  else if (ways) parentPort!.postMessage(takeWays(ways, ways.ids, ways.luck));
 }
 
-const inWorker = <Answer>(task: Task): Promise<Answer> =>
+const start = <Answer>(task: Task): Promise<Answer> =>
   new Promise((resolve, reject) => {
     const worker = new Worker(new URL(import.meta.url), { workerData: task });
     worker.once('message', resolve);
@@ -35,6 +51,26 @@ const inWorker = <Answer>(task: Task): Promise<Answer> =>
       if (code !== 0) reject(new Error(`worker stopped with code ${code}`));
     });
   });
+
+/**
+ * All tasks share these lanes, first come, first served. So whoever asks for several should ask for
+ * the longest first. The rest of the machine stays free.
+ */
+const LANES = Math.max(1, Math.floor((cpus().length * 3) / 4));
+const waiting: (() => void)[] = [];
+let busy = 0;
+async function inWorker<Answer>(task: Task): Promise<Answer> {
+  if (busy < LANES) busy++;
+  else await new Promise<void>((go) => waiting.push(go));
+  try {
+    return await start<Answer>(task);
+  } finally {
+    // Whoever waits longest takes over the lane.
+    const next = waiting.shift();
+    if (next) next();
+    else busy--;
+  }
+}
 
 /** Simulate 1999 while the rest runs. */
 export const runEarlierYear = ({ agents, seed }: Size) =>
@@ -47,14 +83,34 @@ export const runLimits = ({ agents, seed }: Size) => inWorker<Limits>({ limits: 
 export const runBigBills = ({ agents, seed }: Size) =>
   inWorker<BigBills>({ bigBills: { agents, seed } });
 
-/** Run every job, using at most half the machine. */
-export async function runJobs(jobs: Job[]): Promise<Variant[][]> {
-  const lanes = Math.max(1, Math.min(jobs.length, Math.floor(cpus().length / 2)));
-  const out: Variant[][] = [];
-  let next = 0;
-  const lane = async (): Promise<void> => {
-    for (let k = next++; k < jobs.length; k = next++) out[k] = await inWorker({ job: jobs[k]! });
-  };
-  await Promise.all(Array.from({ length: lanes }, lane));
-  return out;
+export const runJobs = (jobs: Job[]) =>
+  Promise.all(jobs.map((job) => inWorker<Variant[]>({ job })));
+
+/**
+ * Split the rise since 1999 and try the ways back. Runs that only show how far an answer can move
+ * do with `side` people.
+ */
+export async function runGrowth(full: Size, side: number): Promise<Growth> {
+  const small = { ...full, agents: Math.min(full.agents, side) };
+  const all = Object.keys(WAYS) as WayId[];
+  const take = (size: Size, ids: WayId[], luck: Luck): Promise<Step[][]> =>
+    inWorker({ ways: { ...size, ids, luck } });
+  const split = (size: Size, ids: string[]): Promise<Split[]> =>
+    inWorker({ splits: { ...size, ids } });
+  const [expected, [central], least, most, others] = await Promise.all([
+    Promise.all(all.map((id) => take(full, [id], 'expected'))),
+    split(full, ['central']),
+    take(small, all, 'least'),
+    take(small, all, 'most'),
+    Promise.all(TOGETHER.map((ids) => split(small, ids))),
+  ]);
+  const taken = all.map((id, w) => [
+    id,
+    { expected: expected[w]![0], least: least[w], most: most[w] },
+  ]);
+  return growthFrom(
+    central!,
+    others.flat(),
+    Object.fromEntries(taken) as Record<WayId, Record<Luck, Step[]>>,
+  );
 }

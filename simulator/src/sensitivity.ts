@@ -496,7 +496,7 @@ const KNOBS: { levers: 'all' | string[]; booksOnly?: true; knob: Knob }[] = [
 ];
 
 /** Let every repair of the market save as little, or as much, as its own assumptions allow. */
-function moveRepairs(P: Params, to: 'least' | 'most'): void {
+export function moveRepairs(P: Params, to: 'least' | 'most'): void {
   const all: Knob[] = [...Object.values(STRUCTURAL), ...KNOBS.map((x) => x.knob)];
   for (const { most, range, set } of all)
     if (most !== undefined) set(P, range[to === 'most' ? most : 1 - most]!);

@@ -2,7 +2,7 @@
 globalThis.Sections = (() => {
   const { Basics, Clinic, Dots, HOSPITALS, UI } = globalThis;
   const { $, bn, careRange, careText, comma, dotRow, el, fillTable, GROUP, HOW, list } = UI;
-  const { long, meters, ofHundred, pct, pebbles, pebblesAnd, policyRow, rangeText } = UI;
+  const { long, meters, NOTES, ofHundred, pct, pebbles, pebblesAnd, policyRow, rangeText } = UI;
   const { sign, sim, tabs, usd, words } = UI;
 
   /** What the page says about hospitals followed over time. */
@@ -597,6 +597,162 @@ globalThis.Sections = (() => {
     };
   }
 
+  /** What made care so much more expensive since the earlier year, and what would bring that back. */
+  function growth() {
+    const { against, causes, economy, facts, perPerson, received, ...g } = sim.growth;
+    const share = (x, year = 'now') => pct(x / economy[year], 1);
+    const more = (x) => `${sign(x)}${usd(Math.abs(x))}`;
+    const WHY = {
+      drugs:
+        'People fill less than half as many prescriptions for brand-name drugs, but each costs almost five times as much. Drugs given in hospitals and clinics count here too.',
+      ages: 'The large generation born after the war is now around retirement age. Older people need more care of almost every kind.',
+      care: 'More tests, day surgery, therapy and help at home, and higher prices at the dentist and the drugstore. Fewer people stay in a hospital, but more is done during a stay.',
+      markup:
+        'In 1999 private plans paid hospitals about a fifth more than Medicare did. Now they pay more than twice as much.',
+      illness:
+        'By their own account a third of adults have obesity, up from a fifth. One in eight has diabetes, up from one in fourteen.',
+      overhead:
+        'Insurers and public programs spend more than twice as much on themselves, insurers\u2019 profit included.',
+      others: 'Health departments, medical research, and new hospitals and clinics.',
+      cover:
+        'People who gained insurance use more care. But many of them are on Medicaid, which pays little.',
+      unknown: 'Mostly money for doctors and clinics that the simulation cannot account for.',
+    };
+    function rise(view) {
+      const rows =
+        view === 'causes'
+          ? causes.map((c) => [
+              c.label,
+              WHY[c.id],
+              c.amount,
+              Math.round(c.low) === Math.round(c.high)
+                ? ''
+                : `likely ${usd(c.low)} to ${usd(c.high)}`,
+            ])
+          : Object.entries(received)
+              .map(([id, x]) => [`end/${id}`, x.now - x.then, x.then])
+              .sort((a, b) => b[1] - a[1])
+              .map(([end, x, then]) => [long(end), NOTES[end], x, `on top of ${usd(then)}`]);
+      $('rise').replaceChildren(
+        dotRow(
+          `What it cost in ${sim.then.year}`,
+          '',
+          usd(perPerson.then),
+          '',
+          pebbles(perPerson.then / 50, 'base'),
+        ),
+        ...rows.map(([label, note, x, small]) =>
+          dotRow(label, note, more(x), small, pebbles(Math.abs(x) / 50, x < 0 ? 'less' : '')),
+        ),
+      );
+    }
+    tabs($('rise-tabs'), rise);
+    rise('causes');
+
+    const TURN = {
+      drugs: [
+        'Drugs: if brand-name ones cost what other rich countries pay',
+        'A patent rules out competition, so this takes a government that sets the price or bargains for it.',
+      ],
+      markup: [
+        'Private prices: if the market were repaired in every way',
+        'A law that lets hospitals charge at most 1.5 times what Medicare pays would do about as much.',
+      ],
+      overhead: [
+        'Insurance: if it paid only for big bills',
+        'Counted here is only what insurers and programs would no longer spend on themselves. One public plan for everybody would undo the whole rise.',
+      ],
+      illness: [
+        'Illness: if a fifth fewer people had obesity, diabetes, high blood pressure or heart disease',
+        'A goal more than a plan. The cost of getting there is not counted. Healthier people need less care.',
+      ],
+    };
+    $('turn-back').append(
+      ...g.reversible.map((id) => {
+        const needed = -causes.find((c) => c.id === id).undone;
+        const change = against.find((x) => x.cause === id);
+        const done = -change.own;
+        return dotRow(
+          ...TURN[id],
+          usd(done),
+          `of the ${usd(needed)} needed, ${careRange(change)}`,
+          pebblesAnd(Math.round(done / 50), Math.round((needed - done) / 50)),
+        );
+      }),
+    );
+
+    const after = ({ percent }) => perPerson.now * (1 + percent);
+    function way(id) {
+      const { least, most, plain, steps } = g.ways.find((w) => w.id === id);
+      const line = (label, text, x, ...rest) => [
+        [label, el('small', {}, text)],
+        x,
+        usd(x),
+        ...rest,
+      ];
+      const part = (x, year) => `${share(x, year)} of the economy`;
+      $('way-plain').textContent = plain;
+      $('way-steps').replaceChildren();
+      meters('way-steps', g.sameShare, [
+        line(`In ${sim.then.year}`, part(perPerson.then, 'then'), perPerson.then, 'base'),
+        line('Today', part(perPerson.now), perPerson.now),
+        ...steps.map((s) => line(s.label, `${part(after(s))}, ${careRange(s)}`, after(s))),
+      ]);
+      $('way-end').textContent =
+        `If everything works as well as studies allow, the last step gets to ${usd(after(most))}, with ${careRange(most)}. If everything works as badly, only to ${usd(after(least))}, with ${careRange(least)}.`;
+    }
+    $('way-tabs').append(
+      ...g.ways.map(({ id, label }, k) =>
+        el('button', { 'aria-pressed': String(k === 0), 'data-v': id }, label),
+      ),
+    );
+    tabs($('way-tabs'), way);
+    way(g.ways[0].id);
+
+    const [, , spending, grows] = facts.projected;
+    const left = g.ways.map((w) => Math.round(w.years));
+    const WORKERS = ['doctors', 'nurses', 'caregivers', 'office', 'support'];
+    const gained = Dots.sum(WORKERS.map((id) => received[id].now - received[id].then));
+    const both = (id, [from, to]) => ({ [`${id}From`]: from, [`${id}To`]: to });
+    return {
+      spentThen: usd(perPerson.then),
+      spentNow: usd(perPerson.now),
+      keptPace: usd(g.sameShare - perPerson.then),
+      shareThen: share(perPerson.then, 'then'),
+      shareNow: share(perPerson.now),
+      toWorkers: pct(gained / (perPerson.now - perPerson.then)),
+      workersThen: comma(g.workers.then),
+      workersNow: comma(g.workers.now),
+      reversedShare: share(g.reversed),
+      sameShare: usd(g.sameShare),
+      dollarCut: pct(1 - perPerson.then / perPerson.now),
+      shareCut: pct(1 - g.sameShare / perPerson.now),
+      yearsAfter: `${Math.min(...left)} to ${Math.max(...left)}`,
+      yearsAlone: String(Math.round(g.years)),
+      spendingGrows: pct(spending, 1),
+      economyGrows: pct(grows, 1),
+      usedUp: String(Math.round(Math.log(1 / 0.8) / Math.log((1 + spending) / (1 + grows)))),
+      ...both(
+        'flat',
+        facts.heldFlat.map((x) => pct(x, 1)),
+      ),
+      ...both(
+        'finland',
+        facts.finland.map((x) => pct(x, 1)),
+      ),
+      finlandCut: pct(facts.finlandCut[0]),
+      finlandMore: pct(facts.finlandCut[1]),
+      ...both(
+        'canada',
+        facts.canada.map((x) => pct(x, 1)),
+      ),
+      ...both(
+        'view',
+        facts.canadaView.map((x) => pct(x)),
+      ),
+    };
+  }
+
   function fill(page) {
     const gap = sim.why.gap;
     const heldOut = (checks) => checks.filter((c) => c.kind === 'held out');
@@ -643,6 +799,7 @@ globalThis.Sections = (() => {
       ...refuse(),
       ...sayNo(),
       ...bigBills(),
+      ...growth(),
       ...states(),
       ...Clinic.numbers(sim.clinic),
       ...Basics.numbers(sim),
@@ -652,6 +809,12 @@ globalThis.Sections = (() => {
     $('plan-town').addEventListener('click', () => {
       page.show('town');
       page.setPolicy('big-bills');
+      $('map').scrollIntoView();
+    });
+
+    $('town-of-1999').addEventListener('click', () => {
+      page.show('town');
+      page.setYear(sim.then.year);
       $('map').scrollIntoView();
     });
 

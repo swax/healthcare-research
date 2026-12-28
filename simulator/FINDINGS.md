@@ -45,8 +45,14 @@ small town with patients, workers and money moving through it.
 - **Everybody pays, and few people can see it.** Households carry nearly all of it in the end, but
   only 11% of that is paid at the counter.
 - **It was cheaper in the 1990s mostly because each service was.** In today's dollars the country
-  spent $8,342 per person in 1999 and $14,572 in 2023. An older population explains about a fifth of
-  the increase.
+  spent $8,342 per person in 1999 and $14,572 in 2023. No single cause explains the rise. Newer and dearer drugs,
+  an older population, more or costlier care for the same person, and higher prices from private plans each make up
+  14% to 18% of it.
+- **The dollars of 1999 are out of reach, but its share of the economy is not.** That share was 13.2%, and now it is
+  17.7%. Four causes that could be turned back explain nearly all of the difference: drug prices, private prices, the
+  cost of insurance, and obesity and diabetes. Known changes undo only a part of each. Together with leaner care they save
+  about a fifth, whether the market, the law or one public plan holds prices down. After that it would take five to seven
+  more years in which spending only follows prices.
 - **The committee that advises on doctors' fees is a small part of it.** Replacing it would move about
   $28 billion a year between doctors and hardly change the total. Its list mostly counts more minutes than doctors
   need, above all for reading pictures.
@@ -669,6 +675,178 @@ Two cautions:
 - **The simulated 1999 borrows from today.** Hospitals, insurers, families and most illness rates are those
   of 2023, because comparable records were not at hand. More than half of the inputs
   that are its own are estimates.
+
+## What made it rise, and what would bring 1999 back
+
+After inflation, spending per person rose by $6,230, from $8,342 to $14,572. Not all of that is a loss. The country
+also became richer: what it produces per person grew by 30%. If health care still took 13.2% of the economy, as it did
+in 1999, it would cost $10,877 today. So $2,535 of the rise only kept pace with the economy, and $3,695 went beyond it.
+Now health care takes 17.7%.
+
+### Nine causes that add up
+
+The simulator puts both years into the same kind of table: who the people are, what care they use, and what is paid for
+it. Then it switches one part after another from 1999 to 2023, in every possible order, and takes the average. So the
+parts add up to the whole rise ([how it works](docs/MODEL.md#why-spending-grew-since-1999)).
+
+| Cause                                            | $ per person | Of each $100 |            Range |
+| ------------------------------------------------ | -----------: | -----------: | ---------------: |
+| Newer drugs at higher prices                     |       $1,123 |          $18 | $1,097 to $1,146 |
+| People are older                                 |       $1,109 |          $18 | $1,075 to $1,127 |
+| More care, or costlier care, for the same person |         $976 |          $16 |   $689 to $1,523 |
+| Private plans pay more for the same care         |         $895 |          $14 |   $553 to $1,142 |
+| More people have obesity and diabetes            |         $650 |          $10 |     $527 to $771 |
+| Running the insurance                            |         $646 |          $10 |                – |
+| Public health, research and buildings            |         $338 |           $5 |                – |
+| More people are insured                          |          $51 |           $1 |      $12 to $106 |
+| Not explained                                    |         $442 |           $7 |     $206 to $550 |
+| **Together**                                     |   **$6,230** |     **$100** |                  |
+
+There is no single cause. Four are of about the same size, and two more follow. A dash means that the number is read
+off the national accounts, so no assumption moves it.
+
+- **Drugs.** People fill less than half as many prescriptions for brand-name drugs, 2.4 a year instead of 5.1. But an
+  average one costs $453 after inflation, not $95. About $520 of the $1,123 are drugs given in hospitals and clinics,
+  such as those for cancer.
+- **Age.** Of 100 people, 18 are 65 or older, up from 13. They need more care of almost every kind.
+- **More or costlier care.** Fewer people stay in a hospital or a nursing home, which saved about $900. Nearly everything
+  else grew: help at home and in the community for disabled people ($420), day surgery ($254), tests in hospitals
+  ($214), goods from the drugstore ($207), dentists ($149). For much of this the simulator cannot tell more care from
+  higher prices. It is what is left when age, illness, insurance and private prices are taken out.
+- **Private prices.** Private plans paid hospitals 1.19 times what Medicare paid in 1999, and 2.27 times in 2023. This
+  part buys nothing extra. Most of it, $704, goes to hospitals.
+- **Obesity and diabetes.** By their own account 33% of adults have obesity, up from 19%, and 12% have diabetes, up from
+  7%. What each adds to the bill is taken from two studies: about $12,500 a year for diabetes
+  ([ADA](https://doi.org/10.2337/dci23-0085)) and $2,200 for obesity
+  ([Ward et al.](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0247307)).
+- **Insurance.** Insurers and public programs spend $1,098 per person on themselves, up from $452. That counts insurers'
+  profit, which is $114 of it.
+- **More people insured** adds almost nothing. They use more care, but many of them are on Medicaid, which pays little.
+- **Not explained** is mostly money for doctors and clinics.
+
+**Medicare's prices hide more treatment.** Medicare pays a set sum for a hospital stay, higher for a harder case. For a
+case of average difficulty it paid $7,000 to $7,500 in 1999, in today's dollars
+([Federal Register](https://www.govinfo.gov/content/pkg/FR-1998-07-31/html/98-20459.htm)), and $6,376 in 2023
+([Wisconsin Hospital Association](https://www.wha.org/getmedia/39a2ef31-8953-4494-a538-4cfac51eecac/2023IPPSFinalRuleSummary.pdf)).
+So that price fell by 10% to 15%. Yet an average stay cost Medicare 32% more. The stays that are left are harder cases,
+or are billed as such.
+
+**Other studies point the same way.** A study of 1996 to 2013 also found costlier care for each case to be the largest
+cause ([Dieleman et al.](https://doi.org/10.1001/jama.2017.15927)). Without the growing number of people, age made up
+about a fifth of the rise there, as it does here. One result differs: there, changes in how many people are ill lowered
+spending a little. That study looks at all illnesses, and some have become rarer. The simulator only knows how common
+obesity and diabetes were in 1999. Another study gives new technology 27% to 48% of the growth since 1960
+([Smith et al.](https://doi.org/10.1377/hlthaff.28.5.1276)). Here newer drugs and costlier care together make up a third.
+
+### Who received it
+
+Of each $100 more, $42 went to people who work in health care, $16 to suppliers, $14 to services that the data cannot
+trace, $10 to insurers and programs, $6 to drug makers, $6 for buildings and equipment, and $4 to owners. Suppliers also
+sell the drugs that hospitals and clinics use.
+
+More people work there: 54 of every 1,000 Americans, up from 42. That explains half of what health workers gained.
+Higher pay explains most of the other half. After inflation it rose by about a fifth, while the economy grew by 30% per
+person.
+
+### What could be turned back
+
+Nobody can make the country younger, and few would give up insurance or the added care. Four causes could be turned back,
+at least in principle: drug prices, private prices, the cost of insurance, and obesity and diabetes. With all four as in
+1999, health care would cost $11,204 per person, or 13.6% of the economy. Other readings of the numbers give 13.4% to
+14.0%. So these four explain about nine tenths of the larger share. Everything else together grew about as fast as the
+economy.
+
+This is what each needs, and how far known changes get. Amounts are dollars per person a year.
+
+| Cause                 | Needed | What works against it                                                 | Gets | Care people get |
+| --------------------- | -----: | --------------------------------------------------------------------- | ---: | --------------: |
+| Drug prices           | $1,207 | Brand-name drugs cost what other rich countries pay                   | $655 |           +0.3% |
+| Private prices        |   $940 | Repair the market in every way                                        | $620 |  −0.8% to +0.8% |
+|                       |        | No private plan pays hospitals over 1.5 times Medicare's price        | $606 |  −4.9% to +0.2% |
+| Obesity and diabetes  |   $752 | A fifth less obesity, diabetes, high blood pressure and heart disease | $429 |           −4.2% |
+| Running the insurance |   $646 | Insurance for big bills only                                          | $213 |  −2.7% to −2.3% |
+|                       |        | One public plan for everyone                                          | $707 |  +1.8% to +5.3% |
+
+For insurance, "gets" counts only what insurers and programs would no longer spend on themselves.
+
+### Four ways back
+
+Each way starts with a different idea of who should hold prices down. Then come the same four steps. The table shows
+spending per person after each step, and its share of the economy.
+
+| After this step                                                          | Let the market work | Limit prices by law |   One public plan | If competition were perfect |
+| ------------------------------------------------------------------------ | ------------------: | ------------------: | ----------------: | --------------------------: |
+| Today                                                                    |     $14,572 (17.7%) |     $14,572 (17.7%) |   $14,572 (17.7%) |             $14,572 (17.7%) |
+| 1. The way itself, explained below                                       |     $13,410 (16.3%) |     $13,488 (16.4%) |   $13,603 (16.5%) |             $13,165 (16.0%) |
+| 2. The same care with less work, and most of the saving reaches payers   |     $12,758 (15.5%) |     $12,827 (15.6%) |   $12,523 (15.2%) |             $12,534 (15.2%) |
+| 3. A quarter of the care that does not help patients stops               |     $12,686 (15.4%) |     $12,753 (15.5%) |   $12,443 (15.1%) |             $12,464 (15.1%) |
+| 4. Brand-name drugs cost what other rich countries pay                   |     $12,090 (14.7%) |     $12,114 (14.7%) |   $12,060 (14.6%) |             $11,829 (14.4%) |
+| 5. A fifth less obesity, diabetes, high blood pressure and heart disease |     $11,760 (14.3%) |     $11,790 (14.3%) |   $11,704 (14.2%) |             $11,511 (14.0%) |
+| **Change after all five**                                                |            **−19%** |            **−19%** |          **−20%** |                    **−21%** |
+| If everything works as badly, or as well, as studies allow               |  $13,365 to $10,156 |  $13,065 to $10,404 | $14,140 to $9,620 |          $12,762 to $10,192 |
+| Care people get                                                          |      −6.3% to −5.7% |     −10.2% to −4.2% |    −2.9% to +0.3% |             −13.0% to −4.1% |
+| Hospitals losing over 5% a year                                          |             8 fewer |            301 more |           6 fewer |                    531 more |
+| Years without growth beyond prices until 1999's share is back            |                   7 |                   7 |                 7 |                           5 |
+
+- **Let the market work** is [insurance for big bills only](#what-if-insurance-paid-only-for-big-bills) and every
+  [repair to the market](#what-if-the-market-worked). Buyers can say no, and sellers compete. The law still sets two
+  prices: what a hospital gets when it cannot agree with an insurer, and what a brand-name drug costs. A patent forbids
+  competition, so no repair to the market reaches those.
+- **Limit prices by law:** private plans pay hospitals at most 1.5 times what Medicare pays, and doctors 1.1 times. The
+  same care costs the same in a clinic and in a hospital, private Medicare plans get no extra money, and lawsuits against
+  doctors are limited.
+- **One public plan** covers everybody, pays all bills and sets all prices.
+- **If competition were perfect** is not a plan. Nobody knows how to get there. It shows the most that competition among
+  hospitals and doctors could do.
+
+What follows from this:
+
+- **The dollars of 1999 are out of reach.** That would take 43% less. Even if everything worked as well as studies allow,
+  spending would stay at $9,600 to $10,400 per person. People would then get 5% to 8% less care, or 10% to 17% less if
+  hospitals and doctors do less for less pay.
+- **The share of the economy is within reach, but not soon.** It takes 25% less. The five steps save about a fifth. After
+  that, spending per person could grow no faster than prices for another five to seven years. Without any of the steps it
+  would take 26 such years.
+- **All four ways end in about the same place.** Four of the five steps are the same in each, and they do most of the
+  work. The ways differ in who decides, in how much care people get, and in how many hospitals would lose money.
+- **No step is easy.** The second needs [shorter records, leaner offices and fuller
+  hospitals](#what-the-same-care-could-do-without). It also counts on 74 cents of each dollar saved reaching whoever pays, as
+  among private Medicare plans where competition is strongest. As prices form today it would be about 25 cents. The fourth
+  needs a government that sets drug prices or bargains for them, and new drugs may then come more slowly. The fifth is a
+  goal, and nobody has priced the way there. Much of the drop in care comes from it, because healthier people need less.
+
+### Has anybody done it?
+
+- **America held its share steady once.** From 1993 to 1999 it went from 13.4% to 13.0%, as measured then. The authors of
+  the national accounts name insurers that steered patients and bargained hard, a law of 1997 that cut what Medicare
+  pays, and strong economic growth. They called it "a mostly one-time saving"
+  ([Cowan et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC4194743/)). Patients and doctors
+  [pushed back](#why-it-cost-less-in-the-1990s), and the share grew again.
+- **Finland came down by a fifth,** from 8.3% in 1993 to 6.7% in 2000
+  ([Huber and Orosz](https://pmc.ncbi.nlm.nih.gov/articles/PMC4194835/)). A deep recession had cut health spending by 12%.
+  Hospitals got less money and still admitted over 10% more patients, though the better-off gained a little more of the
+  added operations ([Keskimäki](https://ideas.repec.org/a/eee/socmed/v56y2003i7p1517-1530.html)). That comes close
+  to the second step above, in public hospitals and under great pressure.
+- **Canada saved, and people noticed.** The federal government sent less money to the provinces, which run health care
+  there. The share fell from 9.9% in 1993 to 9.1% in 1998. The part of Canadians who thought that only minor changes were
+  needed fell from 56% to 20% in ten years. Then public spending grew by 5.1% a year (same source as for Finland).
+
+**A cut does not last if spending keeps running ahead.** The government expects health spending to grow by 5.4% a year
+until 2034, and the economy by 4.1%
+([CMS](https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/nhe-fact-sheet)).
+At that pace a cut of a fifth is used up in 18 years. So in the long run it matters more what makes spending grow than how
+high it is today, and that is what the simulator knows least about.
+
+### What this cannot show
+
+- **A cause here is a part of the table, not proof.** Richer countries spend more on health everywhere. That works
+  through the causes in the list and is not one of them.
+- **1999 is partly borrowed from today.** Hospitals, families and most illness rates are those of 2023.
+- **Private prices of 1999 rest on one survey.** The same survey shows lower prices for recent years than insurance claims
+  do. If it missed as much in 1999, private prices explain about $550 of the rise, and more or costlier care about $1,420.
+- **The steps are added up, not tried.** What each does comes from studies of smaller changes. Nobody has seen them
+  together.
+- **Not counted:** the way there, what it costs, waiting, quality, and drugs that would never be developed.
 
 ## Why technology has not made simple care cheap
 
@@ -1673,7 +1851,8 @@ Six patterns stand out.
    than the strong package, as shown [above](#what-if-the-market-worked).
 
 Even the strong package leaves spending near $11,900 per person. That is well above similar countries
-and above the $9,201 expected for a country this rich.
+and above the $9,201 expected for a country this rich. [Four ways back](#four-ways-back) shows what it would take to
+reach the share of the economy that health care had in 1999.
 
 ### Would people get less care?
 
@@ -1816,12 +1995,14 @@ In order of how much each would teach us:
    real people.
 5. **Fill in the years between 1999 and 2023,** with the hospitals and insurance networks of each year. If
    the bargaining story is right, private hospital prices should pull away when insurers lose the option
-   to say no.
-6. **Measure how much care is simple,** from claims by procedure. The 4% that simple care could save rests
+   to say no. It would also show when each of the [nine causes](#nine-causes-that-add-up) of the rise set in.
+6. **Count the other illnesses of 1999.** The split of the rise knows only how common obesity and diabetes were.
+   With heart disease, high blood pressure and cancer it could better tell sicker people from more care for each.
+7. **Measure how much care is simple,** from claims by procedure. The 4% that simple care could save rests
    on judgement about this.
-7. **Build up everything that doctors bill.** Medicare's lists are now in use for
+8. **Build up everything that doctors bill.** Medicare's lists are now in use for
    [nine services](#a-service-from-the-bottom-up). With its count of how often each service is done, the same could be worked
    out for all 7,000. That would show how much of the money rests on minutes that nobody has checked.
-8. **Follow prices where a permit ended.** Florida dropped its permit in 2019. The next round of claims could show
+9. **Follow prices where a permit ended.** Florida dropped its permit in 2019. The next round of claims could show
    whether prices near the new hospitals fell.
-9. **Look up the numbers entered from memory,** listed in [MODEL.md](docs/MODEL.md#limits).
+10. **Look up the numbers entered from memory,** listed in [MODEL.md](docs/MODEL.md#limits).

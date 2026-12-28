@@ -1,5 +1,5 @@
 {
-  "_about": "Published findings the simulator is checked against after the fact. The model never reads them. A few were used by hand to tune it: src/validate.ts marks those as tuned, so they are not mistaken for tests. Under levers, \"input\" says what a lever shares with the estimate it is compared with; without it, the comparison is a fair test. Under fees and simple are facts about how doctors' fees are set and about what simple care costs in different places, which the page quotes. Under market are cases where sellers agreed on prices, banned and allowed, where the money for a Medicaid raise can come from, and what competition does to the price of a drug. Under refuse is what happened to prices where a buyer could say no, and where it could not. Under states are facts about taxes on hospitals and about permits. Under then are figures for 1999, in dollars of that year; src/then.ts compares them with the simulated 1999.",
+  "_about": "Published findings the simulator is checked against after the fact. The model never reads them. A few were used by hand to tune it: src/validate.ts marks those as tuned, so they are not mistaken for tests. Under levers, \"input\" says what a lever shares with the estimate it is compared with; without it, the comparison is a fair test. Under fees and simple are facts about how doctors' fees are set and about what simple care costs in different places, which the page quotes. Under market are cases where sellers agreed on prices, banned and allowed, where the money for a Medicaid raise can come from, and what competition does to the price of a drug. Under refuse is what happened to prices where a buyer could say no, and where it could not. Under states are facts about taxes on hospitals and about permits. Under then are figures for 1999, in dollars of that year; src/then.ts compares them with the simulated 1999. Under growth is what others found about the rise since then, and what became of the share of the economy that health care takes where somebody held it down.",
   "facts": {
     "premiumSingle": {
       "v": [8435, 8435],
@@ -953,6 +953,58 @@
       "v": [0.54, 0.74, 0.13],
       "u": "part of an extra dollar that private Medicare plans pass on to members: on average, in the counties with the most competition and in those with the least",
       "s": "who-gains"
+    }
+  },
+  "growth": {
+    "causes": {
+      "v": [0.231, 0.116, -0.024, 0.5],
+      "u": "what raised US health spending from 1996 to 2013, as shares of spending in 1996: more people, older people, how many of them are ill, and more or costlier care for each case",
+      "s": "dieleman-17",
+      "n": "How often the ill use care had no clear effect."
+    },
+    "paperworkThen": {
+      "v": [0.31],
+      "u": "administration of insurers and providers as a share of US health spending, 1999",
+      "s": "woolhandler-03"
+    },
+    "paperworkNow": {
+      "v": [0.342, 0.024],
+      "u": "the same for 2017, and the part of the rise since 1999 that is the overhead of private insurers",
+      "s": "himmelstein"
+    },
+    "stayBaseThen": {
+      "v": [3852.83, 4096.83],
+      "u": "$ that Medicare paid for a hospital stay of average difficulty in fiscal year 1999, before local adjustments: in most places, and in large cities",
+      "s": "stay-base-99"
+    },
+    "stayBaseNow": { "v": [6375.74], "u": "the same for fiscal year 2023", "s": "stay-base-23" },
+    "heldFlat": {
+      "v": [0.134, 0.13],
+      "u": "US health spending as a share of the economy in 1993 and 1999, as measured then",
+      "s": "cowan-01",
+      "n": "The authors name managed care, the Balanced Budget Act of 1997 and strong economic growth, and call most of it a one-time saving."
+    },
+    "finland": {
+      "v": [0.083, 0.067],
+      "u": "health spending of Finland as a share of its economy in 1993 and 2000",
+      "s": "huber-03"
+    },
+    "finlandCut": {
+      "v": [0.12, 0.1],
+      "u": "Finland in the recession of the early 1990s: fall in its health spending, and how much more often people aged 25 to 74 were admitted to a hospital in 1996 than in 1988 (at least)",
+      "s": "keskimaki-03",
+      "n": "The economy shrank by more than 10%. Hospitals got less money and became more productive. The better-off gained a little more of the added operations."
+    },
+    "canada": { "v": [0.099, 0.091], "u": "the same for Canada in 1993 and 1998", "s": "huber-03" },
+    "canadaView": {
+      "v": [0.56, 0.2],
+      "u": "share of Canadians who said that their health care needed only minor changes, 1988 and 1998",
+      "s": "huber-03"
+    },
+    "projected": {
+      "v": [0.18, 0.206, 0.054, 0.041],
+      "u": "US health spending as a share of the economy as projected for 2024 and 2034, and projected yearly growth of health spending and of the economy in between",
+      "s": "nhe-fact"
     }
   },
   "then": {

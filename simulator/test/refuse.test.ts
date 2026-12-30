@@ -3,13 +3,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import '../explorer/data.js';
+import { SHOPPABLE } from '../src/care.ts';
 import type { Pack } from '../src/explorer.ts';
 import type { MarketMap } from '../src/markets.ts';
 import { TODAY } from '../src/policy.ts';
 import { REASONS, type Refusals, refusals, roomElsewhere } from '../src/refuse.ts';
 import { newStudy } from '../src/study.ts';
 import { PAY, PAYERS } from '../src/types.ts';
-import { groupOf, owedOn, SHOPPABLE, YearSimulator } from '../src/year.ts';
+import { groupOf, owedOn, YearSimulator } from '../src/year.ts';
 
 const { SIM: sim } = globalThis as unknown as { SIM: Pack };
 const { base } = newStudy({ agents: 20000 });

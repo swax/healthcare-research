@@ -83,14 +83,19 @@ type Row = Record<string, number>;
 const matrix: Record<string, Record<string, Row>> = {};
 const totals: Record<string, Row> = {};
 for (const y of YEARS) matrix[y] = {};
+/** All that goes through private insurance, and what insurers keep of it, in every year. */
+const insurance: Record<'premiums' | 'kept', Row> = { premiums: {}, kept: {} };
+const everyYear = header.slice(1).map(Number).filter(Boolean);
 
 let section: string | null = null;
+let heading = '';
 for (const r of rows.slice(2)) {
   const label = r[0] ?? '';
   if (!label.trim()) continue;
   const indented = /^\s/.test(label);
   if (!indented) {
-    section = SECTIONS[label.trim()] ?? null;
+    heading = label.trim();
+    section = SECTIONS[heading] ?? null;
     if (section) for (const y of YEARS) matrix[y]![section] = { total: num(r[colOf(y)]) };
     const total = TOTALS[label.trim()];
     // The first match wins: the sub-section headings repeat some labels further down.
@@ -101,6 +106,15 @@ for (const r of rows.slice(2)) {
     continue;
   }
   const payer = PAYERS[label.trim()];
+  if (payer === 'phi') {
+    const row =
+      heading === 'Total National Health Expenditures'
+        ? insurance.premiums
+        : section === 'netCost'
+          ? insurance.kept
+          : undefined;
+    if (row) for (const y of everyYear) row[y] ??= num(r[colOf(y)]);
+  }
   if (section && payer) for (const y of YEARS) matrix[y]![section]![payer] = num(r[colOf(y)]);
 }
 
@@ -114,6 +128,7 @@ writeFileSync(
       source: 'nhe',
       unit: '$ millions',
       totals,
+      insurance,
       matrix,
     },
     null,

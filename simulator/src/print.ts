@@ -13,10 +13,22 @@ import {
   WATCHED,
 } from './basics.ts';
 import { type BigBills, LAST_OF_PLAN, type Outside } from './bigbills.ts';
+import type { Effect, Exchange, Group, KeptPart } from './exchange.ts';
 import type { Balance } from './flows.ts';
 import type { Change, ClaimsReport } from './claims.ts';
 import type { OverTime, Tested } from './follow.ts';
+import {
+  type Compared,
+  type Germany,
+  KINDS,
+  KNEE_LINES,
+  LINES,
+  SPENT_ON,
+  type Steps,
+} from './germany.ts';
 import type { Growth, Step } from './growth.ts';
+import { type Open, type Ranged, REACH } from './open.ts';
+import { type Insurers, type PlanKind, PLANS } from './insurers.ts';
 import { BAND, labelOf } from './labels.ts';
 import type { LeverResult } from './levers.ts';
 import type { Limits } from './limits.ts';
@@ -201,11 +213,7 @@ function thenTables(t: ThenAndNow): Table[] {
   ];
   const head = ['', '>1999', '>2023', '>Change'];
   const of = (s: Shift): string => s.at.split('/')[1]!;
-  /** A group's name, with its name of 1999 where that was another one. */
-  const group = (id: string): string => {
-    const [now, then] = [2023, 1999].map((year) => labelOf(`people/${id}`, year)[1]);
-    return now === then ? now! : `${now} (1999: ${then})`;
-  };
+  const group = (id: string): string => labelOf(`people/${id}`)[1];
   const people = shifts.filter((s) => s.at.startsWith('people/'));
   const ofHundred = (x: number, year: 'then' | 'now'): string =>
     `$${((100 * x) / perPerson[year]).toFixed(1)}`;
@@ -472,6 +480,174 @@ function whyTables({ gap: r, prices, dollar }: Why): Table[] {
   ];
 }
 export const why = (answers: Why): void => show(whyTables(answers));
+
+function germanyTables(g: Germany): Table[] {
+  type Both = Germany['work']['day'];
+  const cents = (x: number): string => x.toFixed(2);
+  const money = (x: number): string => (x < 100 ? `$${x.toFixed(2)}` : dollars(x));
+  const beside = ['>US', '>Germany', '>Difference'];
+  const row = (name: string, [us, german]: Both): string[] => [
+    name,
+    dollars(us),
+    dollars(german),
+    dollars(us - german),
+  ];
+  const lines = (names: Record<string, string>, list: Record<string, Both>): string[][] =>
+    Object.entries(names).map(([key, name]) => row(name, list[key]!));
+  const pair = (name: string, [us, german]: Both, digits: number): string[] => [
+    name,
+    us.toFixed(digits),
+    german.toFixed(digits),
+  ];
+  const sorted = <T extends Compared>(list: T[]): T[] =>
+    [...list].sort((a, b) => a.germany / a.us - b.germany / b.us);
+  const { stays, withoutNight, inOffice, work, stay, knee, perPerson, steps, elsewhere } = g;
+  const step = (name: string, s: Steps): string[] => [
+    name,
+    dollars(s.us),
+    dollars(-s.aboveMedicare),
+    dollars(-s.aboveGermany),
+    dollars(s.atGermanPrices),
+    dollars(s.germany),
+    s.amount.toFixed(2),
+  ];
+  return [
+    {
+      title: 'The same hospital stay in the United States and in Germany',
+      intro:
+        'What Medicare and German health plans pay in 2023 for patients with the same diagnosis and severity. Doctors and buildings are included on both sides. Euros are turned into dollars that buy as much.',
+      head: [
+        'Stay',
+        '>Medicare pays',
+        '>Germany pays',
+        '>Where Medicare pays 1',
+        '>For the mildest patients',
+      ],
+      rows: sorted(stays.list).map((x) => [
+        x.name,
+        dollars(x.us),
+        dollars(x.germany),
+        cents(x.germany / x.us),
+        cents(x.mildest / x.us),
+      ]),
+      foot: `Half of the kinds of stays are above ${cents(stays.middle)}, half below; at the bank's exchange rate the middle would be ${cents(stays.exchange)}. All together, weighted by what Medicare's patients are in hospital for: ${cents(stays.weighted)} (operations ${cents(stays.operations)}, illnesses ${cents(stays.illnesses)}). If all American patients were as healthy as the mildest group in Germany, the middle would be ${cents(stays.mildest)}. The kinds listed are ${percent(stays.covered)} of Medicare's stays. The average stay of all patients costs ${dollars(stays.whole[0])} at Medicare's prices and ${dollars(stays.whole[1])} in Germany, which is ${cents(stays.whole[1] / stays.whole[0])}.`,
+    },
+    {
+      title: 'Care in a hospital without a night, and what Germany pays for the same',
+      intro:
+        'The services Medicare spends most on, 2023. Germany often keeps these patients for a night, and then its price is that of a stay. The last column is the price there if nobody stays.',
+      head: [
+        'Service',
+        'Kind',
+        '>Medicare pays',
+        '>Germany pays',
+        '>Where Medicare pays 1',
+        '>Without a stay there as well',
+      ],
+      rows: sorted(withoutNight.list).map((x) => [
+        x.name,
+        KINDS[x.kind],
+        money(x.us),
+        money(x.germany),
+        cents(x.germany / x.us),
+        cents(x.cheapest / x.us),
+      ]),
+      foot: `Together, by what Medicare spends: ${cents(withoutNight.all)}. ${Object.entries(KINDS)
+        .map(([key, name]) => `${name}: ${cents(withoutNight.kinds[key as keyof typeof KINDS][0])}`)
+        .join(
+          '. ',
+        )}. Care without a night brings American hospitals ${percent(withoutNight.ofHospitals[0])} of what they take in for patients, and German ones ${percent(withoutNight.ofHospitals[1])}.`,
+    },
+    {
+      title: 'The same care in a doctor’s office',
+      head: ['Service', '>Medicare pays', '>Germany pays', '>Where Medicare pays 1'],
+      rows: inOffice.list.map((x) => [
+        x.name,
+        money(x.us),
+        money(x.germany),
+        cents(x.germany / x.us),
+      ]),
+      foot: `Together, by what Medicare spends: ${cents(inOffice.all)}.`,
+    },
+    {
+      title: 'Simple care in the hospitals of other countries',
+      intro: 'What is paid there, or what it costs, where Medicare pays 1. Germany is the low end.',
+      head: [
+        'Country',
+        '>Visit in a hospital clinic',
+        '>Six kinds of scans',
+        '>Emergency visit, tests included',
+      ],
+      rows: ['Germany', 'France', 'Netherlands', 'Australia'].map((country) => [
+        country,
+        ...(['clinic', 'scans', 'emergency'] as const).map((what) => {
+          const x = elsewhere[what][country];
+          return x === undefined ? 'not found' : cents(x);
+        }),
+      ]),
+    },
+    {
+      title: 'What an average hospital stay costs, line by line',
+      intro: `Average of all patients in 2023, ${stay.days[0].toFixed(1)} days in the US and ${stay.days[1].toFixed(1)} in Germany. The German split is that of 2021.`,
+      head: ['Line', ...beside],
+      rows: [...lines(LINES, stay.lines), row('Total', stay.total)],
+    },
+    {
+      title: 'The work in a hospital stay',
+      head: ['', '>US', '>Germany'],
+      rows: [
+        pair('Full-time workers for ten patients in bed', work.forTen, 0),
+        ...(
+          [
+            ['doctors', 'doctors on the payroll'],
+            ['nurses', 'nurses and aides'],
+            ['treating', 'others who treat'],
+            ['offices', 'offices and managers'],
+            ['otherStaff', 'cleaners, kitchens, technicians'],
+          ] as const
+        ).map(([key, name]) => pair(`Hours for a patient each day: ${name}`, work.hours[key], 1)),
+        pair('Hours for a patient each day: all', work.day, 1),
+        pair('Hours for a whole stay', work.stay, 0),
+        pair('Stays for every 1,000 people in a year', stay.perThousand, 0),
+        ['A full-time worker other than a doctor costs, a year', ...work.worker.map(dollars)],
+        [
+          'Administration, part of all hospital costs',
+          ...work.administration.map((x) => percent(x, 1)),
+        ],
+      ],
+      foot: `Of the difference in what the staff of a stay costs, doctors aside, ${percent(work.people)} is more people and the rest higher pay.`,
+    },
+    {
+      title: 'A new knee, line by line',
+      intro:
+        'What it takes in an American hospital at the price Medicare pays in 2026, and what German hospitals measured, moved to the price of 2023.',
+      head: ['Line', ...beside],
+      rows: [...lines(KNEE_LINES, knee.lines), row('Total at public prices', knee.total)],
+      foot: `American private plans pay ${dollars(knee.privatePlans)} on top.`,
+    },
+    {
+      title: 'Spending per person, by kind of care',
+      intro: 'All payers, 2023, at purchasing power.',
+      head: ['Kind of care', ...beside],
+      rows: [...lines(SPENT_ON, perPerson.kinds), row('Total', perPerson.total)],
+    },
+    {
+      title: 'Is it the price or the amount of care?',
+      intro: 'From what Americans spend to what Germans spend, $ per person a year.',
+      head: [
+        'Kind of care',
+        '>US',
+        '>Private plans pay Medicare’s price',
+        '>Medicare pays Germany’s price',
+        '>US at German prices',
+        '>Germany',
+        '>Care in Germany where the US gets 1',
+      ],
+      rows: [step(SPENT_ON.stays, steps.stays), step(SPENT_ON.withoutNight, steps.withoutNight)],
+    },
+  ];
+}
+export const germany = (g: Germany): void => show(germanyTables(g));
 
 function hospitalTables(r: Reported): Table[] {
   const count = (x: number): string => Math.round(x).toLocaleString('en-US');
@@ -817,6 +993,124 @@ function refuseTables(r: Refusals): Table[] {
 }
 export const refuse = (r: Refusals): void => show(refuseTables(r));
 
+function insurerTables(x: Insurers, facts: Evidence): Table[] {
+  const ofHundred = (part: number): string => `$${(100 * part).toFixed(1)}`;
+  const none = '';
+  const sumOver = (list: number[]): number => list.reduce((s, n) => s + n, 0);
+  const decades = [...new Set(x.history.map((h) => 10 * Math.floor(h.year / 10)))];
+  const [insured, own, advantage] = [facts.keptInsured!, facts.keptOwn!, facts.keptAdvantage!].map(
+    (f) => dollars(f.v[0]!),
+  );
+  const earned = [
+    ['UnitedHealth', facts.earnedUnitedHealth!.v],
+    ['CVS Health (Aetna)', facts.earnedCvs!.v],
+    ['Cigna', facts.earnedCigna!.v],
+    ['Elevance', facts.earnedElevance!.v],
+    ['Humana', facts.earnedHumana!.v],
+  ] as const;
+  const column = (k: number): number => sumOver(earned.map(([, v]) => v[k] ?? 0));
+  const [more] = x.moves as [Insurers['moves'][number]];
+  return [
+    {
+      title: 'What each kind of plan leaves private insurers',
+      intro:
+        'Simulated for 2023, with the shares that regulators and surveys report. What insurers keep pays for running the plans, for taxes on premiums and for profit. Members are not given for Medicaid, where surveys and rolls disagree, nor for supplements, because many people have several.',
+      head: [
+        'Kind of plan',
+        'Who picks the insurer',
+        'Who pays if a hospital charges more',
+        '>Members (millions)',
+        '>Paid for care ($ billions)',
+        '>Kept ($ billions)',
+        '>Kept of each $100',
+        '>Kept per member',
+      ],
+      rows: (Object.keys(PLANS) as PlanKind[]).map((kind) => {
+        const { members, claims, kept, share, perMember } = x.plans[kind];
+        const { label: name, picks, pays } = PLANS[kind];
+        return [
+          name,
+          picks,
+          pays,
+          members === null ? none : (members / 1e6).toFixed(1),
+          billions(claims),
+          billions(kept),
+          ofHundred(share),
+          perMember === null ? none : dollars(perMember),
+        ];
+      }),
+      foot: `Together with Medicare’s drug plans they keep $${billions(x.kept)} billion and earn $${billions(x.profit, 1)} billion of it, before investments and income tax. Per member, KFF counts ${insured} where employers buy insurance, ${own} where people buy it for themselves, and ${advantage} in private Medicare plans. Plans for teeth are left out of the figures per member.`,
+    },
+    {
+      title: 'What private insurers have kept of each $100 of premiums',
+      intro:
+        'National accounts. A law of 2010 says that at least 80% or 85% of premiums has to go to care. The share kept was about the same long before.',
+      head: ['Years', '>Average', '>Lowest year', '>Highest year'],
+      rows: decades.map((from) => {
+        const list = x.history.filter((h) => h.year >= from && h.year < from + 10);
+        const shares = list.map((h) => h.share);
+        return [
+          `${from} to ${list.at(-1)!.year}`,
+          ofHundred(sumOver(shares) / shares.length),
+          ofHundred(Math.min(...shares)),
+          ofHundred(Math.max(...shares)),
+        ];
+      }),
+      foot: `From ${x.since.from} to ${x.since.to} the bills that private insurers pay grew by ${percent(x.since.bills)} per person after inflation, and what they keep by ${percent(x.since.kept)}.`,
+    },
+    {
+      title: 'If every hospital and doctor charged private plans more, or less',
+      intro:
+        'Simulated. All insurers face the same change, so none loses customers to another. What they keep follows the bills, as it has since 1960.',
+      head: [
+        'Prices of hospitals and doctors',
+        '>Health spending ($ billions)',
+        '>Insurers keep ($ billions)',
+        '>and earn ($ billions)',
+      ],
+      rows: x.moves.map((m) => [
+        `${m.prices > 0 ? '+' : ''}${percent(m.prices)}`,
+        signed(m.spending),
+        signed(m.kept, 1),
+        signed(m.profit, 1),
+      ]),
+      foot: `It is different for one insurer alone. If only one gets prices ${percent(-x.alone.prices)} lower and passes them on, its premiums for employers fall by ${percent(-x.alone.insured.premium, 1)}. It then keeps less of each member and needs ${percent(x.alone.insured.members, 1)} more members to keep as much as before. So a lower price pays for an insurer only if customers come for it. Of each $100 more that all of them pay hospitals and doctors, they keep $${((100 * more.kept) / (more.spending - more.kept)).toFixed(0)} on top.`,
+    },
+    {
+      title: 'If workers picked their own insurer, with their employer’s money',
+      intro:
+        'Simulated, $ billions a year. Plans that people pick for themselves pay hospitals and doctors less, but they cost more to run.',
+      head: ['What changes', '>$ billions'],
+      rows: [
+        ['Care costs less', signed(x.choice.care)],
+        ['Running the plans costs more', signed(x.choice.running)],
+        ['Both together', signed(x.choice.care + x.choice.running)],
+        [
+          'Both, if prices fall as little and the plans cost as much as studies allow',
+          signed(x.choice.worst),
+        ],
+      ],
+    },
+    {
+      title: 'What the largest insurers earned in 2023',
+      intro:
+        'From the companies’ own reports, $ billions, before interest and income tax. The other businesses are drug middlemen, pharmacies, clinics and data services. CVS’s drugstores stand apart.',
+      head: ['Company', '>Insurance', '>Other businesses in health care', '>Drugstores'],
+      rows: [
+        ...earned.map(([name, v]) => [
+          name,
+          v[0]!.toFixed(1),
+          v[1]!.toFixed(1),
+          v[2]?.toFixed(1) ?? none,
+        ]),
+        ['All five', ...[0, 1, 2].map((k) => column(k).toFixed(1))],
+      ],
+      foot: 'The companies do not count alike: three of them adjust their figures, and costs of the head office are left out. The other businesses also serve customers that have nothing to do with the insurer.',
+    },
+  ];
+}
+export const insurers = (x: Insurers, facts: Evidence): void => show(insurerTables(x, facts));
+
 function limitTables({ designs: list, levels }: Limits): Table[] {
   const kept = (x: number): string => `$${(100 * x).toFixed(1)}`;
   const other = levels.map((l) => `${signed(l.change)} at ${percent(l.share)} of income`);
@@ -967,6 +1261,332 @@ function bigBillTables(b: BigBills, facts: Evidence): Table[] {
   ];
 }
 export const bigBills = (b: BigBills, facts: Evidence): void => show(bigBillTables(b, facts));
+
+function exchangeTables(x: Exchange): Table[] {
+  const { why } = x;
+  const effect = ({ label: name, change, care, careOffered, atRisk }: Effect<string>): string[] => [
+    name,
+    signed(change),
+    percent(care, 1),
+    percent(careOffered, 1),
+    plus(atRisk),
+  ];
+  const [end, moved] = [x.steps.at(-1)!, [...x.workers, x.allWorkers, ...x.own, ...x.none]];
+  const what = [
+    '>Change in health spending ($ billions)',
+    '>Amount of care',
+    '>If sellers follow their pay',
+    '>Hospitals losing over 5% a year, more or fewer',
+  ];
+  const more = (n: number): string => `${n > 0 ? '+' : ''}${dollars(n)}`;
+  const cents = (part: number): string => `$${(100 * part).toFixed(1)}`;
+  const total = (f: (p: KeptPart) => number): number => x.kept.reduce((s, p) => s + f(p), 0);
+  const group = (name: string, g: Group): string[] => [
+    name,
+    (g.families / 1e6).toFixed(1),
+    dollars(g.byEmployer + g.own),
+    dollars(g.taxBreak),
+    dollars(g.price),
+    dollars(g.help),
+    g.counter.map(dollars).join(' to '),
+    more(g.change.need),
+    percent(g.more),
+    more(g.change.equal),
+    more(g.change.keep),
+  ];
+  const names = [
+    ...BAND.map(([, name]) => `Plan from work: ${name}`),
+    'Plan from work: all',
+    'Plan of their own: below twice the poverty line',
+    'Plan of their own: above that',
+    'No insurance: below twice the poverty line',
+    'No insurance: above that',
+  ];
+  return [
+    {
+      title: 'If nobody got insurance through a job: what the country would spend',
+      intro:
+        'Simulated. Employers pay out as wages what insurance costs them today. Everybody who has private insurance, or none, buys a plan on an exchange. Insurers have to take everybody and may not ask who is ill. Medicare and Medicaid stay as they are. Every line is a change against today.',
+      head: ['What changes', ...what],
+      rows: [
+        effect(x.steps[0]!),
+        ...x.steps.slice(1).map((e) => effect({ ...e, label: `${e.label} (the exchange)` })),
+        ...x.more.map((e) => effect({ ...e, label: `The exchange, and also: ${e.label}` })),
+      ],
+      foot: `Where Medicare pays a hospital $1, private plans pay $${x.hospitalPrice[0].toFixed(2)} today and would pay $${x.hospitalPrice[1].toFixed(2)} on the exchange. Employers’ plans take in $${billions(x.premiums.employers)} billion today and plans of people’s own $${billions(x.premiums.own)} billion. Plans on the exchange would need $${billions(x.premiums.exchange)} billion. For a 40-year-old that is ${dollars(x.forty.likeEmployers)} a month in a plan like those of employers, and ${dollars(x.forty.silver)} in one that pays 70% of the bills.`,
+    },
+    {
+      title: 'If nobody got insurance through a job: why the plans cost more to run',
+      intro:
+        'What insurers keep of each $100 of the premium in plans that people buy for themselves (2024), and in the compulsory insurance of Switzerland. Then what that comes to in a year on an exchange for everybody, in $ billions, and how much less it would be in Switzerland.',
+      head: [
+        'What it is for',
+        '>Here',
+        '>In Switzerland',
+        '>On the exchange',
+        '>In Switzerland less by',
+      ],
+      rows: [
+        ...x.kept.map((p) => [
+          p.label,
+          cents(p.here),
+          cents(p.abroad),
+          billions(p.cost),
+          billions(p.gap),
+        ]),
+        [
+          'In all',
+          ...[(p: KeptPart) => p.here, (p: KeptPart) => p.abroad].map((f) => cents(total(f))),
+          ...[(p: KeptPart) => p.cost, (p: KeptPart) => p.gap].map((f) => billions(total(f))),
+        ],
+      ],
+      foot: `In plans that federal workers choose from, insurers keep ${cents(x.federal.kept.usual)} of each $100. If plans on the exchange kept ${cents(x.federal.kept.least)}, spending would change by ${signed(x.federal.change.least)}, and with ${cents(x.federal.kept.most)} by ${signed(x.federal.change.most)}. Taxes on private plans and the fee for the exchange come to $${billions(x.fees[0])} billion a year today, and would come to $${billions(x.fees[1])} billion. Employers that pay the bills themselves pay neither state taxes on premiums nor that fee. Taxes are not saved if they end, because governments would have to take the money elsewhere.`,
+    },
+    {
+      title: 'If nobody got insurance through a job: who would pay more',
+      intro: `Per family and year. Insurers may ask an older adult for up to three times as much as a young one. The raise in place of insurance is taxed. That brings in $${billions(x.money.taxBreak)} billion a year, and $${billions(x.money.credits)} billion already help people who buy their own plan. All of it helps with premiums, so the government spends what it does today. "Help by need" means that no family pays more than ${percent(x.limit, 1)} of its income above the poverty line. The change in all counts the premium after help, the tax on the raise and bills at the counter, less the raise.`,
+      head: [
+        'Families today',
+        '>Families (millions)',
+        '>Insurance costs today',
+        '>Tax on that as pay',
+        '>Premium on the exchange',
+        '>Help by need',
+        '>At the counter',
+        '>In all',
+        '>Pay more',
+        `>In all, if everybody gets ${dollars(x.equal)}`,
+        '>In all, if the tax break stays',
+      ],
+      rows: moved.map((g, k) => group(names[k]!, g)),
+      foot: `${percent(x.helped)} of the families would get help by need. If the tax break stays, everybody else gets the same help as before, and that takes $${billions(x.newTaxes)} billion a year in new taxes, which are not in the table. ${x.examples.map((e) => `${e.ages.length > 1 ? `A family of ${e.ages.length}` : `Somebody aged ${e.ages[0]!}`} that earns ${dollars(e.income)}: the employer pays ${dollars(e.byEmployer)}, the plan costs ${dollars(e.price)}, help is ${dollars(e.help)} and the tax ${dollars(e.tax)}, so it pays ${dollars(Math.abs(e.change))} ${e.change > 0 ? 'more' : 'less'}.`).join(' ')} On average employers would have to pay out ${dollars(x.raise)} a year to a family with a plan from work, besides what they no longer take out of its pay. For each tenth of that which they kept, it would lose ${dollars(x.raise / 10)}.`,
+    },
+    {
+      title: 'If nobody got insurance through a job: young and old',
+      intro:
+        'Families with a plan from work, $ a year each. Today an employer’s plan costs the same whatever the age. The change counts help by need, the tax on the raise and bills at the counter.',
+      head: [
+        'Family',
+        '>Families (millions)',
+        '>Employer’s plan today',
+        '>Premium by age',
+        '>Change in all',
+        '>One price for all adults, children free',
+        '>Change in all',
+      ],
+      rows: x.kinds.map((k) => [
+        k.label,
+        (k.families / 1e6).toFixed(1),
+        dollars(k.today),
+        dollars(k.price.age),
+        more(k.change.age),
+        dollars(k.price.same),
+        more(k.change.same),
+      ]),
+      foot: `What the rules are for: plans have to take in ${dollars(why.ill.cost)} a year for an adult with a lasting illness, and ${dollars(why.others.cost)} for others. That is ${(why.ill.people / 1e6).toFixed(0)} and ${(why.others.people / 1e6).toFixed(0)} million people. If the tenth of buyers who need the least care for their age stayed out, everybody else would pay ${percent(why.healthiest.rise)} more.`,
+    },
+    {
+      title: 'If the members of Medicare, Medicaid and the military joined the exchange',
+      intro: `Changes against today. The exchange without them would cost ${signed(end.change)} ($ billions).`,
+      head: ['What plans pay hospitals and doctors', ...what],
+      rows: x.programs.map(effect),
+    },
+  ];
+}
+export const exchange = (x: Exchange): void => show(exchangeTables(x));
+
+function openTables(o: Open, facts: Evidence): Table[] {
+  const { families, free, hospitalPrice, onePrice, reach, stay, travel, why } = o;
+  const millions = (x: number): string => (x / 1e6).toFixed(0);
+  const times = (x: number): string => x.toFixed(2);
+  const count = (x: number): string => Math.round(x).toLocaleString('en-US');
+  const more = (n: number): string => `${Math.round(n) > 0 ? '+' : ''}${dollars(n)}`;
+  const effect = (before: string, e: Ranged<string>): string[] => [
+    before + e.label,
+    signed(e.change),
+    `${signed(e.low)} to ${signed(e.high)}`,
+    percent(e.care, 1),
+    percent(e.careOffered, 1),
+    plus(e.atRisk),
+  ];
+  const [, ...steps] = o.steps;
+  const says: Record<keyof typeof REACH, string> = {
+    planned: 'The patient, who pays or keeps the difference',
+    urgent: 'Nobody. It takes a rule, or one price for all patients of a hospital',
+    drugs: 'The plan, as today, where more than one company makes the drug',
+    other: 'The patient, but each bill is small, or the doctor is a familiar one',
+  };
+  const groups: [string, Group][] = [
+    ...BAND.map(([, name], b): [string, Group] => [
+      `Plan from work: ${name}`,
+      families.workers[b]!,
+    ]),
+    ['Plan from work: all', families.allWorkers],
+    ['Plan of their own: below twice the poverty line', families.own[0]],
+    ['Plan of their own: above that', families.own[1]],
+    ['No insurance: below twice the poverty line', families.none[0]],
+    ['No insurance: above that', families.none[1]],
+  ];
+  const [refused, refusedIn] = facts.refused!.v as [number, number];
+  const fifth = ['Cheapest fifth', 'Second', 'Third', 'Fourth', 'Most expensive fifth'];
+  const byPrice = (title: string, intro: string, groups: Open['hospitals']): Table => ({
+    title,
+    intro,
+    head: [
+      'Hospitals',
+      '>Price, if the usual one is 1',
+      '>Change in all they take in',
+      '>Losing over 5% a year today',
+      '>Then',
+    ],
+    rows: groups.map((g, k) => [
+      fifth[k]!,
+      times(g.price),
+      percent(g.income, 1),
+      String(g.atRisk[0]),
+      String(g.atRisk[1]),
+    ]),
+  });
+  return [
+    {
+      title: 'An open market: what the country would spend',
+      intro:
+        'Simulated. Insurers have no contracts with hospitals and doctors, and patients go where they like, in any state. Every line is a change against today. The second line is another way to do the first. Each line after it includes the ones above, back to the second.',
+      head: [
+        'What changes',
+        '>Change in health spending ($ billions)',
+        '>Range',
+        '>Amount of care',
+        '>If sellers follow their pay',
+        '>Hospitals losing over 5% a year, more or fewer',
+      ],
+      rows: [
+        effect('', o.steps[0]!),
+        ...steps.map((e) => effect('', e)),
+        ...o.more.map((e) => effect('All of that, but: ', e)),
+      ],
+      foot: `The range is what comes out if everything that is uncertain turns out as well, or as badly, as studies allow. Where Medicare pays a hospital $1, private plans pay $${times(hospitalPrice[0])} today. They would pay $${times(hospitalPrice[1])} if they had to pay every bill, and $${times(hospitalPrice[2])} with fixed amounts and the rule for emergencies. State lines are not a line of the table because no study shows what they cost. If ${percent(travel.part)} of private patients had planned hospital care in another place, as Medicare patients do, and all of them went to the ${travel.states.length} states with the lowest prices, that would save $${billions(travel.saved)} billion, less the cost of the trips. Insurers keep $${billions(o.kept[0])} billion a year of private plans today, and would keep $${billions(o.kept[1])} billion.`,
+    },
+    {
+      title: 'An open market: who can say no to a price',
+      intro: `What the $${billions(reach.money)} billion a year goes to that people with private insurance and their plans pay for hospitals, doctors and drugs from the pharmacy.`,
+      head: ['Kind of care', '>Part of the money', 'Who can say no if there are no contracts'],
+      rows: Object.entries(REACH).map(([id, name]) => [
+        name,
+        percent(reach.parts[id as keyof typeof REACH]),
+        says[id as keyof typeof REACH],
+      ]),
+      foot: `Without a rule for emergencies, a stay that costs an employer’s plan ${dollars(stay.price)} on average would leave the patient with a bill of ${dollars(stay.owed)} on top. There are ${(stay.stays / 1e6).toFixed(1)} million emergency stays a year by people with private insurance.`,
+    },
+    {
+      title: 'An open market: one price for all patients of a hospital',
+      intro:
+        'Simulated. In place of the rule for emergencies, each hospital names one price for everybody with private insurance, the one that leaves it the most. The first three lines are for people who are insured today, and each includes the one above. The last is the whole open market.',
+      head: [
+        'What changes',
+        '>Change in health spending ($ billions)',
+        '>Range',
+        '>Amount of care',
+        '>If sellers follow their pay',
+        '>Hospitals losing over 5% a year, more or fewer',
+      ],
+      rows: onePrice.versions.map((e) => effect('', e)),
+      foot: `If today’s average price is 1, patients who plan their care would pay ${times(onePrice.paid.planned[0])} if hospitals had a price for them alone, and ${times(onePrice.paid.planned[1])} with one for all. After an emergency it would be ${times(onePrice.paid.urgent[1])}, and ${times(onePrice.paid.urgent[0])} if hospitals could ask what they like. ${percent(onePrice.moved)} of the care that can be planned would move to another hospital. ${count(onePrice.more)} of ${count(onePrice.areas.reduce((s, x) => s + x.hospitals, 0))} hospitals would ask for more than they get today, and ${count(onePrice.most)} for all they can get. That is ${percent(onePrice.limits[0]!.most - 1)} more than today, what hospitals without a contract got. If it were more: ${onePrice.limits
+        .slice(1)
+        .map(
+          (x) =>
+            `${x.most} times as much as today, hospital care would cost ${times(x.all)} on average and an emergency ${times(x.urgent)}`,
+        )
+        .join(
+          '; ',
+        )}. Beyond about two and a half times it pays for some hospitals to give up patients who compare prices.`,
+    },
+    {
+      title: 'An open market: where one price for all holds prices down',
+      intro:
+        'Prices of hospitals by how many owners share the hospitals of an area, if today’s average is 1. Areas are metro areas, or a few rural counties together.',
+      head: [
+        'Owners in the area',
+        '>Hospitals',
+        '>Part of all patients',
+        '>Today',
+        '>A price only for patients who plan',
+        '>One price for all',
+        '>Change from today',
+      ],
+      rows: onePrice.areas.map((x) => [
+        x.owners,
+        count(x.hospitals),
+        percent(x.people),
+        times(x.today),
+        times(x.apart),
+        times(x.one),
+        percent(x.one / x.today - 1),
+      ]),
+    },
+    {
+      title: 'An open market: who would pay more',
+      intro: `Per family and year. Employers pay out as wages what insurance costs them today. No family pays more than ${percent(families.limit, 1)} of its income above the poverty line for its plans. The tax on the raise and what helps people today pay for that. The change in all counts the premium after help, the tax on the raise and bills at the counter, less the raise.`,
+      head: [
+        'Families today',
+        '>Families (millions)',
+        '>Insurance costs today',
+        '>Premium in the open market',
+        '>Help by need',
+        '>At the counter',
+        '>In all',
+        '>Pay more',
+      ],
+      rows: groups.map(([name, g]) => [
+        name,
+        (g.families / 1e6).toFixed(1),
+        dollars(g.byEmployer + g.own),
+        dollars(g.price),
+        dollars(g.help),
+        g.counter.map(dollars).join(' to '),
+        more(g.change.need),
+        percent(g.more),
+      ]),
+      foot: `Plans would have to take in ${dollars(why.ill.cost)} a year for an adult with a lasting illness, and ${dollars(why.others.cost)} for others, but may not ask who is ill. ${o.examples.map((e) => `${e.ages.length > 1 ? `A family of ${e.ages.length}` : `Somebody aged ${e.ages[0]!}`} that earns ${dollars(e.income)} pays ${dollars(Math.abs(e.change))} ${e.change > 0 ? 'more' : 'less'} before bills at the counter.`).join(' ')}`,
+    },
+    {
+      title: 'An open market without help and with questions about health',
+      intro:
+        'What a plan would cost in a year if insurers could charge everybody what people of the same age and health cost them, and nobody got any help.',
+      head: [
+        'Age',
+        '>Without a lasting illness',
+        '>People (millions)',
+        '>With one',
+        '>People (millions)',
+        '>Times as much',
+      ],
+      rows: [
+        ['Children', dollars(free.child), '-', '-', '-', '-'],
+        ...free.ages.map(({ ill, label: name, well }) => [
+          name,
+          dollars(well.cost),
+          millions(well.people),
+          dollars(ill.cost),
+          millions(ill.people),
+          (ill.cost / well.cost).toFixed(1),
+        ]),
+      ],
+      foot: `Of the ${millions(free.people)} million people who would buy a plan, ${millions(free.tenth)} million are in families that would pay more than a tenth of what they earn, and ${millions(free.fifth)} million in families that would pay more than a fifth. Before 2014, insurers in ${refusedIn} states and Washington, D.C. could refuse people who were ill, and ${percent(refused)} of adults under 65 had an illness for which they would have.`,
+    },
+    byPrice(
+      'An open market: cheap and expensive hospitals',
+      'Hospitals by what private plans pay them today, compared with the usual price in their state. No other change than fixed amounts and the rule for emergencies.',
+      o.hospitals,
+    ),
+    byPrice(
+      'An open market: the same with one price for all',
+      'Fixed amounts, and one price for all patients of a hospital in place of the rule for emergencies.',
+      onePrice.hospitals,
+    ),
+  ];
+}
+export const open = (o: Open, facts: Evidence): void => show(openTables(o, facts));
 
 function basicsTables(b: Basics): Table[] {
   const total = b.purposes.reduce((s, x) => s + x.amount, 0);
@@ -1269,7 +1889,7 @@ export const states = (s: StatesReport, raises: Raises, programs: Programs): voi
 
 const GROUPS: Record<LeverResult['group'], string> = {
   prices: 'Prices of care',
-  fees: 'Doctor fees',
+  fees: "Doctors' fees",
   simple: 'Simple care',
   drugs: 'Drug prices',
   paperwork: 'Paperwork and overhead',
@@ -1295,6 +1915,9 @@ function comparable(r: LeverResult): number | undefined {
     case 'site-neutral':
     case 'low-value':
       return -r.change / 1e9;
+    case 'cover-uninsured':
+      // The estimate is about care, not about what it costs to run the plans.
+      return (r.change - add(r.incomes, 'insurers/running', 'insurers/profit')) / 1e9;
     case 'ma-parity':
       return -(r.households.taxes ?? 0) / 1e9;
     case 'antitrust':
@@ -1314,6 +1937,7 @@ const EVIDENCE_KEY: Record<string, string> = {
   cap200: 'cap200',
   'site-neutral': 'siteNeutral',
   'low-value': 'lowValue',
+  'cover-uninsured': 'coverUninsured',
   'ma-parity': 'medicareAdvantage',
   antitrust: 'antitrust',
   'oon-cap': 'fallback200',
@@ -1538,12 +2162,16 @@ export function report(r: {
   today: Today;
   validation: Validation;
   why: Why;
+  germany: Germany;
   hospitals: Reported;
   claims: ClaimsReport;
   overTime: OverTime & { raises: Raises };
   refuse: Refusals;
+  insurers: Insurers;
   limits: Limits;
   bigBills: BigBills;
+  exchange: Exchange;
+  open: Open;
   growth: Growth;
   basics: Basics;
   states: StatesReport;
@@ -1551,7 +2179,7 @@ export function report(r: {
   portraits: Record<string, Trace>;
   levers: LeverResult[];
   ranges: Record<string, Range>;
-  evidence: { bigBills: Evidence };
+  evidence: { facts: Evidence; bigBills: Evidence; insurers: Evidence; open: Evidence };
   calibration: Calibration;
   then: ThenAndNow;
 }): string {
@@ -1560,12 +2188,16 @@ export function report(r: {
     ...validationTables(r.validation),
     calibrationTable(r.calibration),
     ...whyTables(r.why),
+    ...germanyTables(r.germany),
     ...hospitalTables(r.hospitals),
     ...claimsTables(r.claims, r.why.dollar.perPoint),
     ...overTimeTables(r.overTime),
     ...refuseTables(r.refuse),
+    ...insurerTables(r.insurers, { ...r.evidence.facts, ...r.evidence.insurers }),
     ...limitTables(r.limits),
     ...bigBillTables(r.bigBills, r.evidence.bigBills),
+    ...exchangeTables(r.exchange),
+    ...openTables(r.open, r.evidence.open),
     ...basicsTables(r.basics),
     ...statesTables(r.states, r.overTime.raises, r.programs),
     ...leverTables(r.levers, r.ranges, r.evidence),

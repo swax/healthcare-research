@@ -723,18 +723,18 @@
   {
    "id": "focused-surgery",
    "label": "Day surgery in places that do nothing else",
-   "saved": 19843600000,
+   "saved": 19712400000,
    "from": {
-    "nurses": 5020400000,
-    "caregivers": 3732690000,
-    "office": 2384840000,
-    "support": 625121000,
-    "buildings": 2279330000,
-    "untraced": 5801190000
+    "nurses": 4987220000,
+    "caregivers": 3708020000,
+    "office": 2369080000,
+    "support": 620990000,
+    "buildings": 2264270000,
+    "untraced": 5762850000
    },
-   "jobs": 107533,
+   "jobs": 106822,
    "low": 0,
-   "high": 41340800000
+   "high": 41067600000
   },
   {
    "id": "better-buying",
@@ -750,20 +750,20 @@
   {
    "id": "lean",
    "label": "The same care with less, in every way at once",
-   "saved": 406074000000,
+   "saved": 405963000000,
    "from": {
     "doctors": 76792500000,
-    "nurses": 58647100000,
-    "caregivers": 45561900000,
-    "office": 86877800000,
-    "support": 2608560000,
+    "nurses": 58618500000,
+    "caregivers": 45540000000,
+    "office": 86866200000,
+    "support": 2604670000,
     "suppliers": 56296500000,
-    "buildings": 9511390000,
-    "untraced": 69778200000
+    "buildings": 9497190000,
+    "untraced": 69747600000
    },
-   "jobs": 2138380,
+   "jobs": 2137780,
    "low": 131011000000,
-   "high": 810311000000
+   "high": 810117000000
   }
  ]
 }

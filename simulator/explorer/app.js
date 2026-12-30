@@ -1,6 +1,6 @@
 // The page: what the town and the money map share, and the switch between them.
 {
-  const { Dots, Lookup, MapView, Sections, TownView, UI } = globalThis;
+  const { Chapters, Dots, Lookup, MapView, Sections, TownView, UI } = globalThis;
   const { $, calm, el, GROUP, LAYERS, sim } = UI;
 
   const amountsToday = Dots.amountsUnder(sim);
@@ -20,6 +20,8 @@
     setPolicy,
     setYear,
     show,
+    /** Go to the town with a change or a year: { policy } or { year }. */
+    toTown: (change) => Chapters.toTown(page, change),
   };
   const views = { town: TownView.open(page), map: MapView.open(page) };
   let shown = 'town';
@@ -102,11 +104,13 @@
 
   Sections.fill(page);
   Lookup.fill();
+  Chapters.fill();
 
   // ---------- Start ----------
 
   /** `kept` is what the reader had chosen before the page reloaded itself, if anything. */
   function start(kept) {
+    if (kept?.place && !location.hash) location.hash = kept.place;
     if (YEARS.includes(kept?.year)) page.year = kept.year;
     for (const [id, view] of Object.entries(views)) view.load(kept?.[id]);
     Lookup.load(kept?.hospital);
@@ -141,6 +145,7 @@
   // When a new version is published, an open page reloads. This hands the reader's choices over.
   const hot = window.claude?.hot;
   hot?.snapshot(() => ({
+    place: location.hash,
     shown,
     playing,
     year: page.year,

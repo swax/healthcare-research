@@ -9,6 +9,7 @@ import {
   assignPlans,
   averageShare,
   bigBillTerms,
+  type Plan,
   type PlanMap,
   termsUnder,
   typicalYears,
@@ -46,6 +47,15 @@ export interface WorldOptions {
   seed?: number;
 }
 
+/** The plan that a policy gives to people who have no insurance today. */
+export const newPlan = (P: Params): Plan => {
+  const { coinsurance, deductible, max } = P.levers.newCoverage;
+  return {
+    ...{ employer: -1, selfInsured: false, insurer: 0, highDeductible: false },
+    ...{ coinsurance, deductible, max },
+  };
+};
+
 /** Whether somebody is in the plan for big bills: people with private insurance or none, or all. */
 export const inBigBills = (cov: CoverageMap, policy: Policy, i: number): boolean => {
   const main = cov.main[i]!;
@@ -75,10 +85,14 @@ export function expectedShares(
   const C = P.coverage;
   const { household, households } = pop;
   const { byAge, cv, mean } = C.typicalYear;
+  /** On an exchange whose plans follow income, people without insurance today get one like others. */
+  const joins = policy.coverUninsured === true && policy.exchange?.plans !== undefined;
   const isMember = (i: number): boolean =>
     policy.bigBills
       ? inBigBills(cov, policy, i)
-      : cov.main[i] === COV.employer || cov.main[i] === COV.nongroup;
+      : cov.main[i] === COV.employer ||
+        cov.main[i] === COV.nongroup ||
+        (joins && cov.main[i] === COV.uninsured);
   const members = new Uint8Array(households.n);
   const bills = new Float64Array(households.n);
   const squares = new Float64Array(households.n);
@@ -100,7 +114,7 @@ export function expectedShares(
     const home = { income: households.income[h]!, fpl: households.fpl[h]! };
     const terms = policy.bigBills
       ? bigBillTerms(policy.bigBills, home)
-      : termsUnder(plans.plans[plans.of[i]!]!, policy, home);
+      : termsUnder(plans.plans[plans.of[i]!] ?? newPlan(P), policy, home);
     const { allBills, coinsurance } = terms;
     const alone = members[h] === 1;
     const usual = priceLevel * mean * bills[h]!;
@@ -143,22 +157,31 @@ export function expectedShares(
 }
 
 /** It takes a pass over everyone, so it is found once for each world. */
-const needsOfInsured = new WeakMap<World, Float64Array>();
+const needsOfInsured = new WeakMap<World, InsuredNeeds>();
+interface InsuredNeeds {
+  employer: Float64Array;
+  own: Float64Array;
+}
 
-/** What all people with private insurance need of each kind of care in a year. */
-export function insuredNeeds(world: World): Float64Array {
+/**
+ * What all people with private insurance need of each kind of care in a year: those with an
+ * employer's plan, and those with one of their own.
+ */
+export function insuredNeeds(world: World): InsuredNeeds {
   const before = needsOfInsured.get(world);
   if (before) return before;
   const { cov, items, needs, pop } = world;
   const K = items.length;
   const medical = items.filter((x) => x.kind === 'service' || x.drug);
-  const units = new Float64Array(K);
+  const found = { employer: new Float64Array(K), own: new Float64Array(K) };
   for (let i = 0; i < pop.n; i++) {
-    if (cov.main[i] !== COV.employer && cov.main[i] !== COV.nongroup) continue;
+    const c = cov.main[i];
+    if (c !== COV.employer && c !== COV.nongroup) continue;
+    const units = c === COV.employer ? found.employer : found.own;
     for (const { index } of medical) units[index]! += needs.rate[i * K + index]!;
   }
-  needsOfInsured.set(world, units);
-  return units;
+  needsOfInsured.set(world, found);
+  return found;
 }
 
 export function buildWorld(params: Params, filings: Filings, options: WorldOptions = {}): World {

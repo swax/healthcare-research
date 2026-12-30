@@ -4,16 +4,21 @@ import { calibrate, targetsFor } from './accounts.ts';
 import { type Basics, whatCareIsMadeOf } from './basics.ts';
 import { compareBigBills } from './bigbills.ts';
 import { type ClaimsReport, readClaims } from './claims.ts';
+import { compareExchange } from './exchange.ts';
 import { pack, packClaims, packHospitals } from './explorer.ts';
 import { balances, type Flow } from './flows.ts';
+import { compareGermany, type Germany } from './germany.ts';
 import { worksAgainst } from './growth.ts';
 import { privateDollar } from './hospitals.ts';
+import { whoInsurersWorkFor } from './insurers.ts';
 import {
   allLevers,
   BIG_MARKET,
   LEAN_MARKET,
   type LeverResult,
   leversOf,
+  ONE_PRICE,
+  OPEN_MARKET,
   REPAIRED,
   SAY_NO,
   type Study,
@@ -45,7 +50,15 @@ import { recordYear, thenAndNow } from './then.ts';
 import { buildTown, type CareChange } from './town.ts';
 import { findPortrait, type Portrait, PORTRAITS, tracer } from './trace.ts';
 import { perPersonByCoverage, validate } from './validate.ts';
-import { runBigBills, runEarlierYear, runGrowth, runJobs, runLimits } from './worker.ts';
+import {
+  runBigBills,
+  runEarlierYear,
+  runExchange,
+  runGrowth,
+  runJobs,
+  runLimits,
+  runOpen,
+} from './worker.ts';
 import { buildWorld } from './world.ts';
 
 const RESULTS = new URL('../results/', import.meta.url);
@@ -55,15 +68,19 @@ const HELP = `Usage: npm run sim -- <command> [--agents N] [--seed N]
   today       where the money comes from and who ends up with it
   validate    how well the simulated country matches the real one
   why         why the US pays more: the gap split by price and by income
+  germany     the same care in Germany: what it costs, how much work is in it, and who pays what
   hospitals   what real hospitals report about their costs, profits and prices, and which moves first
   refuse      where nobody can say no to a price: patients at their limit, emergencies, sole sellers
+  insurers    who private insurers work for: what they keep of each kind of plan, and what moves it
   limits      what patients pay, and keep of a saving, if their yearly limit follows income
   bigbills    insurance for big bills only: what it saves, who pays, and at which price it works
+  exchange    no insurance through a job: what it costs, who pays more, and which rules it needs
+  open        any hospital in any state, and no insurance through a job: what it costs, and for whom
   basics      what care is made of: minutes, things and rooms, and what the same care could do without
   states      states that require a permit for a new hospital beside the others, and Medicaid's raises
   then        ${THEN} beside today: how much care, at what price, and who paid
   growth      what made spending grow since ${THEN}, and what it would take to get back
-  levers      50 policies: savings, winners, losers and uncertainty
+  levers      53 policies: savings, winners, losers and uncertainty
   trace [who] one simulated person's year (${PORTRAITS.map((p) => p.id).join(', ')}, or a number)
   calibrate   recompute the correction factors for the full population
   all         everything above, saved to simulator/results/ and to the page in simulator/explorer/
@@ -133,6 +150,8 @@ const why = (base: Study['base']): Why => ({
   dollar: privateDollar(base),
 });
 
+const germany = ({ base }: Study): Germany => compareGermany(base, labor, loadFilings());
+
 const basics = (study: Study): Basics =>
   whatCareIsMadeOf(study, loadFilings(), (s) => leversOf(s).filter((l) => l.group === 'lean'));
 
@@ -165,7 +184,7 @@ async function runLevers(o: Options): Promise<{
         agents: size,
         seed,
         repairs,
-        only: [REPAIRED, SAY_NO, BIG_MARKET, LEAN_MARKET],
+        only: [REPAIRED, SAY_NO, BIG_MARKET, LEAN_MARKET, ONE_PRICE, OPEN_MARKET],
       }),
     ),
     ...(Object.keys(STRUCTURAL) as Structural[]).flatMap((key) =>
@@ -211,14 +230,25 @@ async function main(): Promise<void> {
       const s = newStudy(o);
       return print.why(why(s.base));
     }
+    case 'germany':
+      return print.germany(germany(newStudy(o)));
     case 'hospitals':
       return print.hospitals(hospitals(), claims(), overTime);
     case 'refuse':
       return print.refuse(refusals(newStudy(o).base));
+    case 'insurers':
+      return print.insurers(whoInsurersWorkFor(newStudy(o).base), {
+        ...evidence.facts,
+        ...evidence.insurers,
+      });
     case 'limits':
       return print.limits(compareLimits(newStudy(o)));
     case 'bigbills':
       return print.bigBills(compareBigBills(newStudy(o)), evidence.bigBills);
+    case 'exchange':
+      return print.exchange(compareExchange(newStudy(o)));
+    case 'open':
+      return print.open(await runOpen(o, SIDE_AGENTS), evidence.open);
     case 'basics':
       return print.basics(basics(newStudy(o)));
     case 'states':
@@ -270,7 +300,9 @@ async function main(): Promise<void> {
     case 'all': {
       // The longest first, so that none is left over at the end.
       const running = Promise.all([
+        runOpen(o, SIDE_AGENTS),
         runBigBills(o),
+        runExchange(o),
         runLimits(o),
         runLevers(o),
         runGrowth(o, SIDE_AGENTS),
@@ -281,21 +313,33 @@ async function main(): Promise<void> {
         today: today(s),
         validation: validate(s.base, s.hospitals, s.flows, evidence),
         why: why(s.base),
+        germany: germany(s),
         hospitals: hospitals(),
         claims: claims(),
         states: states(),
         basics: basics(s),
         refuse: refusals(s.base),
+        insurers: whoInsurersWorkFor(s.base),
         portraits: Object.fromEntries(
           PORTRAITS.map((p) => [p.id, tracer(s.base)(findPortrait(s.base, p.id as Portrait))]),
         ),
       };
       const record = recordYear(s);
-      const [bigBills, limits, { results: levers, flows, care, ranges }, split, past] =
-        await running;
+      const [open, bigBills, exchange, limits, ran, split, past] = await running;
+      const { results: levers, flows, care, ranges } = ran;
       const growth = { ...split, against: worksAgainst(split.perPerson.now, levers) };
       const compared = thenAndNow(past, record);
-      const everything = { ...own, limits, bigBills, growth, levers, ranges, then: compared };
+      const everything = {
+        ...own,
+        limits,
+        bigBills,
+        exchange,
+        open,
+        growth,
+        levers,
+        ranges,
+        then: compared,
+      };
       for (const [name, data] of Object.entries(everything)) save(`${name}.json`, data);
       save(
         'REPORT.md',

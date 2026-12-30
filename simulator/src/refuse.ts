@@ -14,6 +14,7 @@
 // from the real hospitals around them. What counts as an emergency or as too large to leave out is a
 // judgement, so each part comes with a range.
 import { type Baseline, fitUnder } from './accounts.ts';
+import { EMERGENCIES, SHOPPABLE } from './care.ts';
 import { raw } from './load.ts';
 import type { MarketMap } from './markets.ts';
 import type { Params } from './params.ts';
@@ -21,7 +22,7 @@ import { type Policy, TODAY } from './policy.ts';
 import { makersPart } from './setters.ts';
 import { simulate } from './simulate.ts';
 import { PAYERS, SECTORS } from './types.ts';
-import { CHEAPER, groupOf, owedOn, sectorWeights, SHOPPABLE, YearSimulator } from './year.ts';
+import { CHEAPER, groupOf, owedOn, sectorWeights, YearSimulator } from './year.ts';
 
 export const REASONS = ['limit', 'emergency', 'maker', 'owner'] as const;
 export type Reason = (typeof REASONS)[number];
@@ -69,9 +70,6 @@ export interface Room {
   half: number;
   oneInsurer: number;
 }
-
-/** Always an emergency. Of hospital stays only some are. Births are counted apart from stays. */
-const EMERGENCIES: ReadonlySet<string> = new Set(['emergency', 'ambulance']);
 
 /** What the answer turns on: as assumed, and set so that the least or the most money is marked. */
 function views(P: Params['markets']['refuse']): {

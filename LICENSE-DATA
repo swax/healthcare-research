@@ -2,8 +2,9 @@ Data and documentation license
 ==============================
 
 The curated data model, derived figures, and written documentation in this
-repository — everything under `data/`, `docs/`, and `diagrams/`, plus the
-narrative portions of `README.md` — are licensed under the
+repository — everything under `data/`, `docs/`, and `diagrams/`, the inputs,
+results and text under `simulator/`, plus the narrative portions of
+`README.md` — are licensed under the
 
     Creative Commons Attribution 4.0 International (CC BY 4.0)
 
@@ -28,10 +29,13 @@ This license covers the curation, reconciliation, and derived figures in this
 repository only. The underlying publications and datasets cited throughout
 (CMS National Health Expenditure Accounts, BLS OEWS, MedPAC, MACPAC, KFF, AMA,
 ADA, NBER working papers, company 10-K filings, and others named in
-`data/graph.json` `sources`) remain under their original publishers' terms.
+`data/graph.json` `sources` and in `simulator/params/sources.json`) remain
+under their original publishers' terms. Averages taken from RAND's studies of
+hospital prices may only be used noncommercially.
 Source files are deliberately not redistributed here (see `references/` in
 `.gitignore`); each is cited with a link so it can be obtained from the
 publisher.
 
-The code in this repository (`src/`, `scripts/`, `test/`, and build
-configuration) is separately licensed under the MIT License — see `LICENSE`.
+The code in this repository (`src/`, `scripts/`, `test/`, the code in
+`simulator/`, and build configuration) is separately licensed under the MIT
+License — see `LICENSE`.

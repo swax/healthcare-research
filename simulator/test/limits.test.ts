@@ -219,7 +219,8 @@ test('what the page says about saying no in every way at once is true', () => {
   const [all, contracts] = [page(SAY_NO), page('open-contracts')];
   // "It saves about as much as a limit on prices, one between 1.5 and 2 times what Medicare pays."
   assert.ok(all.change < page('cap200').change && all.change > page('cap150').change);
-  for (const id of ['shop-around', 'oon-usual', 'careful-insurers', 'antitrust', 'transparency'])
+  const parts = ['shop-around', 'oon-usual', 'careful-insurers', 'antitrust', 'transparency'];
+  for (const id of [...parts, 'workers-choose'])
     assert.ok(all.change < page(id).change && page(id).change < 0, id);
   // "The White House expects four times as much, and Congress's budget office a quarter."
   between(contracts.low / contracts.change, 3.8, 4.2, 'four times as much');

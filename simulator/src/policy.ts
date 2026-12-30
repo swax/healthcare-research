@@ -1,10 +1,50 @@
 // The levers. A policy is a set of changes to the rules; anything left out stays as it is
 // today. Policies can be combined with `combine`.
 import type { End } from './flows.ts';
+import type { OwnPlans } from './plans.ts';
 import type { Sector } from './types.ts';
 
 /** What each kind of provider can do without, by who gets the money today. */
 export type Leaner = Partial<Record<Sector, Partial<Record<End, number>>>>;
+
+/**
+ * No contracts between insurers and hospitals or doctors. Patients go where they like, and every
+ * plan pays the same for the same care. What it costs at a place changes by these factors, from what
+ * private plans pay there on average today.
+ */
+export interface OpenDoors {
+  /** Care that patients can plan: tests, scans, many operations, and part of hospital stays. */
+  planned: number;
+  /** Emergencies. */
+  urgent: number;
+  /** Everything else: visits, births, infusions, therapy. */
+  other: number;
+  /**
+   * Whether patients owe what an emergency costs above today's price. It counts toward no deductible
+   * and no yearly limit.
+   */
+  patientOwes?: boolean;
+  /**
+   * Nobody has to pay more than the usual price in the state in an emergency. Hospitals that take
+   * less today move up to it by this share of the way.
+   */
+  emergencyRise?: number;
+  /**
+   * Each hospital names one price for all its private patients, whatever brings them. It picks the
+   * one that leaves it the most. `planned` and `other` are then what hospitals would ask of each of
+   * these two groups alone, and for hospitals `urgent` does not count.
+   */
+  onePrice?: {
+    /** Most that plans pay after an emergency, relative to what the hospital gets today. */
+    most: number;
+    /** How far hospitals go after what patients who cannot choose would bear: 1 is all the way. */
+    pull: number;
+    /** Share of care that patients get in another area even if all prices are alike. */
+    travel: number;
+    /** An owner without a rival in its area may not ask more than the usual price in the state. */
+    limitAlone?: boolean;
+  };
+}
 
 export interface Policy {
   id: string;
@@ -25,6 +65,7 @@ export interface Policy {
    * of their hospitals or none. Private prices change by these factors.
    */
   openContracts?: { hospital: number; physician: number };
+  openDoors?: OpenDoors;
   /** Every payer pays hospitals this multiple of Medicare. */
   uniformHospitalPrice?: number;
   /** Same price for the same outpatient service in a hospital or an office. */
@@ -46,6 +87,25 @@ export interface Policy {
   buyerDependence?: number;
   /** Insurers bargain as hard with an employer's money as they do with their own. */
   carefulInsurers?: boolean;
+  /**
+   * Employers hand over the money, and each worker picks an insurer. Prices in their plans move
+   * this far toward those in plans that people buy for themselves today, and the plans cost as much
+   * to run as those.
+   */
+  workersChoose?: number;
+  /**
+   * No insurance through a job. Employers pay out as wages what insurance costs them today, and
+   * everybody who has private insurance buys a plan on an exchange. `workersChoose` says what its
+   * plans pay for care, and `coverUninsured` whether everybody else has to buy one too.
+   */
+  exchange?: {
+    /** What insurers keep of a premium, for running the plans and as profit. */
+    load: number;
+    /** What plans leave to patients. Without it, people buy the plan they have today. */
+    plans?: OwnPlans;
+    /** Members of Medicare, Medicaid and the other programs join. Plans pay for them as for others. */
+    programs?: boolean;
+  };
 
   /** A quick clinic in every drugstore. Visits for simple problems move there. */
   quickClinics?: {
@@ -89,7 +149,10 @@ export interface Policy {
     /** Cap on growth in use that doctors and hospitals can physically supply. */
     supplyLimit: number;
   };
-  /** Uninsured people get a plan like the ones others buy for themselves, paid for by taxes. */
+  /**
+   * Uninsured people get a plan like the ones others buy for themselves. Taxes pay for it, unless
+   * there is an exchange, where they pay as everybody does.
+   */
   coverUninsured?: boolean;
 
   /** Employer-plan deductibles multiplied by this. */

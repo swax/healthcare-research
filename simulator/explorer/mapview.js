@@ -14,6 +14,7 @@ globalThis.MapView = (() => {
     el,
     heads,
     hideTip,
+    HOW,
     INK,
     LANES,
     LAYERS,
@@ -524,6 +525,8 @@ globalThis.MapView = (() => {
         const ends = [...sizeNow].filter(
           ([x]) => x.startsWith('end/') && x.split('/').length === 2,
         );
+        const ways = channels(amounts, ['people']);
+        const raises = ways.some((x) => x[0] === HOW['pay replaced by premiums'] && x[1] > 0);
         return panel.replaceChildren(
           el(
             'div',
@@ -533,11 +536,11 @@ globalThis.MapView = (() => {
             el(
               'p',
               {},
-              'Households pay nearly all of it in the end. Only a small part is a bill they see. The rest is taxes, and raises that turned into insurance premiums.',
+              `Households pay nearly all of it in the end. Only a small part is a bill they see. The rest is ${raises ? 'taxes, and raises that turned into insurance premiums' : 'taxes and insurance premiums'}.`,
             ),
             go('Follow a dot', anyDot),
           ),
-          bars('How households pay', channels(amounts, ['people']), 'var(--money)'),
+          bars('How households pay', ways, 'var(--money)'),
           bars('Who gets it in the end', named(ends.sort((a, b) => b[1] - a[1])), 'var(--sky)'),
         );
       }
@@ -574,7 +577,7 @@ globalThis.MapView = (() => {
               ? ` That is ${words(Math.abs(amount - was))} ${amount < was ? 'less' : 'more'} than today.`
               : '',
             copied / arriving > 0.02
-              ? ` ${pct(copied / arriving)} of it is copied from the national accounts because the model does not generate it.`
+              ? ` ${pct(copied / arriving)} of it is copied from the national accounts and not simulated.`
               : '',
           ),
           noted(note, was > 0 ? page.policy : null),
@@ -668,7 +671,7 @@ globalThis.MapView = (() => {
         if (sim.nodes[to][0] === 'end/untraced') lost += amounts[r];
       });
       return [
-        el('b', {}, 'Hollow dots are what the model does not explain. '),
+        el('b', {}, 'Hollow dots are what the simulation does not explain. '),
         `${words(copied)} is copied from the national accounts because no simulated person generates it, and ${words(lost)} leaves providers for services the data cannot trace.`,
       ];
     }
@@ -737,7 +740,7 @@ globalThis.MapView = (() => {
         rebuild();
       },
       resize() {
-        if (stage.clientWidth !== scene?.width) rebuild(false);
+        if (stage.clientWidth && stage.clientWidth !== scene?.width) rebuild(false);
       },
       /** Show the policy the page has chosen. */
       update() {

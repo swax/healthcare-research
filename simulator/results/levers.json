@@ -1,145 +1,145 @@
 [
  {
   "id": "cap200",
-  "label": "Cap private hospital prices at 2 x Medicare",
+  "label": "Cap private hospital prices at twice Medicare’s",
   "group": "prices",
   "basis": "model",
   "plain": "No private plan may pay a hospital more than twice what Medicare pays for the same service.",
-  "change": -102096000000,
-  "percent": -0.0207289,
+  "change": -104006000000,
+  "percent": -0.0211165,
   "households": {
-   "outOfPocket": -1981280000,
-   "workerPremiums": -22793100000,
-   "lostWages": -67970300000,
-   "ownPremiums": -9348720000,
-   "taxes": -0.000818253
+   "outOfPocket": -1771850000,
+   "workerPremiums": -25104900000,
+   "lostWages": -74864200000,
+   "ownPremiums": -2261560000,
+   "taxes": -0.00028801
   },
   "incomes": {
-   "insurers/running": -3634960000,
-   "insurers/profit": -562453000,
-   "doctors": -10544500000,
-   "nurses": -7972690000,
-   "caregivers": -6483820000,
-   "office": -4184790000,
-   "support": -963183000,
-   "suppliers": -7520030000,
-   "buildings": -3724920000,
-   "owners": -47248300000,
-   "untraced": -8977520000,
-   "drugCompanies": -276319000
+   "insurers/running": -8328390000,
+   "insurers/profit": -1288690000,
+   "doctors": -10027800000,
+   "nurses": -7662070000,
+   "caregivers": -6209930000,
+   "office": -4007770000,
+   "support": -926467000,
+   "suppliers": -7219010000,
+   "buildings": -3575700000,
+   "owners": -45869400000,
+   "untraced": -8627640000,
+   "drugCompanies": -259733000
   },
   "saved": 0,
-  "care": 0.00104292,
+  "care": 0.00111811,
   "careWhy": "because their part of the bill shrinks",
-  "careOffered": -0.0245321,
+  "careOffered": -0.0238055,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.180942,
-   "physician": -0.0000182228
+   "hospital": -0.175343,
+   "physician": -0.0000198153
   },
   "hospitals": {
-   "margin": 0.0208041,
-   "unitCost": -0.0363858,
-   "atRisk": 208,
+   "margin": 0.0217282,
+   "unitCost": -0.0352512,
+   "atRisk": 198,
    "atRiskRange": [
-    44,
-    322
+    43,
+    307
    ]
   }
  },
  {
   "id": "cap150",
-  "label": "Cap private hospital prices at 1.5 x Medicare",
+  "label": "Cap private hospital prices at 1.5 times Medicare’s",
   "group": "prices",
   "basis": "model",
-  "plain": "The same limit, set at one and a half times Medicare.",
-  "change": -204945000000,
-  "percent": -0.0416105,
+  "plain": "No private plan may pay a hospital more than one and a half times what Medicare pays for the same service.",
+  "change": -211625000000,
+  "percent": -0.0429668,
   "households": {
-   "outOfPocket": -5709890000,
-   "workerPremiums": -44895600000,
-   "lostWages": -133881000000,
-   "ownPremiums": -20455600000,
-   "taxes": -0.000818253
+   "outOfPocket": -5701650000,
+   "workerPremiums": -49579200000,
+   "lostWages": -147848000000,
+   "ownPremiums": -8493870000,
+   "taxes": -0.00028801
   },
   "incomes": {
-   "insurers/running": -7404150000,
-   "insurers/profit": -1145680000,
-   "doctors": -20768800000,
-   "nurses": -16111800000,
-   "caregivers": -13328400000,
-   "office": -8573820000,
-   "support": -1942490000,
-   "suppliers": -15318400000,
-   "buildings": -7566580000,
-   "owners": -93760200000,
-   "untraced": -18202900000,
-   "drugCompanies": -818790000
+   "insurers/running": -17433700000,
+   "insurers/profit": -2697590000,
+   "doctors": -19941800000,
+   "nurses": -15701100000,
+   "caregivers": -12952000000,
+   "office": -8329760000,
+   "support": -1894540000,
+   "suppliers": -14915400000,
+   "buildings": -7366350000,
+   "owners": -91844900000,
+   "untraced": -17739300000,
+   "drugCompanies": -805964000
   },
   "saved": 0,
-  "care": 0.00155224,
+  "care": 0.00170888,
   "careWhy": "because their part of the bill shrinks",
-  "careOffered": -0.0488751,
+  "careOffered": -0.0478387,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.348151,
-   "physician": -0.0000313001
+   "hospital": -0.339508,
+   "physician": -0.0000271105
   },
   "hospitals": {
-   "margin": -0.0126581,
-   "unitCost": -0.0728024,
-   "atRisk": 539,
+   "margin": -0.0112001,
+   "unitCost": -0.0714068,
+   "atRisk": 525,
    "atRiskRange": [
-    142,
-    797
+    140,
+    778
    ]
   }
  },
  {
   "id": "oon-cap",
-  "label": "Cap out-of-network hospital prices at 2 x Medicare",
+  "label": "A hospital without a contract gets at most twice Medicare’s price",
   "group": "prices",
   "basis": "model",
-  "plain": "Hospitals stay free to negotiate, but a hospital that refuses a contract can collect only twice Medicare.",
-  "change": -91347800000,
-  "percent": -0.0185466,
+  "plain": "Hospitals stay free to bargain. But if a hospital and an insurer cannot agree, the hospital can collect only twice what Medicare pays.",
+  "change": -92891200000,
+  "percent": -0.0188599,
   "households": {
-   "outOfPocket": -1729180000,
-   "workerPremiums": -20398700000,
-   "lostWages": -60830000000,
-   "ownPremiums": -8386950000,
-   "taxes": -0.000818253
+   "outOfPocket": -1531180000,
+   "workerPremiums": -22434800000,
+   "lostWages": -66901800000,
+   "ownPremiums": -2020400000,
+   "taxes": -0.00028801
   },
   "incomes": {
-   "insurers/running": -3253980000,
-   "insurers/profit": -503502000,
-   "doctors": -9435530000,
-   "nurses": -7110010000,
-   "caregivers": -5785410000,
-   "office": -3734460000,
-   "support": -858641000,
-   "suppliers": -6707680000,
-   "buildings": -3322280000,
-   "owners": -42390800000,
-   "untraced": -7998420000,
-   "drugCompanies": -244058000
+   "insurers/running": -7441970000,
+   "insurers/profit": -1151530000,
+   "doctors": -8929250000,
+   "nurses": -6813870000,
+   "caregivers": -5517880000,
+   "office": -3561280000,
+   "support": -824081000,
+   "suppliers": -6420810000,
+   "buildings": -3179060000,
+   "owners": -41133700000,
+   "untraced": -7673500000,
+   "drugCompanies": -241287000
   },
   "saved": 0,
-  "care": 0.000932332,
+  "care": 0.00102653,
   "careWhy": "because their part of the bill shrinks",
-  "careOffered": -0.0219581,
+  "careOffered": -0.0212806,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.162276,
-   "physician": -0.0000212275
+   "hospital": -0.157254,
+   "physician": -0.0000152647
   },
   "hospitals": {
-   "margin": 0.0240714,
-   "unitCost": -0.0324756,
-   "atRisk": 179,
+   "margin": 0.0249018,
+   "unitCost": -0.0314502,
+   "atRisk": 171,
    "atRiskRange": [
-    37,
-    269
+    36,
+    258
    ]
   }
  },
@@ -148,94 +148,94 @@
   "label": "A hospital without a contract gets the usual price in its state",
   "group": "prices",
   "basis": "model",
-  "plain": "The same rule without Medicare’s prices. If a hospital and an insurer cannot agree, the hospital collects what private plans in its state pay on average today.",
-  "change": -49170200000,
-  "percent": -0.00998315,
+  "plain": "If a hospital and an insurer cannot agree, the hospital collects what private plans in its state pay on average today. Medicare’s prices play no part.",
+  "change": -53159900000,
+  "percent": -0.0107932,
   "households": {
-   "outOfPocket": -353673000,
-   "workerPremiums": -11442800000,
-   "lostWages": -34122900000,
-   "ownPremiums": -3247930000,
-   "taxes": -0.000818253
+   "outOfPocket": -168380000,
+   "workerPremiums": -12606400000,
+   "lostWages": -37593000000,
+   "ownPremiums": -2789060000,
+   "taxes": -0.00028801
   },
   "incomes": {
-   "insurers/running": -1691690000,
-   "insurers/profit": -261763000,
-   "doctors": -4508140000,
-   "nurses": -3843620000,
-   "caregivers": -3152570000,
-   "office": -2028220000,
-   "support": -464218000,
-   "suppliers": -3643910000,
-   "buildings": -1799730000,
-   "owners": -23244100000,
-   "untraced": -4335200000,
-   "drugCompanies": -194050000
+   "insurers/running": -4305970000,
+   "insurers/profit": -666282000,
+   "doctors": -4547160000,
+   "nurses": -3935410000,
+   "caregivers": -3221510000,
+   "office": -2072100000,
+   "support": -475612000,
+   "suppliers": -3730380000,
+   "buildings": -1841440000,
+   "owners": -23714900000,
+   "untraced": -4439910000,
+   "drugCompanies": -206206000
   },
   "saved": 0,
-  "care": 0.000264797,
+  "care": 0.000266688,
   "careWhy": "",
-  "careOffered": -0.011737,
+  "careOffered": -0.0120556,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.0869324,
-   "physician": -0.0000117985
+   "hospital": -0.0892667,
+   "physician": -0.0000129207
   },
   "hospitals": {
-   "margin": 0.0365802,
-   "unitCost": -0.0170512,
-   "atRisk": 86,
+   "margin": 0.0362818,
+   "unitCost": -0.0174408,
+   "atRisk": 93,
    "atRiskRange": [
     18,
-    135
+    139
    ]
   }
  },
  {
   "id": "all-payer",
-  "label": "Every payer pays hospitals the same rate",
+  "label": "Every payer pays hospitals the same price",
   "group": "prices",
   "basis": "model",
   "plain": "One hospital price for Medicare, Medicaid and private plans, set so hospitals take in the same total as today.",
-  "change": -7297070000,
-  "percent": -0.00148154,
+  "change": -9881200000,
+  "percent": -0.0020062,
   "households": {
-   "outOfPocket": -11876900000,
-   "workerPremiums": -53592400000,
-   "lostWages": -159815000000,
-   "ownPremiums": 876762000,
-   "taxes": 217114000000
+   "outOfPocket": -12436900000,
+   "workerPremiums": -59350200000,
+   "lostWages": -176985000000,
+   "ownPremiums": 15869100000,
+   "taxes": 223025000000
   },
   "incomes": {
-   "insurers/running": -3582900000,
-   "insurers/profit": -617211000,
-   "doctors": -13842700000,
-   "nurses": 3165750000,
-   "caregivers": 855024000,
-   "office": 532731000,
-   "support": 456742000,
-   "suppliers": 2113600000,
-   "buildings": 1164000000,
-   "owners": -492061000,
-   "untraced": 3990070000,
-   "drugCompanies": -1037110000
+   "insurers/running": -7916110000,
+   "insurers/profit": -1381490000,
+   "doctors": -13067800000,
+   "nurses": 3337020000,
+   "caregivers": 1049340000,
+   "office": 661019000,
+   "support": 474792000,
+   "suppliers": 2290680000,
+   "buildings": 1254560000,
+   "owners": 301793000,
+   "untraced": 4168450000,
+   "drugCompanies": -1050450000
   },
   "saved": 0,
-  "care": -0.000277847,
+  "care": -0.000109842,
   "careWhy": "",
-  "careOffered": -0.00403877,
-  "moved": 76021759240,
+  "careOffered": -0.00324799,
+  "moved": 74667336637,
   "privatePrices": {
-   "hospital": -0.412526,
-   "physician": -0.0000240122
+   "hospital": -0.403373,
+   "physician": -0.0000201305
   },
   "hospitals": {
-   "margin": 0.0502239,
-   "unitCost": 0.00519794,
-   "atRisk": -391,
+   "margin": 0.0506909,
+   "unitCost": 0.00565262,
+   "atRisk": -394,
    "atRiskRange": [
-    -481,
-    -104
+    -484,
+    -108
    ]
   }
  },
@@ -245,45 +245,45 @@
   "group": "prices",
   "basis": "model",
   "plain": "Medicare gives up its price lists. It and the private Medicare plans pay hospitals and doctors today’s market price.",
-  "change": 553483000000,
-  "percent": 0.112375,
+  "change": 572456000000,
+  "percent": 0.116227,
   "households": {
-   "outOfPocket": -4903160000,
-   "workerPremiums": -95533200,
-   "lostWages": -284885000,
-   "ownPremiums": 97471100000,
-   "taxes": 461299000000
+   "outOfPocket": -6175200000,
+   "workerPremiums": -270.771,
+   "lostWages": -807.452,
+   "ownPremiums": 102516000000,
+   "taxes": 476118000000
   },
   "incomes": {
-   "insurers/running": 12323900000,
-   "insurers/profit": 1259800000,
-   "doctors": 82350400000,
-   "nurses": 42361600000,
-   "caregivers": 34020800000,
-   "office": 21932100000,
-   "support": 5134750000,
-   "suppliers": 39480800000,
-   "buildings": 19701400000,
-   "owners": 247301000000,
-   "untraced": 47620000000,
+   "insurers/running": 30699400000,
+   "insurers/profit": 3132420000,
+   "doctors": 82158900000,
+   "nurses": 42264000000,
+   "caregivers": 33926300000,
+   "office": 21864200000,
+   "support": 5124680000,
+   "suppliers": 39379300000,
+   "buildings": 19652200000,
+   "owners": 246727000000,
+   "untraced": 47530300000,
    "drugCompanies": 0
   },
   "saved": 0,
-  "care": -0.00835618,
+  "care": -0.00828045,
   "careWhy": "because their part of the bill grows",
-  "careOffered": 0.0269029,
+  "careOffered": 0.0270981,
   "moved": 0,
   "privatePrices": {
    "hospital": 0,
    "physician": 0
   },
   "hospitals": {
-   "margin": 0.165592,
-   "unitCost": 0.177569,
-   "atRisk": -906,
+   "margin": 0.16538,
+   "unitCost": 0.177185,
+   "atRisk": -905,
    "atRiskRange": [
-    -1002,
-    -379
+    -1000,
+    -377
    ]
   }
  },
@@ -293,45 +293,45 @@
   "group": "prices",
   "basis": "model",
   "plain": "Services that can safely be done in an office are paid the office price everywhere.",
-  "change": -63306100000,
-  "percent": -0.0128532,
+  "change": -66389700000,
+  "percent": -0.0134793,
   "households": {
-   "outOfPocket": -1835820000,
-   "workerPremiums": -9450270000,
-   "lostWages": -28181200000,
-   "ownPremiums": -9047540000,
-   "taxes": -14788300000
+   "outOfPocket": -1772420000,
+   "workerPremiums": -10516700000,
+   "lostWages": -31361300000,
+   "ownPremiums": -7457330000,
+   "taxes": -15279000000
   },
   "incomes": {
-   "insurers/running": -2108490000,
-   "insurers/profit": -305212000,
-   "doctors": -6932850000,
-   "nurses": -4988180000,
-   "caregivers": -4081840000,
-   "office": -2632680000,
-   "support": -601797000,
-   "suppliers": -4722310000,
-   "buildings": -2334750000,
-   "owners": -28766500000,
-   "untraced": -5612200000,
-   "drugCompanies": -216282000
+   "insurers/running": -5199610000,
+   "insurers/profit": -751948000,
+   "doctors": -6871830000,
+   "nurses": -4931150000,
+   "caregivers": -4036000000,
+   "office": -2602350000,
+   "support": -594990000,
+   "suppliers": -4671790000,
+   "buildings": -2308090000,
+   "owners": -28640700000,
+   "untraced": -5549060000,
+   "drugCompanies": -229170000
   },
   "saved": 0,
-  "care": 0.000883531,
+  "care": 0.000924303,
   "careWhy": "because their part of the bill shrinks",
-  "careOffered": -0.0151838,
+  "careOffered": -0.0151046,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.0800631,
-   "physician": -0.0000159364
+   "hospital": -0.0793147,
+   "physician": -0.0000146286
   },
   "hospitals": {
-   "margin": 0.0330589,
-   "unitCost": -0.0231591,
-   "atRisk": 219,
+   "margin": 0.0331368,
+   "unitCost": -0.0230608,
+   "atRisk": 220,
    "atRiskRange": [
     39,
-    340
+    341
    ]
   }
  },
@@ -341,45 +341,45 @@
   "group": "prices",
   "basis": "model",
   "plain": "No hospital system may hold more than 30% of its local market.",
-  "change": -14291700000,
-  "percent": -0.00290169,
+  "change": -15204500000,
+  "percent": -0.00308701,
   "households": {
-   "outOfPocket": -159097000,
-   "workerPremiums": -3138370000,
-   "lostWages": -9358780000,
-   "ownPremiums": -1632500000,
-   "taxes": -0.000818253
+   "outOfPocket": -101704000,
+   "workerPremiums": -3490080000,
+   "lostWages": -10407600000,
+   "ownPremiums": -1202130000,
+   "taxes": -0.00028801
   },
   "incomes": {
-   "insurers/running": -535133000,
-   "insurers/profit": -82803500,
-   "doctors": -1333970000,
-   "nurses": -1180910000,
-   "caregivers": -971729000,
-   "office": -623107000,
-   "support": -142801000,
-   "suppliers": -1118900000,
-   "buildings": -553218000,
-   "owners": -6353170000,
-   "untraced": -1335170000,
-   "drugCompanies": -57831000
+   "insurers/running": -1340600000,
+   "insurers/profit": -207436000,
+   "doctors": -1321900000,
+   "nurses": -1181370000,
+   "caregivers": -972665000,
+   "office": -623407000,
+   "support": -142877000,
+   "suppliers": -1119890000,
+   "buildings": -553490000,
+   "owners": -6341260000,
+   "untraced": -1336090000,
+   "drugCompanies": -60512700
   },
   "saved": 0,
-  "care": 0.0000680556,
+  "care": 0.0000616992,
   "careWhy": "",
-  "careOffered": -0.00341482,
+  "careOffered": -0.00342661,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.0254073,
-   "physician": -0.0000015836
+   "hospital": -0.0254443,
+   "physician": -0.00000217815
   },
   "hospitals": {
-   "margin": 0.0471601,
-   "unitCost": -0.00517149,
+   "margin": 0.0471679,
+   "unitCost": -0.00516106,
    "atRisk": 39,
    "atRiskRange": [
-    8,
-    68
+    9,
+    69
    ]
   }
  },
@@ -389,89 +389,89 @@
   "group": "prices",
   "basis": "imported",
   "plain": "A hospital system may not make an insurer take all of its hospitals or none, or forbid it to send patients to a cheaper place. The size of the effect lies between two official estimates that are far apart.",
-  "change": -7585330000,
-  "percent": -0.00154007,
+  "change": -8065920000,
+  "percent": -0.00163764,
   "households": {
-   "outOfPocket": -154776000,
-   "workerPremiums": -1623170000,
-   "lostWages": -4840380000,
-   "ownPremiums": -963996000,
-   "taxes": -0.000818253
+   "outOfPocket": -135797000,
+   "workerPremiums": -1815280000,
+   "lostWages": -5413250000,
+   "ownPremiums": -698593000,
+   "taxes": -0.00028801
   },
   "incomes": {
-   "insurers/running": -289013000,
-   "insurers/profit": -44720300,
-   "doctors": -1812600000,
-   "nurses": -516238000,
-   "caregivers": -467282000,
-   "office": -300882000,
-   "support": -60814100,
-   "suppliers": -503375000,
-   "buildings": -250292000,
-   "owners": -2733300000,
-   "untraced": -587335000,
-   "drugCompanies": -16476900
+   "insurers/running": -723262000,
+   "insurers/profit": -111914000,
+   "doctors": -1814820000,
+   "nurses": -514567000,
+   "caregivers": -464632000,
+   "office": -299066000,
+   "support": -60670000,
+   "suppliers": -501404000,
+   "buildings": -249240000,
+   "owners": -2720810000,
+   "untraced": -585381000,
+   "drugCompanies": -17149600
   },
   "saved": 0,
-  "care": 0.000091766,
+  "care": 0.0000918613,
   "careWhy": "",
-  "careOffered": -0.00186859,
+  "careOffered": -0.0018705,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.0106784,
-   "physician": -0.00324847
+   "hospital": -0.010679,
+   "physician": -0.00324751
   },
   "hospitals": {
-   "margin": 0.049357,
-   "unitCost": -0.00213474,
+   "margin": 0.0493647,
+   "unitCost": -0.0021252,
    "atRisk": 11,
    "atRiskRange": [
-    5,
+    6,
     16
    ]
   }
  },
  {
   "id": "transparency",
-  "label": "Full price transparency",
+  "label": "Make every price public",
   "group": "prices",
   "basis": "imported",
-  "plain": "Prices are public and comparable. The size of the effect is taken from CBO.",
-  "change": -2979790000,
-  "percent": -0.000604994,
+  "plain": "Prices are public and can be compared. The size of the effect is taken from Congress’s budget office (CBO).",
+  "change": -3167970000,
+  "percent": -0.0006432,
   "households": {
-   "outOfPocket": -29126800,
-   "workerPremiums": -649646000,
-   "lostWages": -1937280000,
-   "ownPremiums": -360741000,
-   "taxes": -0.000818253
+   "outOfPocket": -18889400,
+   "workerPremiums": -726792000,
+   "lostWages": -2167330000,
+   "ownPremiums": -251954000,
+   "taxes": -0.00028801
   },
   "incomes": {
-   "insurers/running": -113796000,
-   "insurers/profit": -17608200,
-   "doctors": -263299000,
-   "nurses": -235589000,
-   "caregivers": -189318000,
-   "office": -121835000,
-   "support": -28638500,
-   "suppliers": -220936000,
-   "buildings": -109661000,
-   "owners": -1400350000,
-   "untraced": -267942000,
-   "drugCompanies": -7817910
+   "insurers/running": -283945000,
+   "insurers/profit": -43936000,
+   "doctors": -263026000,
+   "nurses": -234760000,
+   "caregivers": -189086000,
+   "office": -121748000,
+   "support": -28509300,
+   "suppliers": -220420000,
+   "buildings": -109360000,
+   "owners": -1395320000,
+   "untraced": -266719000,
+   "drugCompanies": -8135840
   },
   "saved": 0,
-  "care": 0.0000359804,
+  "care": 0.0000349572,
   "careWhy": "",
-  "careOffered": -0.0007189,
+  "careOffered": -0.000720212,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.00551257,
-   "physician": -0.00000122085
+   "hospital": -0.00551867,
+   "physician": -9.25007e-7
   },
   "hospitals": {
-   "margin": 0.0501543,
-   "unitCost": -0.00108465,
+   "margin": 0.0501574,
+   "unitCost": -0.00108089,
    "atRisk": 8,
    "atRiskRange": [
     3,
@@ -485,45 +485,93 @@
   "group": "prices",
   "basis": "imported",
   "plain": "Most large employers pay the bills themselves and only rent an insurer’s contracts, so a high price costs the insurer nothing. Hospitals get about 8% more under such plans. Here the insurer bargains as hard as if it paid. The size of the gap is taken from a study in Massachusetts.",
-  "change": -25875300000,
-  "percent": -0.00525352,
+  "change": -28501000000,
+  "percent": -0.00578663,
   "households": {
-   "outOfPocket": -246902000,
-   "workerPremiums": -6506680000,
-   "lostWages": -19403200000,
-   "ownPremiums": 284538000,
-   "taxes": -0.000818253
+   "outOfPocket": -150185000,
+   "workerPremiums": -7089620000,
+   "lostWages": -21141600000,
+   "ownPremiums": -116647000,
+   "taxes": -0.00028801
   },
   "incomes": {
-   "insurers/running": -736671000,
-   "insurers/profit": -113988000,
-   "doctors": -2461090000,
-   "nurses": -2124320000,
-   "caregivers": -1762300000,
-   "office": -1130580000,
-   "support": -256271000,
-   "suppliers": -2014800000,
-   "buildings": -997933000,
-   "owners": -11782300000,
-   "untraced": -2400290000,
-   "drugCompanies": -91730400
+   "insurers/running": -1902460000,
+   "insurers/profit": -294376000,
+   "doctors": -2564590000,
+   "nurses": -2234380000,
+   "caregivers": -1847270000,
+   "office": -1185000000,
+   "support": -269807000,
+   "suppliers": -2117900000,
+   "buildings": -1048450000,
+   "owners": -12409100000,
+   "untraced": -2525440000,
+   "drugCompanies": -99253200
   },
   "saved": 0,
-  "care": 0.0000962402,
+  "care": 0.000111544,
   "careWhy": "",
-  "careOffered": -0.0062567,
+  "careOffered": -0.00662204,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.0460214,
-   "physician": -0.0000123601
+   "hospital": -0.0488445,
+   "physician": -0.0000135108
   },
   "hospitals": {
-   "margin": 0.0438186,
-   "unitCost": -0.00927478,
-   "atRisk": 61,
+   "margin": 0.0434303,
+   "unitCost": -0.0097737,
+   "atRisk": 65,
    "atRiskRange": [
-    10,
-    104
+    11,
+    108
+   ]
+  }
+ },
+ {
+  "id": "workers-choose",
+  "label": "Workers choose their own insurer, with their employer’s money",
+  "group": "prices",
+  "basis": "imported",
+  "plain": "Employers still pay their part, but each worker picks the insurer, as people without employer insurance do. Insurers then have to win over the worker, not the employer. Plans that people buy for themselves pay doctors 7% less than employers’ plans and hospitals 13% to 26% less, partly because fewer of them take such plans. They also cost more to run. Here employers’ plans go most of that way.",
+  "change": -63986400000,
+  "percent": -0.0129913,
+  "households": {
+   "outOfPocket": -2176180000,
+   "workerPremiums": -15349300000,
+   "lostWages": -45772400000,
+   "ownPremiums": -685569000,
+   "taxes": -0.00028801
+  },
+  "incomes": {
+   "insurers/running": 48417500000,
+   "insurers/profit": 7491850000,
+   "doctors": -27488300000,
+   "nurses": -8838690000,
+   "caregivers": -7979370000,
+   "office": -5126870000,
+   "support": -1042360000,
+   "suppliers": -8654350000,
+   "buildings": -4277370000,
+   "owners": -45950100000,
+   "untraced": -10014600000,
+   "drugCompanies": -520695000
+  },
+  "saved": 0,
+  "care": 0.00100829,
+  "careWhy": "because their part of the bill shrinks",
+  "careOffered": -0.0309844,
+  "moved": 0,
+  "privatePrices": {
+   "hospital": -0.181466,
+   "physician": -0.0440534
+  },
+  "hospitals": {
+   "margin": 0.0218535,
+   "unitCost": -0.0367726,
+   "atRisk": 273,
+   "atRiskRange": [
+    53,
+    415
    ]
   }
  },
@@ -533,137 +581,137 @@
   "group": "prices",
   "basis": "imported",
   "plain": "Private plans pay one set price for scans, lab tests and planned procedures. Patients who choose a more expensive place pay the difference, so sellers have to compete. The size of the effect is taken from firms that tried it.",
-  "change": -67860200000,
-  "percent": -0.0137778,
+  "change": -71767400000,
+  "percent": -0.0145711,
   "households": {
-   "outOfPocket": -3369980000,
-   "workerPremiums": -14189600000,
-   "lostWages": -42314100000,
-   "ownPremiums": -7983490000,
-   "taxes": -0.000818253
+   "outOfPocket": -3469950000,
+   "workerPremiums": -15727800000,
+   "lostWages": -46901000000,
+   "ownPremiums": -5665710000,
+   "taxes": -0.00028801
   },
   "incomes": {
-   "insurers/running": -2492930000,
-   "insurers/profit": -385742000,
-   "doctors": -29371200000,
-   "nurses": -3372930000,
-   "caregivers": -3333830000,
-   "office": -2258930000,
-   "support": -365563000,
-   "suppliers": -3497000000,
-   "buildings": -1695800000,
-   "owners": -17423600000,
-   "untraced": -3385360000,
-   "drugCompanies": -274257000
+   "insurers/running": -6190410000,
+   "insurers/profit": -957870000,
+   "doctors": -29453100000,
+   "nurses": -3307740000,
+   "caregivers": -3265440000,
+   "office": -2211090000,
+   "support": -358926000,
+   "suppliers": -3430730000,
+   "buildings": -1662120000,
+   "owners": -17317500000,
+   "untraced": -3325090000,
+   "drugCompanies": -284431000
   },
   "saved": 0,
-  "care": 0.00156101,
+  "care": 0.00164368,
   "careWhy": "because their part of the bill shrinks",
-  "careOffered": -0.0176131,
+  "careOffered": -0.0175285,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.0723039,
-   "physician": -0.0570392
+   "hospital": -0.0715666,
+   "physician": -0.056949
   },
   "hospitals": {
-   "margin": 0.0403626,
-   "unitCost": -0.0136694,
-   "atRisk": 104,
+   "margin": 0.0404229,
+   "unitCost": -0.0135923,
+   "atRisk": 106,
    "atRiskRange": [
     16,
-    140
+    143
    ]
   }
  },
  {
   "id": "physician-cap",
-  "label": "Cap private physician fees at 1.25 x Medicare",
+  "label": "Cap private doctor fees at 1.25 times Medicare’s",
   "group": "fees",
   "basis": "model",
   "plain": "No private plan may pay a doctor or clinic more than one and a quarter times what Medicare pays for the same service.",
-  "change": -60068600000,
-  "percent": -0.0121959,
+  "change": -61923200000,
+  "percent": -0.0125724,
   "households": {
-   "outOfPocket": -3538110000,
-   "workerPremiums": -12482700000,
-   "lostWages": -37224000000,
-   "ownPremiums": -6820750000,
-   "taxes": -0.000818253
+   "outOfPocket": -3669190000,
+   "workerPremiums": -13758500000,
+   "lostWages": -41028600000,
+   "ownPremiums": -3463950000,
+   "taxes": -0.00028801
   },
   "incomes": {
-   "insurers/running": -2182630000,
-   "insurers/profit": -337728000,
-   "doctors": -43801000000,
-   "nurses": -1434240000,
-   "caregivers": -2730910000,
-   "office": -1856040000,
-   "support": -144199000,
-   "suppliers": -2068070000,
-   "buildings": -1060340000,
-   "owners": -752006000,
-   "untraced": -3525360000,
-   "drugCompanies": -173062000
+   "insurers/running": -5181540000,
+   "insurers/profit": -801763000,
+   "doctors": -42773200000,
+   "nurses": -1367490000,
+   "caregivers": -2604710000,
+   "office": -1766880000,
+   "support": -138570000,
+   "suppliers": -1972840000,
+   "buildings": -1011830000,
+   "owners": -729370000,
+   "untraced": -3398000000,
+   "drugCompanies": -173996000
   },
   "saved": 0,
-  "care": 0.0016061,
+  "care": 0.00162399,
   "careWhy": "because their part of the bill shrinks",
-  "careOffered": -0.0164745,
+  "careOffered": -0.016017,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.0000234544,
-   "physician": -0.115211
+   "hospital": -0.0000337506,
+   "physician": -0.111622
   },
   "hospitals": {
-   "margin": 0.0508138,
-   "unitCost": -0.000255476,
+   "margin": 0.0508157,
+   "unitCost": -0.000252228,
    "atRisk": 3,
    "atRiskRange": [
-    0,
+    1,
     3
    ]
   }
  },
  {
   "id": "more-doctors",
-  "label": "10% more clinicians",
+  "label": "10% more doctors and nurse practitioners",
   "group": "fees",
   "basis": "assumed",
-  "plain": "More residencies and wider roles for nurse practitioners.",
-  "change": -26325400000,
-  "percent": -0.0053449,
+  "plain": "More training places for doctors, and wider roles for nurse practitioners.",
+  "change": -28120000000,
+  "percent": -0.00570928,
   "households": {
-   "outOfPocket": -1440380000,
-   "workerPremiums": -5445700000,
-   "lostWages": -16239300000,
-   "ownPremiums": -3196930000,
-   "taxes": -0.000818253
+   "outOfPocket": -1530740000,
+   "workerPremiums": -6035220000,
+   "lostWages": -17997300000,
+   "ownPremiums": -2553740000,
+   "taxes": -0.00028801
   },
   "incomes": {
-   "insurers/running": -970989000,
-   "insurers/profit": -150245000,
-   "doctors": -19745900000,
-   "nurses": -654558000,
-   "caregivers": -1298250000,
-   "office": -833095000,
-   "support": -52615000,
-   "suppliers": -905330000,
-   "buildings": -452900000,
-   "owners": -375229000,
-   "untraced": -801518000,
-   "drugCompanies": -81773100
+   "insurers/running": -2454900000,
+   "insurers/profit": -379857000,
+   "doctors": -19905600000,
+   "nurses": -644231000,
+   "caregivers": -1275930000,
+   "office": -817376000,
+   "support": -52028300,
+   "suppliers": -890442000,
+   "buildings": -445149000,
+   "owners": -375701000,
+   "untraced": -790043000,
+   "drugCompanies": -85799800
   },
   "saved": 0,
-  "care": 0.000615019,
+  "care": 0.000648104,
   "careWhy": "because their part of the bill shrinks",
-  "careOffered": 0.000606405,
+  "careOffered": 0.000640359,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.0000286411,
-   "physician": -0.0499948
+   "hospital": -0.0000292924,
+   "physician": -0.0499934
   },
   "hospitals": {
-   "margin": 0.0508891,
-   "unitCost": -0.000152279,
+   "margin": 0.0508871,
+   "unitCost": -0.00015467,
    "atRisk": 3,
    "atRiskRange": [
     0,
@@ -673,45 +721,45 @@
  },
  {
   "id": "fees-measured",
-  "label": "Set doctor fees by measured time, without the AMA committee",
+  "label": "Set doctor fees by measured time, without the AMA’s committee",
   "group": "fees",
   "basis": "assumed",
-  "plain": "Medicare stops asking the AMA’s committee what each service is worth and measures the work instead. Visits gain 10%. Procedures, scans and tests lose as many dollars, because the law keeps Medicare’s total the same. Private plans follow most of the way.",
-  "change": 5209210000,
-  "percent": 0.00105764,
+  "plain": "Medicare stops asking a committee of the American Medical Association what each service is worth, and measures the work instead. Visits gain 10%. Procedures, scans and tests lose as many dollars, because the law keeps Medicare’s total the same. Private plans follow most of the way.",
+  "change": 5479640000,
+  "percent": 0.00111254,
   "households": {
-   "outOfPocket": -554360000,
-   "workerPremiums": 987299000,
-   "lostWages": 2944170000,
-   "ownPremiums": 569885000,
-   "taxes": 1265210000
+   "outOfPocket": -590418000,
+   "workerPremiums": 1087370000,
+   "lostWages": 3242590000,
+   "ownPremiums": 427612000,
+   "taxes": 1315490000
   },
   "incomes": {
-   "insurers/running": 204826000,
-   "insurers/profit": 36965100,
-   "doctors": 3707400000,
-   "nurses": 269934000,
-   "caregivers": 151668000,
-   "office": 263087000,
-   "support": 10926800,
-   "suppliers": 344826000,
-   "buildings": 137459000,
-   "owners": 77907000,
-   "untraced": 295238,
-   "drugCompanies": 6916520
+   "insurers/running": 521066000,
+   "insurers/profit": 93808700,
+   "doctors": 3712200000,
+   "nurses": 255533000,
+   "caregivers": 124394000,
+   "office": 244076000,
+   "support": 10098400,
+   "suppliers": 323843000,
+   "buildings": 127807000,
+   "owners": 72763800,
+   "untraced": -6945360,
+   "drugCompanies": 4001180
   },
   "saved": 0,
-  "care": 0.000475615,
+  "care": 0.000432399,
   "careWhy": "",
-  "careOffered": 0.00117835,
-  "moved": 28040150997,
+  "careOffered": 0.00116028,
+  "moved": 28162672677,
   "privatePrices": {
-   "hospital": 0.00000965854,
-   "physician": 0.00376238
+   "hospital": 0.0000111038,
+   "physician": 0.00397718
   },
   "hospitals": {
-   "margin": 0.0510141,
-   "unitCost": 0.0000193048,
+   "margin": 0.0510136,
+   "unitCost": 0.000018582,
    "atRisk": 0,
    "atRiskRange": [
     0,
@@ -725,42 +773,42 @@
   "group": "fees",
   "basis": "assumed",
   "plain": "Medicare pays 10% less for procedures, scans and tests and does not raise other fees in return. Private plans follow most of the way.",
-  "change": -24359500000,
-  "percent": -0.00494577,
+  "change": -25696300000,
+  "percent": -0.00521718,
   "households": {
-   "outOfPocket": -1067050000,
-   "workerPremiums": -2716790000,
-   "lostWages": -8101610000,
-   "ownPremiums": -3015440000,
-   "taxes": -9455630000
+   "outOfPocket": -1078990000,
+   "workerPremiums": -3018700000,
+   "lostWages": -9001920000,
+   "ownPremiums": -2810100000,
+   "taxes": -9783580000
   },
   "incomes": {
-   "insurers/running": -734954000,
-   "insurers/profit": -110559000,
-   "doctors": -19557400000,
-   "nurses": -590317000,
-   "caregivers": -899817000,
-   "office": -698611000,
-   "support": -34908400,
-   "suppliers": -791086000,
-   "buildings": -366163000,
-   "owners": -261115000,
-   "untraced": -269404000,
-   "drugCompanies": -42155900
+   "insurers/running": -1851450000,
+   "insurers/profit": -278573000,
+   "doctors": -19634000000,
+   "nurses": -585982000,
+   "caregivers": -891255000,
+   "office": -691215000,
+   "support": -34891300,
+   "suppliers": -784370000,
+   "buildings": -362992000,
+   "owners": -264222000,
+   "untraced": -270249000,
+   "drugCompanies": -44121300
   },
   "saved": 0,
-  "care": 0.000624997,
+  "care": 0.000625922,
   "careWhy": "because their part of the bill shrinks",
-  "careOffered": -0.00665601,
+  "careOffered": -0.00666667,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.0000351782,
-   "physician": -0.0264774
+   "hospital": -0.000038488,
+   "physician": -0.0264279
   },
   "hospitals": {
-   "margin": 0.0509338,
-   "unitCost": -0.0000908713,
-   "atRisk": 1,
+   "margin": 0.0509312,
+   "unitCost": -0.0000941515,
+   "atRisk": 2,
    "atRiskRange": [
     0,
     3
@@ -772,34 +820,34 @@
   "label": "No official doctor fees: Medicare pays the market price",
   "group": "fees",
   "basis": "model",
-  "plain": "Medicare gives up its fee schedule and pays doctors what private plans have negotiated for the same service.",
-  "change": 71181400000,
-  "percent": 0.0144521,
+  "plain": "Medicare gives up its list of fees and pays doctors what private plans have negotiated for the same service.",
+  "change": 73754800000,
+  "percent": 0.0149746,
   "households": {
-   "outOfPocket": 2045200000,
-   "workerPremiums": -22428800,
-   "lostWages": -66884000,
-   "ownPremiums": 14169100000,
-   "taxes": 55059400000
+   "outOfPocket": 1775180000,
+   "workerPremiums": 1.45697,
+   "lostWages": 4.34448,
+   "ownPremiums": 15079800000,
+   "taxes": 56902800000
   },
   "incomes": {
-   "insurers/running": 1726830000,
-   "insurers/profit": 188204000,
-   "doctors": 57647700000,
-   "nurses": 1539850000,
-   "caregivers": 3272610000,
-   "office": 2163610000,
-   "support": 87647900,
-   "suppliers": 2189820000,
-   "buildings": 1081090000,
-   "owners": 442917000,
-   "untraced": 844120000,
+   "insurers/running": 4291470000,
+   "insurers/profit": 466550000,
+   "doctors": 57513600000,
+   "nurses": 1518680000,
+   "caregivers": 3240160000,
+   "office": 2137080000,
+   "support": 86612800,
+   "suppliers": 2160770000,
+   "buildings": 1067750000,
+   "owners": 437575000,
+   "untraced": 837509000,
    "drugCompanies": 0
   },
   "saved": 0,
-  "care": -0.00203551,
+  "care": -0.00201689,
   "careWhy": "because their part of the bill grows",
-  "careOffered": 0.0143944,
+  "careOffered": 0.0144402,
   "moved": 0,
   "privatePrices": {
    "hospital": 0,
@@ -807,7 +855,7 @@
   },
   "hospitals": {
    "margin": 0.0510039,
-   "unitCost": 0.00000527479,
+   "unitCost": 0.00000526677,
    "atRisk": 0,
    "atRiskRange": [
     0,
@@ -821,41 +869,41 @@
   "group": "simple",
   "basis": "imported",
   "plain": "Visits for sore throats, rashes and other simple problems move from doctors’ offices and emergency rooms to walk-in clinics run by nurse practitioners, which cost a third less. Because the clinics are so easy to reach, people also go more often. The size of both effects is taken from published studies.",
-  "change": 12368900000,
-  "percent": 0.0025113,
+  "change": 13046400000,
+  "percent": 0.00264883,
   "households": {
-   "outOfPocket": 3757860000,
-   "workerPremiums": 1315530000,
-   "lostWages": 3922970000,
-   "ownPremiums": 1099000000,
-   "taxes": 2276580000
+   "outOfPocket": 3686220000,
+   "workerPremiums": 1497670000,
+   "lostWages": 4466130000,
+   "ownPremiums": 1058190000,
+   "taxes": 2341150000
   },
   "incomes": {
-   "insurers/running": 287067000,
-   "insurers/profit": 42633000,
-   "doctors": -10382000000,
-   "nurses": 14942900000,
-   "caregivers": 894556000,
-   "office": 7627670000,
-   "support": -325715000,
-   "suppliers": -2376830000,
-   "buildings": 5287150000,
-   "owners": -979983000,
-   "untraced": -2645530000,
+   "insurers/running": 749970000,
+   "insurers/profit": 111578000,
+   "doctors": -10438500000,
+   "nurses": 15038100000,
+   "caregivers": 913315000,
+   "office": 7683000000,
+   "support": -327251000,
+   "suppliers": -2378950000,
+   "buildings": 5323270000,
+   "owners": -966349000,
+   "untraced": -2658760000,
    "drugCompanies": 0
   },
   "saved": 0,
-  "care": 0.011374,
+  "care": 0.0114696,
   "careWhy": "because the clinics are so easy to reach",
-  "careOffered": 0.0113718,
-  "moved": 37328988414,
+  "careOffered": 0.0114704,
+  "moved": 37727172290,
   "privatePrices": {
-   "hospital": 0.0000272636,
-   "physician": -0.0000202527
+   "hospital": 0.0000172531,
+   "physician": -0.0000190588
   },
   "hospitals": {
-   "margin": 0.0510967,
-   "unitCost": 0.000113821,
+   "margin": 0.0511082,
+   "unitCost": 0.000129226,
    "atRisk": 0,
    "atRiskRange": [
     0,
@@ -869,41 +917,41 @@
   "group": "simple",
   "basis": "imported",
   "plain": "Every state lets nurse practitioners, physician assistants and pharmacists treat what they are trained for. They are paid 85% of a doctor’s fee for a visit, as in Medicare today.",
-  "change": -11986800000,
-  "percent": -0.00243371,
+  "change": -12655800000,
+  "percent": -0.00256953,
   "households": {
-   "outOfPocket": -340411000,
-   "workerPremiums": -1399160000,
-   "lostWages": -4172360000,
-   "ownPremiums": -1593530000,
-   "taxes": -4478340000
+   "outOfPocket": -336746000,
+   "workerPremiums": -1555900000,
+   "lostWages": -4639780000,
+   "ownPremiums": -1486170000,
+   "taxes": -4634150000
   },
   "incomes": {
-   "insurers/running": -374082000,
-   "insurers/profit": -56690200,
-   "doctors": -30810100000,
-   "nurses": 19089900000,
-   "caregivers": 78902500,
-   "office": 73803800,
-   "support": -750659,
-   "suppliers": 67013300,
-   "buildings": 29903500,
-   "owners": -45707900,
-   "untraced": -23085400,
-   "drugCompanies": -12835600
+   "insurers/running": -946667000,
+   "insurers/profit": -143499000,
+   "doctors": -30889600000,
+   "nurses": 19146600000,
+   "caregivers": 84064900,
+   "office": 78051400,
+   "support": -746234,
+   "suppliers": 70888700,
+   "buildings": 31708100,
+   "owners": -46580700,
+   "untraced": -23512000,
+   "drugCompanies": -13416500
   },
   "saved": 0,
-  "care": 0.00018172,
+  "care": 0.000194093,
   "careWhy": "",
-  "careOffered": 0.000163268,
+  "careOffered": 0.000174986,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.0000463434,
-   "physician": -0.0119619
+   "hospital": -0.0000459561,
+   "physician": -0.0120377
   },
   "hospitals": {
-   "margin": 0.0509661,
-   "unitCost": -0.0000462369,
+   "margin": 0.0509652,
+   "unitCost": -0.0000474349,
    "atRisk": 0,
    "atRiskRange": [
     0,
@@ -917,137 +965,137 @@
   "group": "simple",
   "basis": "assumed",
   "plain": "The most there is to save. Every simple visit, test, scan and small operation is done in the cheapest place that is safe and is paid what it costs there, and nobody uses more of it.",
-  "change": -201456000000,
-  "percent": -0.0409021,
+  "change": -211263000000,
+  "percent": -0.0428932,
   "households": {
-   "outOfPocket": -7541390000,
-   "workerPremiums": -30064500000,
-   "lostWages": -89653900000,
-   "ownPremiums": -23105400000,
-   "taxes": -51087700000
+   "outOfPocket": -7569830000,
+   "workerPremiums": -33365200000,
+   "lostWages": -99496600000,
+   "ownPremiums": -17944100000,
+   "taxes": -52884400000
   },
   "incomes": {
-   "insurers/running": -6570840000,
-   "insurers/profit": -1017430000,
-   "doctors": -79104400000,
-   "nurses": -6080390000,
-   "caregivers": -12321000000,
-   "office": -10837500000,
-   "support": -1496880000,
-   "suppliers": -14470200000,
-   "buildings": -4103280000,
-   "owners": -51441600000,
-   "untraced": -13477300000,
-   "drugCompanies": -532101000
+   "insurers/running": -16216800000,
+   "insurers/profit": -2511030000,
+   "doctors": -78961300000,
+   "nurses": -5891130000,
+   "caregivers": -12167800000,
+   "office": -10745100000,
+   "support": -1483210000,
+   "suppliers": -14329300000,
+   "buildings": -4012470000,
+   "owners": -51050200000,
+   "untraced": -13343900000,
+   "drugCompanies": -547771000
   },
   "saved": 0,
-  "care": 0.00242071,
+  "care": 0.00250597,
   "careWhy": "because their part of the bill shrinks",
-  "careOffered": 0.00236822,
-  "moved": 16815641748,
+  "careOffered": 0.00245783,
+  "moved": 17046210932,
   "privatePrices": {
-   "hospital": -0.136446,
-   "physician": -0.106615
+   "hospital": -0.134411,
+   "physician": -0.105667
   },
   "hospitals": {
-   "margin": 0.0188442,
-   "unitCost": -0.0410456,
-   "atRisk": 395,
+   "margin": 0.0191063,
+   "unitCost": -0.0407273,
+   "atRisk": 393,
    "atRiskRange": [
     83,
-    602
+    601
    ]
   }
  },
  {
   "id": "brand-halfway",
-  "label": "Brand-drug prices halfway to other countries",
+  "label": "Brand-name drug prices halfway to other countries",
   "group": "drugs",
   "basis": "model",
-  "plain": "US brand-drug prices move half the distance to the average of other wealthy countries, for everyone.",
-  "change": -105656000000,
-  "percent": -0.0214516,
+  "plain": "What Americans pay for brand-name drugs moves half the distance to the average of other countries.",
+  "change": -111726000000,
+  "percent": -0.0226839,
   "households": {
-   "outOfPocket": -3681330000,
-   "workerPremiums": -10001500000,
-   "lostWages": -29825100000,
-   "ownPremiums": -17553100000,
-   "taxes": -44592100000
+   "outOfPocket": -3650180000,
+   "workerPremiums": -11097800000,
+   "lostWages": -33094200000,
+   "ownPremiums": -17048300000,
+   "taxes": -46832200000
   },
   "incomes": {
-   "insurers/running": -3787380000,
-   "insurers/profit": -529790000,
-   "doctors": -1299230000,
-   "nurses": -522494000,
-   "caregivers": -730592000,
-   "office": -455187000,
-   "support": -52747000,
-   "suppliers": 1491510000,
-   "buildings": -297108000,
-   "owners": 202685000,
-   "untraced": -545982000,
-   "drugCompanies": -99126900000
+   "insurers/running": -9473470000,
+   "insurers/profit": -1325250000,
+   "doctors": -1327820000,
+   "nurses": -530507000,
+   "caregivers": -742252000,
+   "office": -462660000,
+   "support": -53478000,
+   "suppliers": 1542500000,
+   "buildings": -301721000,
+   "owners": 221996000,
+   "untraced": -552414000,
+   "drugCompanies": -98717600000
   },
   "saved": 0,
-  "care": 0.00231601,
+  "care": 0.00235915,
   "careWhy": "because their part of the bill shrinks",
-  "careOffered": 0.00229281,
+  "careOffered": 0.00233734,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.00000378049,
-   "physician": -0.0000217435
+   "hospital": -0.00000450148,
+   "physician": -0.0000198957
   },
   "hospitals": {
-   "margin": 0.050696,
-   "unitCost": -0.000417016,
+   "margin": 0.0506943,
+   "unitCost": -0.0004187,
    "atRisk": 3,
    "atRiskRange": [
-    1,
+    3,
     4
    ]
   }
  },
  {
   "id": "brand-peers",
-  "label": "Brand-drug prices at the level of other countries",
+  "label": "Brand-name drug prices at the level of other countries",
   "group": "drugs",
   "basis": "model",
-  "plain": "Everyone in the US pays what other wealthy countries pay for brand drugs.",
-  "change": -221520000000,
-  "percent": -0.0449757,
+  "plain": "Everyone in the US pays what other countries pay for brand-name drugs.",
+  "change": -234713000000,
+  "percent": -0.0476544,
   "households": {
-   "outOfPocket": -7761430000,
-   "workerPremiums": -22008800000,
-   "lostWages": -65631500000,
-   "ownPremiums": -35759200000,
-   "taxes": -90356000000
+   "outOfPocket": -7692220000,
+   "workerPremiums": -24415300000,
+   "lostWages": -72807700000,
+   "ownPremiums": -34885300000,
+   "taxes": -94909700000
   },
   "incomes": {
-   "insurers/running": -7973000000,
-   "insurers/profit": -1117910000,
-   "doctors": -2753250000,
-   "nurses": -1224610000,
-   "caregivers": -1617160000,
-   "office": -1011450000,
-   "support": -127441000,
-   "suppliers": 2086390000,
-   "buildings": -681331000,
-   "owners": -147097000,
-   "untraced": -1326460000,
-   "drugCompanies": -205624000000
+   "insurers/running": -19985500000,
+   "insurers/profit": -2802990000,
+   "doctors": -2811830000,
+   "nurses": -1247570000,
+   "caregivers": -1644530000,
+   "office": -1029280000,
+   "support": -129602000,
+   "suppliers": 2146130000,
+   "buildings": -693239000,
+   "owners": -136034000,
+   "untraced": -1338860000,
+   "drugCompanies": -205037000000
   },
   "saved": 0,
-  "care": 0.00336848,
+  "care": 0.00340394,
   "careWhy": "because their part of the bill shrinks",
-  "careOffered": 0.00330366,
+  "careOffered": 0.00334013,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.000127493,
-   "physician": -0.0000249204
+   "hospital": -0.000142081,
+   "physician": -0.0000232984
   },
   "hospitals": {
-   "margin": 0.0502553,
-   "unitCost": -0.00102278,
+   "margin": 0.0502448,
+   "unitCost": -0.00103551,
    "atRisk": 6,
    "atRiskRange": [
     3,
@@ -1057,45 +1105,45 @@
  },
  {
   "id": "brand-medicare",
-  "label": "Medicare negotiates all brand drugs",
+  "label": "Medicare bargains for all brand-name drugs",
   "group": "drugs",
   "basis": "model",
-  "plain": "Medicare gets 40% off today's net price on every brand drug; private plans pay the same as now.",
-  "change": -46766400000,
-  "percent": -0.0094951,
+  "plain": "Medicare gets 40% off what it pays today, after rebates, for every brand-name drug. Private plans pay the same as now.",
+  "change": -49474400000,
+  "percent": -0.0100449,
   "households": {
-   "outOfPocket": -3199080000,
-   "workerPremiums": 1156740000,
-   "lostWages": 3449450000,
-   "ownPremiums": -12284800000,
-   "taxes": -35885700000
+   "outOfPocket": -3195840000,
+   "workerPremiums": 1236440000,
+   "lostWages": 3687120000,
+   "ownPremiums": -13280500000,
+   "taxes": -37918600000
   },
   "incomes": {
-   "insurers/running": -1778380000,
-   "insurers/profit": -184191000,
-   "doctors": 0.00012207,
-   "nurses": 0.0000610352,
-   "caregivers": 0.00012207,
-   "office": 0.0000610352,
-   "support": 0,
-   "suppliers": 1686830000,
+   "insurers/running": -4391450000,
+   "insurers/profit": -452045000,
+   "doctors": 0.000183105,
+   "nurses": -0.000183105,
+   "caregivers": 0,
+   "office": 0.00012207,
+   "support": -0.0000610352,
+   "suppliers": 1720660000,
    "buildings": 0,
-   "owners": 674734000,
-   "untraced": 0.00012207,
-   "drugCompanies": -47162400000
+   "owners": 688263000,
+   "untraced": -0.000244141,
+   "drugCompanies": -47036800000
   },
   "saved": 0,
-  "care": 0.00257134,
+  "care": 0.00259595,
   "careWhy": "because their part of the bill shrinks",
-  "careOffered": 0.00257134,
+  "careOffered": 0.00259595,
   "moved": 0,
   "privatePrices": {
-   "hospital": -2.22045e-16,
-   "physician": 0
+   "hospital": 0,
+   "physician": 4.44089e-16
   },
   "hospitals": {
    "margin": 0.051,
-   "unitCost": 0,
+   "unitCost": 2.22045e-16,
    "atRisk": 0,
    "atRiskRange": [
     0,
@@ -1108,42 +1156,42 @@
   "label": "One set of billing rules",
   "group": "paperwork",
   "basis": "assumed",
-  "plain": "Every insurer uses the same claim form, rules and prior-approval process. A quarter of the billing work in hospitals and practices goes away. They keep most of what they save, because prices hardly follow what a hospital spends.",
-  "change": -19103600000,
-  "percent": -0.00387865,
+  "plain": "Every insurer uses the same forms, the same rules and the same way to ask for approval before a treatment. A quarter of the billing work in hospitals and practices goes away. They keep most of what they save, because prices hardly follow what a hospital spends.",
+  "change": -19984600000,
+  "percent": -0.00405751,
   "households": {
-   "outOfPocket": -1848100000,
-   "workerPremiums": -1494800000,
-   "lostWages": -4457560000,
-   "ownPremiums": -2136040000,
-   "taxes": -9164110000
+   "outOfPocket": -1839550000,
+   "workerPremiums": -1664740000,
+   "lostWages": -4964320000,
+   "ownPremiums": -2011980000,
+   "taxes": -9500970000
   },
   "incomes": {
-   "insurers/running": -518333000,
-   "insurers/profit": -81622200,
-   "doctors": 28154700000,
-   "nurses": 5284890000,
-   "caregivers": 7871860000,
-   "office": -89405900000,
-   "support": 1075970000,
-   "suppliers": 5017340000,
-   "buildings": 2874090000,
-   "owners": 12262200000,
-   "untraced": 8378350000,
-   "drugCompanies": -14054600
+   "insurers/running": -1296180000,
+   "insurers/profit": -204110000,
+   "doctors": 28140500000,
+   "nurses": 5290500000,
+   "caregivers": 7879950000,
+   "office": -89400800000,
+   "support": 1076330000,
+   "suppliers": 5023820000,
+   "buildings": 2877200000,
+   "owners": 12265500000,
+   "untraced": 8380270000,
+   "drugCompanies": -14629900
   },
   "saved": 91473277500,
-  "care": 0.000228589,
+  "care": 0.000236669,
   "careWhy": "",
-  "careOffered": 0.000228589,
+  "careOffered": 0.000236669,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.00544177,
-   "physician": -0.00813413
+   "hospital": -0.00543762,
+   "physician": -0.00813858
   },
   "hospitals": {
-   "margin": 0.0590067,
-   "unitCost": -0.0132255,
+   "margin": 0.0590079,
+   "unitCost": -0.0132261,
    "atRisk": -71,
    "atRiskRange": [
     -113,
@@ -1153,21 +1201,21 @@
  },
  {
   "id": "ma-parity",
-  "label": "End extra payments to Medicare Advantage plans",
+  "label": "End extra payments to private Medicare plans",
   "group": "paperwork",
   "basis": "model",
-  "plain": "Private Medicare plans are paid what the same person would cost in traditional Medicare.",
+  "plain": "Private Medicare plans, also called Medicare Advantage, are paid what the same person would cost in traditional Medicare. Today they get more.",
   "change": -21224900000,
   "percent": -0.00430934,
   "households": {
-   "outOfPocket": 0.000863068,
-   "workerPremiums": 0.0000915527,
-   "lostWages": -0.0000610352,
+   "outOfPocket": -0.000122227,
+   "workerPremiums": 0,
+   "lostWages": 0,
    "ownPremiums": 64132900000,
    "taxes": -85354800000
   },
   "incomes": {
-   "insurers/running": -19439300000,
+   "insurers/running": -19439260400,
    "insurers/profit": -1782639600,
    "doctors": 0,
    "nurses": 0,
@@ -1177,13 +1225,13 @@
    "suppliers": 0,
    "buildings": 0,
    "owners": 0,
-   "untraced": -0.00012207,
+   "untraced": 0,
    "drugCompanies": 0
   },
   "saved": 0,
   "care": 0,
   "careWhy": "",
-  "careOffered": 2.22045e-16,
+  "careOffered": -1.11022e-16,
   "moved": 0,
   "privatePrices": {
    "hospital": 0,
@@ -1205,45 +1253,45 @@
   "group": "lean",
   "basis": "imported",
   "plain": "A program listens to the visit and drafts the note, and nurses get shorter forms. It saves a doctor 13 minutes in eight hours of appointments and a nurse 18 minutes in a 12-hour shift. In the study doctors used the time for more visits and higher bills. Here it becomes fewer paid hours.",
-  "change": -5457180000,
-  "percent": -0.00110798,
+  "change": -5732660000,
+  "percent": -0.00116391,
   "households": {
-   "outOfPocket": -562316000,
-   "workerPremiums": -476507000,
-   "lostWages": -1420970000,
-   "ownPremiums": -638512000,
-   "taxes": -2355870000
+   "outOfPocket": -560480000,
+   "workerPremiums": -533876000,
+   "lostWages": -1592040000,
+   "ownPremiums": -602142000,
+   "taxes": -2441110000
   },
   "incomes": {
-   "insurers/running": -151046000,
-   "insurers/profit": -23262100,
-   "doctors": -4689240000,
-   "nurses": -10141400000,
-   "caregivers": 1756690000,
-   "office": 1042450000,
-   "support": 219189000,
-   "suppliers": 1346930000,
-   "buildings": 707232000,
-   "owners": 3272210000,
-   "untraced": 1210060000,
-   "drugCompanies": -3999770
+   "insurers/running": -379576000,
+   "insurers/profit": -58456900,
+   "doctors": -4700940000,
+   "nurses": -10141300000,
+   "caregivers": 1757140000,
+   "office": 1042930000,
+   "support": 219143000,
+   "suppliers": 1347190000,
+   "buildings": 707332000,
+   "owners": 3271480000,
+   "untraced": 1209560000,
+   "drugCompanies": -4170450
   },
   "saved": 26065739092,
-  "care": 0.0000936859,
+  "care": 0.0000935452,
   "careWhy": "",
-  "careOffered": 0.0000936859,
+  "careOffered": 0.0000935452,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.00153541,
-   "physician": -0.00288629
+   "hospital": -0.00153287,
+   "physician": -0.00289003
   },
   "hospitals": {
-   "margin": 0.0531465,
-   "unitCost": -0.00360225,
+   "margin": 0.0531461,
+   "unitCost": -0.00360354,
    "atRisk": -15,
    "atRiskRange": [
     -32,
-    -3
+    -2
    ]
   }
  },
@@ -1253,42 +1301,42 @@
   "group": "lean",
   "basis": "imported",
   "plain": "Whoever treats patients spends a third less time on records. That is how much less it takes in other countries, with the same software. Records here are longer, probably because they also have to justify the bill.",
-  "change": -31185000000,
-  "percent": -0.00633155,
+  "change": -32694700000,
+  "percent": -0.00663809,
   "households": {
-   "outOfPocket": -2835410000,
-   "workerPremiums": -2804050000,
-   "lostWages": -8361830000,
-   "ownPremiums": -3671180000,
-   "taxes": -13509500000
+   "outOfPocket": -2812730000,
+   "workerPremiums": -3126820000,
+   "lostWages": -9324350000,
+   "ownPremiums": -3432840000,
+   "taxes": -13995000000
   },
   "incomes": {
-   "insurers/running": -871629000,
-   "insurers/profit": -133726000,
-   "doctors": -17619700000,
-   "nurses": -33227300000,
-   "caregivers": -21556700000,
-   "office": 6117590000,
-   "support": 1150750000,
-   "suppliers": 7567480000,
-   "buildings": 3978040000,
-   "owners": 16251100000,
-   "untraced": 7215070000,
-   "drugCompanies": -52901700
+   "insurers/running": -2186090000,
+   "insurers/profit": -335394000,
+   "doctors": -17661900000,
+   "nurses": -33219300000,
+   "caregivers": -21543400000,
+   "office": 6127800000,
+   "support": 1151140000,
+   "suppliers": 7577770000,
+   "buildings": 3983080000,
+   "owners": 16251500000,
+   "untraced": 7218390000,
+   "drugCompanies": -55335500
   },
   "saved": 147147000000,
-  "care": 0.000412292,
+  "care": 0.000424965,
   "careWhy": "",
-  "careOffered": 0.000412292,
+  "careOffered": 0.000424965,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.0078651,
-   "physician": -0.0185062
+   "hospital": -0.00785226,
+   "physician": -0.0185288
   },
   "hospitals": {
-   "margin": 0.0615984,
-   "unitCost": -0.017931,
-   "atRisk": -97,
+   "margin": 0.0615975,
+   "unitCost": -0.0179352,
+   "atRisk": -96,
    "atRiskRange": [
     -143,
     -7
@@ -1301,41 +1349,41 @@
   "group": "lean",
   "basis": "imported",
   "plain": "Hospitals in the Netherlands also deal with private insurers that compete. They spend 20% of their costs on administration, against 25% here. The same share of the office work goes in doctors’ offices and everywhere else.",
-  "change": -26980600000,
-  "percent": -0.00547793,
+  "change": -28238700000,
+  "percent": -0.00573336,
   "households": {
-   "outOfPocket": -2067060000,
-   "workerPremiums": -2168810000,
-   "lostWages": -6467520000,
-   "ownPremiums": -3002680000,
-   "taxes": -13271500000
+   "outOfPocket": -2053890000,
+   "workerPremiums": -2418760000,
+   "lostWages": -7212860000,
+   "ownPremiums": -2797380000,
+   "taxes": -13752800000
   },
   "incomes": {
-   "insurers/running": -736253000,
-   "insurers/profit": -114562000,
-   "doctors": 24173800000,
-   "nurses": 9562130000,
-   "caregivers": 10784900000,
-   "office": -75537700000,
-   "support": 1607940000,
-   "suppliers": 8680980000,
-   "buildings": 4682910000,
-   "owners": 29658500000,
-   "untraced": -39711600000,
-   "drugCompanies": -28603800
+   "insurers/running": -1840070000,
+   "insurers/profit": -286321000,
+   "doctors": 24165500000,
+   "nurses": 9567150000,
+   "caregivers": 10792500000,
+   "office": -75533000000,
+   "support": 1608310000,
+   "suppliers": 8686660000,
+   "buildings": 4685780000,
+   "owners": 29655300000,
+   "untraced": -39707600000,
+   "drugCompanies": -29892200
   },
   "saved": 128327000000,
-  "care": 0.000274903,
+  "care": 0.000284563,
   "careWhy": "",
-  "careOffered": 0.000274903,
+  "careOffered": 0.000284563,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.0125714,
-   "physician": -0.00655097
+   "hospital": -0.0125745,
+   "physician": -0.00655539
   },
   "hospitals": {
-   "margin": 0.0711304,
-   "unitCost": -0.0322908,
+   "margin": 0.0711276,
+   "unitCost": -0.0323001,
    "atRisk": -172,
    "atRiskRange": [
     -256,
@@ -1349,41 +1397,41 @@
   "group": "lean",
   "basis": "imported",
   "plain": "The same patients in fewer hospitals. A building, its machines and much of its staff cost the same whether beds are full or empty. It also means longer trips, less room for an epidemic, and fewer hospitals to choose from.",
-  "change": -13350500000,
-  "percent": -0.00271059,
+  "change": -13976500000,
+  "percent": -0.00283768,
   "households": {
-   "outOfPocket": -383223000,
-   "workerPremiums": -1097390000,
-   "lostWages": -3272470000,
-   "ownPremiums": -1472880000,
-   "taxes": -7121580000
+   "outOfPocket": -377211000,
+   "workerPremiums": -1231390000,
+   "lostWages": -3672070000,
+   "ownPremiums": -1317510000,
+   "taxes": -7375320000
   },
   "incomes": {
-   "insurers/running": -369036000,
-   "insurers/profit": -57129900,
-   "doctors": 690526000,
-   "nurses": -10856900000,
-   "caregivers": -8106210000,
-   "office": -5181620000,
-   "support": -1350070000,
-   "suppliers": 5385010000,
-   "buildings": -4935630000,
-   "owners": 23978100000,
-   "untraced": -12531700000,
-   "drugCompanies": -12953500
+   "insurers/running": -920588000,
+   "insurers/profit": -142515000,
+   "doctors": 693836000,
+   "nurses": -10854900000,
+   "caregivers": -8104360000,
+   "office": -5180590000,
+   "support": -1349830000,
+   "suppliers": 5386760000,
+   "buildings": -4934700000,
+   "owners": 23976300000,
+   "untraced": -12529400000,
+   "drugCompanies": -13446900
   },
   "saved": 64106568045,
-  "care": 0.000124034,
+  "care": 0.000127768,
   "careWhy": "",
-  "careOffered": 0.000123392,
+  "careOffered": 0.000127034,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.00994021,
-   "physician": -4.61202e-7
+   "hospital": -0.00994323,
+   "physician": 9.93209e-8
   },
   "hospitals": {
-   "margin": 0.0675254,
-   "unitCost": -0.0262993,
+   "margin": 0.0675238,
+   "unitCost": -0.0263062,
    "atRisk": -151,
    "atRiskRange": [
     -215,
@@ -1397,44 +1445,44 @@
   "group": "lean",
   "basis": "imported",
   "plain": "Operations without a night in the hospital take a quarter less time in surgery centers. Here hospitals learn to do them the same way. This counts only the lower cost. The lower price of surgery centers is counted under “Same price in a hospital clinic or an office”.",
-  "change": -4068980000,
-  "percent": -0.000826134,
+  "change": -4232090000,
+  "percent": -0.000859251,
   "households": {
-   "outOfPocket": -117907000,
-   "workerPremiums": -335602000,
-   "lostWages": -1000780000,
-   "ownPremiums": -435893000,
-   "taxes": -2175800000
+   "outOfPocket": -116526000,
+   "workerPremiums": -373542000,
+   "lostWages": -1113920000,
+   "ownPremiums": -387911000,
+   "taxes": -2237190000
   },
   "incomes": {
-   "insurers/running": -111924000,
-   "insurers/profit": -17413800,
-   "doctors": 200858000,
-   "nurses": -3310420000,
-   "caregivers": -2470940000,
-   "office": -1579460000,
-   "support": -411722000,
-   "suppliers": 1597710000,
-   "buildings": -1504870000,
-   "owners": 7369020000,
-   "untraced": -3822910000,
-   "drugCompanies": -3908970
+   "insurers/running": -277029000,
+   "insurers/profit": -43105400,
+   "doctors": 197569000,
+   "nurses": -3288110000,
+   "caregivers": -2454800000,
+   "office": -1569220000,
+   "support": -408912000,
+   "suppliers": 1587450000,
+   "buildings": -1494830000,
+   "owners": 7320300000,
+   "untraced": -3796810000,
+   "drugCompanies": -1600450
   },
-  "saved": 19843600000,
-  "care": 0.0000528464,
+  "saved": 19712400000,
+  "care": 0.0000531696,
   "careWhy": "",
-  "careOffered": 0.0000524663,
+  "careOffered": 0.0000528457,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.00307504,
-   "physician": -0.00000226395
+   "hospital": -0.00305625,
+   "physician": -0.00000198032
   },
   "hospitals": {
-   "margin": 0.0560489,
-   "unitCost": -0.00810191,
-   "atRisk": -47,
+   "margin": 0.0560152,
+   "unitCost": -0.00804976,
+   "atRisk": -46,
    "atRiskRange": [
-    -69,
+    -67,
     -4
    ]
   }
@@ -1445,41 +1493,41 @@
   "group": "lean",
   "basis": "imported",
   "plain": "Hospitals pay prices for the same item in the same month that are 18% apart. Here everybody pays what the cheapest quarter pays.",
-  "change": -11737800000,
-  "percent": -0.00238316,
+  "change": -12292000000,
+  "percent": -0.00249567,
   "households": {
-   "outOfPocket": -951270000,
-   "workerPremiums": -957742000,
-   "lostWages": -2856040000,
-   "ownPremiums": -1291210000,
-   "taxes": -5678580000
+   "outOfPocket": -946697000,
+   "workerPremiums": -1068010000,
+   "lostWages": -3184860000,
+   "ownPremiums": -1206250000,
+   "taxes": -5883180000
   },
   "incomes": {
-   "insurers/running": -320256000,
-   "insurers/profit": -49937700,
-   "doctors": 13102800000,
-   "nurses": 3702310000,
-   "caregivers": 4247200000,
-   "office": 2408760000,
-   "support": 663053000,
-   "suppliers": -53585800000,
-   "buildings": 1897700000,
-   "owners": 11529100000,
-   "untraced": 4679590000,
-   "drugCompanies": -9346680
+   "insurers/running": -801658000,
+   "insurers/profit": -124999000,
+   "doctors": 13092900000,
+   "nurses": 3704460000,
+   "caregivers": 4249930000,
+   "office": 2410740000,
+   "support": 663232000,
+   "suppliers": -53583400000,
+   "buildings": 1898890000,
+   "owners": 11529200000,
+   "untraced": 4681550000,
+   "drugCompanies": -9764700
   },
   "saved": 56296506000,
-  "care": 0.000141319,
+  "care": 0.000144378,
   "careWhy": "",
-  "careOffered": 0.000141319,
+  "careOffered": 0.000144378,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.0049712,
-   "physician": -0.00367947
+   "hospital": -0.00496623,
+   "physician": -0.00368031
   },
   "hospitals": {
-   "margin": 0.0587572,
-   "unitCost": -0.0125961,
+   "margin": 0.0587569,
+   "unitCost": -0.0125987,
    "atRisk": -69,
    "atRiskRange": [
     -110,
@@ -1493,44 +1541,44 @@
   "group": "lean",
   "basis": "imported",
   "plain": "Shorter records, leaner offices, fuller hospitals, focused surgery and better buying together. Each one saves on what the ones before it have left. A quarter of what providers save reaches payers, as today.",
-  "change": -86015900000,
-  "percent": -0.017464,
+  "change": -90049900000,
+  "percent": -0.018283,
   "households": {
-   "outOfPocket": -6303840000,
-   "workerPremiums": -7361980000,
-   "lostWages": -21953800000,
-   "ownPremiums": -9625920000,
-   "taxes": -40767300000
+   "outOfPocket": -6248210000,
+   "workerPremiums": -8197300000,
+   "lostWages": -24444800000,
+   "ownPremiums": -8928170000,
+   "taxes": -42228500000
   },
   "incomes": {
-   "insurers/running": -2376260000,
-   "insurers/profit": -367361000,
-   "doctors": 24170600000,
-   "nurses": -33761100000,
-   "caregivers": -16440600000,
-   "office": -76147400000,
-   "support": 1900450000,
-   "suppliers": -32665300000,
-   "buildings": 4954440000,
-   "owners": 87853200000,
-   "untraced": -42986600000,
-   "drugCompanies": -147036000
+   "insurers/running": -5941450000,
+   "insurers/profit": -918516000,
+   "doctors": 24122600000,
+   "nurses": -33719500000,
+   "caregivers": -16395600000,
+   "office": -76118700000,
+   "support": 1904790000,
+   "suppliers": -32654700000,
+   "buildings": 4976720000,
+   "owners": 87804100000,
+   "untraced": -42949500000,
+   "drugCompanies": -157115000
   },
-  "saved": 406074000000,
-  "care": 0.000895566,
+  "saved": 405963000000,
+  "care": 0.000930459,
   "careWhy": "because their part of the bill shrinks",
-  "careOffered": 0.000895566,
+  "careOffered": 0.000930459,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.0371198,
-   "physician": -0.0287371
+   "hospital": -0.0370975,
+   "physician": -0.0287673
   },
   "hospitals": {
-   "margin": 0.111717,
-   "unitCost": -0.0951046,
-   "atRisk": -408,
+   "margin": 0.111678,
+   "unitCost": -0.0950819,
+   "atRisk": -407,
    "atRiskRange": [
-    -572,
+    -571,
     -47
    ]
   }
@@ -1540,46 +1588,46 @@
   "label": "Raise employer deductibles by half",
   "group": "use",
   "basis": "model",
-  "plain": "Patients pay more of the bill, so they use less care, both needed and unneeded.",
-  "change": -24687400000,
-  "percent": -0.00501234,
+  "plain": "Patients pay more before the plan starts to pay, so they use less care, both needed and unneeded.",
+  "change": -28359600000,
+  "percent": -0.00575792,
   "households": {
-   "outOfPocket": 12894200000,
-   "workerPremiums": -9548910000,
-   "lostWages": -28475300000,
-   "ownPremiums": 445656000,
-   "taxes": -0.000818253
+   "outOfPocket": 13289000000,
+   "workerPremiums": -10430900000,
+   "lostWages": -31105500000,
+   "ownPremiums": -109215000,
+   "taxes": -0.00028801
   },
   "incomes": {
-   "insurers/running": -1368850000,
-   "insurers/profit": -211809000,
-   "doctors": -5605220000,
-   "nurses": -1911060000,
-   "caregivers": -2808870000,
-   "office": -1774360000,
-   "support": -183774000,
-   "suppliers": -2745840000,
-   "buildings": -1113970000,
-   "owners": -2532670000,
-   "untraced": -1909410000,
-   "drugCompanies": -2518570000
+   "insurers/running": -3598560000,
+   "insurers/profit": -556821000,
+   "doctors": -5887420000,
+   "nurses": -1999510000,
+   "caregivers": -2932840000,
+   "office": -1852280000,
+   "support": -192423000,
+   "suppliers": -2871870000,
+   "buildings": -1164110000,
+   "owners": -2673860000,
+   "untraced": -1992260000,
+   "drugCompanies": -2634670000
   },
   "saved": 0,
-  "care": -0.00434905,
+  "care": -0.00453288,
   "careWhy": "because their part of the bill grows",
-  "careOffered": -0.00473592,
+  "careOffered": -0.00492094,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.00154889,
-   "physician": -0.00116743
+   "hospital": -0.00154093,
+   "physician": -0.00117002
   },
   "hospitals": {
-   "margin": 0.0498718,
-   "unitCost": -0.00153283,
+   "margin": 0.0498043,
+   "unitCost": -0.0016211,
    "atRisk": 9,
    "atRiskRange": [
     3,
-    11
+    13
    ]
   }
  },
@@ -1588,42 +1636,42 @@
   "label": "Limit the tax break on employer insurance",
   "group": "use",
   "basis": "model",
-  "plain": "Employers respond by offering plans with higher deductibles.",
-  "change": -18104700000,
-  "percent": -0.00367583,
+  "plain": "What an employer pays for insurance is not taxed as pay. With a limit on that, employers would offer plans with higher deductibles.",
+  "change": -20797100000,
+  "percent": -0.00422249,
   "households": {
-   "outOfPocket": 9055620000,
-   "workerPremiums": -6902340000,
-   "lostWages": -20583100000,
-   "ownPremiums": 328179000,
-   "taxes": -0.000818253
+   "outOfPocket": 9330020000,
+   "workerPremiums": -7546670000,
+   "lostWages": -22504500000,
+   "ownPremiums": -72915000,
+   "taxes": -0.00028801
   },
   "incomes": {
-   "insurers/running": -987648000,
-   "insurers/profit": -152823000,
-   "doctors": -4118850000,
-   "nurses": -1415730000,
-   "caregivers": -2075010000,
-   "office": -1312060000,
-   "support": -136023000,
-   "suppliers": -2011700000,
-   "buildings": -824082000,
-   "owners": -1852590000,
-   "untraced": -1405370000,
-   "drugCompanies": -1809790000
+   "insurers/running": -2598240000,
+   "insurers/profit": -402036000,
+   "doctors": -4327650000,
+   "nurses": -1478640000,
+   "caregivers": -2164710000,
+   "office": -1368260000,
+   "support": -142135000,
+   "suppliers": -2109260000,
+   "buildings": -859977000,
+   "owners": -1958090000,
+   "untraced": -1464030000,
+   "drugCompanies": -1921080000
   },
   "saved": 0,
-  "care": -0.0032009,
+  "care": -0.00334386,
   "careWhy": "because their part of the bill grows",
-  "careOffered": -0.00346557,
+  "careOffered": -0.00361182,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.00105168,
-   "physician": -0.000797981
+   "hospital": -0.00105571,
+   "physician": -0.000808857
   },
   "hospitals": {
-   "margin": 0.0501747,
-   "unitCost": -0.0011226,
+   "margin": 0.0501255,
+   "unitCost": -0.00118675,
    "atRisk": 8,
    "atRiskRange": [
     3,
@@ -1637,45 +1685,45 @@
   "group": "use",
   "basis": "model",
   "plain": "No family with private insurance pays more than 7.5% of its income for care in a year. For low incomes that is less than today’s limits, for high ones more. All families together pay about the same as today.",
-  "change": 3957980000,
-  "percent": 0.000803598,
+  "change": 1934020000,
+  "percent": 0.000392668,
   "households": {
-   "outOfPocket": 4735650000,
-   "workerPremiums": -1662740000,
-   "lostWages": -4958380000,
-   "ownPremiums": 5846450000,
-   "taxes": -0.000818253
+   "outOfPocket": 6010080000,
+   "workerPremiums": -1928850000,
+   "lostWages": -5751930000,
+   "ownPremiums": 3607710000,
+   "taxes": -0.00028801
   },
   "incomes": {
-   "insurers/running": 101598000,
-   "insurers/profit": 15720700,
-   "doctors": 381175000,
-   "nurses": 347749000,
-   "caregivers": 555039000,
-   "office": 351348000,
-   "support": 32121200,
-   "suppliers": 681880000,
-   "buildings": 211678000,
-   "owners": -184420000,
-   "untraced": 363015000,
-   "drugCompanies": 1104080000
+   "insurers/running": -68588300,
+   "insurers/profit": -10613000,
+   "doctors": -167089000,
+   "nurses": 200036000,
+   "caregivers": 355714000,
+   "office": 223693000,
+   "support": 17605800,
+   "suppliers": 497527000,
+   "buildings": 128769000,
+   "owners": -473980000,
+   "untraced": 221808000,
+   "drugCompanies": 1012140000
   },
   "saved": 0,
-  "care": 0.0013724,
+  "care": 0.001134,
   "careWhy": "because families with lower incomes pay less at the counter",
-  "careOffered": 0.000816065,
-  "moved": 28819950,
+  "careOffered": 0.000465257,
+  "moved": 844762714,
   "privatePrices": {
-   "hospital": -0.00307673,
-   "physician": -0.00166453
+   "hospital": -0.00341589,
+   "physician": -0.00194583
   },
   "hospitals": {
-   "margin": 0.0507539,
-   "unitCost": -0.000299473,
-   "atRisk": 3,
+   "margin": 0.0506015,
+   "unitCost": -0.000502447,
+   "atRisk": 6,
    "atRiskRange": [
-    1,
-    6
+    2,
+    7
    ]
   }
  },
@@ -1685,45 +1733,45 @@
   "group": "use",
   "basis": "model",
   "plain": "A proposal of 2007. There is no deductible and no fixed charge. Patients pay half of each bill until they reach the limit, which is 5% of income below twice the poverty line. Below one and a half times that line, care is free.",
-  "change": -111512000000,
-  "percent": -0.0226406,
+  "change": -128456000000,
+  "percent": -0.0260807,
   "households": {
-   "outOfPocket": 104723000000,
-   "workerPremiums": -50705400000,
-   "lostWages": -151206000000,
-   "ownPremiums": -14320200000,
-   "taxes": -0.000818253
+   "outOfPocket": 107519000000,
+   "workerPremiums": -55786100000,
+   "lostWages": -166357000000,
+   "ownPremiums": -13828500000,
+   "taxes": -0.00028801
   },
   "incomes": {
-   "insurers/running": -8022390000,
-   "insurers/profit": -1241340000,
-   "doctors": -27260300000,
-   "nurses": -8606510000,
-   "caregivers": -12396100000,
-   "office": -7859230000,
-   "support": -831532000,
-   "suppliers": -11418000000,
-   "buildings": -4971830000,
-   "owners": -12582800000,
-   "untraced": -8502080000,
-   "drugCompanies": -7817160000
+   "insurers/running": -20757700000,
+   "insurers/profit": -3211920000,
+   "doctors": -28052900000,
+   "nurses": -8779370000,
+   "caregivers": -12627900000,
+   "office": -8007360000,
+   "support": -847860000,
+   "suppliers": -11630300000,
+   "buildings": -5067120000,
+   "owners": -12934500000,
+   "untraced": -8630640000,
+   "drugCompanies": -7905640000
   },
   "saved": 0,
-  "care": -0.0173616,
+  "care": -0.0176188,
   "careWhy": "because their part of the bill grows",
-  "careOffered": -0.0214752,
+  "careOffered": -0.0218803,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.0166083,
-   "physician": -0.0123221
+   "hospital": -0.0171731,
+   "physician": -0.0128305
   },
   "hospitals": {
-   "margin": 0.0448292,
-   "unitCost": -0.00825887,
-   "atRisk": 47,
+   "margin": 0.044634,
+   "unitCost": -0.00850402,
+   "atRisk": 50,
    "atRiskRange": [
     9,
-    73
+    77
    ]
   }
  },
@@ -1733,41 +1781,41 @@
   "group": "use",
   "basis": "model",
   "plain": "Fewer tests, scans and procedures that do not help the patient.",
-  "change": -33802200000,
-  "percent": -0.00686294,
+  "change": -35516300000,
+  "percent": -0.00721095,
   "households": {
-   "outOfPocket": -1196190000,
-   "workerPremiums": -3711650000,
-   "lostWages": -11068300000,
-   "ownPremiums": -4142070000,
-   "taxes": -13681000000
+   "outOfPocket": -1251280000,
+   "workerPremiums": -4130300000,
+   "lostWages": -12316800000,
+   "ownPremiums": -3634500000,
+   "taxes": -14180400000
   },
   "incomes": {
-   "insurers/running": -1021400000,
-   "insurers/profit": -154103000,
-   "doctors": -7081400000,
-   "nurses": -4270160000,
-   "caregivers": -4391750000,
-   "office": -3186730000,
-   "support": -421300000,
-   "suppliers": -4682080000,
-   "buildings": -2204740000,
-   "owners": -1822540000,
-   "untraced": -3717020000,
-   "drugCompanies": -846009000
+   "insurers/running": -2540740000,
+   "insurers/profit": -383338000,
+   "doctors": -7077470000,
+   "nurses": -4281250000,
+   "caregivers": -4399400000,
+   "office": -3191430000,
+   "support": -422736000,
+   "suppliers": -4693320000,
+   "buildings": -2209640000,
+   "owners": -1727990000,
+   "untraced": -3730450000,
+   "drugCompanies": -855510000
   },
   "saved": 0,
-  "care": -0.00787711,
+  "care": -0.00794089,
   "careWhy": "all of it care that does not help them",
-  "careOffered": -0.00789151,
+  "careOffered": -0.00794012,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.0000310834,
-   "physician": -0.0000206348
+   "hospital": -0.0000548846,
+   "physician": -0.0000209126
   },
   "hospitals": {
-   "margin": 0.0505914,
-   "unitCost": -0.000501999,
+   "margin": 0.0506542,
+   "unitCost": -0.000417745,
    "atRisk": 4,
    "atRiskRange": [
     3,
@@ -1780,90 +1828,90 @@
   "label": "A fifth less obesity, diabetes and heart disease",
   "group": "use",
   "basis": "model",
-  "plain": "A healthier population, however achieved. Ignores the cost of getting there and of longer lives.",
-  "change": -145019000000,
-  "percent": -0.0294435,
+  "plain": "A healthier population, however it is achieved. The cost of getting there and of longer lives is not counted.",
+  "change": -152110000000,
+  "percent": -0.0308833,
   "households": {
-   "outOfPocket": -9349150000,
-   "workerPremiums": -7423820000,
-   "lostWages": -22138200000,
-   "ownPremiums": -20738300000,
-   "taxes": -85366300000
+   "outOfPocket": -9636370000,
+   "workerPremiums": -8286170000,
+   "lostWages": -24709800000,
+   "ownPremiums": -20734000000,
+   "taxes": -88741000000
   },
   "incomes": {
-   "insurers/running": -4082270000,
-   "insurers/profit": -571910000,
-   "doctors": -12479800000,
-   "nurses": -16640000000,
-   "caregivers": -19191000000,
-   "office": -11031600000,
-   "support": -3047420000,
-   "suppliers": -24375800000,
-   "buildings": -8339400000,
-   "owners": -3705050000,
-   "untraced": -18128800000,
-   "drugCompanies": -23422700000
+   "insurers/running": -10198600000,
+   "insurers/profit": -1428680000,
+   "doctors": -12498200000,
+   "nurses": -16564000000,
+   "caregivers": -19134600000,
+   "office": -10993400000,
+   "support": -3037970000,
+   "suppliers": -24393100000,
+   "buildings": -8303860000,
+   "owners": -3794680000,
+   "untraced": -18042600000,
+   "drugCompanies": -23717600000
   },
   "saved": 0,
-  "care": -0.0416882,
+  "care": -0.0415836,
   "careWhy": "because fewer of them are ill",
-  "careOffered": -0.041674,
+  "careOffered": -0.0415898,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.000220303,
-   "physician": -0.0000507666
+   "hospital": -0.000134645,
+   "physician": -0.0000473485
   },
   "hospitals": {
-   "margin": 0.0531735,
-   "unitCost": 0.00351621,
-   "atRisk": -17,
+   "margin": 0.0531239,
+   "unitCost": 0.00342601,
+   "atRisk": -15,
    "atRiskRange": [
-    -26,
+    -24,
     -3
    ]
   }
  },
  {
   "id": "malpractice",
-  "label": "Malpractice reform",
+  "label": "Limit what courts award for malpractice",
   "group": "use",
   "basis": "imported",
-  "plain": "Less defensive care and lower liability premiums. The size is taken from CBO.",
-  "change": -17336700000,
-  "percent": -0.00351991,
+  "plain": "Doctors order less care just to be safe in court, and their insurance against lawsuits gets cheaper. The size is taken from Congress’s budget office (CBO).",
+  "change": -18252600000,
+  "percent": -0.00370586,
   "households": {
-   "outOfPocket": -927653000,
-   "workerPremiums": -1522470000,
-   "lostWages": -4540070000,
-   "ownPremiums": -1913730000,
-   "taxes": -8429770000
+   "outOfPocket": -980372000,
+   "workerPremiums": -1696500000,
+   "lostWages": -5059040000,
+   "ownPremiums": -1770990000,
+   "taxes": -8742670000
   },
   "incomes": {
-   "insurers/running": -478983000,
-   "insurers/profit": -73371500,
-   "doctors": -1679410000,
-   "nurses": -1430860000,
-   "caregivers": -1621030000,
-   "office": -8096820000,
-   "support": -141642000,
-   "suppliers": -1520980000,
-   "buildings": -751212000,
-   "owners": -170234000,
-   "untraced": -1365190000,
-   "drugCompanies": -3954530
+   "insurers/running": -1199340000,
+   "insurers/profit": -183768000,
+   "doctors": -1694670000,
+   "nurses": -1454730000,
+   "caregivers": -1639650000,
+   "office": -8108140000,
+   "support": -144677000,
+   "suppliers": -1542820000,
+   "buildings": -762236000,
+   "owners": -120889000,
+   "untraced": -1394510000,
+   "drugCompanies": -4139190
   },
   "saved": 7049386000,
-  "care": -0.00282758,
+  "care": -0.00288298,
   "careWhy": "because doctors order less just to be safe in court",
-  "careOffered": -0.00283742,
+  "careOffered": -0.00288626,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.00205399,
-   "physician": -0.0020158
+   "hospital": -0.00206029,
+   "physician": -0.00201536
   },
   "hospitals": {
-   "margin": 0.0512455,
-   "unitCost": -0.00188693,
+   "margin": 0.0512811,
+   "unitCost": -0.001839,
    "atRisk": 0,
    "atRiskRange": [
     0,
@@ -1876,82 +1924,130 @@
   "label": "Cover everyone who is uninsured",
   "group": "coverage",
   "basis": "model",
-  "plain": "Uninsured people get a private plan with low cost sharing, paid for by taxes.",
-  "change": 91083600000,
-  "percent": 0.0184929,
+  "plain": "Uninsured people get a private plan that leaves them little to pay at the counter. Taxes pay for it.",
+  "change": 151576000000,
+  "percent": 0.0307747,
   "households": {
-   "outOfPocket": -20518700000,
-   "workerPremiums": -1037750000,
-   "lostWages": -3094640000,
-   "ownPremiums": -1449940000,
-   "taxes": 117188000000
+   "outOfPocket": -36323600000,
+   "workerPremiums": 22.0576,
+   "lostWages": 65.7771,
+   "ownPremiums": -442196000,
+   "taxes": 188344000000
   },
   "incomes": {
-   "insurers/running": 6514200000,
-   "insurers/profit": 1007970000,
-   "doctors": 18197500000,
-   "nurses": 6859450000,
-   "caregivers": 8830370000,
-   "office": 5389210000,
-   "support": 782726000,
-   "suppliers": 7352670000,
-   "buildings": 3608050000,
-   "owners": 22470200000,
-   "untraced": 7881580000,
-   "drugCompanies": 2192610000
+   "insurers/running": 29784800000,
+   "insurers/profit": 4608740000,
+   "doctors": 26543200000,
+   "nurses": 9667740000,
+   "caregivers": 13243500000,
+   "office": 8158730000,
+   "support": 1038210000,
+   "suppliers": 11071200000,
+   "buildings": 5275870000,
+   "owners": 26580000000,
+   "untraced": 10757500000,
+   "drugCompanies": 4848970000
   },
   "saved": 0,
-  "care": 0.0078283,
+  "care": 0.0144391,
   "careWhy": "because the uninsured go to the doctor more often once they are covered",
-  "careOffered": 0.0199251,
+  "careOffered": 0.0304545,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.0000953827,
-   "physician": 0.000102709
+   "hospital": -0.000831902,
+   "physician": 0.0000662436
   },
   "hospitals": {
-   "margin": 0.0635984,
-   "unitCost": 0.013677,
-   "atRisk": -122,
+   "margin": 0.0654391,
+   "unitCost": 0.0143662,
+   "atRisk": -137,
    "atRiskRange": [
-    -166,
-    -29
+    -193,
+    -31
+   ]
+  }
+ },
+ {
+  "id": "exchange",
+  "label": "No insurance through a job: everybody buys a plan on an exchange",
+  "group": "coverage",
+  "basis": "imported",
+  "plain": "Employers pay out as wages what insurance costs them today. Everybody who has private insurance, or none, has to buy a plan on an exchange, where all insurers sell under the same rules. They must take everybody. They may ask an older adult for up to three times as much as a young one, but nobody for more because of an illness. The raise is taxed like other pay. That money, with what helps people buy plans today, goes to families whose premium is high for their income. Medicare and Medicaid stay as they are.",
+  "change": 88100100000,
+  "percent": 0.0178872,
+  "households": {
+   "outOfPocket": -38381600000,
+   "ownPremiums": 1033350000000,
+   "taxes": 342432000000,
+   "workerPremiums": -313732000000,
+   "lostWages": -935565000000
+  },
+  "incomes": {
+   "insurers/running": 69424900000,
+   "insurers/profit": 10742400000,
+   "doctors": 1711020000,
+   "nurses": 1699650000,
+   "caregivers": 6030860000,
+   "office": 3525620000,
+   "support": 100033000,
+   "suppliers": 3254620000,
+   "buildings": 1418130000,
+   "owners": -15912000000,
+   "untraced": 1774660000,
+   "drugCompanies": 4333180000
+  },
+  "saved": 0,
+  "care": 0.0152934,
+  "careWhy": "because the uninsured go to the doctor more often once they are covered",
+  "careOffered": 0.00197982,
+  "moved": 32849228424,
+  "privatePrices": {
+   "hospital": -0.176228,
+   "physician": -0.0420268
+  },
+  "hospitals": {
+   "margin": 0.0403108,
+   "unitCost": -0.0184735,
+   "atRisk": 94,
+   "atRiskRange": [
+    23,
+    132
    ]
   }
  },
  {
   "id": "medicaid-parity",
-  "label": "Medicaid pays Medicare rates",
+  "label": "Medicaid pays doctors what Medicare pays",
   "group": "coverage",
   "basis": "model",
-  "plain": "Raises what Medicaid pays doctors. More of them may then accept it, which is not counted here.",
-  "change": 46812400000,
-  "percent": 0.00950443,
+  "plain": "Today it pays them less. More doctors may then accept Medicaid, which is not counted here.",
+  "change": 48620000000,
+  "percent": 0.00987143,
   "households": {
-   "outOfPocket": -169519000,
-   "workerPremiums": 0.0000915527,
-   "lostWages": -0.0000610352,
-   "ownPremiums": 0.000190258,
-   "taxes": 46984900000
+   "outOfPocket": -329579000,
+   "workerPremiums": 0,
+   "lostWages": 0,
+   "ownPremiums": -9.53674e-7,
+   "taxes": 48952600000
   },
   "incomes": {
-   "insurers/running": 1070440000,
-   "insurers/profit": 241375000,
-   "doctors": 33379300000,
-   "nurses": 1258870000,
-   "caregivers": 3143860000,
-   "office": 1909430000,
-   "support": 107030000,
-   "suppliers": 1885230000,
-   "buildings": 1003160000,
-   "owners": 405813000,
-   "untraced": 2410870000,
+   "insurers/running": 2676110000,
+   "insurers/profit": 603436000,
+   "doctors": 33314800000,
+   "nurses": 1244090000,
+   "caregivers": 3120690000,
+   "office": 1890780000,
+   "support": 106301000,
+   "suppliers": 1864910000,
+   "buildings": 993785000,
+   "owners": 402063000,
+   "untraced": 2406050000,
    "drugCompanies": 0
   },
   "saved": 0,
   "care": 0,
   "careWhy": "",
-  "careOffered": 0.0126559,
+  "careOffered": 0.012616,
   "moved": 0,
   "privatePrices": {
    "hospital": 0,
@@ -1973,45 +2069,45 @@
   "group": "coverage",
   "basis": "model",
   "plain": "Everybody who has private insurance today, or none, gets the same simple plan, paid for by taxes. A family pays its own bills until they reach 10% of what it earns above the poverty line, then 5% of each further bill, and never more than 14.5%. Below the poverty line care is free, and check-ups are free for all. Small bills need no claim. Medicare and Medicaid stay as they are.",
-  "change": -193907000000,
-  "percent": -0.0393694,
+  "change": -171239000000,
+  "percent": -0.034767,
   "households": {
-   "outOfPocket": 226841000000,
-   "workerPremiums": -278188000000,
-   "lostWages": -829571000000,
-   "ownPremiums": -94472900000,
-   "taxes": 781487000000
+   "outOfPocket": 220267000000,
+   "workerPremiums": -289983000000,
+   "lostWages": -864743000000,
+   "ownPremiums": -33448600000,
+   "taxes": 796671000000
   },
   "incomes": {
-   "insurers/running": -62424900000,
-   "insurers/profit": -9659740000,
-   "doctors": -24964300000,
-   "nurses": -8111480000,
-   "caregivers": -12460900000,
-   "office": -33378700000,
-   "support": -512812000,
-   "suppliers": -13915800000,
-   "buildings": -5070960000,
-   "owners": -1144720000,
-   "untraced": -6209590000,
-   "drugCompanies": -16050100000
+   "insurers/running": -62771400000,
+   "insurers/profit": -9714020000,
+   "doctors": -19041900000,
+   "nurses": -6097420000,
+   "caregivers": -9388610000,
+   "office": -31613800000,
+   "support": -329546000,
+   "suppliers": -11507900000,
+   "buildings": -3895030000,
+   "owners": 2242010000,
+   "untraced": -4129080000,
+   "drugCompanies": -14989000000
   },
   "saved": 25612500000,
-  "care": -0.0270974,
+  "care": -0.0229616,
   "careWhy": "because their part of the bill grows",
-  "careOffered": -0.0225835,
-  "moved": 8816652303,
+  "careOffered": -0.0159481,
+  "moved": 15138322157,
   "privatePrices": {
-   "hospital": -0.0299963,
-   "physician": -0.0228659
+   "hospital": -0.0304768,
+   "physician": -0.0229709
   },
   "hospitals": {
-   "margin": 0.05302,
-   "unitCost": -0.00362639,
-   "atRisk": -55,
+   "margin": 0.0548003,
+   "unitCost": -0.00277817,
+   "atRisk": -67,
    "atRiskRange": [
-    -73,
-    -5
+    -101,
+    -14
    ]
   }
  },
@@ -2020,46 +2116,46 @@
   "label": "Repair the market in every way at once",
   "group": "market",
   "basis": "imported",
-  "plain": "No hospital system dominates its area or dictates whom an insurer has to take. Prices are public, patients shop, and insurers bargain hard for employers. There are more doctors, quick clinics and wider roles for nurses. Fees no longer rest on advice from a committee of doctors. Billing follows one set of rules, malpractice is reformed, and the extra money for private Medicare plans and part of the tax break for insurance end. None of this sets a price, and patents stay as they are. The range lets every repair work as badly, or as well, as studies allow, all at once.",
-  "change": -209499000000,
-  "percent": -0.042535,
+  "plain": "No hospital system dominates its area or dictates whom an insurer has to take. Prices are public, patients shop, and workers choose their own insurer. There are more doctors, quick clinics and wider roles for nurses. Fees no longer rest on advice from a committee of doctors. Billing follows one set of rules, courts award less for malpractice, and the extra money for private Medicare plans and part of the tax break for insurance end. None of this sets a price, and patents stay as they are. The range lets every repair work as badly, or as well, as studies allow, all at once.",
+  "change": -252748000000,
+  "percent": -0.051316,
   "households": {
-   "outOfPocket": 2860670000,
-   "workerPremiums": -38788700000,
-   "lostWages": -115670000000,
-   "ownPremiums": 45851200000,
-   "taxes": -103749000000
+   "outOfPocket": 351657000,
+   "workerPremiums": -49538400000,
+   "lostWages": -147726000000,
+   "ownPremiums": 48588400000,
+   "taxes": -104421000000
   },
   "incomes": {
-   "insurers/running": -26132800000,
-   "insurers/profit": -2820420000,
-   "doctors": -68400400000,
-   "nurses": 25880000000,
-   "caregivers": -3035720000,
-   "office": -90897700000,
-   "support": -423418000,
-   "suppliers": -8885240000,
-   "buildings": 2235660000,
-   "owners": -28753700000,
-   "untraced": -5884100000,
-   "drugCompanies": -2377860000
+   "insurers/running": 8468940000,
+   "insurers/profit": 2530490000,
+   "doctors": -89533100000,
+   "nurses": 18201900000,
+   "caregivers": -8772060000,
+   "office": -92454800000,
+   "support": -1138740000,
+   "suppliers": -14971300000,
+   "buildings": -877959000,
+   "owners": -58459300000,
+   "untraced": -12821700000,
+   "drugCompanies": -2917240000
   },
   "saved": 98522663500,
-  "care": 0.00839324,
+  "care": 0.00944683,
   "careWhy": "mostly because quick clinics are so easy to reach",
-  "careOffered": -0.00821053,
-  "moved": 47522473696,
+  "careOffered": -0.0270455,
+  "moved": 45583957353,
   "privatePrices": {
-   "hospital": -0.160457,
-   "physician": -0.123187
+   "hospital": -0.277813,
+   "physician": -0.162422
   },
   "hospitals": {
-   "margin": 0.034731,
-   "unitCost": -0.0462183,
-   "atRisk": 141,
+   "margin": 0.0143317,
+   "unitCost": -0.0706717,
+   "atRisk": 345,
    "atRiskRange": [
-    43,
-    210
+    79,
+    533
    ]
   }
  },
@@ -2068,46 +2164,142 @@
   "label": "Let buyers say no in every way at once",
   "group": "market",
   "basis": "imported",
-  "plain": "Only the changes that let somebody refuse a price. No hospital system dominates its area or dictates whom an insurer has to take, and insurers bargain hard for employers. Prices are public, and patients who pick a more expensive place for care that can be planned pay the difference. Their yearly limit follows their income. If talks fail, the usual price in the state applies. Medicare’s prices play no part.",
-  "change": -136344000000,
-  "percent": -0.0276822,
+  "plain": "Only the changes that let somebody refuse a price. No hospital system dominates its area or dictates whom an insurer has to take, and workers choose their own insurer. Prices are public, and patients who pick a more expensive place for care that can be planned pay the difference. Their yearly limit follows their income. If talks fail, the usual price in the state applies. Medicare’s prices play no part.",
+  "change": -176517000000,
+  "percent": -0.0358387,
   "households": {
-   "outOfPocket": -646299000,
-   "workerPremiums": -32129800000,
-   "lostWages": -95812800000,
-   "ownPremiums": -7751670000,
-   "taxes": -0.000818253
+   "outOfPocket": -2398380000,
+   "workerPremiums": -41988500000,
+   "lostWages": -125212000000,
+   "ownPremiums": -6915150000,
+   "taxes": -0.00028801
   },
   "incomes": {
-   "insurers/running": -4859690000,
-   "insurers/profit": -751961000,
-   "doctors": -36757400000,
-   "nurses": -8889850000,
-   "caregivers": -7604540000,
-   "office": -5006480000,
-   "support": -1043280000,
-   "suppliers": -8376970000,
-   "buildings": -4234600000,
-   "owners": -49680300000,
-   "untraced": -9708970000,
-   "drugCompanies": 573371000
+   "insurers/running": 33649600000,
+   "insurers/profit": 5206760000,
+   "doctors": -60195500000,
+   "nurses": -14856100000,
+   "caregivers": -13222200000,
+   "office": -8598450000,
+   "support": -1741130000,
+   "suppliers": -14320500000,
+   "buildings": -7163520000,
+   "owners": -78867300000,
+   "untraced": -16509800000,
+   "drugCompanies": 104081000
   },
   "saved": 0,
-  "care": 0.0033002,
+  "care": 0.00420079,
   "careWhy": "because their part of the bill shrinks",
-  "careOffered": -0.0341125,
-  "moved": 859120637,
+  "careOffered": -0.0561704,
+  "moved": 387326969,
   "privatePrices": {
-   "hospital": -0.195947,
-   "physician": -0.0626419
+   "hospital": -0.309144,
+   "physician": -0.104687
   },
   "hospitals": {
-   "margin": 0.0191791,
-   "unitCost": -0.0392323,
-   "atRisk": 293,
+   "margin": -0.00136216,
+   "unitCost": -0.0637653,
+   "atRisk": 529,
    "atRiskRange": [
-    57,
-    471
+    106,
+    813
+   ]
+  }
+ },
+ {
+  "id": "one-price",
+  "label": "One price for all patients of a hospital, and no contracts",
+  "group": "market",
+  "basis": "assumed",
+  "plain": "Insurers have no contracts with hospitals and doctors. A plan pays a fixed amount for each service, and its members pay or keep the difference. Each hospital names one price for everybody with private insurance, and no office limits it. After an emergency, when nobody can choose, the plan pays that price. So patients who compare prices protect those who cannot. But their own price falls less, because a hospital that asks for more loses only those who can leave. Medicare and Medicaid stay as they are.",
+  "change": -36731700000,
+  "percent": -0.00745773,
+  "households": {
+   "outOfPocket": -1152440000,
+   "workerPremiums": -12400600000,
+   "lostWages": -36979200000,
+   "ownPremiums": 13803500000,
+   "taxes": -0.00028801
+  },
+  "incomes": {
+   "insurers/running": -1150840000,
+   "insurers/profit": -178074000,
+   "doctors": -23686700000,
+   "nurses": -1086170000,
+   "caregivers": -1250910000,
+   "office": -913640000,
+   "support": -98375500,
+   "suppliers": -1225380000,
+   "buildings": -586100000,
+   "owners": -5673660000,
+   "untraced": -846119000,
+   "drugCompanies": -32719700
+  },
+  "saved": 0,
+  "care": 0.000825846,
+  "careWhy": "because their part of the bill shrinks",
+  "careOffered": -0.00993876,
+  "moved": 131532916,
+  "privatePrices": {
+   "hospital": -0.0102427,
+   "physician": -0.0571757
+  },
+  "hospitals": {
+   "margin": 0.0475775,
+   "unitCost": -0.00134989,
+   "atRisk": -95,
+   "atRiskRange": [
+    -121,
+    -21
+   ]
+  }
+ },
+ {
+  "id": "open-market",
+  "label": "An open market: any hospital, any state, no insurance through a job",
+  "group": "market",
+  "basis": "assumed",
+  "plain": "Insurers have no contracts with hospitals and doctors. A plan pays a fixed amount for each service, and its members go where they like, in any state. If a place charges more, they pay the difference. If it charges less, they keep it. In an emergency nobody has to pay more than the usual price in the state. Employers pay out as wages what insurance costs them today. Everybody who has private insurance, or none, buys a plan on one exchange for the whole country, which costs as little to run as the plans for federal workers. Medicare and Medicaid stay as they are.",
+  "change": 18454200000,
+  "percent": 0.00374679,
+  "households": {
+   "outOfPocket": -37948200000,
+   "ownPremiums": 963271000000,
+   "taxes": 342432000000,
+   "workerPremiums": -313732000000,
+   "lostWages": -935565000000
+  },
+  "incomes": {
+   "insurers/running": -32506000000,
+   "insurers/profit": -5029790000,
+   "doctors": -688370000,
+   "nurses": 6580170000,
+   "caregivers": 10287400000,
+   "office": 6124910000,
+   "support": 707429000,
+   "suppliers": 7884810000,
+   "buildings": 3743840000,
+   "owners": 8905350000,
+   "untraced": 7872640000,
+   "drugCompanies": 4574770000
+  },
+  "saved": 0,
+  "care": 0.0157963,
+  "careWhy": "because the uninsured go to the doctor more often once they are covered",
+  "careOffered": 0.0133499,
+  "moved": 20773087559,
+  "privatePrices": {
+   "hospital": -0.0967578,
+   "physician": -0.0570718
+  },
+  "hospitals": {
+   "margin": 0.0552455,
+   "unitCost": 0.00219496,
+   "atRisk": -119,
+   "atRiskRange": [
+    -173,
+    -32
    ]
   }
  },
@@ -2116,46 +2308,46 @@
   "label": "Insurance for big bills only, and every repair to the market",
   "group": "market",
   "basis": "imported",
-  "plain": "The same plan for big bills in a market with every repair above. If a hospital and an insurer cannot agree, the usual price in the state applies. That is the only new price set by law. The range lets everything work as badly, or as well, as studies allow, all at once.",
-  "change": -392649000000,
-  "percent": -0.0797204,
+  "plain": "Insurance pays only for big bills, people choose who runs it for them, and the market is repaired in every way. If a hospital and an insurer cannot agree, the usual price in the state applies. That is the only new price set by law. The range lets everything work as badly, or as well, as studies allow, all at once.",
+  "change": -444422000000,
+  "percent": -0.090232,
   "households": {
-   "outOfPocket": 204471000000,
-   "workerPremiums": -278073000000,
-   "lostWages": -829226000000,
-   "ownPremiums": -32623800000,
-   "taxes": 542806000000
+   "outOfPocket": 185381000000,
+   "workerPremiums": -289549000000,
+   "lostWages": -863449000000,
+   "ownPremiums": 24476100000,
+   "taxes": 498722000000
   },
   "incomes": {
-   "insurers/running": -82197400000,
-   "insurers/profit": -11496300000,
-   "doctors": -87158500000,
-   "nurses": 14516600000,
-   "caregivers": -15562100000,
-   "office": -115511000000,
-   "support": -1030460000,
-   "suppliers": -22857200000,
-   "buildings": -3472780000,
-   "owners": -36914100000,
-   "untraced": -12837100000,
-   "drugCompanies": -18125400000
+   "insurers/running": -83044400000,
+   "insurers/profit": -11631700000,
+   "doctors": -100712000000,
+   "nurses": 10432600000,
+   "caregivers": -17392100000,
+   "office": -115183000000,
+   "support": -1454000000,
+   "suppliers": -25904500000,
+   "buildings": -4887680000,
+   "owners": -59355800000,
+   "untraced": -16676600000,
+   "drugCompanies": -18609700000
   },
   "saved": 117732051775,
-  "care": -0.0178672,
+  "care": -0.0129521,
   "careWhy": "because their part of the bill grows",
-  "careOffered": -0.0327175,
-  "moved": 42624164907,
+  "careOffered": -0.0414175,
+  "moved": 42911202405,
   "privatePrices": {
-   "hospital": -0.224972,
-   "physician": -0.141725
+   "hospital": -0.334602,
+   "physician": -0.181132
   },
   "hospitals": {
-   "margin": 0.0315055,
-   "unitCost": -0.0541353,
-   "atRisk": 117,
+   "margin": 0.0155539,
+   "unitCost": -0.07468,
+   "atRisk": 284,
    "atRiskRange": [
-    41,
-    185
+    76,
+    449
    ]
   }
  },
@@ -2165,45 +2357,45 @@
   "group": "market",
   "basis": "assumed",
   "plain": "Every repair to the market, and the same care with less. Three quarters of what providers save reaches payers, in place of one quarter. That is what members of private Medicare plans get of an extra dollar where competition is strongest. Nobody has measured it for hospitals. It also takes Medicare and Medicaid to lower what they pay as costs fall. The range lets everything work as badly, or as well, as studies allow, all at once.",
-  "change": -431542000000,
-  "percent": -0.0876169,
+  "change": -480040000000,
+  "percent": -0.0974636,
   "households": {
-   "outOfPocket": -14599100000,
-   "workerPremiums": -56163800000,
-   "lostWages": -167483000000,
-   "ownPremiums": 16010000000,
-   "taxes": -209302000000
+   "outOfPocket": -16641000000,
+   "workerPremiums": -67940300000,
+   "lostWages": -202601000000,
+   "ownPremiums": 24288900000,
+   "taxes": -217143000000
   },
   "incomes": {
-   "insurers/running": -31686100000,
-   "insurers/profit": -3706930000,
-   "doctors": -122745000000,
-   "nurses": -22507100000,
-   "caregivers": -39586800000,
-   "office": -84204200000,
-   "support": -1704860000,
-   "suppliers": -54728700000,
-   "buildings": -2794090000,
-   "owners": 861883000,
-   "untraced": -65994200000,
-   "drugCompanies": -2742380000
+   "insurers/running": -8386620000,
+   "insurers/profit": -145668000,
+   "doctors": -142551000000,
+   "nurses": -29031600000,
+   "caregivers": -44544400000,
+   "office": -86005300000,
+   "support": -2417200000,
+   "suppliers": -59891500000,
+   "buildings": -5863990000,
+   "owners": -26927700000,
+   "untraced": -71103600000,
+   "drugCompanies": -3168470000
   },
-  "saved": 413123000000,
-  "care": 0.0108655,
+  "saved": 413013000000,
+  "care": 0.0121163,
   "careWhy": "mostly because quick clinics are so easy to reach",
-  "careOffered": 0.00318989,
-  "moved": 42544294583,
+  "careOffered": -0.0132135,
+  "moved": 41950715758,
   "privatePrices": {
-   "hospital": -0.249254,
-   "physician": -0.191113
+   "hospital": -0.354215,
+   "physician": -0.227372
   },
   "hospitals": {
-   "margin": 0.0607952,
-   "unitCost": -0.159155,
-   "atRisk": 3,
+   "margin": 0.0409539,
+   "unitCost": -0.180624,
+   "atRisk": 172,
    "atRiskRange": [
-    -23,
-    71
+    110,
+    210
    ]
   }
  },
@@ -2213,45 +2405,45 @@
   "group": "market",
   "basis": "assumed",
   "plain": "The most that competition could do. Private plans pay hospitals only what the care costs them, and doctors only what Medicare pays. No study shows a way to get there.",
-  "change": -439660000000,
-  "percent": -0.0892651,
+  "change": -459587000000,
+  "percent": -0.0933111,
   "households": {
-   "outOfPocket": -19198600000,
-   "workerPremiums": -93780800000,
-   "lostWages": -279659000000,
-   "ownPremiums": -47018300000,
-   "taxes": -0.000818253
+   "outOfPocket": -19836500000,
+   "workerPremiums": -103575000000,
+   "lostWages": -308866000000,
+   "ownPremiums": -17658200000,
+   "taxes": -9648430000
   },
   "incomes": {
-   "insurers/running": -15985600000,
-   "insurers/profit": -2473520000,
-   "doctors": -134464000000,
-   "nurses": -26366300000,
-   "caregivers": -25600100000,
-   "office": -16569100000,
-   "support": -3069300000,
-   "suppliers": -26655100000,
-   "buildings": -13198800000,
-   "owners": -141780000000,
-   "untraced": -31782500000,
-   "drugCompanies": -1711680000
+   "insurers/running": -38665100000,
+   "insurers/profit": -5982830000,
+   "doctors": -132743000000,
+   "nurses": -25896500000,
+   "caregivers": -25040300000,
+   "office": -16191600000,
+   "support": -3020610000,
+   "suppliers": -26152400000,
+   "buildings": -12941500000,
+   "owners": -139945000000,
+   "untraced": -31240500000,
+   "drugCompanies": -1763960000
   },
   "saved": 0,
-  "care": 0.00609686,
+  "care": 0.00639773,
   "careWhy": "because their part of the bill shrinks",
-  "careOffered": -0.109468,
+  "careOffered": -0.108068,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.502432,
-   "physician": -0.269008
+   "hospital": -0.494155,
+   "physician": -0.264446
   },
   "hospitals": {
-   "margin": -0.0510888,
-   "unitCost": -0.105924,
-   "atRisk": 968,
+   "margin": -0.0495234,
+   "unitCost": -0.104864,
+   "atRisk": 958,
    "atRiskRange": [
-    325,
-    1313
+    312,
+    1306
    ]
   }
  },
@@ -2260,142 +2452,142 @@
   "label": "One public plan for everyone",
   "group": "package",
   "basis": "model",
-  "plain": "One plan, hospital prices at average cost, small cost sharing, drug prices partway to other countries.",
-  "change": -327556000000,
-  "percent": -0.0665044,
+  "plain": "Everybody is in one plan. Hospitals get what care costs them on average, patients pay little at the counter, and drug prices move partway to those of other countries.",
+  "change": -303724000000,
+  "percent": -0.0616658,
   "households": {
-   "outOfPocket": -107528000000,
-   "workerPremiums": -279734000000,
-   "lostWages": -834181000000,
-   "ownPremiums": -315014000000,
-   "taxes": 1208900000000
+   "outOfPocket": -119291000000,
+   "workerPremiums": -291264000000,
+   "lostWages": -868565000000,
+   "ownPremiums": -267189000000,
+   "taxes": 1242590000000
   },
   "incomes": {
-   "insurers/running": -203128000000,
-   "insurers/profit": -35965200000,
-   "doctors": 87046900000,
-   "nurses": 14243000000,
-   "caregivers": 43220300000,
-   "office": -212471000000,
-   "support": 3493210000,
-   "suppliers": 24374700000,
-   "buildings": 9949240000,
-   "owners": -35331500000,
-   "untraced": 15878500000,
-   "drugCompanies": -38862300000
+   "insurers/running": -202681000000,
+   "insurers/profit": -36008600000,
+   "doctors": 94342700000,
+   "nurses": 15775600000,
+   "caregivers": 44949300000,
+   "office": -212820000000,
+   "support": 3656860000,
+   "suppliers": 26759300000,
+   "buildings": 10743600000,
+   "owners": -27885800000,
+   "untraced": 17559900000,
+   "drugCompanies": -38113100000
   },
   "saved": 219535866000,
-  "care": 0.0525022,
+  "care": 0.0537314,
   "careWhy": "because everybody is covered and pays little at the counter",
-  "careOffered": 0.0177944,
-  "moved": 124039356011,
+  "careOffered": 0.0232716,
+  "moved": 131764632662,
   "privatePrices": {
-   "hospital": -0.501332,
-   "physician": -0.21577
+   "hospital": -0.492566,
+   "physician": -0.210538
   },
   "hospitals": {
-   "margin": 0.0241866,
-   "unitCost": -0.0893994,
-   "atRisk": 37,
+   "margin": 0.0290769,
+   "unitCost": -0.0842302,
+   "atRisk": -14,
    "atRiskRange": [
-    37,
-    99
+    -14,
+    17
    ]
   }
  },
  {
   "id": "moderate",
-  "label": "A moderate package",
+  "label": "A moderate package of rules",
   "group": "package",
   "basis": "model",
-  "plain": "The 2x cap, same-price clinics, simpler billing, drug prices halfway to other countries, no extra Medicare Advantage payments, and less low-value care, all at once.",
-  "change": -308110000000,
-  "percent": -0.0625563,
+  "plain": "Private hospital prices are capped at twice Medicare’s. Clinics and offices get the same price, billing follows one set of rules, brand-name drug prices move halfway to those of other countries, private Medicare plans get no extra money, and a quarter of low-value care stops.",
+  "change": -319929000000,
+  "percent": -0.064956,
   "households": {
-   "outOfPocket": -9526650000,
-   "workerPremiums": -39667000000,
-   "lostWages": -118289000000,
-   "ownPremiums": 20875500000,
-   "taxes": -161500000000
+   "outOfPocket": -9291120000,
+   "workerPremiums": -43865900000,
+   "lostWages": -130810000000,
+   "ownPremiums": 28741600000,
+   "taxes": -164701000000
   },
   "incomes": {
-   "insurers/running": -28560200000,
-   "insurers/profit": -3155140000,
-   "doctors": 5882930000,
-   "nurses": -10274600000,
-   "caregivers": -5928690000,
-   "office": -94730700000,
-   "support": -703494000,
-   "suppliers": -8292200000,
-   "buildings": -4644890000,
-   "owners": -49437400000,
-   "untraced": -8073900000,
-   "drugCompanies": -100189000000
+   "insurers/running": -41656800000,
+   "insurers/profit": -5123470000,
+   "doctors": 6311130000,
+   "nurses": -10015500000,
+   "caregivers": -5692190000,
+   "office": -94643500000,
+   "support": -673470000,
+   "suppliers": -7980180000,
+   "buildings": -4518580000,
+   "owners": -48362200000,
+   "untraced": -7783210000,
+   "drugCompanies": -99788300000
   },
   "saved": 91473277500,
-  "care": -0.00370095,
+  "care": -0.00358565,
   "careWhy": "because care that does not help them is cut",
-  "careOffered": -0.031946,
+  "careOffered": -0.0313674,
   "moved": 0,
   "privatePrices": {
-   "hospital": -0.208069,
-   "physician": -0.00816323
+   "hospital": -0.204141,
+   "physician": -0.00816567
   },
   "hospitals": {
-   "margin": 0.0192431,
-   "unitCost": -0.0614596,
-   "atRisk": 288,
+   "margin": 0.0199737,
+   "unitCost": -0.060588,
+   "atRisk": 281,
    "atRiskRange": [
-    68,
-    428
+    66,
+    420
    ]
   }
  },
  {
   "id": "strong",
-  "label": "A strong package",
+  "label": "A strong package of rules",
   "group": "package",
   "basis": "model",
-  "plain": "The 1.5x cap, a fee cap for doctors, drug prices at other countries' level, everything else in the moderate package, and coverage for the uninsured.",
-  "change": -551584000000,
-  "percent": -0.111989,
+  "plain": "Private hospital prices are capped at 1.5 times Medicare’s and private doctor fees at 1.1 times. Brand-name drugs cost what other countries pay, and the uninsured are covered. Clinics and offices get the same price, billing follows one set of rules, private Medicare plans get no extra money, and a quarter of low-value care stops.",
+  "change": -524466000000,
+  "percent": -0.106484,
   "households": {
-   "outOfPocket": -40664700000,
-   "workerPremiums": -92656400000,
-   "lostWages": -276306000000,
-   "ownPremiums": -22843200000,
-   "taxes": -119111000000
+   "outOfPocket": -54333500000,
+   "workerPremiums": -101023000000,
+   "lostWages": -301255000000,
+   "ownPremiums": 8200310000,
+   "taxes": -76052700000
   },
   "incomes": {
-   "insurers/running": -34604700000,
-   "insurers/profit": -4058870000,
-   "doctors": -69102800000,
-   "nurses": -15375100000,
-   "caregivers": -10463200000,
-   "office": -94261000000,
-   "support": -1272790000,
-   "suppliers": -12305100000,
-   "buildings": -7431370000,
-   "owners": -75909400000,
-   "untraced": -16156800000,
-   "drugCompanies": -210640000000
+   "insurers/running": -44628000000,
+   "insurers/profit": -5504290000,
+   "doctors": -58572700000,
+   "nurses": -11539400000,
+   "caregivers": -5130310000,
+   "office": -92036900000,
+   "support": -895967000,
+   "suppliers": -7517320000,
+   "buildings": -5267930000,
+   "owners": -68180800000,
+   "untraced": -12108400000,
+   "drugCompanies": -213081000000
   },
   "saved": 91473277500,
-  "care": 0.0074746,
+  "care": 0.0139955,
   "careWhy": "mostly because the uninsured are covered",
-  "careOffered": -0.0586659,
-  "moved": 1252783370,
+  "careOffered": -0.0459532,
+  "moved": 1542878844,
   "privatePrices": {
-   "hospital": -0.356343,
-   "physician": -0.20761
+   "hospital": -0.349328,
+   "physician": -0.203175
   },
   "hospitals": {
-   "margin": -0.000419359,
-   "unitCost": -0.0836056,
-   "atRisk": 400,
+   "margin": 0.00486446,
+   "unitCost": -0.0786155,
+   "atRisk": 328,
    "atRiskRange": [
-    116,
-    619
+    107,
+    512
    ]
   }
  }

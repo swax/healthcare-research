@@ -6,36 +6,36 @@
    "change": 0,
    "spending": 0,
    "care": 0,
-   "atLimit": 0.0596525,
-   "reached": 0.492985,
+   "atLimit": 0.0601039,
+   "reached": 0.501284,
    "keeps": {
-    "planned": 0.0589774,
-    "stays": 0.00481852
+    "planned": 0.0562094,
+    "stays": 0.0045672
    },
    "families": [
     {
-     "count": 745000,
-     "paid": 1344.34,
-     "heavy": 0.310067
+     "count": 959000,
+     "paid": 1051.36,
+     "heavy": 0.240876
     },
     {
-     "count": 8721000,
-     "paid": 1469.24,
-     "heavy": 0.152505
+     "count": 10029000,
+     "paid": 1232.82,
+     "heavy": 0.131818
     },
     {
-     "count": 28207000,
-     "paid": 1895.52,
-     "heavy": 0.0531428
+     "count": 27177000,
+     "paid": 1818.05,
+     "heavy": 0.0485337
     },
     {
-     "count": 18356000,
-     "paid": 2149.56,
-     "heavy": 0.00321421
+     "count": 18347000,
+     "paid": 2120.01,
+     "heavy": 0.00245272
     },
     {
-     "count": 30060000,
-     "paid": 2289.33,
+     "count": 30053000,
+     "paid": 2312.53,
      "heavy": 0
     }
    ]
@@ -43,39 +43,39 @@
   {
    "id": "income",
    "label": "The limit is 7.5% of income",
-   "change": 3957980000,
-   "spending": 0.00264009,
-   "care": 0.0043989,
-   "atLimit": 0.0668697,
-   "reached": 0.378479,
+   "change": 1934020000,
+   "spending": 0.00103178,
+   "care": 0.00366403,
+   "atLimit": 0.0649383,
+   "reached": 0.371861,
    "keeps": {
-    "planned": 0.0703158,
-    "stays": 0.0156558
+    "planned": 0.0695822,
+    "stays": 0.0156324
    },
    "families": [
     {
-     "count": 745000,
-     "paid": 730.817,
+     "count": 959000,
+     "paid": 566.419,
      "heavy": 0
     },
     {
-     "count": 8721000,
-     "paid": 1138.12,
+     "count": 10029000,
+     "paid": 940.343,
      "heavy": 0
     },
     {
-     "count": 28207000,
-     "paid": 1777.14,
+     "count": 27177000,
+     "paid": 1714.87,
      "heavy": 0
     },
     {
-     "count": 18356000,
-     "paid": 2276.62,
+     "count": 18347000,
+     "paid": 2255.84,
      "heavy": 0
     },
     {
-     "count": 30060000,
-     "paid": 2593.81,
+     "count": 30053000,
+     "paid": 2637.99,
      "heavy": 0
     }
    ]
@@ -83,79 +83,79 @@
   {
    "id": "none",
    "label": "No limit at all",
-   "change": -63600900000,
-   "spending": -0.0491547,
-   "care": -0.0301664,
+   "change": -71777200000,
+   "spending": -0.0509848,
+   "care": -0.0309712,
    "atLimit": 0,
    "reached": 0,
    "keeps": {
-    "planned": 0.105807,
-    "stays": 0.0753702
+    "planned": 0.105425,
+    "stays": 0.0768565
    },
    "families": [
     {
-     "count": 745000,
-     "paid": 1665.23,
-     "heavy": 0.304698
+     "count": 959000,
+     "paid": 1299.96,
+     "heavy": 0.237748
     },
     {
-     "count": 8721000,
-     "paid": 1801.6,
-     "heavy": 0.155945
+     "count": 10029000,
+     "paid": 1524.18,
+     "heavy": 0.133313
     },
     {
-     "count": 28207000,
-     "paid": 2295.45,
-     "heavy": 0.0840217
+     "count": 27177000,
+     "paid": 2243.8,
+     "heavy": 0.0790006
     },
     {
-     "count": 18356000,
-     "paid": 2514.1,
-     "heavy": 0.0293092
+     "count": 18347000,
+     "paid": 2511.78,
+     "heavy": 0.0298141
     },
     {
-     "count": 30060000,
-     "paid": 2702.01,
-     "heavy": 0.00788423
+     "count": 30053000,
+     "paid": 2760.09,
+     "heavy": 0.00831864
     }
    ]
   },
   {
    "id": "half",
    "label": "Half of every bill, up to 7.5% of income",
-   "change": -111512000000,
-   "spending": -0.0851295,
-   "care": -0.0558878,
-   "atLimit": 0.198889,
-   "reached": 0.702569,
+   "change": -128456000000,
+   "spending": -0.0884943,
+   "care": -0.0574311,
+   "atLimit": 0.202609,
+   "reached": 0.703665,
    "keeps": {
-    "planned": 0.142506,
-    "stays": 0.0114241
+    "planned": 0.142658,
+    "stays": 0.0110108
    },
    "families": [
     {
-     "count": 745000,
+     "count": 959000,
      "paid": 0,
      "heavy": 0
     },
     {
-     "count": 8721000,
-     "paid": 774.13,
+     "count": 10029000,
+     "paid": 632.608,
      "heavy": 0
     },
     {
-     "count": 28207000,
-     "paid": 2431.32,
+     "count": 27177000,
+     "paid": 2346.83,
      "heavy": 0
     },
     {
-     "count": 18356000,
-     "paid": 3432.75,
+     "count": 18347000,
+     "paid": 3417.71,
      "heavy": 0
     },
     {
-     "count": 30060000,
-     "paid": 4667.62,
+     "count": 30053000,
+     "paid": 4792.05,
      "heavy": 0
     }
    ]
@@ -164,11 +164,11 @@
  "levels": [
   {
    "share": 0.05,
-   "change": 37147200000
+   "change": 37872900000
   },
   {
    "share": 0.1,
-   "change": -14311000000
+   "change": -17846000000
   }
  ]
 }

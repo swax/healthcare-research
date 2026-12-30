@@ -5,7 +5,7 @@
 import type { Baseline } from './accounts.ts';
 import type { Item } from './care.ts';
 import { TODAY } from './policy.ts';
-import { commercialMultiple, hospitalIndex } from './prices.ts';
+import { chosenPrice, commercialMultiple, hospitalIndex } from './prices.ts';
 import { bit, CONDITIONS, COV, COVERAGES, EXTRA, PAYER_LABEL, PAYERS } from './types.ts';
 import { YearSimulator } from './year.ts';
 
@@ -94,6 +94,9 @@ export function tracer(base: Baseline): (i: number) => Trace {
     const plan = plans.of[i]! >= 0 ? plans.plans[plans.of[i]!] : undefined;
     const { book } = year;
     const insurer = plan?.insurer ?? 0;
+    /** Plans that people buy for themselves pay less than employers' plans. */
+    const price = (item: Item): number =>
+      plan && plan.employer < 0 ? chosenPrice(P.markets, item) : 1;
     const hospital =
       book.hospital[hospitalIndex(book, mine.id, insurer, plan?.selfInsured ?? false)]!;
     const physician = book.physician[market.id * book.insurers + insurer]!;
@@ -134,7 +137,7 @@ export function tracer(base: Baseline): (i: number) => Trace {
         (item.side === 'hospital'
           ? pub.medicaidHospital + pub.medicaidSupplement
           : pub.medicaidPhysician);
-      same.private += value * commercialMultiple(P.levers, item, relative, TODAY);
+      same.private += value * commercialMultiple(P.levers, item, relative * price(item), TODAY);
     }
     const treated = pop.conditions[i]! & bit('activeCancer');
     const conditions = CONDITIONS.filter(
@@ -169,9 +172,9 @@ export function tracer(base: Baseline): (i: number) => Trace {
       outOfPocket: lines.reduce((s, x) => s + (x.by[PAYER_LABEL.oop] ?? 0), 0),
       samePerson: [
         { payer: 'Traditional Medicare', amount: same.medicare },
-        { payer: 'Medicare Advantage', amount: same.advantage },
+        { payer: 'Private Medicare plan', amount: same.advantage },
         { payer: 'Medicaid', amount: same.medicaid },
-        { payer: 'Private insurance here', amount: same.private },
+        { payer: 'Private plan here', amount: same.private },
       ],
     };
   };

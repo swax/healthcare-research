@@ -27,14 +27,41 @@
     "c": "reported"
   },
 
-  "publicHospitalPrice": {
+  "publicStayPrice": {
     "v": 0.66,
-    "lo": 0.55,
+    "lo": 0.5,
     "hi": 0.8,
-    "u": "peer public price for the same hospital service relative to US Medicare",
-    "s": "ps-use",
+    "u": "public price abroad for a hospital stay, doctors and buildings included, where Medicare pays 1",
+    "s": "drg-list",
     "c": "estimate",
-    "n": "2022: heart bypass 0.56, hip replacement 0.62, angioplasty 0.34, outpatient MRI and CT near 1.0. Blended by judgement."
+    "n": "The middle of 28 kinds of stays in Germany, compared for the same diagnosis and severity, and the average stay of whole hospitals there (src/germany.ts). Single operations in similar countries, 2022: heart bypass 0.56, hip replacement 0.62, opening a heart artery 0.34 (ps-use)."
+  },
+  "publicOperationPrice": {
+    "v": 0.7,
+    "lo": 0.5,
+    "hi": 0.95,
+    "u": "the same for operations and procedures in hospitals without a night",
+    "s": "medpac-outpatient-23",
+    "c": "estimate",
+    "n": "Germany pays 0.74 the way patients usually get them there, often as a stay, and 0.66 where it pays less if nobody stays the night. Nothing comparable was found for other countries."
+  },
+  "publicTestPrice": {
+    "v": 0.65,
+    "lo": 0.35,
+    "hi": 0.95,
+    "u": "the same for scans, tests and visits in hospital clinics",
+    "s": "dutch-costs",
+    "c": "estimate",
+    "n": "Germany pays about 0.4. In Dutch hospitals scans cost about as much as Medicare pays and visits 0.8. In similar countries MRI and CT scans are near 1.0 (ps-use)."
+  },
+  "publicEmergencyPrice": {
+    "v": 0.45,
+    "lo": 0.15,
+    "hi": 0.85,
+    "u": "the same for an emergency visit, tests included",
+    "s": "french-emergency",
+    "c": "estimate",
+    "n": "The average of Germany (0.16), France (0.39), the Netherlands (0.43) and Australia (0.85)."
   },
   "physicianPrice": {
     "v": 0.6,
@@ -42,7 +69,8 @@
     "hi": 0.75,
     "u": "peer physician fees relative to US Medicare",
     "s": "md-pay-abroad",
-    "c": "estimate"
+    "c": "estimate",
+    "n": "For visits, scans and tests in doctors' offices Germany pays 0.59 of what Medicare pays (src/germany.ts)."
   },
   "physicianPay": {
     "v": 0.48,
@@ -147,7 +175,7 @@
     "u": "outpatient surgery, imaging and infusions per person relative to US",
     "s": "ps-use",
     "c": "assumption",
-    "n": "The US does more scans, bypasses and outpatient procedures; no single source covers the whole mix."
+    "n": "The US does more scans, bypasses and outpatient procedures; no single source covers the whole mix. At the same prices, Germans get 0.71 of the care without a night that Americans get, visits to doctors included (src/germany.ts)."
   },
   "visitVolume": {
     "v": 1.2,

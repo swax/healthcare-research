@@ -5,6 +5,7 @@
 //   2. calibrated: the same, with one correction factor per payer and line, held to 0.5-2.
 //   3. not simulated: money in the accounts that no simulated person generates (other public
 //      programs, veterans' budgets, research, buildings). Taken from the accounts as is.
+import { inHealthPlans } from './care.ts';
 import type { Policy } from './policy.ts';
 import { TODAY } from './policy.ts';
 import { FUNDING, type Outcome, simulate, toAccounts } from './simulate.ts';
@@ -128,7 +129,12 @@ export function overheadFrom(
   o: Outcome,
 ): { private: number; medicare: number; medicaid: number; byFunding: number[] } {
   const L = world.params.finance.insurer;
-  const loads = [L.selfInsuredLoad, L.fullyInsuredLoad, L.nongroupLoad, L.supplementLoad];
+  // A plan that workers pick themselves costs as much to sell and run as one that people buy alone.
+  const { exchange, workersChoose } = o.policy;
+  const insured =
+    workersChoose === undefined ? L.fullyInsuredLoad : world.params.levers.workersChooseLoad;
+  const own = exchange?.load ?? L.nongroupLoad;
+  const loads = [L.selfInsuredLoad, insured, own, L.supplementLoad];
   const onClaims = (claims: number, load: number): number => (claims * load) / (1 - load);
   const K = world.items.length;
   const claims = FUNDING.map(() => 0);
@@ -140,21 +146,42 @@ export function overheadFrom(
   for (const x of o.advantageClaims) advantage += x;
   let partD = 0;
   let medicaid = 0;
+  /** What Medicare pays itself, and what the other programs pay, for care that a plan would cover. */
+  let direct = 0;
+  let programs = 0;
   const block = o.spend.length / Object.keys(COV).length;
   for (const c of Object.values(COV))
     for (let x = 0; x < block / Q; x++) {
       const item = world.items[x % K]!;
       const row = c * block + x * Q;
-      if (c === COV.medicare && item.side === 'drug') partD += o.spend[row + PAY.medicare]!;
-      medicaid += o.spend[row + PAY.medicaid]! + o.spend[row + PAY.chip]!;
+      const [medicare, poor] = [o.spend[row + PAY.medicare]!, o.spend[row + PAY.medicaid]!];
+      const children = o.spend[row + PAY.chip]!;
+      if (c === COV.medicare && item.side === 'drug') partD += medicare;
+      medicaid += poor + children;
+      if (!inHealthPlans(item)) continue;
+      if (c === COV.medicare) direct += medicare;
+      programs += poor + children;
     }
+  if (exchange?.programs)
+    return {
+      private: sumOf(byFunding),
+      medicare: onClaims(advantage + direct, exchange.load),
+      medicaid: onClaims(programs, exchange.load),
+      byFunding,
+    };
   return {
-    private: byFunding.reduce((s, x) => s + x, 0),
+    private: sumOf(byFunding),
     medicare: onClaims(advantage, L.medicareAdvantageLoad) + onClaims(partD, L.partDLoad),
     medicaid: onClaims(medicaid * L.medicaidPlanShare, L.medicaidPlanLoad),
     byFunding,
   };
 }
+
+/** Overhead of private plans by kind, before matching the accounts: what is left of it under a policy. */
+export const privateOverhead = (world: World, o: Outcome): number[] =>
+  overheadFrom(world, o).byFunding.map((x, f) =>
+    FUNDING[f] === 'supplement' ? x : x * (o.policy.bigBills?.overhead ?? 1),
+  );
 
 /** Everything a scenario needs to be compared with today on equal terms. */
 export interface Baseline {
@@ -263,7 +290,7 @@ export function accountsUnder(base: Baseline, outcome: Outcome, policy: Policy):
     const own = sumOf(today) - supplements;
     return (supplements + left * own) * overheadFactor.private;
   };
-  // Overhead only partly follows the size of the claims; the rest is per member.
+  // As far as overhead does not follow the size of the claims, it stays what it is per member.
   const follows = world.params.finance.insurer.overheadFollowsClaims;
   const moved = (proportional: number, now: number): number => now + follows * (proportional - now);
   const overhead = S

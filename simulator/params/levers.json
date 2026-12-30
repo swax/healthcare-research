@@ -32,6 +32,104 @@
     "c": "estimate",
     "n": "Medicare Advantage: hospitals must accept Medicare rates out of network, and negotiated prices sit within a few percent of that rate. Commercial patients are less evenly spread, so a little less than full reach is assumed."
   },
+  "noContract": {
+    "v": 1.33,
+    "lo": 1.14,
+    "hi": 1.55,
+    "u": "price of care if insurers have no contracts and pay any bill, if the price with contracts is 1",
+    "s": "no-contract",
+    "c": "estimate",
+    "n": "The middle between two studies. In New Hampshire hospitals without a contract got 55% more than those with one. In California an insurer that may leave hospitals out pays 12% less than one that has to take them all, so without that it pays 14% more. In a third study, plans with networks spent 30% to 40% less than plans that paid any bill. The same is assumed for doctors. Nobody has measured it for them."
+  },
+  "otherWithoutContract": {
+    "v": 1,
+    "lo": 0.95,
+    "hi": 1.1,
+    "u": "price of visits, births and other care that is neither planned nor urgent if insurers have no contracts and pay a fixed amount, if today’s is 1",
+    "s": "model",
+    "c": "assumption",
+    "n": "Nobody has tried it. In France specialists may ask for more than the official fee. Patients who got better insurance for that paid 32% more of such charges, but not where they could choose among enough doctors who kept to the fee."
+  },
+  "emergencyRise": {
+    "v": 1,
+    "lo": 0,
+    "hi": 1,
+    "u": "how far hospitals that take less than the usual price in their state move up to it in an emergency, if the law forbids only to ask for more",
+    "s": "model",
+    "c": "assumption",
+    "n": "Patients who cannot choose give a hospital no reason to ask for less than the law allows."
+  },
+  "captivePull": {
+    "v": 1,
+    "lo": 0.5,
+    "hi": 1,
+    "u": "how far a hospital with one price for all goes after what patients who cannot choose would bear, 1 is all the way",
+    "s": "cdc-emergency-tables",
+    "c": "assumption",
+    "n": "Nobody has measured it. 1 is what pays best. A hospital that serves its town may ask for less, and some patients in an emergency do have a choice: in 2022 only 17% of those in emergency rooms had come by ambulance."
+  },
+  "careTravel": {
+    "v": 0.22,
+    "u": "share of common treatments that members of traditional Medicare, which has no networks, get outside their own hospital region",
+    "s": "care-travel",
+    "c": "reported",
+    "n": "For rare treatments it is 35%. They travel for quality. The price is about the same everywhere."
+  },
+  "workersChoose": {
+    "v": 0.7,
+    "lo": 0.4,
+    "hi": 1,
+    "u": "how far prices in employers' plans fall toward those in plans that people buy for themselves, if workers pick the insurer",
+    "s": "own-plan-hospitals",
+    "c": "assumption",
+    "n": "At the same hospital, the same insurer pays 11% less for plans that people buy for themselves. That alone is 0.4 of the gap for care without a night and 0.85 for stays. The rest of the gap comes from cheaper insurers and from leaving hospitals out. Workers may accept that less often, because they earn more than people who buy their own plan today."
+  },
+  "workersChooseLoad": {
+    "v": 0.15,
+    "lo": 0.1,
+    "hi": 0.18,
+    "u": "overhead and profit as a share of premium once workers pick the insurer",
+    "s": "kff-insurers",
+    "c": "estimate",
+    "n": "What insurers kept in plans that people buy for themselves in 2024. It was 16% in 2022, 18% in 2023, and 7% in 2025, when they had set premiums too low."
+  },
+  "runningAbroad": {
+    "v": 0.05,
+    "u": "what insurers keep of a premium in Swiss compulsory insurance",
+    "s": "swiss-running",
+    "c": "reported",
+    "n": "5.1% in 2022 and 4.2% in 2025. The insurers there are nonprofit, and their associations agree on doctors’ fees with those of the doctors, so nobody has to bargain with each doctor alone."
+  },
+  "runningFederal": {
+    "v": 0.075,
+    "lo": 0.06,
+    "hi": 0.1,
+    "u": "what insurers keep of a premium in the plans that federal workers choose from",
+    "s": "naic-23",
+    "c": "reported",
+    "n": "The average of 2014 to 2023. It was 9.2% at most, in 2020, and 6.1% at least, in 2023. The rules leave out brokers’ commissions, taxes on premiums and all but a small profit. What the government spends on running it, by law at most 1% of premiums, is not in it, nor the work of the agencies, which sign people up and take premiums from pay."
+  },
+  "keptParts": {
+    "v": { "run": 0.059, "sell": 0.036, "fee": 0.021, "tax": 0.017, "profit": 0.018 },
+    "u": "what insurers kept of the premium in plans that people buy for themselves, by purpose, 2024: running the plan, selling it, the fee for the exchange, taxes, and profit with the refunds that the law orders",
+    "s": "naic-24",
+    "c": "estimate",
+    "n": "What insurers told state regulators, all states together. Taxes and fees came to 3.8%. The reports do not show the exchange’s fee by itself, so it is estimated: in states on HealthCare.gov where insurers neither gained nor lost, federal taxes and regulators’ fees were 2.1% of premiums, and the official fee was 2.2%. Profit is before income from investments, after income tax, and less what reinsurers paid."
+  },
+  "keptPartsAbroad": {
+    "v": { "run": 0.043, "sell": 0.003, "fee": 0, "tax": 0, "profit": 0 },
+    "u": "the same in Swiss compulsory insurance, 2024",
+    "s": "swiss-results",
+    "c": "reported",
+    "n": "Running costs were 4.6% of premiums. Commissions and advertising took 123 million of the 1.7 billion francs. Published figures list no taxes. People sign up with the insurer, and the government runs the website that compares plans. The insurers may not pay out a profit. In 2024 premiums fell 404 million francs short of the costs, and income from investments made up for it."
+  },
+  "employerPlanFees": {
+    "v": 0.017,
+    "u": "taxes and fees as a share of the premium in plans that employers buy from an insurer, 2024",
+    "s": "naic-24",
+    "c": "estimate",
+    "n": "2.4% for small employers and 1.5% for large ones. Employers that pay every bill themselves pay no state taxes on premiums."
+  },
   "openContracts": {
     "v": {
       "hospital": 0.043,

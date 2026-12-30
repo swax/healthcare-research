@@ -10,7 +10,7 @@ const LABELS: Record<string, Label> = {
   'people/medicaid': ['Medicaid', 'People on Medicaid'],
   'people/chip': ['CHIP', 'Children on CHIP'],
   'people/medicare': ['Medicare', 'People on traditional Medicare'],
-  'people/medicareAdvantage': ['Private Medicare', 'People on Medicare Advantage'],
+  'people/medicareAdvantage': ['Private Medicare', 'People in private Medicare plans'],
   'people/military': ['Military', 'Military families'],
   elsewhere: ['Other income', 'Gifts, investments and other business'],
 
@@ -21,7 +21,7 @@ const LABELS: Record<string, Label> = {
   'payer/private': ['Private insurers', 'Private insurance companies'],
   'payer/medicare': ['Medicare', 'Medicare, including its private plans'],
   'payer/medicare/traditional': ['Traditional', 'Traditional Medicare, run by the government'],
-  'payer/medicare/advantage': ['Private plans', 'Medicare Advantage, run by private insurers'],
+  'payer/medicare/advantage': ['Private plans', 'Private Medicare plans (Medicare Advantage)'],
   'payer/medicare/public': ['Public plan', 'One public plan for everyone'],
   'payer/medicaid': ['Medicaid', 'Medicaid and CHIP'],
   'payer/medicaid/medicaid': ['Medicaid', 'Medicaid'],
@@ -77,13 +77,13 @@ const LABELS: Record<string, Label> = {
     'Biologics for arthritis, psoriasis and bowel disease',
   ],
   'provider/drugs/oncology': ['Cancer pills', 'Cancer pills'],
-  'provider/drugs/antiviral': ['HIV, antivirals', 'HIV and other branded anti-infectives'],
-  'provider/drugs/cns': ['Brain, mood', 'Branded psychiatric and neurological drugs'],
-  'provider/drugs/respiratory': ['Inhalers', 'Branded inhalers'],
-  'provider/drugs/hormones': ['Hormones', 'Branded hormones and contraceptives'],
+  'provider/drugs/antiviral': ['HIV, antivirals', 'Brand-name drugs for HIV and other infections'],
+  'provider/drugs/cns': ['Brain, mood', 'Brand-name drugs for mental and nerve illnesses'],
+  'provider/drugs/respiratory': ['Inhalers', 'Brand-name inhalers'],
+  'provider/drugs/hormones': ['Hormones', 'Brand-name hormones and contraceptives'],
   'provider/drugs/insulin': ['Insulin', 'Insulin'],
-  'provider/drugs/cardio': ['Heart drugs', 'Branded heart drugs and blood thinners'],
-  'provider/drugs/otherBrand': ['Other brands', 'All other branded drugs'],
+  'provider/drugs/cardio': ['Heart drugs', 'Brand-name heart drugs and blood thinners'],
+  'provider/drugs/otherBrand': ['Other brands', 'All other brand-name drugs'],
   'provider/longTerm': ['Long-term care', 'Nursing homes, home health and community care'],
   'provider/longTerm/nursing': ['Nursing homes', 'Nursing homes'],
   'provider/longTerm/homeHealth': ['Home health', 'Home health and hospice'],
@@ -114,7 +114,7 @@ const LABELS: Record<string, Label> = {
   'end/insurers': ['Insurer costs', 'Insurers and program administration'],
   'end/insurers/running': ['Running costs', 'Insurer and program running costs'],
   'end/insurers/profit': ['Insurer profit', 'Insurer profit'],
-  'end/untraced': ["Can't trace", 'Purchased services we cannot trace'],
+  'end/untraced': ["Can't trace", 'Purchased services that cannot be traced'],
 };
 
 const INSURER: Record<string, Label> = {
@@ -125,10 +125,9 @@ const INSURER: Record<string, Label> = {
   kaiser: ['Kaiser', 'Kaiser Permanente'],
   regional: ['Other insurers', 'Regional and other insurers'],
 };
-/** Names that were different in 1999. */
+/** Names that came after 1999. */
 const THEN: Record<string, Label> = {
-  'people/medicareAdvantage': ['Medicare HMOs', 'People in Medicare HMOs'],
-  'payer/medicare/advantage': ['HMOs', 'Medicare HMOs, run by private insurers'],
+  'payer/medicare/advantage': ['Private plans', 'Private Medicare plans'],
 };
 const INSURER_THEN: Record<string, Label> = {
   ...INSURER,
@@ -158,7 +157,7 @@ export function labelOf(path: string, year = 2023): Label {
   const last = parts[parts.length - 1]!;
   const parent = parts.slice(0, -1).join('/');
   if (last === 'rest')
-    return ['Not simulated', `${labelOf(parent, year)[1]}: money the model does not simulate`];
+    return ['Not simulated', `${labelOf(parent, year)[1]}: money that is not simulated`];
   if (parts[0] === 'people') {
     const [short, long] = BAND[Number(last)]!;
     return [short, `${labelOf(parent, year)[1]}, income ${long}`];

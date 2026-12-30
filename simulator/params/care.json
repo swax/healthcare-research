@@ -546,7 +546,7 @@
     },
     "antiviral": {
       "v": {
-        "label": "HIV and other branded anti-infectives",
+        "label": "Brand-name drugs for HIV and other infections",
         "esiFills": 0.0295,
         "esiPrice": 2716,
         "medicareFills": 0.09,
@@ -561,7 +561,7 @@
     },
     "cns": {
       "v": {
-        "label": "Branded psychiatric and neurological drugs",
+        "label": "Brand-name drugs for mental and nerve illnesses",
         "esiFills": 0.1496,
         "esiPrice": 787,
         "medicareFills": 0.42,
@@ -576,7 +576,7 @@
     },
     "respiratory": {
       "v": {
-        "label": "Branded inhalers",
+        "label": "Brand-name inhalers",
         "esiFills": 0.1159,
         "esiPrice": 649,
         "medicareFills": 0.7,
@@ -591,7 +591,7 @@
     },
     "hormones": {
       "v": {
-        "label": "Branded hormones and contraceptives",
+        "label": "Brand-name hormones and contraceptives",
         "esiFills": 0.5917,
         "esiPrice": 212.8,
         "medicareFills": 0.4,
@@ -621,7 +621,7 @@
     },
     "cardio": {
       "v": {
-        "label": "Branded heart drugs and blood thinners",
+        "label": "Brand-name heart drugs and blood thinners",
         "esiFills": 0.0387,
         "esiPrice": 639,
         "medicareFills": 1.25,
@@ -636,7 +636,7 @@
     },
     "otherBrand": {
       "v": {
-        "label": "All other branded drugs",
+        "label": "All other brand-name drugs",
         "esiFills": 0.29,
         "esiPrice": 714,
         "medicareFills": 1.4,

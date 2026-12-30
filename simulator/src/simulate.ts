@@ -70,11 +70,13 @@ export function paidForCare({ items }: World, { spend }: Outcome): Float64Array 
   return out;
 }
 
-export function fundingOf(world: World, i: number): Funding {
+export function fundingOf(world: World, i: number, policy: Policy): Funding {
   const plan = world.plans.of[i]!;
-  if (plan < 0) return 'nongroup';
+  if (plan < 0 || policy.exchange) return 'nongroup';
   const p = world.plans.plans[plan]!;
-  return p.employer < 0 ? 'nongroup' : p.selfInsured ? 'selfInsured' : 'insured';
+  if (p.employer < 0) return 'nongroup';
+  // Where workers choose, employers still pay premiums, but no longer the claims themselves.
+  return p.selfInsured && policy.workersChoose === undefined ? 'selfInsured' : 'insured';
 }
 
 export function simulate(world: World, policy: Policy, calibration: Calibration = {}): Outcome {
@@ -125,7 +127,7 @@ export function simulate(world: World, policy: Policy, calibration: Calibration 
     const isPrivate = coverage === COV.employer || coverage === COV.nongroup;
     // Supplements, retiree plans, private dental and long-term-care cover count as one group.
     const book = isPrivate
-      ? Math.max(0, insurer) * FUNDING.length + FUNDING.indexOf(fundingOf(world, i))
+      ? Math.max(0, insurer) * FUNDING.length + FUNDING.indexOf(fundingOf(world, i, policy))
       : SUPPLEMENT;
     let total = 0;
     let oop = 0;

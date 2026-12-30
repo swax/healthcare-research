@@ -60,7 +60,7 @@ export const INCOME_FACTORS = [
 export type Factor = (typeof PRICE_FACTORS)[number] | (typeof INCOME_FACTORS)[number];
 export const FACTOR_LABEL: Record<Factor, string> = {
   privatePrice: 'Private insurers pay hospitals and doctors more than Medicare does',
-  publicPrice: "Medicare's own rates are above public prices abroad",
+  publicPrice: "Medicare's own prices are above public prices abroad",
   drugs: 'Brand-name drugs cost more',
   payerAdmin: 'Insurance administration costs more',
   volume: 'Different amounts and kinds of care',
@@ -74,12 +74,33 @@ export const FACTOR_LABEL: Record<Factor, string> = {
 
 type PeerValues = Params['peers'];
 
+/** What a hospital is paid for. Medicare's price is further from prices abroad for some than others. */
+export type Setting = 'stay' | 'operation' | 'test' | 'emergency' | 'infusion';
+const SETTING: Record<string, Setting> = {
+  inpatient: 'stay',
+  birth: 'stay',
+  newborn: 'stay',
+  opSurgery: 'operation',
+  opTests: 'test',
+  emergency: 'emergency',
+  opDrugs: 'infusion',
+};
+const PRICE_ABROAD = {
+  stay: 'publicStayPrice',
+  operation: 'publicOperationPrice',
+  test: 'publicTestPrice',
+  emergency: 'publicEmergencyPrice',
+} as const;
+
 /** The US health system boiled down to what the comparison needs, $ per person. */
-interface Summary {
+export interface Summary {
   /** Hospital, physician and clinic care by kind and by whether a private plan pays. */
   care: {
     sector: Sector;
+    /** Decides how much of it people get abroad. */
     kind: 'stay' | 'outpatient' | 'visit' | 'emergency' | 'infusion' | 'other';
+    /** Hospital care only: decides what it costs abroad. */
+    setting?: Setting;
     side: 'hospital' | 'physician' | 'other';
     isPrivate: boolean;
     money: number;
@@ -97,7 +118,7 @@ interface Summary {
   hospitalMultiple: number;
 }
 
-function summarise(base: Baseline, laborFile: unknown): Summary {
+export function summarise(base: Baseline, laborFile: unknown): Summary {
   const { world, outcome, accounts, calibration, targets, fit } = base;
   const P = world.params;
   const K = world.items.length;
@@ -147,8 +168,13 @@ function summarise(base: Baseline, laborFile: unknown): Summary {
         const kind = sector === 'dental' ? 'other' : kindOf(item.id, groups[item.group]!);
         const side =
           sector === 'hospital' ? 'hospital' : sector === 'physician' ? 'physician' : 'other';
-        const key = `${sector}|${kind}|${isPrivate}`;
-        const cell = cells.get(key) ?? { sector, kind, side, isPrivate, money: 0, atMedicare: 0 };
+        const setting = side === 'hospital' ? SETTING[item.id] : undefined;
+        if (side === 'hospital' && !setting) throw new Error(`no price abroad for ${item.id}`);
+        const key = `${sector}|${kind}|${setting}|${isPrivate}`;
+        const cell = cells.get(key) ?? {
+          ...{ sector, kind, side, isPrivate, money: 0, atMedicare: 0 },
+          ...(setting ? { setting } : {}),
+        };
         cell.money += money;
         // Out-of-pocket scaling applies to the money, so apply the same ratio to its value.
         cell.atMedicare +=
@@ -204,6 +230,14 @@ function summarise(base: Baseline, laborFile: unknown): Summary {
 
 type Totals = Record<Category, number>;
 
+/** What public plans abroad pay for this care where Medicare pays 1. */
+const priceAbroad = (V: PeerValues, { side, setting }: Summary['care'][number]): number =>
+  side === 'physician'
+    ? V.physicianPrice
+    : side === 'hospital' && setting !== 'infusion'
+      ? V[PRICE_ABROAD[setting!]]
+      : V.otherPay;
+
 const volumeOf = (V: PeerValues, kind: Summary['care'][number]['kind']): number =>
   kind === 'stay'
     ? V.hospitalVolume
@@ -228,13 +262,7 @@ function byPrice(U: Summary, V: PeerValues, on: ReadonlySet<string>, multiple: n
       const at = x.side === 'hospital' ? x.atMedicare * restate : x.atMedicare;
       money = Math.min(money, at);
     } else if (x.isPrivate && on.has('privatePrice')) money = Math.min(money, x.atMedicare);
-    if (on.has('publicPrice') && x.kind !== 'infusion')
-      money *=
-        x.side === 'hospital'
-          ? V.publicHospitalPrice
-          : x.side === 'physician'
-            ? V.physicianPrice
-            : V.otherPay;
+    if (on.has('publicPrice') && x.kind !== 'infusion') money *= priceAbroad(V, x);
     if (on.has('drugs') && x.kind === 'infusion') money *= V.brandDrugPrice;
     if (on.has('volume')) money *= volumeOf(V, x.kind);
     care += money;
@@ -521,7 +549,7 @@ export function priceExperiments(base: Baseline): PriceExperiment[] {
     },
     {
       id: 'fallback',
-      label: 'The law sets Medicare rates as the price when talks fail',
+      label: "The law sets Medicare's price for when talks fail",
       price: average + reach * (1 - average),
     },
     { id: 'cost', label: "Hospitals' average cost, for comparison", price: cost },

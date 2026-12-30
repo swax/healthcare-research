@@ -4,9 +4,12 @@ import type { Flow } from './flows.ts';
 import {
   BIG_BILLS,
   BIG_MARKET,
+  EXCHANGE,
   LEAN_MARKET,
   type LeverResult,
   leversOf,
+  ONE_PRICE,
+  OPEN_MARKET,
   REPAIRED,
   runLever,
   SAY_NO,
@@ -28,13 +31,22 @@ const PRICE_LEVERS = [
   'open-contracts',
   'transparency',
   'careful-insurers',
+  'workers-choose',
   'shop-around',
 ];
 
 const FEES = ['physician-cap', 'more-doctors', 'fees-measured', 'fees-trim', 'fees-bargain'];
 const SIMPLE = ['quick-clinics', 'wider-roles', 'simple-at-cost'];
 const DRUGS = ['brand-halfway', 'brand-peers', 'brand-medicare'];
-const MARKET = [REPAIRED, SAY_NO, BIG_MARKET, LEAN_MARKET, 'perfect-market'];
+const MARKET = [
+  REPAIRED,
+  SAY_NO,
+  BIG_MARKET,
+  LEAN_MARKET,
+  ONE_PRICE,
+  OPEN_MARKET,
+  'perfect-market',
+];
 /** Levers that let providers do the same care with less. */
 const LEAN = [
   'ai-notes',
@@ -56,6 +68,7 @@ export const STRUCTURAL = {
       'quick-clinics',
       'simple-at-cost',
       'cover-uninsured',
+      EXCHANGE,
       BIG_BILLS,
       ...MARKET,
       'single-payer',
@@ -73,6 +86,7 @@ export const STRUCTURAL = {
       'no-official-prices',
       ...SIMPLE,
       'cover-uninsured',
+      EXCHANGE,
       BIG_BILLS,
       ...MARKET,
       'single-payer',
@@ -90,6 +104,7 @@ export const STRUCTURAL = {
       ...DRUGS,
       ...TERMS,
       'cover-uninsured',
+      EXCHANGE,
       ...MARKET,
       'single-payer',
       'moderate',
@@ -116,7 +131,7 @@ export const STRUCTURAL = {
     set: (P: Params, x: number): void => void (P.markets.bargaining.concentrationSlope = x),
   },
   selfInsuredPenalty: {
-    levers: ['careful-insurers'],
+    levers: ['careful-insurers', 'workers-choose', EXCHANGE],
     label: 'How much more hospitals get when the employer pays the bills',
     most: 1,
     range: [
@@ -148,7 +163,7 @@ const KNOBS: { levers: 'all' | string[]; booksOnly?: true; knob: Knob }[] = [
     levers: 'all',
     booksOnly: true,
     knob: {
-      label: 'How far insurer overhead shrinks along with claims',
+      label: 'How far insurers\u2019 own costs shrink along with the bills they pay',
       range: [
         raw.finance.insurer.overheadFollowsClaims.lo,
         raw.finance.insurer.overheadFollowsClaims.hi,
@@ -159,7 +174,7 @@ const KNOBS: { levers: 'all' | string[]; booksOnly?: true; knob: Knob }[] = [
   {
     levers: ['oon-cap', 'oon-usual'],
     knob: {
-      label: 'How strongly the fallback price pulls negotiated prices',
+      label: 'How strongly a price for when talks fail pulls the other prices along',
       most: 1,
       range: [raw.levers.outOfNetworkReach.lo, raw.levers.outOfNetworkReach.hi],
       set: (P, x) => void (P.levers.outOfNetworkReach = x),
@@ -168,7 +183,7 @@ const KNOBS: { levers: 'all' | string[]; booksOnly?: true; knob: Knob }[] = [
   {
     levers: ['open-contracts'],
     knob: {
-      label: 'Which official estimate of free contracts is right',
+      label: 'Which of the two official estimates is right',
       most: 1,
       range: [raw.levers.openContracts.lo, raw.levers.openContracts.hi],
       set: (P, x) => void (P.levers.openContracts.part = x),
@@ -213,7 +228,7 @@ const KNOBS: { levers: 'all' | string[]; booksOnly?: true; knob: Knob }[] = [
     },
   },
   {
-    levers: ['cover-uninsured', BIG_BILLS, 'single-payer', 'strong'],
+    levers: ['cover-uninsured', EXCHANGE, OPEN_MARKET, BIG_BILLS, 'single-payer', 'strong'],
     knob: {
       label: 'How much emergency and hospital use changes when coverage does',
       range: [raw.care.extraUseStays.lo, raw.care.extraUseStays.hi],
@@ -223,14 +238,86 @@ const KNOBS: { levers: 'all' | string[]; booksOnly?: true; knob: Knob }[] = [
   {
     levers: ['transparency'],
     knob: {
-      label: 'Effect of transparency found by CBO',
+      label: 'How far prices fall once everybody can see them',
       most: 0,
       range: [raw.levers.transparency.lo, raw.levers.transparency.hi],
       set: (P, x) => void (P.levers.transparency = x),
     },
   },
   {
-    levers: ['shop-around'],
+    levers: ['workers-choose', EXCHANGE],
+    knob: {
+      label: 'How far prices fall once workers pick the insurer',
+      most: 1,
+      range: [raw.levers.workersChoose.lo, raw.levers.workersChoose.hi],
+      set: (P, x) => void (P.levers.workersChoose = x),
+    },
+  },
+  {
+    levers: ['workers-choose', EXCHANGE],
+    knob: {
+      label: 'What it costs to run plans that workers pick',
+      most: 0,
+      range: [raw.levers.workersChooseLoad.lo, raw.levers.workersChooseLoad.hi],
+      set: (P, x) => void (P.levers.workersChooseLoad = x),
+    },
+  },
+  {
+    levers: [ONE_PRICE],
+    knob: {
+      label: 'The most a hospital can get once insurers have no contracts',
+      most: 0,
+      range: [raw.levers.noContract.lo, raw.levers.noContract.hi],
+      set: (P, x) => void (P.levers.noContract = x),
+    },
+  },
+  {
+    levers: [ONE_PRICE],
+    knob: {
+      label: 'How far hospitals raise their one price because some patients cannot choose',
+      most: 0,
+      range: [raw.levers.captivePull.lo, raw.levers.captivePull.hi],
+      set: (P, x) => void (P.levers.captivePull = x),
+    },
+  },
+  {
+    levers: [ONE_PRICE, OPEN_MARKET],
+    knob: {
+      label: 'What visits and births cost if insurers have no contracts',
+      most: 0,
+      range: [raw.levers.otherWithoutContract.lo, raw.levers.otherWithoutContract.hi],
+      set: (P, x) => void (P.levers.otherWithoutContract = x),
+    },
+  },
+  {
+    levers: [OPEN_MARKET],
+    knob: {
+      label: 'How far cheaper hospitals raise their price in an emergency to what the law allows',
+      most: 0,
+      range: [raw.levers.emergencyRise.lo, raw.levers.emergencyRise.hi],
+      set: (P, x) => void (P.levers.emergencyRise = x),
+    },
+  },
+  {
+    levers: [ONE_PRICE, OPEN_MARKET],
+    knob: {
+      label: 'How many hospital stays are emergencies',
+      most: 0,
+      range: [raw.markets.refuse.emergencyStays.lo, raw.markets.refuse.emergencyStays.hi],
+      set: (P, x) => void (P.markets.refuse.emergencyStays = x),
+    },
+  },
+  {
+    levers: [OPEN_MARKET],
+    knob: {
+      label: 'What it costs to run plans on one exchange for the whole country',
+      most: 0,
+      range: [raw.levers.runningFederal.lo, raw.levers.runningFederal.hi],
+      set: (P, x) => void (P.levers.runningFederal = x),
+    },
+  },
+  {
+    levers: ['shop-around', ONE_PRICE, OPEN_MARKET],
     knob: {
       label: 'How far prices fall when patients compare them',
       most: 0,
@@ -274,7 +361,7 @@ const KNOBS: { levers: 'all' | string[]; booksOnly?: true; knob: Knob }[] = [
   {
     levers: ['more-doctors'],
     knob: {
-      label: 'Fee cut that more clinicians would bring',
+      label: 'How far fees fall when more people compete for the work',
       most: 0,
       range: [raw.levers.moreDoctors.lo, raw.levers.moreDoctors.hi],
       set: (P, x) => void (P.levers.moreDoctors = x),
@@ -337,7 +424,7 @@ const KNOBS: { levers: 'all' | string[]; booksOnly?: true; knob: Knob }[] = [
   {
     levers: ['brand-halfway', 'brand-peers', 'moderate', 'strong'],
     knob: {
-      label: 'How cheap brand drugs are abroad',
+      label: 'How cheap brand-name drugs are abroad',
       range: [raw.peers.brandDrugPrice.lo, raw.peers.brandDrugPrice.hi],
       set: (P, x) => void (P.peers.brandDrugPrice = x),
     },
@@ -345,7 +432,7 @@ const KNOBS: { levers: 'all' | string[]; booksOnly?: true; knob: Knob }[] = [
   {
     levers: ['simpler-billing', 'moderate', 'strong'],
     knob: {
-      label: 'Billing work left after simplification',
+      label: 'How much billing work is left with one set of rules',
       most: 0,
       range: [raw.levers.simplerBilling.lo, raw.levers.simplerBilling.hi],
       set: (P, x) => void (P.levers.simplerBilling = x),
@@ -543,7 +630,7 @@ export function runJob(job: Job): Variant[] {
   const [name, side]: [string, Variant['side']] = structural
     ? [STRUCTURAL[structural.key].label, structural.side === 0 ? 'low' : 'high']
     : repairs
-      ? ['How well each of the repairs works', repairs === 'least' ? 'low' : 'high']
+      ? ['How well each of its parts works', repairs === 'least' ? 'low' : 'high']
       : ['central', 'again'];
   const mine = leversOf(study).filter((l) => wanted(l.policy.id));
   const ran = mine.map((l) => runLever(study, l));

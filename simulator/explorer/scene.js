@@ -741,6 +741,15 @@ globalThis.Scene = (() => {
     }
   }
 
+  /** A building by itself on a lawn, for a picture outside the town. An ambulance may stand there. */
+  function paintAlone(ctx, cam, id, parts, lawn, van) {
+    const b = brushes(ctx, cam, 0);
+    b.flat(lawn, 0, LAND.lawn);
+    for (const [x0, y0, x1, y1, z] of parts) b.shadow([x0, y0, x1, y1], Math.min(z, 3.2));
+    PAINT[id](b, parts);
+    if (van) ambulance(ctx, cam, ...van, true, false);
+  }
+
   /** Outline of a solid as we see it. */
   const silhouette = ([x0, y0, x1, y1, z]) => [
     [x0, y1, 0],
@@ -1009,6 +1018,7 @@ globalThis.Scene = (() => {
     hits,
     measure,
     mix,
+    paintAlone,
     paintBlock,
     paintGhost,
     paintGlow,

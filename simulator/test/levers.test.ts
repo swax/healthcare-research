@@ -264,7 +264,8 @@ test('simple care at cost is a ceiling: nothing gets dearer and nobody gets less
 
 test('repairs to the market save about as much together as one by one, and set no price', () => {
   const parts = [
-    ...['antitrust', 'transparency', 'careful-insurers', 'shop-around', 'more-doctors'],
+    // Workers who choose their insurer also make it bargain as hard for them as for itself.
+    ...['antitrust', 'transparency', 'workers-choose', 'shop-around', 'more-doctors'],
     ...['fees-measured', 'quick-clinics', 'wider-roles', 'simpler-billing', 'ma-parity'],
     ...['tax-cap', 'malpractice'],
   ];

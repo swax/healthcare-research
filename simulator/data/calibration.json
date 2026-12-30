@@ -3,13 +3,13 @@
   "seed": 1,
   "factors": {
     "private": {
-      "hospital": 0.97183,
-      "physician": 1.40968,
-      "otherProf": 1.68761,
+      "hospital": 1.02729,
+      "physician": 1.48124,
+      "otherProf": 1.76651,
       "homeHealth": 2,
       "nursing": 2,
       "otherCare": 2,
-      "rx": 0.79428
+      "rx": 0.83147
     },
     "medicare": {
       "hospital": 1.15365,
@@ -21,18 +21,18 @@
       "rx": 0.90478
     },
     "medicaid": {
-      "hospital": 1.61024,
-      "physician": 1.17503,
-      "otherProf": 1.53626,
+      "hospital": 1.61021,
+      "physician": 1.17501,
+      "otherProf": 1.5362,
       "homeHealth": 1.17377,
       "nursing": 1.43949,
       "otherCare": 1.19331,
-      "rx": 0.99357
+      "rx": 0.99355
     },
     "chip": {
       "hospital": 1.10468,
       "physician": 0.87852,
-      "otherProf": 0.78987,
+      "otherProf": 0.78983,
       "homeHealth": 0.5,
       "otherCare": 2,
       "rx": 1.62072
@@ -40,7 +40,7 @@
     "military": {
       "hospital": 2,
       "physician": 2,
-      "rx": 1.0133
+      "rx": 1.01329
     },
     "uninsured": {}
   }

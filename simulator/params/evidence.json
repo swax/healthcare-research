@@ -1,5 +1,5 @@
 {
-  "_about": "Published findings the simulator is checked against after the fact. The model never reads them. A few were used by hand to tune it: src/validate.ts marks those as tuned, so they are not mistaken for tests. Under levers, \"input\" says what a lever shares with the estimate it is compared with; without it, the comparison is a fair test. Under fees and simple are facts about how doctors' fees are set and about what simple care costs in different places, which the page quotes. Under market are cases where sellers agreed on prices, banned and allowed, where the money for a Medicaid raise can come from, and what competition does to the price of a drug. Under refuse is what happened to prices where a buyer could say no, and where it could not. Under states are facts about taxes on hospitals and about permits. Under then are figures for 1999, in dollars of that year; src/then.ts compares them with the simulated 1999. Under growth is what others found about the rise since then, and what became of the share of the economy that health care takes where somebody held it down.",
+  "_about": "Published findings the simulator is checked against after the fact. The model never reads them. A few were used by hand to tune it: src/validate.ts marks those as tuned, so they are not mistaken for tests. Under levers, \"input\" says what a lever shares with the estimate it is compared with; without it, the comparison is a fair test. Under fees and simple are facts about how doctors' fees are set and about what simple care costs in different places, which the page quotes. Under market are cases where sellers agreed on prices, banned and allowed, where the money for a Medicaid raise can come from, and what competition does to the price of a drug. Under refuse is what happened to prices where a buyer could say no, and where it could not. Under states are facts about taxes on hospitals and about permits. Under then are figures for 1999, in dollars of that year; src/then.ts compares them with the simulated 1999. Under growth is what others found about the rise since then, and what became of the share of the economy that health care takes where somebody held it down. Under germany is what else differs between hospitals and doctors in Germany and the US. Under insurers is what private insurers earn from, what they pay in plans that different customers pick, and what happened where the law limits what they may keep.",
   "facts": {
     "premiumSingle": {
       "v": [8435, 8435],
@@ -183,6 +183,21 @@
       "u": "share of people with an employer’s plan who paid $1,000 or more themselves in 2023",
       "s": "kff-cost-sharing",
       "n": "On average they paid $869."
+    },
+    "keptInsured": {
+      "v": [914, 914],
+      "u": "$ a year per member that insurers kept of plans bought by employers, before their own costs",
+      "s": "kff-insurers"
+    },
+    "keptAdvantage": {
+      "v": [1986, 1986],
+      "u": "the same for private Medicare plans",
+      "s": "kff-insurers"
+    },
+    "keptOwn": {
+      "v": [1042, 1042],
+      "u": "the same for plans that people buy for themselves",
+      "s": "kff-insurers"
     }
   },
   "levers": {
@@ -225,6 +240,12 @@
       "s": "crfb-site",
       "n": "Commercial up to $458B over ten years; Medicare about $153B over 2021-2030.",
       "input": "the price gap between clinics and offices comes from the same source"
+    },
+    "coverUninsured": {
+      "v": [135, 143],
+      "u": "$ billions a year of care, without the cost of running the plans",
+      "s": "uninsured-cost",
+      "n": "Urban Institute: if larger subsidies end, 4.8 million more people are uninsured in 2026 and $32.1B less is spent on care, about $6,700 for each. Here for the 24.7 million uninsured of 2023, with costs per person growing by 5% to 7% a year. Those who drop a plan they had chosen may need more care than those who never had one."
     },
     "singlePayer": {
       "v": [-10, 4.5],
@@ -977,7 +998,11 @@
       "u": "$ that Medicare paid for a hospital stay of average difficulty in fiscal year 1999, before local adjustments: in most places, and in large cities",
       "s": "stay-base-99"
     },
-    "stayBaseNow": { "v": [6375.74], "u": "the same for fiscal year 2023", "s": "stay-base-23" },
+    "stayBaseNow": {
+      "v": [6375.74],
+      "u": "the same for fiscal year 2023",
+      "s": "stay-base-23"
+    },
     "heldFlat": {
       "v": [0.134, 0.13],
       "u": "US health spending as a share of the economy in 1993 and 1999, as measured then",
@@ -995,7 +1020,11 @@
       "s": "keskimaki-03",
       "n": "The economy shrank by more than 10%. Hospitals got less money and became more productive. The better-off gained a little more of the added operations."
     },
-    "canada": { "v": [0.099, 0.091], "u": "the same for Canada in 1993 and 1998", "s": "huber-03" },
+    "canada": {
+      "v": [0.099, 0.091],
+      "u": "the same for Canada in 1993 and 1998",
+      "s": "huber-03"
+    },
     "canadaView": {
       "v": [0.56, 0.2],
       "u": "share of Canadians who said that their health care needed only minor changes, 1988 and 1998",
@@ -1118,6 +1147,535 @@
       "v": [10.1, 10.1],
       "u": "prescriptions per person",
       "s": "drugs-99"
+    }
+  },
+  "germany": {
+    "patientsPerNurse": {
+      "v": [5.3, 13],
+      "u": "patients for each nurse at work, US and Germany, around 2010",
+      "s": "nurse-load"
+    },
+    "losingMoney": {
+      "v": [0.61],
+      "u": "share of German general hospitals with at least 100 beds that lost money in 2023",
+      "s": "german-losses"
+    },
+    "measured": {
+      "v": [240, 1415],
+      "u": "hospitals whose measured costs are behind the German prices of 2023, and hospitals that report their patients",
+      "s": "drg-method"
+    },
+    "visitMinutes": {
+      "v": [21.1, 7.6],
+      "u": "minutes of a visit to a family doctor, US 2012 and Germany 2002",
+      "s": "visit-minutes"
+    },
+    "officeVisits": {
+      "v": [3.2, 12],
+      "u": "visits to doctors’ offices for each person in a year, US 2019 and Germany, calls included",
+      "s": "cdc-office"
+    },
+    "hernia": {
+      "v": [4346, 1653.41],
+      "u": "a simple operation on a hernia without a night: $ from Medicare in a hospital, 2023, and € in Germany, 2024, where the price is the same in hospitals and offices",
+      "s": "same-price-anywhere"
+    },
+    "feeCommittee": {
+      "v": [3, 3, 3],
+      "u": "members of the German committee for doctors’ fees: from the doctors, from the health plans, and neutral ones who join if the two do not agree",
+      "s": "german-fee-committee"
+    }
+  },
+  "insurers": {
+    "whoPicks": {
+      "v": [1.52, 1.79],
+      "u": "what hospitals and doctors got where Medicare pays 1, in 2021: from plans that people buy for themselves, and from the plans of small employers",
+      "s": "own-plan-prices",
+      "n": "Claims of nearly everybody in such plans. Plans that people buy for themselves offer fewer doctors and hospitals more often, which explains part of the gap."
+    },
+    "sameHospital": {
+      "v": [0.89, 8, 1.43, 2.44],
+      "u": "what an insurer pays a hospital in plans that people buy for themselves: relative to its employers’ plans, at how many hospitals, and relative to its private Medicare plans for stays and for care without a night",
+      "s": "own-plan-hospitals",
+      "n": "22 pairs of an insurer and a hospital, from posted prices. Single pairs lie between 0.3 and 1.5."
+    },
+    "premiums": {
+      "v": [0.23, 0.15],
+      "u": "how much less a typical plan cost in 2022 if people bought it themselves than if a small or a large employer did, for the same ages and the same part of the bill",
+      "s": "own-plan-premiums"
+    },
+    "selfFunded": {
+      "v": [0.08, 0.07, 0.05, 0.04],
+      "u": "how much more employers that pay the bills themselves pay than plans for which an insurer pays: looking into the stomach, into the bowel, lab tests, emergency visits",
+      "s": "self-funded-prices",
+      "n": "Before adjusting for patients, kind of plan and place. After that the gaps are mostly smaller."
+    },
+    "selfFundedPart": {
+      "v": [0.67],
+      "u": "share of workers with employer insurance whose employer pays the bills itself, 2025",
+      "s": "kff-ehbs-25"
+    },
+    "employersGiveMoney": {
+      "v": [0.04],
+      "u": "share of employers with insurance that gave some workers money for a plan of their own instead, 2025",
+      "s": "kff-ehbs-25"
+    },
+    "membersSwitch": {
+      "v": [1.7],
+      "u": "% of its members that a plan sold to people lost for each 1% on its premium, 2014 to 2015",
+      "s": "own-plan-demand",
+      "n": "The market was new then and grew fast, so people may stay put more today."
+    },
+    "employersSwitch": {
+      "v": [0.53, 0.18, 0.25],
+      "u": "share of employers with insurance that looked for another plan or insurer within a year, the part of these that changed the insurer, and the share of firms with 5,000 workers or more that looked, 2019",
+      "s": "kff-ehbs-19"
+    },
+    "choiceWorth": {
+      "v": [0.13],
+      "u": "what a free choice of plans was worth to workers, as a share of the premium",
+      "s": "choice-worth"
+    },
+    "spendingRule": {
+      "v": [0.8, 0.85, 2011],
+      "u": "the least part of premiums that has to be spent on care: for people and small employers, for large employers, and since when",
+      "s": "spending-rule",
+      "n": "What insurers keep above that goes back to customers. Plans that employers fund themselves are not covered."
+    },
+    "ruleRaised": {
+      "v": [0.07, 0.02],
+      "u": "how much more was spent on care where insurers had been keeping more than the law allows: in plans that people buy for themselves, and in employers’ plans",
+      "s": "spending-rule-study",
+      "n": "Claims rose nearly one for one with the distance from the limit, and premiums did not fall. The study cannot tell higher prices from better cover."
+    },
+    "spentOnCare": {
+      "v": [0.93, 0.87, 0.91],
+      "u": "part of premiums spent on care in 2025: plans that people buy for themselves, small employers, large employers",
+      "s": "spending-rule-now",
+      "n": "Most insurers are above the limit, so for most of them it does not matter today."
+    },
+    "ownPharmacies": {
+      "v": [0.095, 0.2],
+      "u": "how much more insurers paid their own pharmacies once Medicare limited what they may keep of its drug plans, and the least part of it that taxpayers paid",
+      "s": "own-pharmacies"
+    },
+    "ownPractices": {
+      "v": [0.17, 0.61],
+      "u": "how much more than its rivals UnitedHealthcare paid practices of its own group, compared with other practices, in 2024, and where it insures at least a quarter of the area",
+      "s": "own-practices",
+      "n": "UnitedHealth rejects the result and says that it pays its own practices like others."
+    },
+    "ownFirms": {
+      "v": [302.6, 4],
+      "u": "$ billions that the insurers of four groups paid to firms of the same group in 2025, and the number of groups",
+      "s": "own-firms",
+      "n": "UnitedHealth, CVS, Elevance and Humana, added up here. Most of it goes for drugs, and much of that goes on to drug companies."
+    },
+    "ownDrugs": {
+      "v": [7.3, 51],
+      "u": "$ billions that pharmacies of the three largest drug middlemen took in from 2017 to 2022 above what the drugs had cost them, and for how many generic drugs",
+      "s": "ftc-pharmacies"
+    },
+    "earnedUnitedHealth": {
+      "v": [16.415, 15.943],
+      "u": "$ billions earned in 2023 from insurance, and from its other businesses (Optum: doctors, drugs, data)",
+      "s": "unitedhealth-23"
+    },
+    "earnedCvs": {
+      "v": [5.577, 7.312, 5.963],
+      "u": "the same for CVS Health: from insurance (Aetna), from its drug middleman and clinics, and from its drugstores",
+      "s": "cvs-23",
+      "n": "As the company adjusts them."
+    },
+    "earnedCigna": {
+      "v": [4.478, 6.442],
+      "u": "the same for Cigna: from insurance, and from its other businesses (Evernorth: drugs and care)",
+      "s": "cigna-23",
+      "n": "As the company adjusts them."
+    },
+    "earnedElevance": {
+      "v": [6.888, 2.655],
+      "u": "the same for Elevance: from insurance, and from its other businesses (Carelon: drugs and care)",
+      "s": "elevance-23",
+      "n": "As the company adjusts them."
+    },
+    "earnedHumana": {
+      "v": [2.654, 1.404],
+      "u": "the same for Humana: from insurance, and from its other businesses (CenterWell: clinics, pharmacy, home care)",
+      "s": "humana-23"
+    },
+    "michigan": {
+      "v": [70, 131, 22, 0.39],
+      "u": "Michigan’s largest insurer, by the government’s complaint of 2010: hospitals that had agreed to charge its rivals at least as much, of how many in the state, those that had to charge rivals more, and by up to how much",
+      "s": "michigan-complaint",
+      "n": "These are allegations, which the insurer denied. The government dropped the case in March 2013, when the state banned such clauses."
+    },
+    "clausesBanned": {
+      "v": [0.028, 2.4, 8, 20],
+      "u": "how much lower hospital prices would have been in 2016 in areas with few insurers if the state had banned such clauses in 2010, $ billions a year that this would have saved, the states that did so from 2010 to 2016, and all states that restricted them by 2020",
+      "s": "insurer-clauses"
+    },
+    "fewerInsurers": {
+      "v": [0.07],
+      "u": "how much higher premiums of large employers were by 2007 because insurers had merged since 1998",
+      "s": "insurer-mergers"
+    },
+    "passedOn": {
+      "v": [1, 0.004],
+      "u": "how much of each extra dollar that hospitals got after a merger came back in premiums, and the part of jobs outside health care lost for each 1% on prices",
+      "s": "merger-premiums"
+    },
+    "flatFee": {
+      "v": [2028, 2.12],
+      "u": "the year from which drug middlemen may take only a flat fee from Medicare’s drug plans, and $ billions the government saves by it in ten years",
+      "s": "middlemen-law"
+    },
+    "middlemen": {
+      "v": [3, 0.8],
+      "u": "the number of drug middlemen that handle most prescriptions, all owned by large insurers, and their part",
+      "s": "middlemen-law"
+    }
+  },
+  "exchange": {
+    "benchmark": {
+      "v": [456, 497, 625, 703],
+      "u": "$ a month that the plan which sets the help costs on today’s exchanges for a 40-year-old: 2023, 2025, 2026 and 2027",
+      "s": "kff-benchmark",
+      "n": "The second cheapest silver plan in each county. Silver plans pay about 70% of the bills. Extra help that Congress had added ended after 2025."
+    },
+    "helpNow": {
+      "v": [0.0215, 0.1022, 4],
+      "u": "share of income that people on today’s exchanges have to pay themselves in 2027, at the lowest and at the highest income that gets help; the multiple of the poverty line above which there is none",
+      "s": "kff-subsidies"
+    },
+    "withoutDuty": {
+      "v": [0.06],
+      "u": "how much higher premiums on the exchanges were in 2019 because nobody had to buy a plan any more and plans with looser rules were allowed",
+      "s": "kff-mandate"
+    },
+    "doctorsNearby": {
+      "v": [0.4, 0.08],
+      "u": "share of the doctors near their home that members of exchange plans could see within the plan on average in 2021; how much more a silver plan costs that includes more than half of them than one with a quarter at most",
+      "s": "kff-networks"
+    },
+    "swissInsurers": {
+      "v": [37, 145],
+      "u": "nonprofit insurers that offer the compulsory insurance in Switzerland in 2025, and in 1996",
+      "s": "swiss-count",
+      "n": "18 of the 37 have at most 50,000 members. They must accept anybody in the area where they work, and may not treat anybody differently because of their health."
+    },
+    "swissBenefits": {
+      "v": [1],
+      "u": "package of benefits that all plans of the compulsory insurance in Switzerland cover",
+      "s": "swiss-insurers"
+    },
+    "swissRunning": {
+      "v": [193, 219, 0.046],
+      "u": "what running the compulsory insurance in Switzerland cost for each member in 2024: francs, dollars at the average rate of that year, and as a share of premiums",
+      "s": "swiss-results"
+    },
+    "swissBroker": {
+      "v": [70],
+      "u": "francs that a broker in Switzerland gets for a basic plan at most",
+      "s": "swiss-brokers"
+    },
+    "dutchRunning": {
+      "v": [81, 0.026, 16],
+      "u": "what running the insurance cost in the Netherlands in 2021: euros for each adult, as a share of what care cost, and the euros of it for advertising and winning customers",
+      "s": "dutch-running"
+    },
+    "dutchSwitch": {
+      "v": [0.07],
+      "u": "share of people in the Netherlands who changed their insurer for 2025",
+      "s": "dutch-switch"
+    },
+    "federalKept": {
+      "v": [0.061, 0.092, 0.075],
+      "u": "what insurers keep of the premium in plans for federal workers, 2014 to 2023: the least (2023), the most (2020) and the average",
+      "s": "naic-23"
+    },
+    "federalMembers": {
+      "v": [7.9],
+      "u": "million people in the plans that federal workers choose from",
+      "s": "federal-members"
+    },
+    "federalSelling": {
+      "v": [0],
+      "u": "$ of sales commissions that insurers may charge to these plans",
+      "s": "federal-costs"
+    },
+    "federalProfit": {
+      "v": [0.01],
+      "u": "the most that profit may come to where it is negotiated",
+      "s": "federal-profit"
+    },
+    "federalTaxes": {
+      "v": [0, 0.01],
+      "u": "taxes that states may put on these premiums, and the largest part of the premiums that the government may spend on running it",
+      "s": "federal-fund"
+    },
+    "federalSwitch": {
+      "v": [0.05],
+      "u": "share of these members who change plans in a year, about",
+      "s": "federal-switch"
+    },
+    "selfFundedTaxes": {
+      "v": [0, 0.02, 0.03],
+      "u": "state taxes on premiums for employers that pay the bills themselves, and the usual rates for insurers in 1995",
+      "s": "gao-self-funded",
+      "n": "Insurers paid 1.2% on average in 2024 in plans that people buy for themselves."
+    },
+    "exchangeFee": {
+      "v": [0.035, 0.022, 0.015, 0.025, 0.019],
+      "u": "the part of the premium that HealthCare.gov takes for its own costs: 2014 to 2019, 2024, 2025, 2026 and 2027",
+      "s": "exchange-fee"
+    },
+    "brokersHelp": {
+      "v": [0.76, 0.54],
+      "u": "share of the plans picked on HealthCare.gov that were picked with an agent or broker: for 2026 and 2021",
+      "s": "exchange-enrollment"
+    },
+    "brokerMonth": {
+      "v": [15, 30, 10, 30],
+      "u": "$ a month that insurers on Pennsylvania’s exchange pay a broker for each member in 2026: for new members from and to, and for those who stay from and to",
+      "s": "pennsylvania-brokers"
+    },
+    "brokerFloor": {
+      "v": [17],
+      "u": "$ a month for each member that insurers on California’s exchange have to pay a broker at least, from 2028 on",
+      "s": "california-brokers"
+    },
+    "samePremium": {
+      "v": [0],
+      "u": "$ that a plan on an exchange may cost less if it is bought without an agent",
+      "s": "same-premium"
+    },
+    "noCommissions": {
+      "v": [3, 0.035, 0.046, 0.082],
+      "u": "states where insurers report no commissions on plans that people buy for themselves (Hawaii, Rhode Island and Vermont, 2024); the lowest and the highest share of people without insurance among them, and that share in the whole country",
+      "s": "uninsured-by-state",
+      "n": "Commissions by state are from the source naic-24."
+    },
+    "sellingByState": {
+      "v": [0.006, 0.057, 0.046, 0.099],
+      "u": "part of the premium spent on selling and share of people without insurance, 2024: average of the ten states with the lowest cost of selling, and of the ten with the highest",
+      "s": "uninsured-by-state",
+      "n": "Across the 50 states and Washington, D.C. the two go together (a correlation of 0.49). That does not show which causes which: where more people lack insurance, there are more to sign up."
+    },
+    "vermontRule": {
+      "v": [2014],
+      "u": "year from which insurers in Vermont may not put brokers’ fees into premiums; customers pay a broker a fixed fee",
+      "s": "vermont-brokers"
+    },
+    "medicareBrokers": {
+      "v": [0.21],
+      "u": "how many fewer members private Medicare plans had that stopped paying commissions, from the middle of 2025 to January 2026",
+      "s": "medicare-brokers"
+    },
+    "shortStays": {
+      "v": [14, 0.41, 0.46, 0.14],
+      "u": "how long people stay on California’s exchange, 2014 to 2021: months in the middle, the lowest and the highest share that left within a year, and the share of those who left that had no insurance afterwards",
+      "s": "california-stays"
+    },
+    "swissFees": {
+      "v": [1],
+      "u": "schedule of doctors’ fees for all of Switzerland, agreed between the doctors’ association and that of the insurers",
+      "s": "swiss-fees",
+      "n": "The Swiss government approved a new one after years of talks, and stepped in earlier when both sides could not agree."
+    },
+    "medicarePlans": {
+      "v": [39],
+      "u": "private Medicare plans that the average member of Medicare can choose from in 2026",
+      "s": "kff-ma-26"
+    },
+    "oneMoreInsurer": {
+      "v": [0.054],
+      "u": "how much lower the premium that sets the help would have been in 2014 if one more large insurer had sold plans on the exchanges",
+      "s": "more-insurers"
+    },
+    "proposal": {
+      "v": [0.99, 1.5],
+      "u": "the Healthy Americans Act, a bill in Congress that would have ended insurance through jobs: share of people covered, at least, and savings in its first ten years, $ trillions, as the Lewin Group estimated",
+      "s": "healthy-americans",
+      "n": "As reported in 2009, when six Republican and eight Democratic senators sponsored it. Congress’s budget office expected it to pay for itself in the first full year."
+    },
+    "jobLock": {
+      "v": [0.25],
+      "u": "how much less often people with insurance from work left their job of their own will because of it, 1987",
+      "s": "job-lock",
+      "n": "Before the laws of 1996 and 2010 that made it easier to get a new plan."
+    },
+    "wagesFollow": {
+      "v": [2812],
+      "u": "$ a year by which jobs with insurance pay less in wages, Massachusetts reform of 2006",
+      "s": "wages-for-insurance",
+      "n": "Somewhat less than what the insurance costs employers."
+    }
+  },
+  "open": {
+    "onePriceIdea": {
+      "v": [2004],
+      "u": "year in which Porter and Teisberg proposed that every hospital ask the same of all patients, whatever their insurance, and that plans stop leaving hospitals out",
+      "s": "one-price-idea",
+      "n": "They say nothing about emergencies or about towns with one hospital."
+    },
+    "germanOnePrice": {
+      "v": [1],
+      "u": "number of prices that a German hospital may have for the same general care, by law",
+      "s": "german-one-price",
+      "n": "The price itself comes from a common list and a rate that is set for each state, so hospitals there do not choose it."
+    },
+    "shoppersProtect": {
+      "v": [0.75, 0.022],
+      "u": "California’s public workers, who pay the difference above a set price for some operations: part of what lower prices saved that went to patients outside the program, and share of the privately insured in an average area who are in it",
+      "s": "shoppers-protect",
+      "n": "The insurer paid each place the same for its other members, so they got the lower price too."
+    },
+    "centersCut": {
+      "v": [0.07, 0.12],
+      "u": "how much lower surgery centers’ prices were, by kind of operation, where 10 points more of the privately insured were in that program",
+      "s": "shoppers-protect",
+      "n": "Outpatient departments of hospitals did not cut prices on average, only those that had charged more than the set price. The authors note that surgery centers deliver no emergency care."
+    },
+    "byAmbulance": {
+      "v": [0.17],
+      "u": "share of visits to emergency rooms for which the patient came by ambulance, 2022",
+      "s": "cdc-emergency-tables"
+    },
+    "bestPrice": {
+      "v": [0.04],
+      "u": "how much more everybody else paid for brand-name drugs with generic rivals once Medicaid had a right to the lowest price, from 1991",
+      "s": "best-price-rule",
+      "n": "A price cut for one buyer then costs a seller more. For drugs under patent there was no clear change."
+    },
+    "leaveOut": {
+      "v": [0.12, 0.3],
+      "u": "how much less an insurer in California pays hospitals if it may leave some of them out than if it has to take them all: on average, and in the area where it matters most",
+      "s": "ho-lee"
+    },
+    "leaveOutPeople": {
+      "v": [70, 40],
+      "u": "$ a person a year around Sacramento if no hospital may be left out: gain of those who live near one that would be, and the most that others lose",
+      "s": "ho-lee",
+      "n": "Higher premiums and more choice nearly cancel out for the country as a whole. Hospitals gain, and patients lose a little on average."
+    },
+    "withoutContract": {
+      "v": [0.1, 0.55, 0.38],
+      "u": "New Hampshire: share of hospital care without a contract for insurers whose networks have gaps, how much more it costs, and the part of what patients could be billed on top that hospitals get",
+      "s": "no-contract",
+      "n": "The last number is uncertain. It could also be nothing."
+    },
+    "managedCare": {
+      "v": [0.3, 0.4],
+      "u": "how much less plans with networks spent than plans that paid any bill, almost only because they paid less for the same care",
+      "s": "hmo-prices"
+    },
+    "anyPharmacy": {
+      "v": [0.05],
+      "u": "how much more is spent on drugs in states where plans have to accept any pharmacy that wants to be in",
+      "s": "any-pharmacy"
+    },
+    "paidAnyBill": {
+      "v": [0.73, 0.27, 0.01],
+      "u": "share of insured workers whose plan paid the same whatever hospital or doctor they chose: 1988, 1996, and less than this in 2013",
+      "s": "plan-types"
+    },
+    "hospitalRise": {
+      "v": [0.0586, 0.0312, 0.0026, 0.0229],
+      "u": "yearly rise in spending on hospitals for each person after inflation: 1966 to 1983, 1983 to 1993, 1993 to 1999, and 1999 to 2023",
+      "s": "nhe",
+      "n": "Until 1983 Medicare too paid whatever a stay had cost. After 1993 plans with networks spread. Much else changed as well, so this proves nothing by itself."
+    },
+    "firstPlan": {
+      "v": [1929, 6, 21],
+      "u": "year of the first hospital insurance, $ a year that it cost, and days in the hospital that it paid for",
+      "s": "first-plans",
+      "n": "It covered teachers in Dallas at one hospital only. The hospitals’ association then wrote rules for such plans that kept hospitals from competing. Members had to be free to choose any hospital and doctor."
+    },
+    "guild": {
+      "v": [1984],
+      "u": "year in which a lawyer named the rule that insurance pays whichever doctor a patient picks: Guild Free Choice, a way for doctors to keep out any competition on price",
+      "s": "guild-choice"
+    },
+    "dutchAnyBill": {
+      "v": [0.148, 0.014, 0, 0.12],
+      "u": "share of people in the Netherlands in plans that paid any provider’s bill: 2021, 2024 and 2025; how much more such a plan cost in 2024 than one with contracts",
+      "s": "dutch-plans-25",
+      "n": "Everybody there buys a private plan and could pick such a one. Bills without a contract were high, and people who needed a lot of care picked these plans."
+    },
+    "dutchNarrow": {
+      "v": [0.218, 0.322],
+      "u": "share of people in the Netherlands in plans that limit where they may go: 2022 and 2026",
+      "s": "dutch-plans-26"
+    },
+    "awardsNow": {
+      "v": [2.6, 0.85, 4.45, 22.4],
+      "u": "arbitration over bills without a contract: million new disputes in 2025, share won by doctors and hospitals, their middle award relative to the insurer’s usual price, and $ billions that it all cost from 2022 to 2025",
+      "s": "arbitration-26",
+      "n": "Officials had expected about 22,000 disputes a year."
+    },
+    "plansWithout": {
+      "v": [2028],
+      "u": "year from which plans without a network may be sold on HealthCare.gov. They name an amount for each service, and members may go anywhere",
+      "s": "plans-without",
+      "n": "They have to show that enough doctors and hospitals accept the amount as full payment. A group of cities and doctors has gone to court against the rule."
+    },
+    "statesOpened": {
+      "v": [6, 0],
+      "u": "states that had passed laws by 2015 to let in insurers from other states, or to look into it, and insurers that came",
+      "s": "state-lines-review",
+      "n": "Georgia, Kentucky, Maine, Rhode Island, Washington and Wyoming. An insurer from elsewhere first has to build a network of hospitals and doctors in the state, and the laws do not change that."
+    },
+    "statesSince": {
+      "v": [2017, 0],
+      "u": "year in which Oklahoma passed such a law too, and insurers from other states that were selling under any of these laws",
+      "s": "state-lines",
+      "n": "Large employers that pay the bills themselves are free of state rules in any case."
+    },
+    "dividedCountry": {
+      "v": [36],
+      "u": "Blue Cross and Blue Shield insurers said in court to have divided the country among them",
+      "s": "blue-areas",
+      "n": "They deny any wrongdoing. The settlement ends part of the rules that limited how they compete."
+    },
+    "europeans": {
+      "v": [0.0002],
+      "u": "share of spending on care in the European Union that goes to patients who use their right to be treated in another country at the price paid at home",
+      "s": "eu-patients",
+      "n": "They usually have to pay first and get the money back later."
+    },
+    "swissCantons": {
+      "v": [2012, 0.145],
+      "u": "year since which patients in Switzerland may go to a hospital in any canton, and how much the number of stays outside the own canton rose from 2011 to 2014",
+      "s": "swiss-across",
+      "n": "The insurer and the canton pay no more than the price at home. Patients or their extra insurance pay the rest, except in an emergency."
+    },
+    "swissBaseRate": {
+      "v": [1],
+      "u": "number that sets what a Swiss hospital takes for every stay. A common list says how much more or less than an average stay each kind counts",
+      "s": "swiss-base-rate"
+    },
+    "licences": {
+      "v": [0.06, 0.015],
+      "u": "states that accept the licences of other states: rise in the share of people with a doctor of their own, and fall in the share who skipped care because of its cost",
+      "s": "licences",
+      "n": "More doctors with a practice in another state worked there."
+    },
+    "extraFees": {
+      "v": [0.32],
+      "u": "France: how much more people paid in extra charges per visit to a specialist once their insurance covered more of them",
+      "s": "french-fees",
+      "n": "Not where they could choose among enough specialists who kept to the official fee."
+    },
+    "extraFeesLimited": {
+      "v": [0.08],
+      "u": "fall in what older people paid themselves for care once Medicare limited what doctors may charge on top of its price",
+      "s": "medicare-extra"
+    },
+    "refused": {
+      "v": [0.27, 45],
+      "u": "share of adults under 65 with an illness for which insurers could refuse them before 2014, and states that allowed it",
+      "s": "before-2014"
     }
   }
 }

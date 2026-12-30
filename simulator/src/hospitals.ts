@@ -13,7 +13,13 @@ import { targetOf } from './accounts.ts';
 import { type Book, BOOKS } from './filings.ts';
 import type { Hospital } from './markets.ts';
 import type { Policy } from './policy.ts';
-import { commercialMultiple, hospitalIndex, type PriceBook } from './prices.ts';
+import {
+  commercialMultiple,
+  hospitalIndex,
+  openExtra,
+  openPrice,
+  type PriceBook,
+} from './prices.ts';
 import type { Outcome } from './simulate.ts';
 import { INCOME_BANDS, spendAt } from './simulate.ts';
 import { COV, COVERAGES, PAYERS } from './types.ts';
@@ -156,11 +162,18 @@ function privatePriceAt(
       const people =
         market.insurerShare[k]! *
         (self ? P.markets.selfInsuredShare : 1 - P.markets.selfInsuredShare);
-      const relative = book.hospital[hospitalIndex(book, hospital.id, k, self)]!;
+      const urgent = book.urgent[hospital.id]!;
+      const place = book.chosen
+        ? { normal: urgent, urgent, chosen: { planned: urgent, other: urgent } }
+        : { normal: book.hospital[hospitalIndex(book, hospital.id, k, self)]!, urgent };
+      const { openDoors: doors } = policy;
       for (const [index, value] of mix) {
+        const item = world.items[index]!;
+        const takes = doors
+          ? openPrice(P.markets, doors, item, place) + openExtra(P.markets, doors, item, place)
+          : place.normal;
         total += people * value;
-        paid +=
-          people * value * commercialMultiple(P.levers, world.items[index]!, relative, policy);
+        paid += people * value * commercialMultiple(P.levers, item, takes, policy);
       }
     }
   return paid / total;
@@ -204,12 +217,14 @@ function settleBooks(
     policy.coverUninsured || (policy.bigBills && !policy.singlePayer)
       ? units.private - nationalBooks(base, base.outcome).units.private
       : 0;
-  const all = Object.fromEntries(BOOKS.map((b) => [b, sum(hospitals, (h) => h.care[b])])) as Record<
-    Book,
-    number
-  >;
+  // With one price for all, patients who can choose go to cheaper hospitals.
+  const here = ({ care, id }: Hospital, b: Book): number =>
+    care[b] * (b === 'private' ? (book.chosen?.busy[id] ?? 1) : 1);
+  const all = Object.fromEntries(
+    BOOKS.map((b) => [b, sum(hospitals, (h) => here(h, b))]),
+  ) as Record<Book, number>;
   const rows = hospitals.map((hospital) => {
-    const part = (b: Book): number => hospital.care[b] / all[b];
+    const part = (b: Book): number => here(hospital, b) / all[b];
     const care = Object.fromEntries(BOOKS.map((b) => [b, units[b] * part(b)])) as Record<
       Book,
       number

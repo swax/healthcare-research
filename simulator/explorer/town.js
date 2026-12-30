@@ -36,7 +36,7 @@ globalThis.Town = (() => {
 
   /** Neighborhoods, by how most adults in a home are covered. `covers` are coverage codes. */
   const GROUPS = [
-    { id: 'people/employer', name: 'Job insurance', covers: [1], paths: ['people/employer'] },
+    { id: 'people/employer', name: 'Employer plan', covers: [1], paths: ['people/employer'] },
     {
       id: 'people/nongroup',
       name: 'Own plan, military',

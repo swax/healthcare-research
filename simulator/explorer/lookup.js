@@ -113,6 +113,8 @@ globalThis.Lookup = (() => {
     const found = $('hospital-found');
     function suggest() {
       const list = find(box.value);
+      const typed = plain(box.value).length > 1;
+      $('hospital-status').textContent = typed ? `${count(list.length, 'place')} found` : '';
       found.replaceChildren(
         ...list.map(({ area: a, hospital: h }) =>
           el(
@@ -122,7 +124,7 @@ globalThis.Lookup = (() => {
             el('small', {}, h ? h.city : count(a.hospitals.length, 'hospital')),
           ),
         ),
-        ...(list.length === 0 && plain(box.value).length > 1
+        ...(list.length === 0 && typed
           ? [el('p', {}, 'Nothing found. Veterans\u2019 hospitals and clinics are not included.')]
           : []),
       );
@@ -133,6 +135,7 @@ globalThis.Lookup = (() => {
       chosen = h;
       box.value = '';
       found.replaceChildren();
+      $('hospital-status').textContent = '';
       show();
     }
     box.addEventListener('input', suggest);
@@ -221,7 +224,7 @@ globalThis.Lookup = (() => {
         el('p', {}, `${chosen.city}. ${OWNER[chosen.owner]}${KIND[chosen.kind]}.`),
         el(
           'ul',
-          { class: 'facts' },
+          { class: 'facts', role: 'list' },
           facts.map(([x, text]) => el('li', {}, el('b', {}, x), text)),
         ),
         el(
@@ -253,7 +256,7 @@ globalThis.Lookup = (() => {
           'p',
           {},
           price
-            ? `Private plans in this state (${state}) pay hospitals about ${price.toFixed(1)} times what Medicare pays. The national average in that study is ${claims[0].toFixed(1)}.`
+            ? `In insurance claims, private plans in this state (${state}) pay hospitals about ${price.toFixed(1)} times what Medicare pays. The average for the country is ${claims[0].toFixed(1)} times.`
             : 'Maryland sets hospital prices itself, the same for every insurer.',
         ),
       );
@@ -267,9 +270,9 @@ globalThis.Lookup = (() => {
           comma(h.stays),
           pct(h.medicare),
           pct(h.medicaid),
-          h.income > 0 ? money(h.income) : '\u2013',
-          h.income > 0 ? usd(kept(h)) : '\u2013',
-          ...(globalThis.RAND ? [paid(h)[0] ? paid(h)[0].toFixed(1) : '\u2013'] : []),
+          h.income > 0 ? money(h.income) : 'not usable',
+          h.income > 0 ? usd(kept(h)) : 'not usable',
+          ...(globalThis.RAND ? [paid(h)[0] ? paid(h)[0].toFixed(1) : 'not known'] : []),
         ]),
       );
     };
@@ -277,7 +280,7 @@ globalThis.Lookup = (() => {
     if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
       const onload = () => {
         const [head] = $('hospital-table').tHead.rows;
-        head.append(el('th', { class: 'n' }, 'Private price, times Medicare'));
+        head.append(el('th', { class: 'n', scope: 'col' }, 'Private price, times Medicare'));
         show();
       };
       document.head.append(el('script', { src: 'rand.js', onload }));
@@ -329,7 +332,7 @@ globalThis.Lookup = (() => {
     fillTable(
       'hospital-prices',
       [
-        ['Private price, where Medicare pays 1', (g) => g.price.toFixed(1)],
+        ['Private plans pay, where Medicare pays $100', (g) => usd(100 * g.price)],
         ['Kept of every $100', (g) => usd(100 * g.kept)],
         ['Hospitals that lose money', (g) => pct(g.losing)],
         ['Spending per patient, where the average is 100', (g) => comma(100 * g.cost)],

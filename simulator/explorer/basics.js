@@ -62,7 +62,10 @@ globalThis.Basics = (() => {
     const [, minutes, , billed] = facts.aiNotes;
     const [longer, quicker] = facts.noteRules;
     const [scanner] = basics.paces;
+    const [itself, paper] = dollar(basics.purposes);
     return {
+      careOfHundred: `$${itself.sum}`,
+      paperOfHundred: `$${paper.sum}`,
       scannerYear: `$${comma(Math.round((scanner.scans * scanner.each) / 1e4) * 1e4)}`,
       leanSaved: `$${comma(lean.saved / 1e9)} billion`,
       leanPaid: `$${comma(-policies.find((p) => p.id === 'lean').change)} billion`,
@@ -206,7 +209,7 @@ globalThis.Basics = (() => {
         ? ' Filled is with the patient or on the picture. Hollow is around it: getting ready, records, calls and, on a ward, the rest of the shift.'
         : '';
       $('made-each').textContent = time
-        ? `Each dot is ${each === 1 ? 'one minute' : 'ten minutes'} of somebody\u2019s work, paid with benefits.${beside}`
+        ? `Each dot is ${each === 1 ? 'one minute' : 'ten minutes'} of somebody\u2019s work. The amounts include benefits.${beside}`
         : '';
       $('made-from').textContent = FROM[id];
 
@@ -268,37 +271,53 @@ globalThis.Basics = (() => {
       office: ['In the office', 'Billing, scheduling, management'],
       support: ['Behind the scenes', 'Cleaning, kitchen, repairs, security'],
     };
-    const hoursIn = (lean) => {
-      const hours = places(basics, lean);
-      const whole = ofHundred(Object.values(hours), Math.round(total(Object.values(hours))));
-      return Object.fromEntries(Object.keys(hours).map((id, k) => [id, whole[k]]));
+    /** The same hours by who works them, which is all that is known about other countries. */
+    const TEAMS = {
+      doctors: ['Doctors', 'Those the hospital employs'],
+      nurses: ['Nurses and aides', ''],
+      treating: ['Others who treat', 'Laboratory, scans, therapy, operating rooms'],
+      offices: WARDS.office,
+      otherStaff: WARDS.support,
     };
-    const today = hoursIn(false);
+    const whole = (hours) => {
+      const figures = ofHundred(Object.values(hours), Math.round(total(Object.values(hours))));
+      return Object.fromEntries(Object.keys(hours).map((id, k) => [id, figures[k]]));
+    };
+    const { stay, work } = sim.germany;
+    const [american, german] = [0, 1].map((side) =>
+      whole(Object.fromEntries(Object.entries(work.hours).map(([id, x]) => [id, x[side]]))),
+    );
+    const today = whole(places(basics));
+    const lean = whole(places(basics, true));
     function dayOf(how) {
-      const now = hoursIn(how === 'lean');
+      const abroad = how === 'germany';
+      const [before, now] = abroad ? [american, german] : [today, how === 'lean' ? lean : today];
       let k = 0;
       $('made-day').replaceChildren(
-        ...Object.entries(WARDS).map(([id, [name, what]]) =>
+        ...Object.entries(abroad ? TEAMS : WARDS).map(([id, [name, what]]) =>
           el(
             'div',
-            { class: 'ward-room', style: `--n:${today[id]}` },
+            { class: 'ward-room', style: `--n:${Math.max(before[id], now[id])}` },
             el('b', {}, `${now[id]} ${now[id] === 1 ? 'hour' : 'hours'}`),
             el('span', {}, name),
             el(
               'div',
               { class: 'people', 'aria-hidden': 'true' },
               id === 'patient' ? el('i', { class: 'bed' }) : '',
-              Array.from({ length: today[id] }, (_, j) => figure(k++, j >= now[id])),
+              Array.from({ length: Math.max(before[id], now[id]) }, (_, j) =>
+                figure(k++, j >= now[id]),
+              ),
             ),
             el('small', {}, what),
           ),
         ),
       );
-      const [before, after] = [today, now].map((x) => total(Object.values(x)));
-      $('made-day-say').textContent =
-        how === 'lean'
-          ? `With records as short as in other countries and offices as lean as in the Netherlands it would be ${after} hours instead of ${before}. Most of the day would still go to something else.`
-          : `The hospital pays for ${before} hours, and ${now.patient} of them are with the patient.`;
+      const [most, after] = [before, now].map((x) => total(Object.values(x)));
+      $('made-day-say').textContent = {
+        now: `The hospital pays for ${most} hours, and ${now.patient} of them are with the patient.`,
+        lean: `With records as short as in other countries and offices as lean as in the Netherlands it would be ${after} hours instead of ${most}. Most of the day would still go to something else.`,
+        germany: `A German hospital pays for ${after} hours a day, about half as many. Dashed figures are the hours that only an American one pays for. Patients stay longer in Germany, ${stay.days[1].toFixed(1)} days instead of ${stay.days[0].toFixed(1)}, so a whole stay takes ${comma(work.stay[1])} hours there and ${comma(work.stay[0])} here. More hands are not only waste: they also mean fewer patients for each nurse.`,
+      }[how];
     }
     tabs($('made-day-pick'), dayOf);
     dayOf('now');
@@ -315,7 +334,7 @@ globalThis.Basics = (() => {
         el(
           'div',
           {},
-          el('h4', {}, `${name}: $${sum}`),
+          el('h3', {}, `${name}: $${sum}`),
           ...parts.map(([id, x]) => line(SHORT[id], '', `$${x}`, row(x, OWN[id] ?? 'rest'))),
         ),
       ),
@@ -334,7 +353,7 @@ globalThis.Basics = (() => {
       const [work, things, others] = madeOf(s);
       const billions = (x) => comma(x / 1e9);
       return dotRow(
-        name,
+        el('a', { href: `#change-${id}` }, name),
         note,
         `$${billions(s.saved)}B`,
         `likely $${billions(s.low)} to $${billions(s.high)} billion`,
@@ -389,25 +408,18 @@ globalThis.Basics = (() => {
     $('made-payers').append(
       policyRow(
         'lean',
-        'The same care with less, and prices form as they do today',
-        'Prices do not follow a hospital\u2019s own costs. Most of the saving stays with hospitals and doctors.',
+        'Prices form as they do today, and they do not follow a hospital\u2019s own costs. So most of the saving stays with hospitals and doctors.',
       ),
       policyRow(
         'working-market',
-        'Repair the market in every way at once',
-        'The changes from the next section. None of them sets a price.',
+        'No dominant hospital systems, public prices, patients who shop, insurers who bargain hard, and more. None of it sets a price. Hospitals and doctors work as they do today.',
       ),
       policyRow(
         'lean-market',
-        'Both together',
-        `This lets ${passed} of what hospitals and doctors save reach whoever pays. That is what members of private Medicare plans get of an extra dollar where competition is strongest. Nobody has measured it for hospitals.`,
+        `Both together. This lets ${passed} of what hospitals and doctors save reach whoever pays. That is what members of private Medicare plans get of an extra dollar where competition is strongest. Nobody has measured it for hospitals.`,
       ),
     );
-    $('made-town').addEventListener('click', () => {
-      page.show('town');
-      page.setPolicy('lean');
-      $('map').scrollIntoView();
-    });
+    $('made-town').addEventListener('click', () => page.toTown({ policy: 'lean' }));
   }
 
   return { care, dollar, fill, madeOf, numbers, places };

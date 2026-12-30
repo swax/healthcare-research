@@ -1,122 +1,127 @@
 {
  "cap200": {
-  "low": -150795000000,
-  "high": -31843500000,
+  "low": -154268000000,
+  "high": -33270400000,
   "driver": "How much more private plans pay hospitals than Medicare does"
  },
  "cap150": {
-  "low": -253237000000,
-  "high": -103577000000,
+  "low": -263326000000,
+  "high": -106076000000,
   "driver": "How much more private plans pay hospitals than Medicare does"
  },
  "oon-cap": {
-  "low": -135026000000,
-  "high": -28702800000,
+  "low": -138206000000,
+  "high": -29705900000,
   "driver": "How much more private plans pay hospitals than Medicare does"
  },
  "oon-usual": {
-  "low": -54692600000,
-  "high": -27408600000,
-  "driver": "How strongly the fallback price pulls negotiated prices"
+  "low": -59094800000,
+  "high": -29743000000,
+  "driver": "How strongly a price for when talks fail pulls the other prices along"
  },
  "all-payer": {
-  "low": -13594600000,
-  "high": -3171180000,
-  "driver": "How far insurer overhead shrinks along with claims"
+  "low": -15592300000,
+  "high": -2995590000,
+  "driver": "How much more private plans pay hospitals than Medicare does"
  },
  "no-official-prices": {
-  "low": 338372000000,
-  "high": 675983000000,
+  "low": 349742000000,
+  "high": 698860000000,
   "driver": "How much more private plans pay hospitals than Medicare does"
  },
  "site-neutral": {
-  "low": -76695900000,
-  "high": -50450400000,
+  "low": -80402400000,
+  "high": -52990100000,
   "driver": "Savings when care is paid at the office price"
  },
  "antitrust": {
-  "low": -24510400000,
-  "high": -7123850000,
+  "low": -26121400000,
+  "high": -7482640000,
   "driver": "How much local market share raises prices"
  },
  "open-contracts": {
-  "low": -31339500000,
-  "high": -1749010000,
-  "driver": "Which official estimate of free contracts is right"
+  "low": -33527900000,
+  "high": -1899760000,
+  "driver": "Which of the two official estimates is right"
  },
  "transparency": {
-  "low": -5675570000,
-  "high": -263693000,
-  "driver": "Effect of transparency found by CBO"
+  "low": -6014850000,
+  "high": -278803000,
+  "driver": "How far prices fall once everybody can see them"
  },
  "careful-insurers": {
-  "low": -32416500000,
-  "high": -448941000,
+  "low": -35740300000,
+  "high": -733795000,
   "driver": "How much more hospitals get when the employer pays the bills"
  },
+ "workers-choose": {
+  "low": -130055000000,
+  "high": -16243100000,
+  "driver": "What it costs to run plans that workers pick"
+ },
  "shop-around": {
-  "low": -115641000000,
-  "high": -21760600000,
+  "low": -122406000000,
+  "high": -23666700000,
   "driver": "How far prices fall when patients compare them"
  },
  "physician-cap": {
-  "low": -135272000000,
-  "high": -25772600000,
+  "low": -141166000000,
+  "high": -26216700000,
   "driver": "How much more private plans pay doctors than Medicare does"
  },
  "more-doctors": {
-  "low": -52870000000,
-  "high": 62734100,
-  "driver": "Fee cut that more clinicians would bring"
+  "low": -56465500000,
+  "high": -38877700,
+  "driver": "How far fees fall when more people compete for the work"
  },
  "fees-measured": {
-  "low": 2419970000,
-  "high": 19537300000,
+  "low": 2530220000,
+  "high": 20688700000,
   "driver": "Whether doctors do less of what pays less"
  },
  "fees-trim": {
-  "low": -65569300000,
-  "high": -12117000000,
+  "low": -69008200000,
+  "high": -12914000000,
   "driver": "Whether doctors do less of what pays less"
  },
  "fees-bargain": {
-  "low": 39018300000,
-  "high": 128437000000,
+  "low": 40428900000,
+  "high": 133068000000,
   "driver": "How much more private plans pay doctors than Medicare does"
  },
  "quick-clinics": {
-  "low": -16907400000,
-  "high": 32538500000,
+  "low": -17851100000,
+  "high": 34347600000,
   "driver": "How many visits to a quick clinic are extra"
  },
  "wider-roles": {
-  "low": -28252900000,
-  "high": -193559000,
+  "low": -29722900000,
+  "high": -240740000,
   "driver": "What nurses and pharmacists are paid for a visit"
  },
  "simple-at-cost": {
-  "low": -256865000000,
-  "high": -127966000000,
+  "low": -269034000000,
+  "high": -134624000000,
   "driver": "How much of care is simple"
  },
  "brand-halfway": {
-  "low": -114991000000,
-  "high": -93075800000,
-  "driver": "How cheap brand drugs are abroad"
+  "low": -121729000000,
+  "high": -98428900000,
+  "driver": "How cheap brand-name drugs are abroad"
  },
  "brand-peers": {
-  "low": -240607000000,
-  "high": -195242000000,
-  "driver": "How cheap brand drugs are abroad"
+  "low": -254820000000,
+  "high": -206861000000,
+  "driver": "How cheap brand-name drugs are abroad"
  },
  "brand-medicare": {
-  "low": -49706200000,
-  "high": -44396200000,
-  "driver": "How far insurer overhead shrinks along with claims"
+  "low": -51037000000,
+  "high": -46851200000,
+  "driver": "How strongly patients cut back when they pay more"
  },
  "simpler-billing": {
-  "low": -61888500000,
-  "high": -19004900,
+  "low": -64734900000,
+  "high": -59904500,
   "driver": "How much of what providers save reaches prices"
  },
  "ma-parity": {
@@ -125,128 +130,143 @@
   "driver": "How much of the cut private Medicare plans absorb"
  },
  "ai-notes": {
-  "low": -17783400000,
-  "high": -44819300,
+  "low": -18701000000,
+  "high": -143838000,
   "driver": "How much of what providers save reaches prices"
  },
  "short-records": {
-  "low": -100252000000,
-  "high": 249505000,
+  "low": -105022000000,
+  "high": 235534000,
   "driver": "How much of what providers save reaches prices"
  },
  "lean-offices": {
-  "low": -86848700000,
-  "high": 135608000,
+  "low": -91134300000,
+  "high": 49080100,
   "driver": "How much of what providers save reaches prices"
  },
  "fuller-beds": {
-  "low": -43665500000,
-  "high": 56942700,
+  "low": -45953600000,
+  "high": 35955900,
   "driver": "How much of what providers save reaches prices"
  },
  "focused-surgery": {
-  "low": -13150600000,
-  "high": -712527,
+  "low": -13719800000,
+  "high": -108805000,
   "driver": "How much of what providers save reaches prices"
  },
  "better-buying": {
-  "low": -38463900000,
-  "high": 4370360,
+  "low": -40365500000,
+  "high": -86582900,
   "driver": "How much of what providers save reaches prices"
  },
  "lean": {
-  "low": -276319000000,
-  "high": 25217600,
+  "low": -289346000000,
+  "high": 227068000,
   "driver": "How much of what providers save reaches prices"
  },
  "deductibles": {
-  "low": -32643600000,
-  "high": -16103300000,
+  "low": -37445000000,
+  "high": -19906200000,
   "driver": "How strongly patients cut back when they pay more"
  },
  "tax-cap": {
-  "low": -29505400000,
-  "high": -7383290000,
+  "low": -32789000000,
+  "high": -8528030000,
   "driver": "How much employers raise deductibles"
  },
  "income-limit": {
-  "low": 380775000,
-  "high": 7908400000,
+  "low": -969924000,
+  "high": 5778020000,
   "driver": "How strongly patients cut back when they pay more"
  },
  "half-until-limit": {
-  "low": -135613000000,
-  "high": -83627200000,
+  "low": -154191000000,
+  "high": -98004500000,
   "driver": "How strongly patients cut back when they pay more"
  },
  "low-value": {
-  "low": -36924300000,
-  "high": -33089600000,
-  "driver": "How far insurer overhead shrinks along with claims"
+  "low": -38535800000,
+  "high": -34522700000,
+  "driver": "How far insurers’ own costs shrink along with the bills they pay"
  },
  "prevention": {
-  "low": -214637000000,
-  "high": -76569900000,
+  "low": -224406000000,
+  "high": -80138800000,
   "driver": "How much disease is avoided"
  },
  "malpractice": {
-  "low": -28459000000,
-  "high": -7006200000,
+  "low": -29850500000,
+  "high": -7406710000,
   "driver": "How much care is ordered for legal protection"
  },
  "cover-uninsured": {
-  "low": 81561400000,
-  "high": 106329000000,
-  "driver": "How far insurer overhead shrinks along with claims"
+  "low": 140158000000,
+  "high": 172627000000,
+  "driver": "How far insurers’ own costs shrink along with the bills they pay"
+ },
+ "exchange": {
+  "low": 5560700000,
+  "high": 148105000000,
+  "driver": "What it costs to run plans that workers pick"
  },
  "medicaid-parity": {
-  "low": 45992900000,
-  "high": 48779200000,
-  "driver": "How far insurer overhead shrinks along with claims"
+  "low": 47472700000,
+  "high": 49275600000,
+  "driver": "How far insurers’ own costs shrink along with the bills they pay"
  },
  "big-bills": {
-  "low": -276046000000,
-  "high": -136069000000,
+  "low": -255379000000,
+  "high": -113127000000,
   "driver": "How fast patients cut back once they pay most of the bill"
  },
  "working-market": {
-  "low": -482978000000,
-  "high": 16721000000,
-  "driver": "How well each of the repairs works"
+  "low": -616642000000,
+  "high": 75375600000,
+  "driver": "How well each of its parts works"
  },
  "say-no": {
-  "low": -212768000000,
-  "high": -48742400000,
-  "driver": "How well each of the repairs works"
+  "low": -347525000000,
+  "high": 1840320000,
+  "driver": "How well each of its parts works"
+ },
+ "one-price": {
+  "low": -186249000000,
+  "high": 123398000000,
+  "driver": "How well each of its parts works"
+ },
+ "open-market": {
+  "low": -102803000000,
+  "high": 171694000000,
+  "driver": "How well each of its parts works"
  },
  "big-bills-market": {
-  "low": -685275000000,
-  "high": -114897000000,
-  "driver": "How well each of the repairs works"
+  "low": -754463000000,
+  "high": -137293000000,
+  "driver": "How well each of its parts works"
  },
  "lean-market": {
-  "low": -940742000000,
-  "high": -10468600000,
-  "driver": "How well each of the repairs works"
+  "low": -1071160000000,
+  "high": 46988500000,
+  "driver": "How well each of its parts works"
  },
  "perfect-market": {
-  "low": -510364000000,
-  "high": -346700000000,
+  "low": -535306000000,
+  "high": -360147000000,
   "driver": "How much more private plans pay hospitals than Medicare does"
  },
  "single-payer": {
-  "low": -468384000000,
-  "high": -206424000000,
+  "low": -445627000000,
+  "high": -178645000000,
   "driver": "Hospital prices the public plan pays"
  },
  "moderate": {
-  "low": -350195000000,
-  "high": -257957000000,
+  "low": -363507000000,
+  "high": -269381000000,
   "driver": "How much more private plans pay hospitals than Medicare does"
  },
  "strong": {
-  "low": -627698000000,
-  "high": -461292000000,
+  "low": -609828000000,
+  "high": -433287000000,
   "driver": "How much more private plans pay hospitals than Medicare does"
  }
 }

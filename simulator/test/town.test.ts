@@ -389,10 +389,10 @@ test('what the page says about 1999 is true', () => {
   between(hospitals[1], 1.2, 1.3, 'private insurers paid doctors about a quarter more');
   const [hospitalGap, doctorGap] = [doctors[0] - hospitals[0], doctors[1] - hospitals[1]];
   between(doctorGap / hospitalGap, 0, 0.25, 'the gap for doctors has grown far less');
-  const cost = past.checks.find((c) => c.label.startsWith('Medicare payments relative'))!;
+  const cost = past.checks.find((c) => c.id === 'then-medicarePaymentToCost')!;
   between(cost.model, 0.97, 1.06, 'Medicare roughly covered the cost of its patients');
-  const nowCost = sim.checks.find((c) => c.label.startsWith('Medicare payments relative'));
-  if (nowCost) between(nowCost.model, 0.7, 0.93, 'today it falls short');
+  const nowCost = sim.checks.find((c) => c.id === 'ptc-medicare')!;
+  between(nowCost.model, 0.7, 0.93, 'today it falls short');
   between(ratio('onMedicaid'), 1.85, 2.2, 'it covered half as many people');
   assert.ok(ratio('stays') < 0.85, 'stays were more common than today');
   assert.ok(ratio('stayJob') > 1.8 && ratio('stayMedicare') > 1.2, 'each one cost much less');

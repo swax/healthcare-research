@@ -32,175 +32,175 @@
    "people": 199847000,
    "families": 103748000,
    "line": 9932.22,
-   "past": 0.361299,
-   "most": 0.0603289,
-   "visits": 0.566861,
-   "billing": 0.451917,
-   "money": 0.33886,
-   "paid": 0.359651,
-   "ofAllVisits": 0.169921,
-   "ofAllBilling": 0.150253
+   "past": 0.365405,
+   "most": 0.060647,
+   "visits": 0.560343,
+   "billing": 0.445253,
+   "money": 0.335768,
+   "paid": 0.356696,
+   "ofAllVisits": 0.169392,
+   "ofAllBilling": 0.149466
   },
   "everybody": {
    "people": 338000000,
    "families": 169617000,
    "line": 7349.17,
-   "past": 0.530271,
-   "most": 0.132952,
-   "visits": 0.32729,
-   "billing": 0.269646,
-   "money": 0.181159,
-   "paid": 0.195416,
-   "ofAllVisits": 0.25342,
-   "ofAllBilling": 0.239006
+   "past": 0.533697,
+   "most": 0.133577,
+   "visits": 0.324993,
+   "billing": 0.267035,
+   "money": 0.181983,
+   "paid": 0.196367,
+   "ofAllVisits": 0.25299,
+   "ofAllBilling": 0.237891
   }
  },
  "steps": [
   {
    "id": "use",
    "label": "Families use less care",
-   "change": -93784700000
+   "change": -70260600000
   },
   {
    "id": "compare",
    "label": "Prices fall a little, because patients compare",
-   "change": -116869000000
+   "change": -93756700000
   },
   {
    "id": "overhead",
    "label": "Insurers need half the overhead",
-   "change": -188887000000
+   "change": -166076000000
   },
   {
    "id": "claims",
    "label": "Small bills need no claim",
-   "change": -193907000000
+   "change": -171239000000
   },
   {
    "id": "planned",
    "label": "A set sum for care that can be planned",
-   "change": -254586000000
+   "change": -233084000000
   },
   {
    "id": "usual",
    "label": "The usual price if a hospital and an insurer cannot agree",
-   "change": -297342000000
+   "change": -277255000000
   },
   {
    "id": "systems",
-   "label": "No dominant systems, open contracts, public prices, careful insurers",
-   "change": -319770000000
+   "label": "No dominant systems, open contracts, public prices, people who pick their insurer",
+   "change": -372264000000
   },
   {
    "id": "sellers",
    "label": "More doctors, quick clinics and every other repair",
-   "change": -392649000000
+   "change": -444422000000
   }
  ],
  "families": [
   {
    "families": 4644000,
    "now": {
-    "counter": 1226.71,
-    "premiums": 1378.65,
+    "counter": 1247.21,
+    "premiums": 1473.01,
     "taxes": 420.704
    },
    "then": {
-    "counter": 662.466,
-    "premiums": 109.904,
-    "taxes": 444.742
+    "counter": 657.527,
+    "premiums": 119.568,
+    "taxes": 445.204
    },
-   "care": 0.415168
+   "care": 0.463607
   },
   {
    "families": 14794000,
    "now": {
-    "counter": 1927.42,
-    "premiums": 5855.19,
+    "counter": 2017.58,
+    "premiums": 5595.41,
     "taxes": 1591.06
    },
    "then": {
-    "counter": 1702.31,
-    "premiums": 464.56,
-    "taxes": 1873.29
+    "counter": 1678.56,
+    "premiums": 456.94,
+    "taxes": 1878.76
    },
-   "care": 0.120493
+   "care": 0.1599
   },
   {
    "families": 34509000,
    "now": {
-    "counter": 2954.53,
-    "premiums": 10334.3,
+    "counter": 3126.45,
+    "premiums": 9730.7,
     "taxes": 5630.6
    },
    "then": {
-    "counter": 3872.18,
-    "premiums": 821.982,
-    "taxes": 7100.61
+    "counter": 3829.1,
+    "premiums": 760.792,
+    "taxes": 7129.15
    },
-   "care": -0.0424371
+   "care": -0.00455376
   },
   {
    "families": 19277000,
    "now": {
-    "counter": 3328.93,
-    "premiums": 15044.5,
+    "counter": 3315.54,
+    "premiums": 14930.1,
     "taxes": 13910.2
    },
    "then": {
-    "counter": 5891.4,
-    "premiums": 1200.36,
-    "taxes": 18045.7
+    "counter": 5848.04,
+    "premiums": 1150.32,
+    "taxes": 18126
    },
-   "care": -0.150247
+   "care": -0.141833
   },
   {
    "families": 30524000,
    "now": {
-    "counter": 4074.42,
-    "premiums": 18426.1,
+    "counter": 3943.92,
+    "premiums": 18909.1,
     "taxes": 48634.9
    },
    "then": {
-    "counter": 8863.08,
-    "premiums": 1473.69,
-    "taxes": 64845.7
+    "counter": 8831.75,
+    "premiums": 1437.31,
+    "taxes": 65160.7
    },
-   "care": -0.213431
+   "care": -0.211431
   }
  ],
  "care": {
-  "insured": -0.130524,
-  "uninsured": 0.370798
+  "insured": -0.132707,
+  "uninsured": 0.447511
  },
  "illness": {
   "ill": {
    "families": 23427000,
-   "now": 2798.97,
-   "then": 5088.72,
-   "past": 0.528792
+   "now": 2998.31,
+   "then": 5171.48,
+   "past": 0.533871
   },
   "others": {
    "families": 80321000,
-   "now": 1712.11,
-   "then": 3872.22,
-   "past": 0.312446
+   "now": 1817.66,
+   "then": 3957.19,
+   "past": 0.316268
   }
  },
  "others": {
   "people": 138153000,
-  "taxes": 1099.77
+  "taxes": 1121.13
  },
  "keeps": {
   "now": {
-   "planned": 0.0589774,
-   "stays": 0.00481852,
-   "pastLimit": 0.492985
+   "planned": 0.0562094,
+   "stays": 0.0045672,
+   "pastLimit": 0.501284
   },
   "then": {
-   "planned": 0.195921,
-   "stays": 0.0198892,
-   "pastLimit": 0.384015
+   "planned": 0.191816,
+   "stays": 0.0191534,
+   "pastLimit": 0.3856
   }
  },
  "prices": [
@@ -209,37 +209,37 @@
    "label": "What Medicare pays",
    "hospital": 1,
    "physician": 1,
-   "change": -744948000000,
-   "atRisk": 714
+   "change": -721953000000,
+   "atRisk": 650
   },
   {
    "id": "average",
    "label": "What all payers pay today, on average",
-   "hospital": 1.32276,
-   "physician": 1.09824,
-   "change": -345585000000,
-   "atRisk": -525
+   "hospital": 1.31595,
+   "physician": 1.09472,
+   "change": -327633000000,
+   "atRisk": -547
   },
   {
    "id": "market",
    "label": "What private plans would pay after every repair",
-   "hospital": 1.75624,
-   "physician": 1.17103,
-   "change": 134954000000,
-   "atRisk": -953
+   "hospital": 1.48177,
+   "physician": 1.10986,
+   "change": -151858000000,
+   "atRisk": -799
   },
   {
    "id": "private",
    "label": "What private plans pay today",
-   "hospital": 2.26604,
-   "physician": 1.36439,
-   "change": 785886000000,
-   "atRisk": -1058
+   "hospital": 2.22689,
+   "physician": 1.35535,
+   "change": 781599000000,
+   "atRisk": -1057
   }
  ],
  "even": {
-  "hospital": 1.63451,
-  "physician": 1.15058
+  "hospital": 1.60299,
+  "physician": 1.14979
  },
- "asRandCounts": -125096000000
+ "asRandCounts": -91214300000
 }

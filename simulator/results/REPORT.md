@@ -8,12 +8,12 @@ US health spending in 2023: $4925 billion, $14,572 per person. Includes taxes an
 
 | Group | $ billions | Share |
 | --- | ---: | ---: |
-| People with an employer plan | 3260 | 66% |
-| People on traditional Medicare | 509 | 10% |
-| People on Medicare Advantage | 344 | 7% |
+| People with an employer plan | 3299 | 67% |
+| People on traditional Medicare | 518 | 11% |
+| People in private Medicare plans | 344 | 7% |
 | Gifts, investments and other business | 328 | 7% |
-| People who buy their own plan | 221 | 4% |
-| People without insurance | 118 | 2% |
+| People who buy their own plan | 149 | 3% |
+| People without insurance | 143 | 3% |
 | People on Medicaid | 82 | 2% |
 | Military families | 42 | 1% |
 | Children on CHIP | 21 | 0% |
@@ -24,7 +24,7 @@ US health spending in 2023: $4925 billion, $14,572 per person. Includes taxes an
 | --- | ---: | ---: |
 | Suppliers and pharmacies | 761 | 15% |
 | Other clinical staff and aides | 653 | 13% |
-| Purchased services we cannot trace | 603 | 12% |
+| Purchased services that cannot be traced | 603 | 12% |
 | Doctors and dentists | 522 | 11% |
 | Nurses | 458 | 9% |
 | Buildings, equipment and interest | 417 | 8% |
@@ -38,31 +38,33 @@ US health spending in 2023: $4925 billion, $14,572 per person. Includes taxes an
 
 | Coverage | People (millions) | All spending | Paid out of pocket |
 | --- | ---: | ---: | ---: |
-| People without insurance | 24.9 | $1,760 | $1,746 |
-| People with an employer plan | 157.5 | $8,426 | $1,618 |
-| People who buy their own plan | 17.5 | $11,312 | $2,271 |
+| People without insurance | 24.9 | $2,712 | $2,698 |
+| People with an employer plan | 157.5 | $8,800 | $1,635 |
+| People who buy their own plan | 17.5 | $7,292 | $1,635 |
 | People on Medicaid | 61.0 | $11,563 | $475 |
 | Children on CHIP | 7.0 | $2,673 | $264 |
 | People on traditional Medicare | 33.3 | $22,098 | $2,821 |
-| People on Medicare Advantage | 31.9 | $19,356 | $2,539 |
-| Military families | 5.0 | $8,551 | $791 |
+| People in private Medicare plans | 31.9 | $19,356 | $2,539 |
+| Military families | 5.0 | $8,552 | $791 |
 
 ## Checks nothing was tuned to
 
-11 match (within 5%), 12 close (within 20%), 5 miss.
+13 match (within 5%), 12 close (within 20%), 5 miss.
 
 | Check | Model | Published | Result |
 | --- | ---: | ---: | --- |
-| Private insurance claims, share of the national accounts | 90% | 100% | close |
-| Medicare claims, share of the national accounts | 91% | 100% | close |
-| Medicaid claims, share of the national accounts | 83% | 100% | close |
-| Private hospital claims, share of the national accounts | 102% | 100% | match |
-| Private physician claims, share of the national accounts | 70% | 100% | miss |
-| Average employer premium, one person | $8,073 | $8,435 | match |
-| Average employer premium, family | $22,021 | $23,968 | close |
+| What private insurers pay, compared with the national accounts | 85% | 100% | close |
+| What Medicare pays, compared with the national accounts | 91% | 100% | close |
+| What Medicaid pays, compared with the national accounts | 83% | 100% | close |
+| What private insurers pay hospitals, compared with the national accounts | 96% | 100% | match |
+| What private insurers pay doctors, compared with the national accounts | 66% | 100% | miss |
+| Average employer premium, one person | $8,531 | $8,435 | match |
+| Average employer premium, family | $23,268 | $23,968 | match |
+| What insurers keep of a plan that an employer buys, per member and year | $1,023 | $914 | close |
+| What insurers keep of a private Medicare plan, per member and year | $1,744 | $1,986 | close |
 | Private plans’ medical spending on the costliest tenth of members | 68% | 70% to 72% | match |
-| Members of job plans who pay $1,000 or more a year themselves | 32% | 26% | miss |
-| Members of job plans who pay over $2,400 a year themselves | 14.2% | 12.0% | close |
+| Members of employer plans who pay $1,000 or more a year themselves | 32% | 26% | miss |
+| Members of employer plans who pay over $2,400 a year themselves | 14.6% | 12.0% | miss |
 | Spending on the least costly half | 3.5% | 3.0% | match |
 | Spending per child, relative to the average person | 48% | 41% | close |
 | Spending per person 65 and over, relative to the average | 192% | 219% | close |
@@ -70,17 +72,17 @@ US health spending in 2023: $4925 billion, $14,572 per person. Includes taxes an
 | Hospital stays per traditional-Medicare member | 0.20 | 0.20 to 0.23 | match |
 | Metro areas run by one or two hospital systems | 52% | 46% to 47% | close |
 | Metro areas where one system has half the market | 74% | 76% | match |
-| Private payments relative to hospital cost | 200% | 145% | miss |
-| Medicaid payments relative to hospital cost | 94% | 88% | close |
-| Hospital care for uninsured people that nobody paid for, $ billions | $17.3B | $22.5B to $34.6B | miss |
-| Hospital operating margin, 25th percentile | -5.2% | -4.0% | close |
-| Hospital operating margin, 75th percentile | 10.9% | 10.4% | close |
-| Medicare margin of squeezed hospitals minus comfortable ones | -16.1% | 9.0% to 11.0% | miss |
+| What private insurers pay hospitals, compared with the cost of the care | 196% | 145% | miss |
+| What Medicaid pays hospitals, compared with the cost of the care | 94% | 88% | close |
+| Hospital care for uninsured people that nobody paid for | $25.6B | $22.5B to $34.6B | match |
+| Operating margin that a quarter of hospitals stay below | -5.2% | -4.0% | close |
+| Operating margin that a quarter of hospitals exceed | 10.9% | 10.4% | close |
+| Medicare margin where other patients bring in little, minus where they bring in much | -16.4% | 9.0% to 11.0% | miss |
 | National spending funded by the federal government | 33% | 31% to 32% | match |
-| National spending funded by households | 28% | 27% | match |
-| National spending funded by private business | 16.6% | 18.0% | close |
-| National spending funded by state and local government | 15.8% | 16.0% | match |
-| Employer premiums saved by a 1% cut in hospital prices, $ billions | $4.3B | $3.4B to $4.6B | match |
+| National spending funded by households | 27% | 27% | match |
+| National spending funded by private business | 17.1% | 18.0% | close |
+| National spending funded by state and local government | 15.9% | 16.0% | match |
+| Employer premiums saved by a 1% cut in hospital prices | $4.5B | $3.4B to $4.6B | match |
 
 ## Real trials repeated in the model
 
@@ -88,32 +90,33 @@ US health spending in 2023: $4925 billion, $14,572 per person. Includes taxes an
 
 | Check | Model | Published | Result |
 | --- | ---: | ---: | --- |
-| Oregon lottery: extra emergency visits on gaining Medicaid | 42% | 40% | match |
-| Oregon lottery: extra hospital stays | 19.3% | 30% | miss |
-| Oregon lottery: extra office visits | 49% | 50% | match |
-| Oregon lottery: extra spending | 44% | 32% to 35% | miss |
+| Oregon’s Medicaid lottery: extra emergency visits | 42% | 40% | match |
+| Oregon’s Medicaid lottery: extra hospital stays | 19.3% | 30% | miss |
+| Oregon’s Medicaid lottery: extra office visits | 49% | 50% | match |
+| Oregon’s Medicaid lottery: extra spending | 45% | 32% to 35% | miss |
 | RAND trial: what patients who pay 25% of each bill up to a limit pay in all | 15.0% | 16.0% | close |
 | RAND trial: spending when patients pay 25% of each bill up to a limit, relative to free care | 81% | 81% | match |
 | RAND trial: spending when patients pay 95% of each bill up to a limit, relative to free care | 70% | 69% | match |
 
 ## Numbers the model was tuned to
 
-7 match (within 5%), 4 close (within 20%), 1 miss. A match proves little.
+7 match (within 5%), 5 close (within 20%), 1 miss. A match proves little.
 
 | Check | Model | Published | Result |
 | --- | ---: | ---: | --- |
-| Yearly out-of-pocket cost per employer-plan member | $909 | $923 | match |
+| What insurers keep of a plan that people buy for themselves, per member and year | $1,201 | $1,042 | close |
+| What members of employer plans pay themselves in a year, on average | $909 | $923 | match |
 | Spending on the costliest 1% of people | 23% | 21% to 24% | match |
 | Spending on the costliest 5% | 50% | 48% to 51% | match |
 | People with no spending at all | 11.5% | 14.0% | close |
 | People who see no doctor all year | 16.3% | 14.0% | close |
-| People with ten or more doctor visits | 19.9% | 13.6% | miss |
+| People with ten or more doctor visits | 19.8% | 13.6% | miss |
 | Hospital patients who have another stay in the same year | 26% | 29% | close |
-| Emergency patients with four or more visits in a year | 7.4% | 4.5% to 8.0% | match |
+| Emergency patients with four or more visits in a year | 7.5% | 4.5% to 8.0% | match |
 | Adults with two or more chronic conditions | 52% | 51% | match |
 | Emergency visits per Medicaid or CHIP member | 1.01 | 0.99 | match |
 | Metro areas where one insurer has half the market | 43% | 47% | close |
-| Medicare payments relative to hospital cost | 87% | 87% | match |
+| What Medicare pays hospitals, compared with the cost of the care | 87% | 87% | match |
 
 ## Before any correction: simulated money against the national accounts
 
@@ -121,34 +124,34 @@ Every line of at least $30 billion. The model builds these from insurance claims
 
 | Service | Payer | Model ($B) | Accounts ($B) | Ratio |
 | --- | --- | ---: | ---: | ---: |
-| Hospitals | Private insurance | 516 | 506 | 102% |
-| Physicians and clinics | Private insurance | 323 | 461 | 70% |
+| Hospitals | Private insurance | 487 | 506 | 96% |
+| Physicians and clinics | Private insurance | 306 | 461 | 66% |
 | Hospitals | Medicare | 355 | 411 | 86% |
 | Hospitals | Medicaid | 184 | 294 | 62% |
 | Physicians and clinics | Medicare | 219 | 233 | 94% |
 | Community and personal care | Medicaid | 188 | 183 | 102% |
-| Retail drugs | Private insurance | 203 | 160 | 127% |
+| Retail drugs | Private insurance | 193 | 160 | 121% |
 | Hospitals | Other payers | 0 | 151 | 0% |
 | Retail drugs | Medicare | 159 | 144 | 111% |
 | Over-the-counter products | Out of pocket | 115 | 119 | 97% |
 | Physicians and clinics | Medicaid | 92 | 108 | 85% |
 | Physicians and clinics | Other payers | 0 | 91 | 0% |
-| Physicians and clinics | Out of pocket | 84 | 87 | 96% |
+| Physicians and clinics | Out of pocket | 87 | 87 | 99% |
 | Hospitals | Veterans Affairs | 0 | 78 | 0% |
-| Dentists | Private insurance | 78 | 75 | 105% |
+| Dentists | Private insurance | 77 | 75 | 103% |
 | Community and personal care | Other payers | 0 | 73 | 0% |
 | Nursing homes | Medicaid | 58 | 72 | 81% |
-| Dentists | Out of pocket | 72 | 69 | 105% |
-| Retail drugs | Out of pocket | 52 | 55 | 93% |
+| Dentists | Out of pocket | 73 | 69 | 106% |
+| Retail drugs | Out of pocket | 58 | 55 | 104% |
 | Home health and hospice | Medicare | 47 | 52 | 91% |
 | Retail drugs | Medicaid | 52 | 52 | 101% |
-| Other professionals | Private insurance | 29 | 52 | 55% |
+| Other professionals | Private insurance | 27 | 52 | 53% |
 | Nursing homes | Out of pocket | 40 | 46 | 88% |
 | Nursing homes | Medicare | 37 | 44 | 85% |
 | Other professionals | Medicare | 22 | 43 | 52% |
 | Other professionals | Out of pocket | 13 | 41 | 32% |
-| Hospitals | Out of pocket | 83 | 37 | 224% |
-| Medical equipment | Out of pocket | 30 | 35 | 87% |
+| Hospitals | Out of pocket | 84 | 37 | 227% |
+| Medical equipment | Out of pocket | 31 | 35 | 89% |
 | Home health and hospice | Medicaid | 29 | 34 | 85% |
 | Home health and hospice | Private insurance | 21 | 33 | 63% |
 
@@ -158,13 +161,13 @@ What each simulated amount is multiplied by to match the national accounts. Held
 
 | Service | private | medicare | medicaid | chip | military |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Hospitals | 0.97 | 1.15 | 1.61 | 1.10 | 2.00 |
-| Physicians and clinics | 1.41 | 1.06 | 1.18 | 0.88 | 2.00 |
-| Other professionals | 1.69 | 1.91 | 1.54 | 0.79 | 1.00 |
+| Hospitals | 1.03 | 1.15 | 1.61 | 1.10 | 2.00 |
+| Physicians and clinics | 1.48 | 1.06 | 1.18 | 0.88 | 2.00 |
+| Other professionals | 1.77 | 1.91 | 1.54 | 0.79 | 1.00 |
 | Home health and hospice | 2.00 | 1.09 | 1.17 | 0.50 | 1.00 |
 | Nursing homes | 2.00 | 1.18 | 1.44 | 1.00 | 1.00 |
 | Community and personal care | 2.00 | 0.66 | 1.19 | 2.00 | 1.00 |
-| Retail drugs | 0.79 | 0.90 | 0.99 | 1.62 | 1.01 |
+| Retail drugs | 0.83 | 0.90 | 0.99 | 1.62 | 1.01 |
 
 ## Why the US pays more: by price
 
@@ -172,13 +175,13 @@ The US spends $13,432 per person; comparable wealthy countries average $7,393. T
 
 | Reason | Per person | Likely range | Share of gap |
 | --- | ---: | ---: | ---: |
-| Medicare's own rates are above public prices abroad | $2,328 | $1,853 to $2,670 | 39% |
-| Brand-name drugs cost more | $1,020 | $894 to $1,132 | 17% |
-| Private insurers pay hospitals and doctors more than Medicare does | $946 | $814 to $1,022 | 16% |
-| Insurance administration costs more | $784 | $703 to $842 | 13% |
-| Different amounts and kinds of care | $122 | -$314 to $540 | 2% |
-| Long-term care and other services | -$467 | -$786 to -$206 | -8% |
-| Not explained | $1,305 | $868 to $1,975 | 22% |
+| Medicare's own prices are above public prices abroad | $2,401 | $2,054 to $2,781 | 40% |
+| Brand-name drugs cost more | $1,021 | $898 to $1,112 | 17% |
+| Private insurers pay hospitals and doctors more than Medicare does | $919 | $799 to $990 | 15% |
+| Insurance administration costs more | $784 | $690 to $839 | 13% |
+| Different amounts and kinds of care | $123 | -$339 to $475 | 2% |
+| Long-term care and other services | -$467 | -$763 to -$139 | -8% |
+| Not explained | $1,258 | $743 to $1,839 | 21% |
 
 ## The same gap, by who receives the money
 
@@ -186,27 +189,27 @@ A second way to describe the same dollars. Never add it to the table above.
 
 | Reason | Per person | Likely range | Share of gap |
 | --- | ---: | ---: | ---: |
-| Everyone earns more in America, health workers included | $1,097 | $885 to $1,343 | 18% |
-| Brand-name drugs cost more | $942 | $823 to $1,048 | 16% |
-| Insurance administration costs more | $784 | $703 to $842 | 13% |
-| Paperwork inside hospitals and practices | $670 | $516 to $761 | 11% |
-| Doctors' pay beyond that | $446 | $256 to $583 | 7% |
-| Devices, supplies, buildings and equipment cost more | $349 | $121 to $478 | 6% |
-| Surplus and profit of hospitals and practices | $232 | $143 to $297 | 4% |
-| Different amounts and kinds of care | $71 | -$408 to $504 | 1% |
-| Long-term care and other services | -$467 | -$786 to -$206 | -8% |
-| Not explained | $1,916 | $1,443 to $2,535 | 32% |
+| Everyone earns more in America, health workers included | $1,096 | $859 to $1,323 | 18% |
+| Brand-name drugs cost more | $944 | $829 to $1,033 | 16% |
+| Insurance administration costs more | $784 | $690 to $839 | 13% |
+| Paperwork inside hospitals and practices | $670 | $508 to $784 | 11% |
+| Doctors' pay beyond that | $446 | $282 to $606 | 7% |
+| Devices, supplies, buildings and equipment cost more | $349 | $153 to $483 | 6% |
+| Surplus and profit of hospitals and practices | $232 | $140 to $298 | 4% |
+| Different amounts and kinds of care | $72 | -$421 to $444 | 1% |
+| Long-term care and other services | -$467 | -$763 to -$139 | -8% |
+| Not explained | $1,913 | $1,465 to $2,524 | 32% |
 
 ## Test: give the US the prices, paperwork and care use of other countries
 
 | Spending per person | US today | Other countries | US at their values |
 | --- | ---: | ---: | ---: |
-| Hospitals, doctors, dentists | $8,223 | $3,370 | $4,291 |
-| Drugs and medical goods | $1,827 | $1,071 | $1,343 |
+| Hospitals, doctors, dentists | $8,223 | $3,370 | $4,244 |
+| Drugs and medical goods | $1,827 | $1,071 | $1,342 |
 | Insurance and government administration | $1,062 | $278 | $278 |
 | Public health | $452 | $483 | $452 |
 | Long-term and other care | $1,867 | $2,190 | $2,334 |
-| Total | $13,432 | $7,393 | $8,698 |
+| Total | $13,432 | $7,393 | $8,651 |
 
 Richer countries spend more on health. A country with US income would be expected to spend about $9,201 ($8,502 to $13,397, depending on how income is measured).
 
@@ -221,7 +224,7 @@ Average private price as a multiple of Medicare, changing one feature of the mar
 | Every market has at least five equal hospital systems | 2.13 x |
 | Insurers spend employers' money as carefully as their own | 2.10 x |
 | One insurer negotiates for 80% of private patients in every market | 1.53 x |
-| The law sets Medicare rates as the price when talks fail | 1.12 x |
+| The law sets Medicare's price for when talks fail | 1.12 x |
 | Hospitals' average cost, for comparison | 1.13 x |
 
 ## Where the money that private plans pay hospitals goes
@@ -230,13 +233,191 @@ Costs are all that hospitals spend, shared out by how much care each patient get
 
 | Use | $ billions | Cents of each dollar |
 | --- | ---: | ---: |
-| Care of the private plans' own patients | 304 | 55 |
-| Cost of Medicare patients that Medicare does not cover | 117 | 21 |
-| Cost of Medicaid patients that Medicaid does not cover | 48 | 9 |
-| Cost of uninsured patients that nobody covers | 19 | 3 |
-| Left over | 70 | 13 |
+| Care of the private plans' own patients | 305 | 55 |
+| Cost of Medicare patients that Medicare does not cover | 110 | 20 |
+| Cost of Medicaid patients that Medicaid does not cover | 44 | 8 |
+| Cost of uninsured patients that nobody covers | 28 | 5 |
+| Left over | 68 | 12 |
 
 If private prices had to make up for other payers, a hospital with one percentage point more Medicare and Medicaid patients would need private prices 2.5% higher.
+
+## The same hospital stay in the United States and in Germany
+
+What Medicare and German health plans pay in 2023 for patients with the same diagnosis and severity. Doctors and buildings are included on both sides. Euros are turned into dollars that buy as much.
+
+| Stay | Medicare pays | Germany pays | Where Medicare pays 1 | For the mildest patients |
+| --- | ---: | ---: | ---: | ---: |
+| Fusing part of the spine | $37,919 | $11,003 | 0.29 | 0.29 |
+| Bleeding in the stomach or bowel | $12,771 | $5,061 | 0.40 | 0.36 |
+| Gallbladder | $17,781 | $7,560 | 0.43 | 0.33 |
+| Appendix | $15,641 | $7,156 | 0.46 | 0.36 |
+| Stent in a heart artery | $24,161 | $11,898 | 0.49 | 0.29 |
+| Pacemaker | $25,530 | $12,895 | 0.51 | 0.41 |
+| Birth | $7,754 | $4,073 | 0.53 | 0.49 |
+| Birth by cesarean | $11,668 | $6,268 | 0.54 | 0.47 |
+| New hip | $19,021 | $10,657 | 0.56 | 0.56 |
+| Removal of the womb | $12,981 | $7,458 | 0.57 | 0.57 |
+| Repair of a broken hip | $21,866 | $12,997 | 0.59 | 0.36 |
+| New knee | $19,021 | $11,813 | 0.62 | 0.62 |
+| Kidney failure | $11,623 | $7,596 | 0.65 | 0.48 |
+| Heart bypass | $55,637 | $36,551 | 0.66 | 0.46 |
+| New hip after a fracture | $20,390 | $13,521 | 0.66 | 0.66 |
+| Brief stroke | $8,190 | $5,437 | 0.66 | 0.66 |
+| Bowel operation | $31,306 | $20,849 | 0.67 | 0.47 |
+| Skin infection | $10,387 | $6,941 | 0.67 | 0.42 |
+| Irregular heartbeat | $8,730 | $5,872 | 0.67 | 0.38 |
+| Heart attack without a procedure | $13,286 | $9,170 | 0.69 | 0.37 |
+| New heart valve through an artery | $55,513 | $40,154 | 0.72 | 0.65 |
+| Diabetes | $11,438 | $9,056 | 0.79 | 0.41 |
+| Pneumonia | $11,361 | $9,364 | 0.82 | 0.53 |
+| Urinary infection | $9,649 | $7,980 | 0.83 | 0.51 |
+| Stroke | $14,095 | $12,496 | 0.89 | 0.51 |
+| Blood poisoning | $18,004 | $16,049 | 0.89 | 0.53 |
+| Chronic lung disease | $10,271 | $11,965 | 1.16 | 0.47 |
+| Heart failure | $12,562 | $16,144 | 1.29 | 0.50 |
+
+Half of the kinds of stays are above 0.66, half below; at the bank's exchange rate the middle would be 0.50. All together, weighted by what Medicare's patients are in hospital for: 0.76 (operations 0.60, illnesses 0.87). If all American patients were as healthy as the mildest group in Germany, the middle would be 0.47. The kinds listed are 44% of Medicare's stays. The average stay of all patients costs $15,740 at Medicare's prices and $10,422 in Germany, which is 0.66.
+
+## Care in a hospital without a night, and what Germany pays for the same
+
+The services Medicare spends most on, 2023. Germany often keeps these patients for a night, and then its price is that of a stay. The last column is the price there if nobody stays.
+
+| Service | Kind | Medicare pays | Germany pays | Where Medicare pays 1 | Without a stay there as well |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Ultrasound | Scans | $135 | $23.68 | 0.18 | 0.18 |
+| X-ray | Scans | $96.50 | $20.28 | 0.21 | 0.21 |
+| Ultrasound of the heart | Scans | $571 | $122 | 0.21 | 0.09 |
+| Colonoscopy with a growth removed | Operations and procedures | $1,428 | $335 | 0.23 | 0.23 |
+| Emergency visit | Emergency visits | $525 | $130 | 0.25 | 0.25 |
+| Radiation, one session | Infusions and radiation | $608 | $159 | 0.26 | 0.26 |
+| Visit in a hospital clinic | Visits in a hospital clinic | $209 | $67.31 | 0.32 | 0.32 |
+| Heart scan with a tracer | Scans | $1,402 | $459 | 0.33 | 0.33 |
+| CT with dye | Scans | $455 | $156 | 0.34 | 0.34 |
+| Correcting a heart rhythm, elsewhere | Operations and procedures | $24,625 | $8,699 | 0.35 | 0.35 |
+| Infusion | Infusions and radiation | $207 | $73.34 | 0.35 | 0.13 |
+| Cataract | Operations and procedures | $2,592 | $1,110 | 0.43 | 0.43 |
+| Infusion against cancer | Infusions and radiation | $333 | $144 | 0.43 | 0.22 |
+| Defibrillator | Operations and procedures | $33,181 | $16,268 | 0.49 | 0.49 |
+| Correcting a heart rhythm, left side | Operations and procedures | $24,733 | $12,747 | 0.52 | 0.52 |
+| MRI | Scans | $301 | $174 | 0.58 | 0.58 |
+| CT without dye | Scans | $149 | $88.41 | 0.59 | 0.59 |
+| Stent in a heart artery | Operations and procedures | $11,140 | $7,054 | 0.63 | 0.24 |
+| New hip | Operations and procedures | $14,537 | $10,657 | 0.73 | 0.73 |
+| Womb removed by keyhole | Operations and procedures | $10,050 | $7,458 | 0.74 | 0.74 |
+| Shoulder operation | Operations and procedures | $7,834 | $6,324 | 0.81 | 0.81 |
+| New knee | Operations and procedures | $14,523 | $11,813 | 0.81 | 0.81 |
+| PET scan | Scans | $1,602 | $1,303 | 0.81 | 0.81 |
+| Freeing a nerve in the lower back | Operations and procedures | $7,738 | $6,951 | 0.90 | 0.90 |
+| Pacemaker | Operations and procedures | $10,980 | $10,498 | 0.96 | 0.96 |
+| Gallbladder | Operations and procedures | $6,074 | $5,915 | 0.97 | 0.97 |
+| Chest pain, watched for a day | Patients watched for a day | $2,789 | $2,826 | 1.01 | 1.01 |
+| Prostate, through the urethra | Operations and procedures | $5,578 | $5,766 | 1.03 | 1.03 |
+| Looking into the heart’s arteries | Operations and procedures | $3,224 | $4,309 | 1.34 | 0.25 |
+| Prostate removed by keyhole | Operations and procedures | $10,484 | $15,422 | 1.47 | 1.47 |
+
+Together, by what Medicare spends: 0.56. Operations and procedures: 0.74. Scans: 0.41. Visits in a hospital clinic: 0.32. Infusions and radiation: 0.34. Emergency visits: 0.25. Patients watched for a day: 1.01. Care without a night brings American hospitals 49% of what they take in for patients, and German ones 6%.
+
+## The same care in a doctor’s office
+
+| Service | Medicare pays | Germany pays | Where Medicare pays 1 |
+| --- | ---: | ---: | ---: |
+| Visit | $111 | $65.37 | 0.59 |
+| MRI of a joint | $160 | $174 | 1.09 |
+| MRI of the brain | $164 | $174 | 1.06 |
+| CT of the belly with dye | $210 | $156 | 0.74 |
+| X-ray of an arm or leg | $27.85 | $16.39 | 0.59 |
+| X-ray of the chest | $23.84 | $24.17 | 1.01 |
+| Ultrasound of the heart | $175 | $122 | 0.70 |
+| Ultrasound of the belly | $102 | $23.68 | 0.23 |
+| Mammogram | $138 | $87.58 | 0.63 |
+| Blood count | $7.59 | $1.54 | 0.20 |
+
+Together, by what Medicare spends: 0.59.
+
+## Simple care in the hospitals of other countries
+
+What is paid there, or what it costs, where Medicare pays 1. Germany is the low end.
+
+| Country | Visit in a hospital clinic | Six kinds of scans | Emergency visit, tests included |
+| --- | ---: | ---: | ---: |
+| Germany | 0.32 | 0.47 | 0.16 |
+| France | not found | not found | 0.39 |
+| Netherlands | 0.77 | 1.02 | 0.43 |
+| Australia | not found | not found | 0.85 |
+
+## What an average hospital stay costs, line by line
+
+Average of all patients in 2023, 5.1 days in the US and 7.2 in Germany. The German split is that of 2021.
+
+| Line | US | Germany | Difference |
+| --- | ---: | ---: | ---: |
+| Doctors | $2,329 | $1,995 | $334 |
+| Nurses and aides | $4,451 | $2,135 | $2,316 |
+| Others who treat: laboratory, imaging, therapy, operating rooms | $1,803 | $1,418 | $384 |
+| Offices and managers | $1,548 | $373 | $1,175 |
+| Cleaners, kitchens, technicians | $408 | $432 | -$25 |
+| Drugs, implants and supplies | $2,857 | $1,864 | $994 |
+| Buildings and machines | $1,429 | $336 | $1,093 |
+| Everything else that is bought: services, energy, food, insurance | $2,750 | $1,869 | $881 |
+| Total | $17,575 | $10,422 | $7,153 |
+
+## The work in a hospital stay
+
+|  | US | Germany |
+| --- | ---: | ---: |
+| Full-time workers for ten patients in bed | 50 | 25 |
+| Hours for a patient each day: doctors on the payroll | 1.0 | 2.5 |
+| Hours for a patient each day: nurses and aides | 13.5 | 5.5 |
+| Hours for a patient each day: others who treat | 6.3 | 3.9 |
+| Hours for a patient each day: offices and managers | 5.7 | 1.0 |
+| Hours for a patient each day: cleaners, kitchens, technicians | 2.4 | 1.1 |
+| Hours for a patient each day: all | 28.9 | 14.0 |
+| Hours for a whole stay | 147 | 101 |
+| Stays for every 1,000 people in a year | 100 | 207 |
+| A full-time worker other than a doctor costs, a year | $114,495 | $104,176 |
+| Administration, part of all hospital costs | 25.3% | 7.5% |
+
+Of the difference in what the staff of a stay costs, doctors aside, 84% is more people and the rest higher pay.
+
+## A new knee, line by line
+
+What it takes in an American hospital at the price Medicare pays in 2026, and what German hospitals measured, moved to the price of 2023.
+
+| Line | US | Germany | Difference |
+| --- | ---: | ---: | ---: |
+| Surgeon and anesthesia | $1,254 | $2,047 | -$793 |
+| Nurses and everybody else at work on the patient | $1,755 | $2,864 | -$1,109 |
+| The artificial joint | $4,278 | $2,559 | $1,719 |
+| Drugs and other supplies | $823 | $1,100 | -$277 |
+| Rooms and machines | $1,001 | $1,095 | -$94 |
+| Everything else: offices, upkeep, food, laundry | $5,165 | $2,149 | $3,016 |
+| Total at public prices | $14,275 | $11,813 | $2,462 |
+
+American private plans pay $12,065 on top.
+
+## Spending per person, by kind of care
+
+All payers, 2023, at purchasing power.
+
+| Kind of care | US | Germany | Difference |
+| --- | ---: | ---: | ---: |
+| Hospital stays | $2,427 | $2,251 | $176 |
+| Care without a night in a hospital | $3,943 | $1,292 | $2,651 |
+| Drugs and medical goods | $2,694 | $1,523 | $1,172 |
+| Running insurance | $1,062 | $421 | $642 |
+| Dentists, therapists, ambulances | $986 | $1,044 | -$58 |
+| Long-term care | $1,867 | $1,872 | -$4 |
+| Public health and the rest | $452 | $160 | $292 |
+| Total | $13,432 | $8,562 | $4,870 |
+
+## Is it the price or the amount of care?
+
+From what Americans spend to what Germans spend, $ per person a year.
+
+| Kind of care | US | Private plans pay Medicare’s price | Medicare pays Germany’s price | US at German prices | Germany | Care in Germany where the US gets 1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Hospital stays | $2,427 | -$233 | -$746 | $1,448 | $2,251 | 1.55 |
+| Care without a night in a hospital | $3,943 | -$519 | -$1,584 | $1,839 | $1,292 | 0.70 |
 
 ## What real hospitals report
 
@@ -465,15 +646,15 @@ This proves no cause. Hospitals that simply keep growing show the same.
 
 ## Where nobody can say no to a price
 
-Simulated. Of each $100 spent on hospitals, doctors and drugs for the 175 million people with private insurance, $1,264 billion a year in all. The rows overlap.
+Simulated. Of each $100 spent on hospitals, doctors and drugs for the 175 million people with private insurance, $1,256 billion a year in all. The rows overlap.
 
 | Why nobody can, or has no reason to | Of each $100 | Likely range |
 | --- | ---: | ---: |
-| The patient reaches the yearly limit | $49 | $36 to $63 |
+| The patient reaches the yearly limit | $50 | $37 to $64 |
 | It is an emergency | $10 | $9 to $12 |
 | Only one company sells the drug | $16 |  |
-| One owner has a large part of the local hospital care | $21 | $11 to $24 |
-| At least one of these | $66 | $54 to $75 |
+| One owner has a large part of the local hospital care | $21 | $11 to $25 |
+| At least one of these | $67 | $55 to $75 |
 | Neither the patient nor the insurer can | $23 | $13 to $30 |
 
 6.0% of these people reach their yearly limit (3.3% to 10.9%). A large part of the local hospital care means over 30% of all stays, or a rural area. The range tries 50% without rural areas and 25%, emergencies from 40% to 65% of all stays, and yearly limits from 30% lower to 40% higher.
@@ -484,11 +665,79 @@ Of each $100 saved by going to a place that charges a fifth less. The rest stays
 
 | Care | The patient keeps | Likely range |
 | --- | ---: | ---: |
-| Care that can be planned: outpatient surgery, scans, tests, procedures | $6 | $5 to $7 |
+| Care that can be planned: outpatient surgery, scans, tests, procedures | $6 | $4 to $7 |
 | The same, for patients who stay below their yearly limit | $11 | $10 to $13 |
 | Hospital stays | $0 | $0 to $1 |
 
 In a study of leg scans it was $28 of each $100. The model spreads the deductible evenly over many bills, so it probably shows too little for a single scan. Leaving a hospital out also takes room elsewhere. In metro areas, owners who treat 59% of all hospital patients have more of them than the free beds of all others nearby could take, if a hospital can fill 85% of its beds. For 37% of the patients not even half of their owner's would fit, and for 12% not even the part that one large insurer brings.
+
+## What each kind of plan leaves private insurers
+
+Simulated for 2023, with the shares that regulators and surveys report. What insurers keep pays for running the plans, for taxes on premiums and for profit. Members are not given for Medicaid, where surveys and rolls disagree, nor for supplements, because many people have several.
+
+| Kind of plan | Who picks the insurer | Who pays if a hospital charges more | Members (millions) | Paid for care ($ billions) | Kept ($ billions) | Kept of each $100 | Kept per member |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| An employer pays every bill itself and hires an insurer to run the plan | The employer | The employer, at once | 103.9 | 768 | 62 | $7.5 | $550 |
+| An employer buys insurance | The employer | The insurer until the next premium, then the employer and its workers | 53.6 | 361 | 60 | $14.3 | $1,023 |
+| People buy a plan for themselves | The member, every year | The insurer until the next premium, then members and taxpayers | 17.5 | 99 | 22 | $18.3 | $1,201 |
+| Private Medicare plans | The member, every year | The insurer until Medicare pays more, then taxpayers | 31.9 | 471 | 56 | $10.6 | $1,744 |
+| Medicaid plans | The state hires a few, and the member picks one of them | The insurer until the state pays more, then taxpayers |  | 502 | 58 | $10.4 |  |
+| Supplements to Medicare, and plans for teeth and long-term care | The member, or a former employer | The insurer until the next premium, then the member |  | 98 | 24 | $20.0 |  |
+
+Together with Medicare’s drug plans they keep $288 billion and earn $38.4 billion of it, before investments and income tax. Per member, KFF counts $914 where employers buy insurance, $1,042 where people buy it for themselves, and $1,986 in private Medicare plans. Plans for teeth are left out of the figures per member.
+
+## What private insurers have kept of each $100 of premiums
+
+National accounts. A law of 2010 says that at least 80% or 85% of premiums has to go to care. The share kept was about the same long before.
+
+| Years | Average | Lowest year | Highest year |
+| --- | ---: | ---: | ---: |
+| 1960 to 1969 | $12.3 | $9.3 | $13.5 |
+| 1970 to 1979 | $11.3 | $8.5 | $13.9 |
+| 1980 to 1989 | $11.1 | $8.4 | $14.1 |
+| 1990 to 1999 | $10.7 | $9.6 | $11.8 |
+| 2000 to 2009 | $11.9 | $10.4 | $13.1 |
+| 2010 to 2019 | $11.6 | $11.1 | $12.9 |
+| 2020 to 2024 | $11.6 | $10.7 | $13.8 |
+
+From 1999 to 2023 the bills that private insurers pay grew by 70% per person after inflation, and what they keep by 90%.
+
+## If every hospital and doctor charged private plans more, or less
+
+Simulated. All insurers face the same change, so none loses customers to another. What they keep follows the bills, as it has since 1960.
+
+| Prices of hospitals and doctors | Health spending ($ billions) | Insurers keep ($ billions) | and earn ($ billions) |
+| --- | ---: | ---: | ---: |
+| +10% | +116 | +11.8 | +1.6 |
+| -10% | -116 | -11.8 | -1.6 |
+
+It is different for one insurer alone. If only one gets prices 10% lower and passes them on, its premiums for employers fall by 8.0%. It then keeps less of each member and needs 8.7% more members to keep as much as before. So a lower price pays for an insurer only if customers come for it. Of each $100 more that all of them pay hospitals and doctors, they keep $11 on top.
+
+## If workers picked their own insurer, with their employer’s money
+
+Simulated, $ billions a year. Plans that people pick for themselves pay hospitals and doctors less, but they cost more to run.
+
+| What changes | $ billions |
+| --- | ---: |
+| Care costs less | -120 |
+| Running the plans costs more | +56 |
+| Both together | -64 |
+| Both, if prices fall as little and the plans cost as much as studies allow | +28 |
+
+## What the largest insurers earned in 2023
+
+From the companies’ own reports, $ billions, before interest and income tax. The other businesses are drug middlemen, pharmacies, clinics and data services. CVS’s drugstores stand apart.
+
+| Company | Insurance | Other businesses in health care | Drugstores |
+| --- | ---: | ---: | ---: |
+| UnitedHealth | 16.4 | 15.9 |  |
+| CVS Health (Aetna) | 5.6 | 7.3 | 6.0 |
+| Cigna | 4.5 | 6.4 |  |
+| Elevance | 6.9 | 2.7 |  |
+| Humana | 2.7 | 1.4 |  |
+| All five | 36.0 | 33.8 | 6.0 |
+
+The companies do not count alike: three of them adjust their figures, and costs of the head office are left out. The other businesses also serve customers that have nothing to do with the insurer.
 
 ## If the most that patients pay in a year followed their income
 
@@ -496,12 +745,12 @@ Simulated, for the people with private insurance and with the same illnesses eac
 
 | What patients pay | Change in health spending ($ billions) | Spending on these people | Amount of care | Reach the limit | Part of the money spent on them | Kept, care that can be planned | Kept, hospital stays |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Today’s plans | 0 | 0.0% | 0.0% | 6.0% | 49% | $5.9 | $0.5 |
-| The limit is 7.5% of income | +4 | 0.3% | 0.4% | 6.7% | 38% | $7.0 | $1.6 |
-| No limit at all | -64 | -4.9% | -3.0% | 0.0% | 0% | $10.6 | $7.5 |
-| Half of every bill, up to 7.5% of income | -112 | -8.5% | -5.6% | 19.9% | 70% | $14.3 | $1.1 |
+| Today’s plans | 0 | 0.0% | 0.0% | 6.0% | 50% | $5.6 | $0.5 |
+| The limit is 7.5% of income | +2 | 0.1% | 0.4% | 6.5% | 37% | $7.0 | $1.6 |
+| No limit at all | -72 | -5.1% | -3.1% | 0.0% | 0% | $10.5 | $7.7 |
+| Half of every bill, up to 7.5% of income | -128 | -8.8% | -5.7% | 20.3% | 70% | $14.3 | $1.1 |
 
-The last design is a proposal of 2007 (Furman). The proposal itself expected spending to fall by 13% to 30%. No limit at all is a thought experiment that shows how much the limit matters. Other limits that follow income would change health spending by +37 at 5% of income and -14 at 10% of income ($ billions).
+The last design is a proposal of 2007 (Furman). The proposal itself expected spending to fall by 13% to 30%. No limit at all is a thought experiment that shows how much the limit matters. Other limits that follow income would change health spending by +38 at 5% of income and -18 at 10% of income ($ billions).
 
 ## What families pay for care in a year, by income
 
@@ -509,11 +758,11 @@ Families with somebody in a private plan. Premiums are not included. In brackets
 
 | Income | Families (millions) | Today’s plans | The limit is 7.5% of income | No limit at all | Half of every bill, up to 7.5% of income |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| below the poverty line | 0.7 | $1,344 (31%) | $731 (0%) | $1,665 (30%) | $0 (0%) |
-| 1 to 2 times the poverty line | 8.7 | $1,469 (15%) | $1,138 (0%) | $1,802 (16%) | $774 (0%) |
-| 2 to 4 times the poverty line | 28.2 | $1,896 (5.3%) | $1,777 (0%) | $2,295 (8.4%) | $2,431 (0%) |
-| 4 to 6 times the poverty line | 18.4 | $2,150 (0.3%) | $2,277 (0%) | $2,514 (2.9%) | $3,433 (0%) |
-| above 6 times the poverty line | 30.1 | $2,289 (0%) | $2,594 (0%) | $2,702 (0.8%) | $4,668 (0%) |
+| below the poverty line | 1.0 | $1,051 (24%) | $566 (0%) | $1,300 (24%) | $0 (0%) |
+| 1 to 2 times the poverty line | 10.0 | $1,233 (13%) | $940 (0%) | $1,524 (13%) | $633 (0%) |
+| 2 to 4 times the poverty line | 27.2 | $1,818 (4.9%) | $1,715 (0%) | $2,244 (7.9%) | $2,347 (0%) |
+| 4 to 6 times the poverty line | 18.3 | $2,120 (0.2%) | $2,256 (0%) | $2,512 (3.0%) | $3,418 (0%) |
+| above 6 times the poverty line | 30.1 | $2,313 (0%) | $2,638 (0%) | $2,760 (0.8%) | $4,792 (0%) |
 
 ## If insurance paid only for big bills: what families would pay directly
 
@@ -524,9 +773,9 @@ Simulated. A family pays its own bills until they reach a tenth of its income ab
 | People | 200 million | 338 million |
 | Families | 104 million | 170 million |
 | What a family pays before the plan starts, on average | $9,932 | $7,349 |
-| Families whose bills go past that line | 36% | 53% |
+| Families whose bills go past that line | 37% | 53% |
 | Families who end up paying the most | 6% | 13% |
-| Their visits to doctors and emergency rooms below the line | 57% | 33% |
+| Their visits to doctors and emergency rooms below the line | 56% | 32% |
 | Their billing work below the line | 45% | 27% |
 | Their bills below the line | 34% | 18% |
 | What they pay of all their bills | 36% | 20% |
@@ -541,16 +790,16 @@ For people with private insurance or none. Medicare and Medicaid stay as they ar
 
 | What changes | Adds ($ billions) | Health spending ($ billions) |
 | --- | ---: | ---: |
-| Families use less care | -94 | -94 |
-| Prices fall a little, because patients compare | -23 | -117 |
-| Insurers need half the overhead | -72 | -189 |
-| Small bills need no claim (end of the plan itself) | -5 | -194 |
-| A set sum for care that can be planned | -61 | -255 |
-| The usual price if a hospital and an insurer cannot agree | -43 | -297 |
-| No dominant systems, open contracts, public prices, careful insurers | -22 | -320 |
-| More doctors, quick clinics and every other repair | -73 | -393 |
+| Families use less care | -70 | -70 |
+| Prices fall a little, because patients compare | -23 | -94 |
+| Insurers need half the overhead | -72 | -166 |
+| Small bills need no claim (end of the plan itself) | -5 | -171 |
+| A set sum for care that can be planned | -62 | -233 |
+| The usual price if a hospital and an insurer cannot agree | -44 | -277 |
+| No dominant systems, open contracts, public prices, people who pick their insurer | -95 | -372 |
+| More doctors, quick clinics and every other repair | -72 | -444 |
 
-RAND estimated the same plan for 2017: -8.7% of national spending from less use and from overhead in step with the claims, with people in the plan paying 25% of their bills. Counted the same way, the change here is -125 ($ billions). If extra insurance for the small bills may be sold, RAND expects 84% of people to buy it, and -4.4% in place of -8.7%.
+RAND estimated the same plan for 2017: -8.7% of national spending from less use and from overhead in step with the claims, with people in the plan paying 25% of their bills. Counted the same way, the change here is -91 ($ billions). If extra insurance for the small bills may be sold, RAND expects 84% of people to buy it, and -4.4% in place of -8.7%.
 
 ## Who would pay, by income
 
@@ -558,13 +807,13 @@ Per family and year, for families with somebody in the plan: what they pay at th
 
 | Income | Families (millions) | Today: counter | premiums | taxes | With the plan: counter | premiums | taxes | In all | Amount of care |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| below the poverty line | 4.6 | $1,227 | $1,379 | $421 | $662 | $110 | $445 | -60% | 42% |
-| 1 to 2 times the poverty line | 14.8 | $1,927 | $5,855 | $1,591 | $1,702 | $465 | $1,873 | -57% | 12% |
-| 2 to 4 times the poverty line | 34.5 | $2,955 | $10,334 | $5,631 | $3,872 | $822 | $7,101 | -38% | -4% |
-| 4 to 6 times the poverty line | 19.3 | $3,329 | $15,044 | $13,910 | $5,891 | $1,200 | $18,046 | -22% | -15% |
-| above 6 times the poverty line | 30.5 | $4,074 | $18,426 | $48,635 | $8,863 | $1,474 | $64,846 | 6% | -21% |
+| below the poverty line | 4.6 | $1,247 | $1,473 | $421 | $658 | $120 | $445 | -61% | 46% |
+| 1 to 2 times the poverty line | 14.8 | $2,018 | $5,595 | $1,591 | $1,679 | $457 | $1,879 | -56% | 16% |
+| 2 to 4 times the poverty line | 34.5 | $3,126 | $9,731 | $5,631 | $3,829 | $761 | $7,129 | -37% | 0% |
+| 4 to 6 times the poverty line | 19.3 | $3,316 | $14,930 | $13,910 | $5,848 | $1,150 | $18,126 | -22% | -14% |
+| above 6 times the poverty line | 30.5 | $3,944 | $18,909 | $48,635 | $8,832 | $1,437 | $65,161 | 6% | -21% |
 
-People who have private insurance today would get 13% less care, and people without insurance 37% more. Families with a lasting illness (diabetes, heart, lung or kidney disease, a stroke or active cancer) would pay $5,089 at the counter in place of $2,799, and 53% of them would go past the line. All other families would pay $3,872 in place of $1,712. The 138 million people outside the plan would pay $1,100 more in taxes each. Premiums that are left are for teeth and glasses.
+People who have private insurance today would get 13% less care, and people without insurance 45% more. Families with a lasting illness (diabetes, heart, lung or kidney disease, a stroke or active cancer) would pay $5,171 at the counter in place of $2,998, and 53% of them would go past the line. All other families would pay $3,957 in place of $1,818. The 138 million people outside the plan would pay $1,121 more in taxes each. Premiums that are left are for teeth and glasses.
 
 ## The same plan for everybody, by the price it pays
 
@@ -572,12 +821,200 @@ Medicare, Medicaid and the military included. The price of drugs stays what all 
 
 | Prices | Hospitals | Doctors | Change in health spending ($ billions) | Hospitals losing over 5% a year, more or fewer |
 | --- | ---: | ---: | ---: | ---: |
-| What Medicare pays | 1.00x | 1.00x | -745 | +714 |
-| What all payers pay today, on average | 1.32x | 1.10x | -346 | -525 |
-| What private plans would pay after every repair | 1.76x | 1.17x | +135 | -953 |
-| What private plans pay today | 2.27x | 1.36x | +786 | -1058 |
+| What Medicare pays | 1.00x | 1.00x | -722 | +650 |
+| What all payers pay today, on average | 1.32x | 1.09x | -328 | -547 |
+| What private plans would pay after every repair | 1.48x | 1.11x | -152 | -799 |
+| What private plans pay today | 2.23x | 1.36x | +782 | -1057 |
 
-Prices are multiples of what Medicare pays. The plan would cost as much as today if it paid hospitals 1.63x and doctors 1.15x. Patients in it keep $20 of each $100 they save on care that can be planned, against $6 today, and $2.0 on hospital stays, against $0.5. 38% of the money would be spent on people who have reached the most they can pay, against 49% today.
+Prices are multiples of what Medicare pays. The plan would cost as much as today if it paid hospitals 1.60x and doctors 1.15x. Patients in it keep $19 of each $100 they save on care that can be planned, against $6 today, and $1.9 on hospital stays, against $0.5. 39% of the money would be spent on people who have reached the most they can pay, against 50% today.
+
+## If nobody got insurance through a job: what the country would spend
+
+Simulated. Employers pay out as wages what insurance costs them today. Everybody who has private insurance, or none, buys a plan on an exchange. Insurers have to take everybody and may not ask who is ill. Medicare and Medicaid stay as they are. Every line is a change against today.
+
+| What changes | Change in health spending ($ billions) | Amount of care | If sellers follow their pay | Hospitals losing over 5% a year, more or fewer |
+| --- | ---: | ---: | ---: | ---: |
+| Everybody who has private insurance buys it on the exchange | -64 | 0.1% | -3.0% | +263 |
+| Everybody without insurance buys a plan there too (the exchange) | +88 | 1.5% | 0.2% | +94 |
+| The exchange, and also: People pick plans as lean as those they buy for themselves today | +41 | 0.8% | -0.8% | +107 |
+| The exchange, and also: Running the plans costs what it does in those that federal workers choose from | -33 | 1.5% | 0.2% | +94 |
+| The exchange, and also: Running the plans costs as little as in Switzerland | -70 | 1.5% | 0.2% | +94 |
+| The exchange, and also: Every other repair to the market, and the usual price in the state if talks fail | -121 | 2.8% | 0% | +210 |
+| The exchange, and also: Lean plans, run as for federal workers, and every other repair | -265 | 2.1% | -0.8% | +230 |
+
+Where Medicare pays a hospital $1, private plans pay $2.23 today and would pay $1.83 on the exchange. Employers’ plans take in $1249 billion today and plans of people’s own $121 billion. Plans on the exchange would need $1497 billion. For a 40-year-old that is $554 a month in a plan like those of employers, and $469 in one that pays 70% of the bills.
+
+## If nobody got insurance through a job: why the plans cost more to run
+
+What insurers keep of each $100 of the premium in plans that people buy for themselves (2024), and in the compulsory insurance of Switzerland. Then what that comes to in a year on an exchange for everybody, in $ billions, and how much less it would be in Switzerland.
+
+| What it is for | Here | In Switzerland | On the exchange | In Switzerland less by |
+| --- | ---: | ---: | ---: | ---: |
+| Running the plan: claims, computers, offices | $5.9 | $4.3 | 88 | 25 |
+| Selling it: brokers and sales staff | $3.6 | $0.3 | 54 | 49 |
+| The fee for running the exchange | $2.1 | $0.0 | 31 | 31 |
+| Profit, and refunds that the law orders | $1.8 | $0.0 | 27 | 27 |
+| Taxes | $1.7 | $0.0 | 25 | 25 |
+| In all | $15.1 | $4.6 | 225 | 158 |
+
+In plans that federal workers choose from, insurers keep $7.5 of each $100. If plans on the exchange kept $6.0, spending would change by -55, and with $10.0 by +5. Taxes on private plans and the fee for the exchange come to $12 billion a year today, and would come to $57 billion. Employers that pay the bills themselves pay neither state taxes on premiums nor that fee. Taxes are not saved if they end, because governments would have to take the money elsewhere.
+
+## If nobody got insurance through a job: who would pay more
+
+Per family and year. Insurers may ask an older adult for up to three times as much as a young one. The raise in place of insurance is taxed. That brings in $342 billion a year, and $80 billion already help people who buy their own plan. All of it helps with premiums, so the government spends what it does today. "Help by need" means that no family pays more than 17.1% of its income above the poverty line. The change in all counts the premium after help, the tax on the raise and bills at the counter, less the raise.
+
+| Families today | Families (millions) | Insurance costs today | Tax on that as pay | Premium on the exchange | Help by need | At the counter | In all | Pay more | In all, if everybody gets $2,114 | In all, if the tax break stays |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plan from work: below the poverty line | 0.6 | $10,071 | $1,915 | $9,861 | $9,097 | $2,299 to $2,250 | -$7,441 | 0% | -$1,009 | -$219 |
+| Plan from work: 1 to 2 times the poverty line | 5.9 | $12,826 | $2,432 | $12,394 | $8,623 | $2,993 to $2,864 | -$6,752 | 0% | -$1,526 | -$485 |
+| Plan from work: 2 to 4 times the poverty line | 21.0 | $15,260 | $3,337 | $14,687 | $5,886 | $3,472 to $3,311 | -$3,282 | 20% | -$1,614 | -$616 |
+| Plan from work: 4 to 6 times the poverty line | 16.2 | $17,201 | $4,819 | $16,032 | $2,189 | $3,661 to $3,550 | +$1,349 | 60% | -$1,226 | -$979 |
+| Plan from work: above 6 times the poverty line | 29.2 | $19,619 | $6,125 | $17,590 | $203 | $3,987 to $3,885 | +$3,789 | 71% | -$1,309 | -$1,514 |
+| Plan from work: all | 72.9 | $17,192 | $4,695 | $15,918 | $3,042 | $3,671 to $3,548 | +$257 | 47% | -$1,393 | -$1,042 |
+| Plan of their own: below twice the poverty line | 4.4 | $1,440 | $0 | $10,743 | $9,055 | $1,302 to $1,224 | +$170 | 65% | +$6,757 | +$170 |
+| Plan of their own: above that | 9.2 | $3,281 | $0 | $12,760 | $5,417 | $3,119 to $2,646 | +$3,590 | 83% | +$5,864 | +$3,590 |
+| No insurance: below twice the poverty line | 8.4 | $0 | $0 | $9,359 | $8,389 | $1,884 to $1,040 | +$126 | 56% | +$6,281 | +$126 |
+| No insurance: above that | 8.7 | $0 | $0 | $10,565 | $4,558 | $4,010 to $1,927 | +$3,924 | 91% | +$6,024 | +$3,924 |
+
+55% of the families would get help by need. If the tax break stays, everybody else gets the same help as before, and that takes $95 billion a year in new taxes, which are not in the table. Somebody aged 27 that earns $45,000: the employer pays $8,181, the plan costs $5,449, help is $0 and the tax $1,891, so it pays $841 less. Somebody aged 62 that earns $60,000: the employer pays $8,181, the plan costs $14,937, help is $5,995 and the tax $2,234, so it pays $2,995 more. A family of 4 that earns $100,000: the employer pays $23,234, the plan costs $21,488, help is $6,673 and the tax $5,370, so it pays $3,050 less. On average employers would have to pay out $12,849 a year to a family with a plan from work, besides what they no longer take out of its pay. For each tenth of that which they kept, it would lose $1,285.
+
+## If nobody got insurance through a job: young and old
+
+Families with a plan from work, $ a year each. Today an employer’s plan costs the same whatever the age. The change counts help by need, the tax on the raise and bills at the counter.
+
+| Family | Families (millions) | Employer’s plan today | Premium by age | Change in all | One price for all adults, children free | Change in all |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Single, 19 to 34 | 11.3 | $8,181 | $5,403 | -$1,200 | $8,881 | +$1,036 |
+| Single, 35 to 54 | 9.0 | $8,181 | $8,108 | +$157 | $9,358 | +$833 |
+| Single, 55 to 64 | 6.6 | $8,181 | $14,754 | +$3,582 | $9,636 | +$1,539 |
+| Two or more adults, the oldest 55 to 64 | 8.3 | $22,353 | $26,779 | +$2,997 | $21,389 | +$950 |
+| With children | 20.7 | $25,540 | $20,650 | -$125 | $18,246 | -$1,791 |
+
+What the rules are for: plans have to take in $15,410 a year for an adult with a lasting illness, and $6,835 for others. That is 24 and 133 million people. If the tenth of buyers who need the least care for their age stayed out, everybody else would pay 12% more.
+
+## If the members of Medicare, Medicaid and the military joined the exchange
+
+Changes against today. The exchange without them would cost +88 ($ billions).
+
+| What plans pay hospitals and doctors | Change in health spending ($ billions) | Amount of care | If sellers follow their pay | Hospitals losing over 5% a year, more or fewer |
+| --- | ---: | ---: | ---: | ---: |
+| What exchange plans pay everywhere | +955 | 0.9% | 4.6% | -929 |
+| No more than the usual price in the state if there is no contract | +843 | 1.0% | 4.6% | -886 |
+| No more than Medicare’s price if there is no contract | -113 | 1.9% | -6.5% | +515 |
+
+## An open market: what the country would spend
+
+Simulated. Insurers have no contracts with hospitals and doctors, and patients go where they like, in any state. Every line is a change against today. The second line is another way to do the first. Each line after it includes the ones above, back to the second.
+
+| What changes | Change in health spending ($ billions) | Range | Amount of care | If sellers follow their pay | Hospitals losing over 5% a year, more or fewer |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| No contracts, and insurance pays every bill | +384 | +165 to +638 | -0.5% | 3.1% | -330 |
+| No contracts, and insurance pays a fixed amount. Patients pay or keep the difference | -77 | -171 to +49 | -0.3% | -1.6% | +46 |
+| In an emergency nobody pays more than the usual price in the state | -85 | -178 to +18 | 0.2% | -2.1% | +85 |
+| No insurance through a job. The insured buy a plan on one exchange for the whole country | -130 | -238 to +7 | 0.2% | -2.1% | +85 |
+| Everybody without insurance buys a plan there too | +18 | -103 to +172 | 1.6% | 1.3% | -119 |
+| All of that, but: Insurance pays every bill, in place of a fixed amount | +528 | +264 to +861 | 1.0% | 4.7% | -505 |
+| All of that, but: No rule for emergencies: patients owe what a hospital asks above today’s price | +25 | -95 to +202 | 1.0% | 1.8% | -134 |
+| All of that, but: Running the plans costs what it does on the exchanges here today | +145 | -44 to +325 | 1.6% | 1.3% | -119 |
+| All of that, but: Plans have contracts and may leave hospitals out | -102 | -224 to +67 | 1.7% | -1.5% | +176 |
+| All of that, but: Every other repair to the market | -77 | -399 to +238 | 2.6% | 2.6% | -162 |
+| All of that, but: The members of Medicare, Medicaid and the military join | +885 | +551 to +1262 | 0.9% | 4.5% | -1015 |
+
+The range is what comes out if everything that is uncertain turns out as well, or as badly, as studies allow. Where Medicare pays a hospital $1, private plans pay $2.23 today. They would pay $2.96 if they had to pay every bill, and $2.01 with fixed amounts and the rule for emergencies. State lines are not a line of the table because no study shows what they cost. If 22% of private patients had planned hospital care in another place, as Medicare patients do, and all of them went to the 13 states with the lowest prices, that would save $18 billion, less the cost of the trips. Insurers keep $145 billion a year of private plans today, and would keep $107 billion.
+
+## An open market: who can say no to a price
+
+What the $1296 billion a year goes to that people with private insurance and their plans pay for hospitals, doctors and drugs from the pharmacy.
+
+| Kind of care | Part of the money | Who can say no if there are no contracts |
+| --- | ---: | --- |
+| Care that can be planned | 44% | The patient, who pays or keeps the difference |
+| Emergencies | 11% | Nobody. It takes a rule, or one price for all patients of a hospital |
+| Drugs from the pharmacy | 13% | The plan, as today, where more than one company makes the drug |
+| Visits, births and everything else | 33% | The patient, but each bill is small, or the doctor is a familiar one |
+
+Without a rule for emergencies, a stay that costs an employer’s plan $38,748 on average would leave the patient with a bill of $12,787 on top. There are 2.2 million emergency stays a year by people with private insurance.
+
+## An open market: one price for all patients of a hospital
+
+Simulated. In place of the rule for emergencies, each hospital names one price for everybody with private insurance, the one that leaves it the most. The first three lines are for people who are insured today, and each includes the one above. The last is the whole open market.
+
+| What changes | Change in health spending ($ billions) | Range | Amount of care | If sellers follow their pay | Hospitals losing over 5% a year, more or fewer |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Each hospital has one price for all its patients, in place of that rule | -37 | -186 to +123 | 0.1% | -1.0% | -95 |
+| No owner has more than 30% of the hospital care in an area | -49 | -198 to +110 | 0.1% | -1.3% | -61 |
+| An owner without a rival may not ask more than the usual price in the state | -54 | -199 to +104 | 0.1% | -1.4% | -48 |
+| One price in the whole open market, in place of the rule for emergencies | +71 | -112 to +290 | 1.5% | 2.6% | -295 |
+
+If today’s average price is 1, patients who plan their care would pay 0.85 if hospitals had a price for them alone, and 0.99 with one for all. After an emergency it would be 1.01, and 1.33 if hospitals could ask what they like. 9% of the care that can be planned would move to another hospital. 2,956 of 4,516 hospitals would ask for more than they get today, and 1,259 for all they can get. That is 33% more than today, what hospitals without a contract got. If it were more: 2 times as much as today, hospital care would cost 1.03 on average and an emergency 1.07; 3 times as much as today, hospital care would cost 1.14 on average and an emergency 1.43; 4 times as much as today, hospital care would cost 1.30 on average and an emergency 2.03. Beyond about two and a half times it pays for some hospitals to give up patients who compare prices.
+
+## An open market: where one price for all holds prices down
+
+Prices of hospitals by how many owners share the hospitals of an area, if today’s average is 1. Areas are metro areas, or a few rural counties together.
+
+| Owners in the area | Hospitals | Part of all patients | Today | A price only for patients who plan | One price for all | Change from today |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| One | 248 | 4% | 1.02 | 1.22 | 1.32 | 29% |
+| Two | 572 | 10% | 1.05 | 1.00 | 1.17 | 11% |
+| Three or four | 1,183 | 18% | 1.01 | 0.91 | 1.06 | 5% |
+| Five to nine | 1,301 | 26% | 1.03 | 0.84 | 1.00 | -4% |
+| Ten or more | 1,212 | 42% | 0.96 | 0.78 | 0.93 | -3% |
+
+## An open market: who would pay more
+
+Per family and year. Employers pay out as wages what insurance costs them today. No family pays more than 15.5% of its income above the poverty line for its plans. The tax on the raise and what helps people today pay for that. The change in all counts the premium after help, the tax on the raise and bills at the counter, less the raise.
+
+| Families today | Families (millions) | Insurance costs today | Premium in the open market | Help by need | At the counter | In all | Pay more |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plan from work: below the poverty line | 0.6 | $10,071 | $9,400 | $8,706 | $2,299 to $2,267 | -$7,495 | 0% |
+| Plan from work: 1 to 2 times the poverty line | 5.9 | $12,826 | $11,814 | $8,394 | $2,993 to $2,884 | -$7,083 | 0% |
+| Plan from work: 2 to 4 times the poverty line | 21.0 | $15,260 | $13,999 | $5,955 | $3,472 to $3,332 | -$4,019 | 14% |
+| Plan from work: 4 to 6 times the poverty line | 16.2 | $17,201 | $15,281 | $2,404 | $3,661 to $3,574 | +$408 | 50% |
+| Plan from work: above 6 times the poverty line | 29.2 | $19,619 | $16,767 | $255 | $3,987 to $3,911 | +$2,941 | 66% |
+| Plan from work: all | 72.9 | $17,192 | $15,173 | $3,108 | $3,671 to $3,572 | -$530 | 42% |
+| Plan of their own: below twice the poverty line | 4.4 | $1,440 | $10,240 | $8,709 | $1,302 to $1,229 | +$18 | 64% |
+| Plan of their own: above that | 9.2 | $3,281 | $12,163 | $5,387 | $3,119 to $2,670 | +$3,047 | 80% |
+| No insurance: below twice the poverty line | 8.4 | $0 | $8,921 | $8,042 | $1,884 to $1,048 | +$43 | 56% |
+| No insurance: above that | 8.7 | $0 | $10,070 | $4,550 | $4,010 to $1,941 | +$3,452 | 91% |
+
+Plans would have to take in $14,711 a year for an adult with a lasting illness, and $6,488 for others, but may not ask who is ill. Somebody aged 27 that earns $45,000 pays $1,097 less before bills at the counter. Somebody aged 62 that earns $60,000 pays $2,160 more before bills at the counter. A family of 4 that earns $100,000 pays $4,432 less before bills at the counter.
+
+## An open market without help and with questions about health
+
+What a plan would cost in a year if insurers could charge everybody what people of the same age and health cost them, and nobody got any help.
+
+| Age | Without a lasting illness | People (millions) | With one | People (millions) | Times as much |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Children | $3,971 | - | - | - | - |
+| 19 to 34 | $5,166 | 53 | $9,341 | 3 | 1.8 |
+| 35 to 54 | $6,984 | 57 | $13,951 | 12 | 2.0 |
+| 55 to 64 | $9,038 | 22 | $19,426 | 10 | 2.1 |
+
+Of the 200 million people who would buy a plan, 125 million are in families that would pay more than a tenth of what they earn, and 51 million in families that would pay more than a fifth. Before 2014, insurers in 45 states and Washington, D.C. could refuse people who were ill, and 27% of adults under 65 had an illness for which they would have.
+
+## An open market: cheap and expensive hospitals
+
+Hospitals by what private plans pay them today, compared with the usual price in their state. No other change than fixed amounts and the rule for emergencies.
+
+| Hospitals | Price, if the usual one is 1 | Change in all they take in | Losing over 5% a year today | Then |
+| --- | ---: | ---: | ---: | ---: |
+| Cheapest fifth | 0.53 | 1.7% | 295 | 276 |
+| Second | 0.74 | -0.4% | 299 | 306 |
+| Third | 0.90 | -2.3% | 288 | 312 |
+| Fourth | 1.02 | -3.6% | 171 | 209 |
+| Most expensive fifth | 1.20 | -5.2% | 81 | 116 |
+
+## An open market: the same with one price for all
+
+Fixed amounts, and one price for all patients of a hospital in place of the rule for emergencies.
+
+| Hospitals | Price, if the usual one is 1 | Change in all they take in | Losing over 5% a year today | Then |
+| --- | ---: | ---: | ---: | ---: |
+| Cheapest fifth | 0.53 | 9.2% | 295 | 255 |
+| Second | 0.74 | 8.6% | 299 | 245 |
+| Third | 0.90 | 4.0% | 288 | 241 |
+| Fourth | 1.02 | -1.0% | 171 | 172 |
+| Most expensive fifth | 1.20 | -8.5% | 81 | 126 |
 
 ## What a service takes, and what it costs
 
@@ -846,56 +1283,60 @@ $ billions per year once prices and costs have settled, at 2023 levels. Negative
 
 | Lever | Type | Change | Range | Share | Amount of care | If sellers follow their pay | Effect size from |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Cap private hospital prices at 2 x Medicare | Prices of care | -102 | -151 to -32 | -2.1% | 0.1% | -2.5% | simulation |
-| Cap private hospital prices at 1.5 x Medicare | Prices of care | -205 | -253 to -104 | -4.2% | 0.2% | -4.9% | simulation |
-| Cap out-of-network hospital prices at 2 x Medicare | Prices of care | -91 | -135 to -29 | -1.9% | 0.1% | -2.2% | simulation |
-| A hospital without a contract gets the usual price in its state | Prices of care | -49 | -55 to -27 | -1.0% | 0.0% | -1.2% | simulation |
-| Every payer pays hospitals the same rate | Prices of care | -7 | -14 to -3 | -0.1% | 0% | -0.4% | simulation |
-| No official prices: Medicare pays what private plans pay | Prices of care | +553 | +338 to +676 | 11.2% | -0.8% | 2.7% | simulation |
-| Same price in a hospital clinic or an office | Prices of care | -63 | -77 to -50 | -1.3% | 0.1% | -1.5% | simulation |
-| Break up dominant hospital systems | Prices of care | -14 | -25 to -7 | -0.3% | 0.0% | -0.3% | simulation |
-| Ban contracts that keep insurers from saying no | Prices of care | -8 | -31 to -2 | -0.2% | 0.0% | -0.2% | published work |
-| Full price transparency | Prices of care | -3 | -6 to 0 | -0.1% | 0.0% | -0.1% | published work |
-| Insurers spend employers’ money as carefully as their own | Prices of care | -26 | -32 to 0 | -0.5% | 0.0% | -0.6% | published work |
-| Patients shop for tests and planned surgery | Prices of care | -68 | -116 to -22 | -1.4% | 0.2% | -1.8% | published work |
-| Cap private physician fees at 1.25 x Medicare | Doctor fees | -60 | -135 to -26 | -1.2% | 0.2% | -1.6% | simulation |
-| 10% more clinicians | Doctor fees | -26 | -53 to 0 | -0.5% | 0.1% | 0.1% | assumption |
-| Set doctor fees by measured time, without the AMA committee | Doctor fees | +5 | +2 to +20 | 0.1% | 0.0% | 0.1% | assumption |
-| Cut doctor fees that are set too high, and keep the savings | Doctor fees | -24 | -66 to -12 | -0.5% | 0.1% | -0.7% | assumption |
-| No official doctor fees: Medicare pays the market price | Doctor fees | +71 | +39 to +128 | 1.4% | -0.2% | 1.4% | simulation |
-| A quick clinic in every drugstore | Simple care | +12 | -17 to +33 | 0.3% | 1.1% | 1.1% | published work |
-| Nurses and pharmacists take over a quarter of doctors’ visits | Simple care | -12 | -28 to 0 | -0.2% | 0.0% | 0.0% | published work |
-| All simple care at what it has to cost | Simple care | -201 | -257 to -128 | -4.1% | 0.2% | 0.2% | assumption |
-| Brand-drug prices halfway to other countries | Drug prices | -106 | -115 to -93 | -2.1% | 0.2% | 0.2% | simulation |
-| Brand-drug prices at the level of other countries | Drug prices | -222 | -241 to -195 | -4.5% | 0.3% | 0.3% | simulation |
-| Medicare negotiates all brand drugs | Drug prices | -47 | -50 to -44 | -0.9% | 0.3% | 0.3% | simulation |
-| One set of billing rules | Paperwork and overhead | -19 | -62 to 0 | -0.4% | 0.0% | 0.0% | assumption |
-| End extra payments to Medicare Advantage plans | Paperwork and overhead | -21 | -33 to -6 | -0.4% | 0.0% | 0.0% | simulation |
-| Software writes the notes | The same care with less | -5 | -18 to 0 | -0.1% | 0.0% | 0.0% | published work |
-| Records as short as in other countries | The same care with less | -31 | -100 to 0 | -0.6% | 0.0% | 0.0% | published work |
-| Offices as lean as in the Netherlands | The same care with less | -27 | -87 to 0 | -0.5% | 0.0% | 0.0% | published work |
-| Fuller hospitals: 80% of beds in use, not 65% | The same care with less | -13 | -44 to 0 | -0.3% | 0.0% | 0.0% | published work |
-| Day surgery in places that do nothing else | The same care with less | -4 | -13 to 0 | -0.1% | 0.0% | 0.0% | published work |
-| Every provider buys supplies as cheaply as the best quarter | The same care with less | -12 | -38 to 0 | -0.2% | 0.0% | 0.0% | published work |
-| The same care with less, in every way at once | The same care with less | -86 | -276 to 0 | -1.7% | 0.1% | 0.1% | published work |
-| Raise employer deductibles by half | Amount of care | -25 | -33 to -16 | -0.5% | -0.4% | -0.5% | simulation |
-| Limit the tax break on employer insurance | Amount of care | -18 | -30 to -7 | -0.4% | -0.3% | -0.3% | simulation |
-| Yearly limit of 7.5% of income | Amount of care | +4 | 0 to +8 | 0.1% | 0.1% | 0.1% | simulation |
-| Patients pay half of every bill, up to 7.5% of income | Amount of care | -112 | -136 to -84 | -2.3% | -1.7% | -2.1% | simulation |
-| Stop a quarter of low-value care | Amount of care | -34 | -37 to -33 | -0.7% | -0.8% | -0.8% | simulation |
-| A fifth less obesity, diabetes and heart disease | Amount of care | -145 | -215 to -77 | -2.9% | -4.2% | -4.2% | simulation |
-| Malpractice reform | Amount of care | -17 | -28 to -7 | -0.4% | -0.3% | -0.3% | published work |
-| Cover everyone who is uninsured | Coverage | +91 | +82 to +106 | 1.8% | 0.8% | 2.0% | simulation |
-| Medicaid pays Medicare rates | Coverage | +47 | +46 to +49 | 1.0% | 0.0% | 1.3% | simulation |
-| Insurance for big bills only | Coverage | -194 | -276 to -136 | -3.9% | -2.7% | -2.3% | simulation |
-| Repair the market in every way at once | Making the market work | -209 | -483 to +17 | -4.3% | 0.8% | -0.8% | published work |
-| Let buyers say no in every way at once | Making the market work | -136 | -213 to -49 | -2.8% | 0.3% | -3.4% | published work |
-| Insurance for big bills only, and every repair to the market | Making the market work | -393 | -685 to -115 | -8.0% | -1.8% | -3.3% | published work |
-| The same care with less, in a repaired market | Making the market work | -432 | -941 to -10 | -8.8% | 1.1% | 0.3% | assumption |
-| A perfect market for private patients | Making the market work | -440 | -510 to -347 | -8.9% | 0.6% | -10.9% | assumption |
-| One public plan for everyone | Combinations | -328 | -468 to -206 | -6.7% | 5.3% | 1.8% | simulation |
-| A moderate package | Combinations | -308 | -350 to -258 | -6.3% | -0.4% | -3.2% | simulation |
-| A strong package | Combinations | -552 | -628 to -461 | -11.2% | 0.7% | -5.9% | simulation |
+| Cap private hospital prices at twice Medicare’s | Prices of care | -104 | -154 to -33 | -2.1% | 0.1% | -2.4% | simulation |
+| Cap private hospital prices at 1.5 times Medicare’s | Prices of care | -212 | -263 to -106 | -4.3% | 0.2% | -4.8% | simulation |
+| A hospital without a contract gets at most twice Medicare’s price | Prices of care | -93 | -138 to -30 | -1.9% | 0.1% | -2.1% | simulation |
+| A hospital without a contract gets the usual price in its state | Prices of care | -53 | -59 to -30 | -1.1% | 0.0% | -1.2% | simulation |
+| Every payer pays hospitals the same price | Prices of care | -10 | -16 to -3 | -0.2% | 0% | -0.3% | simulation |
+| No official prices: Medicare pays what private plans pay | Prices of care | +572 | +350 to +699 | 11.6% | -0.8% | 2.7% | simulation |
+| Same price in a hospital clinic or an office | Prices of care | -66 | -80 to -53 | -1.3% | 0.1% | -1.5% | simulation |
+| Break up dominant hospital systems | Prices of care | -15 | -26 to -7 | -0.3% | 0.0% | -0.3% | simulation |
+| Ban contracts that keep insurers from saying no | Prices of care | -8 | -34 to -2 | -0.2% | 0.0% | -0.2% | published work |
+| Make every price public | Prices of care | -3 | -6 to 0 | -0.1% | 0.0% | -0.1% | published work |
+| Insurers spend employers’ money as carefully as their own | Prices of care | -29 | -36 to -1 | -0.6% | 0.0% | -0.7% | published work |
+| Workers choose their own insurer, with their employer’s money | Prices of care | -64 | -130 to -16 | -1.3% | 0.1% | -3.1% | published work |
+| Patients shop for tests and planned surgery | Prices of care | -72 | -122 to -24 | -1.5% | 0.2% | -1.8% | published work |
+| Cap private doctor fees at 1.25 times Medicare’s | Doctors' fees | -62 | -141 to -26 | -1.3% | 0.2% | -1.6% | simulation |
+| 10% more doctors and nurse practitioners | Doctors' fees | -28 | -56 to 0 | -0.6% | 0.1% | 0.1% | assumption |
+| Set doctor fees by measured time, without the AMA’s committee | Doctors' fees | +5 | +3 to +21 | 0.1% | 0.0% | 0.1% | assumption |
+| Cut doctor fees that are set too high, and keep the savings | Doctors' fees | -26 | -69 to -13 | -0.5% | 0.1% | -0.7% | assumption |
+| No official doctor fees: Medicare pays the market price | Doctors' fees | +74 | +40 to +133 | 1.5% | -0.2% | 1.4% | simulation |
+| A quick clinic in every drugstore | Simple care | +13 | -18 to +34 | 0.3% | 1.1% | 1.1% | published work |
+| Nurses and pharmacists take over a quarter of doctors’ visits | Simple care | -13 | -30 to 0 | -0.3% | 0.0% | 0.0% | published work |
+| All simple care at what it has to cost | Simple care | -211 | -269 to -135 | -4.3% | 0.3% | 0.2% | assumption |
+| Brand-name drug prices halfway to other countries | Drug prices | -112 | -122 to -98 | -2.3% | 0.2% | 0.2% | simulation |
+| Brand-name drug prices at the level of other countries | Drug prices | -235 | -255 to -207 | -4.8% | 0.3% | 0.3% | simulation |
+| Medicare bargains for all brand-name drugs | Drug prices | -49 | -51 to -47 | -1.0% | 0.3% | 0.3% | simulation |
+| One set of billing rules | Paperwork and overhead | -20 | -65 to 0 | -0.4% | 0.0% | 0.0% | assumption |
+| End extra payments to private Medicare plans | Paperwork and overhead | -21 | -33 to -6 | -0.4% | 0.0% | 0% | simulation |
+| Software writes the notes | The same care with less | -6 | -19 to 0 | -0.1% | 0.0% | 0.0% | published work |
+| Records as short as in other countries | The same care with less | -33 | -105 to 0 | -0.7% | 0.0% | 0.0% | published work |
+| Offices as lean as in the Netherlands | The same care with less | -28 | -91 to 0 | -0.6% | 0.0% | 0.0% | published work |
+| Fuller hospitals: 80% of beds in use, not 65% | The same care with less | -14 | -46 to 0 | -0.3% | 0.0% | 0.0% | published work |
+| Day surgery in places that do nothing else | The same care with less | -4 | -14 to 0 | -0.1% | 0.0% | 0.0% | published work |
+| Every provider buys supplies as cheaply as the best quarter | The same care with less | -12 | -40 to 0 | -0.2% | 0.0% | 0.0% | published work |
+| The same care with less, in every way at once | The same care with less | -90 | -289 to 0 | -1.8% | 0.1% | 0.1% | published work |
+| Raise employer deductibles by half | Amount of care | -28 | -37 to -20 | -0.6% | -0.5% | -0.5% | simulation |
+| Limit the tax break on employer insurance | Amount of care | -21 | -33 to -9 | -0.4% | -0.3% | -0.4% | simulation |
+| Yearly limit of 7.5% of income | Amount of care | +2 | -1 to +6 | 0.0% | 0.1% | 0.0% | simulation |
+| Patients pay half of every bill, up to 7.5% of income | Amount of care | -128 | -154 to -98 | -2.6% | -1.8% | -2.2% | simulation |
+| Stop a quarter of low-value care | Amount of care | -36 | -39 to -35 | -0.7% | -0.8% | -0.8% | simulation |
+| A fifth less obesity, diabetes and heart disease | Amount of care | -152 | -224 to -80 | -3.1% | -4.2% | -4.2% | simulation |
+| Limit what courts award for malpractice | Amount of care | -18 | -30 to -7 | -0.4% | -0.3% | -0.3% | published work |
+| Cover everyone who is uninsured | Coverage | +152 | +140 to +173 | 3.1% | 1.4% | 3.0% | simulation |
+| No insurance through a job: everybody buys a plan on an exchange | Coverage | +88 | +6 to +148 | 1.8% | 1.5% | 0.2% | published work |
+| Medicaid pays doctors what Medicare pays | Coverage | +49 | +47 to +49 | 1.0% | 0.0% | 1.3% | simulation |
+| Insurance for big bills only | Coverage | -171 | -255 to -113 | -3.5% | -2.3% | -1.6% | simulation |
+| Repair the market in every way at once | Making the market work | -253 | -617 to +75 | -5.1% | 0.9% | -2.7% | published work |
+| Let buyers say no in every way at once | Making the market work | -177 | -348 to +2 | -3.6% | 0.4% | -5.6% | published work |
+| One price for all patients of a hospital, and no contracts | Making the market work | -37 | -186 to +123 | -0.7% | 0.1% | -1.0% | assumption |
+| An open market: any hospital, any state, no insurance through a job | Making the market work | +18 | -103 to +172 | 0.4% | 1.6% | 1.3% | assumption |
+| Insurance for big bills only, and every repair to the market | Making the market work | -444 | -754 to -137 | -9.0% | -1.3% | -4.1% | published work |
+| The same care with less, in a repaired market | Making the market work | -480 | -1071 to +47 | -9.7% | 1.2% | -1.3% | assumption |
+| A perfect market for private patients | Making the market work | -460 | -535 to -360 | -9.3% | 0.6% | -10.8% | assumption |
+| One public plan for everyone | Combinations | -304 | -446 to -179 | -6.2% | 5.4% | 2.3% | simulation |
+| A moderate package of rules | Combinations | -320 | -364 to -269 | -6.5% | -0.4% | -3.1% | simulation |
+| A strong package of rules | Combinations | -524 | -610 to -433 | -10.6% | 1.4% | -4.6% | simulation |
 
 ## How much of what providers save reaches payers
 
@@ -903,14 +1344,14 @@ Some changes let hospitals and doctors do the same care for less. $ billions per
 
 | Lever | Providers need less | Health spending | Part that reaches payers |
 | --- | ---: | ---: | ---: |
-| One set of billing rules | -91 | -19 | 21% |
-| Software writes the notes | -26 | -5 | 21% |
-| Records as short as in other countries | -147 | -31 | 21% |
-| Offices as lean as in the Netherlands | -128 | -27 | 21% |
-| Fuller hospitals: 80% of beds in use, not 65% | -64 | -13 | 21% |
+| One set of billing rules | -91 | -20 | 22% |
+| Software writes the notes | -26 | -6 | 22% |
+| Records as short as in other countries | -147 | -33 | 22% |
+| Offices as lean as in the Netherlands | -128 | -28 | 22% |
+| Fuller hospitals: 80% of beds in use, not 65% | -64 | -14 | 22% |
 | Day surgery in places that do nothing else | -20 | -4 | 21% |
-| Every provider buys supplies as cheaply as the best quarter | -56 | -12 | 21% |
-| The same care with less, in every way at once | -406 | -86 | 21% |
+| Every provider buys supplies as cheaply as the best quarter | -56 | -12 | 22% |
+| The same care with less, in every way at once | -406 | -90 | 22% |
 
 ## Who keeps the savings
 
@@ -918,56 +1359,60 @@ Change in what households pay through each channel, $ billions per year.
 
 | Lever | At the counter | Own premiums | Taken from pay | Lost raises | Taxes | All |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Cap private hospital prices at 2 x Medicare | -2 | -9 | -23 | -68 | 0 | -102 |
-| Cap private hospital prices at 1.5 x Medicare | -6 | -20 | -45 | -134 | 0 | -205 |
-| Cap out-of-network hospital prices at 2 x Medicare | -2 | -8 | -20 | -61 | 0 | -91 |
-| A hospital without a contract gets the usual price in its state | 0 | -3 | -11 | -34 | 0 | -49 |
-| Every payer pays hospitals the same rate | -12 | +1 | -54 | -160 | +217 | -7 |
-| No official prices: Medicare pays what private plans pay | -5 | +97 | 0 | 0 | +461 | +553 |
-| Same price in a hospital clinic or an office | -2 | -9 | -9 | -28 | -15 | -63 |
-| Break up dominant hospital systems | 0 | -2 | -3 | -9 | 0 | -14 |
+| Cap private hospital prices at twice Medicare’s | -2 | -2 | -25 | -75 | 0 | -104 |
+| Cap private hospital prices at 1.5 times Medicare’s | -6 | -8 | -50 | -148 | 0 | -212 |
+| A hospital without a contract gets at most twice Medicare’s price | -2 | -2 | -22 | -67 | 0 | -93 |
+| A hospital without a contract gets the usual price in its state | 0 | -3 | -13 | -38 | 0 | -53 |
+| Every payer pays hospitals the same price | -12 | +16 | -59 | -177 | +223 | -10 |
+| No official prices: Medicare pays what private plans pay | -6 | +103 | 0 | 0 | +476 | +572 |
+| Same price in a hospital clinic or an office | -2 | -7 | -11 | -31 | -15 | -66 |
+| Break up dominant hospital systems | 0 | -1 | -3 | -10 | 0 | -15 |
 | Ban contracts that keep insurers from saying no | 0 | -1 | -2 | -5 | 0 | -8 |
-| Full price transparency | 0 | 0 | -1 | -2 | 0 | -3 |
-| Insurers spend employers’ money as carefully as their own | 0 | 0 | -7 | -19 | 0 | -26 |
-| Patients shop for tests and planned surgery | -3 | -8 | -14 | -42 | 0 | -68 |
-| Cap private physician fees at 1.25 x Medicare | -4 | -7 | -12 | -37 | 0 | -60 |
-| 10% more clinicians | -1 | -3 | -5 | -16 | 0 | -26 |
-| Set doctor fees by measured time, without the AMA committee | -1 | +1 | +1 | +3 | +1 | +5 |
-| Cut doctor fees that are set too high, and keep the savings | -1 | -3 | -3 | -8 | -9 | -24 |
-| No official doctor fees: Medicare pays the market price | +2 | +14 | 0 | 0 | +55 | +71 |
-| A quick clinic in every drugstore | +4 | +1 | +1 | +4 | +2 | +12 |
-| Nurses and pharmacists take over a quarter of doctors’ visits | 0 | -2 | -1 | -4 | -4 | -12 |
-| All simple care at what it has to cost | -8 | -23 | -30 | -90 | -51 | -201 |
-| Brand-drug prices halfway to other countries | -4 | -18 | -10 | -30 | -45 | -106 |
-| Brand-drug prices at the level of other countries | -8 | -36 | -22 | -66 | -90 | -222 |
-| Medicare negotiates all brand drugs | -3 | -12 | +1 | +3 | -36 | -47 |
-| One set of billing rules | -2 | -2 | -1 | -4 | -9 | -19 |
-| End extra payments to Medicare Advantage plans | 0 | +64 | 0 | 0 | -85 | -21 |
-| Software writes the notes | -1 | -1 | 0 | -1 | -2 | -5 |
-| Records as short as in other countries | -3 | -4 | -3 | -8 | -14 | -31 |
-| Offices as lean as in the Netherlands | -2 | -3 | -2 | -6 | -13 | -27 |
-| Fuller hospitals: 80% of beds in use, not 65% | 0 | -1 | -1 | -3 | -7 | -13 |
+| Make every price public | 0 | 0 | -1 | -2 | 0 | -3 |
+| Insurers spend employers’ money as carefully as their own | 0 | 0 | -7 | -21 | 0 | -28 |
+| Workers choose their own insurer, with their employer’s money | -2 | -1 | -15 | -46 | 0 | -64 |
+| Patients shop for tests and planned surgery | -3 | -6 | -16 | -47 | 0 | -72 |
+| Cap private doctor fees at 1.25 times Medicare’s | -4 | -3 | -14 | -41 | 0 | -62 |
+| 10% more doctors and nurse practitioners | -2 | -3 | -6 | -18 | 0 | -28 |
+| Set doctor fees by measured time, without the AMA’s committee | -1 | 0 | +1 | +3 | +1 | +5 |
+| Cut doctor fees that are set too high, and keep the savings | -1 | -3 | -3 | -9 | -10 | -26 |
+| No official doctor fees: Medicare pays the market price | +2 | +15 | 0 | 0 | +57 | +74 |
+| A quick clinic in every drugstore | +4 | +1 | +1 | +4 | +2 | +13 |
+| Nurses and pharmacists take over a quarter of doctors’ visits | 0 | -1 | -2 | -5 | -5 | -13 |
+| All simple care at what it has to cost | -8 | -18 | -33 | -99 | -53 | -211 |
+| Brand-name drug prices halfway to other countries | -4 | -17 | -11 | -33 | -47 | -112 |
+| Brand-name drug prices at the level of other countries | -8 | -35 | -24 | -73 | -95 | -235 |
+| Medicare bargains for all brand-name drugs | -3 | -13 | +1 | +4 | -38 | -49 |
+| One set of billing rules | -2 | -2 | -2 | -5 | -10 | -20 |
+| End extra payments to private Medicare plans | 0 | +64 | 0 | 0 | -85 | -21 |
+| Software writes the notes | -1 | -1 | -1 | -2 | -2 | -6 |
+| Records as short as in other countries | -3 | -3 | -3 | -9 | -14 | -33 |
+| Offices as lean as in the Netherlands | -2 | -3 | -2 | -7 | -14 | -28 |
+| Fuller hospitals: 80% of beds in use, not 65% | 0 | -1 | -1 | -4 | -7 | -14 |
 | Day surgery in places that do nothing else | 0 | 0 | 0 | -1 | -2 | -4 |
 | Every provider buys supplies as cheaply as the best quarter | -1 | -1 | -1 | -3 | -6 | -12 |
-| The same care with less, in every way at once | -6 | -10 | -7 | -22 | -41 | -86 |
-| Raise employer deductibles by half | +13 | 0 | -10 | -28 | 0 | -25 |
-| Limit the tax break on employer insurance | +9 | 0 | -7 | -21 | 0 | -18 |
-| Yearly limit of 7.5% of income | +5 | +6 | -2 | -5 | 0 | +4 |
-| Patients pay half of every bill, up to 7.5% of income | +105 | -14 | -51 | -151 | 0 | -112 |
-| Stop a quarter of low-value care | -1 | -4 | -4 | -11 | -14 | -34 |
-| A fifth less obesity, diabetes and heart disease | -9 | -21 | -7 | -22 | -85 | -145 |
-| Malpractice reform | -1 | -2 | -2 | -5 | -8 | -17 |
-| Cover everyone who is uninsured | -21 | -1 | -1 | -3 | +117 | +91 |
-| Medicaid pays Medicare rates | 0 | 0 | 0 | 0 | +47 | +47 |
-| Insurance for big bills only | +227 | -94 | -278 | -830 | +781 | -194 |
-| Repair the market in every way at once | +3 | +46 | -39 | -116 | -104 | -209 |
-| Let buyers say no in every way at once | -1 | -8 | -32 | -96 | 0 | -136 |
-| Insurance for big bills only, and every repair to the market | +204 | -33 | -278 | -829 | +543 | -393 |
-| The same care with less, in a repaired market | -15 | +16 | -56 | -167 | -209 | -432 |
-| A perfect market for private patients | -19 | -47 | -94 | -280 | 0 | -440 |
-| One public plan for everyone | -108 | -315 | -280 | -834 | +1209 | -328 |
-| A moderate package | -10 | +21 | -40 | -118 | -161 | -308 |
-| A strong package | -41 | -23 | -93 | -276 | -119 | -552 |
+| The same care with less, in every way at once | -6 | -9 | -8 | -24 | -42 | -90 |
+| Raise employer deductibles by half | +13 | 0 | -10 | -31 | 0 | -28 |
+| Limit the tax break on employer insurance | +9 | 0 | -8 | -23 | 0 | -21 |
+| Yearly limit of 7.5% of income | +6 | +4 | -2 | -6 | 0 | +2 |
+| Patients pay half of every bill, up to 7.5% of income | +108 | -14 | -56 | -166 | 0 | -128 |
+| Stop a quarter of low-value care | -1 | -4 | -4 | -12 | -14 | -36 |
+| A fifth less obesity, diabetes and heart disease | -10 | -21 | -8 | -25 | -89 | -152 |
+| Limit what courts award for malpractice | -1 | -2 | -2 | -5 | -9 | -18 |
+| Cover everyone who is uninsured | -36 | 0 | 0 | 0 | +188 | +152 |
+| No insurance through a job: everybody buys a plan on an exchange | -38 | +1033 | -314 | -936 | +342 | +88 |
+| Medicaid pays doctors what Medicare pays | 0 | 0 | 0 | 0 | +49 | +49 |
+| Insurance for big bills only | +220 | -33 | -290 | -865 | +797 | -171 |
+| Repair the market in every way at once | 0 | +49 | -50 | -148 | -104 | -253 |
+| Let buyers say no in every way at once | -2 | -7 | -42 | -125 | 0 | -177 |
+| One price for all patients of a hospital, and no contracts | -1 | +14 | -12 | -37 | 0 | -37 |
+| An open market: any hospital, any state, no insurance through a job | -38 | +963 | -314 | -936 | +342 | +18 |
+| Insurance for big bills only, and every repair to the market | +185 | +24 | -290 | -863 | +499 | -444 |
+| The same care with less, in a repaired market | -17 | +24 | -68 | -203 | -217 | -480 |
+| A perfect market for private patients | -20 | -18 | -104 | -309 | -10 | -460 |
+| One public plan for everyone | -119 | -267 | -291 | -869 | +1243 | -304 |
+| A moderate package of rules | -9 | +29 | -44 | -131 | -165 | -320 |
+| A strong package of rules | -54 | +8 | -101 | -301 | -76 | -524 |
 
 ## Whose income falls
 
@@ -975,56 +1420,60 @@ Change in money received, $ billions per year.
 
 | Lever | Doctors | Nurses, clinical staff | Office staff | Hospital and provider surplus | Drug makers | Insurers | Everyone else |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Cap private hospital prices at 2 x Medicare | -11 | -14 | -4 | -47 | 0 | -4 | -21 |
-| Cap private hospital prices at 1.5 x Medicare | -21 | -29 | -9 | -94 | -1 | -9 | -43 |
-| Cap out-of-network hospital prices at 2 x Medicare | -9 | -13 | -4 | -42 | 0 | -4 | -19 |
-| A hospital without a contract gets the usual price in its state | -5 | -7 | -2 | -23 | 0 | -2 | -10 |
-| Every payer pays hospitals the same rate | -14 | +4 | +1 | 0 | -1 | -4 | +8 |
-| No official prices: Medicare pays what private plans pay | +82 | +76 | +22 | +247 | 0 | +14 | +112 |
-| Same price in a hospital clinic or an office | -7 | -9 | -3 | -29 | 0 | -2 | -13 |
-| Break up dominant hospital systems | -1 | -2 | -1 | -6 | 0 | -1 | -3 |
-| Ban contracts that keep insurers from saying no | -2 | -1 | 0 | -3 | 0 | 0 | -1 |
-| Full price transparency | 0 | 0 | 0 | -1 | 0 | 0 | -1 |
-| Insurers spend employers’ money as carefully as their own | -2 | -4 | -1 | -12 | 0 | -1 | -6 |
-| Patients shop for tests and planned surgery | -29 | -7 | -2 | -17 | 0 | -3 | -9 |
-| Cap private physician fees at 1.25 x Medicare | -44 | -4 | -2 | -1 | 0 | -3 | -7 |
-| 10% more clinicians | -20 | -2 | -1 | 0 | 0 | -1 | -2 |
-| Set doctor fees by measured time, without the AMA committee | +4 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Cut doctor fees that are set too high, and keep the savings | -20 | -1 | -1 | 0 | 0 | -1 | -1 |
-| No official doctor fees: Medicare pays the market price | +58 | +5 | +2 | 0 | 0 | +2 | +4 |
-| A quick clinic in every drugstore | -10 | +16 | +8 | -1 | 0 | 0 | 0 |
-| Nurses and pharmacists take over a quarter of doctors’ visits | -31 | +19 | 0 | 0 | 0 | 0 | 0 |
-| All simple care at what it has to cost | -79 | -18 | -11 | -51 | -1 | -8 | -34 |
-| Brand-drug prices halfway to other countries | -1 | -1 | 0 | 0 | -99 | -4 | +1 |
-| Brand-drug prices at the level of other countries | -3 | -3 | -1 | 0 | -206 | -9 | 0 |
-| Medicare negotiates all brand drugs | 0 | 0 | 0 | +1 | -47 | -2 | +2 |
-| One set of billing rules | +28 | +13 | -89 | +12 | 0 | -1 | +17 |
-| End extra payments to Medicare Advantage plans | 0 | 0 | 0 | 0 | 0 | -21 | 0 |
+| Cap private hospital prices at twice Medicare’s | -10 | -14 | -4 | -46 | 0 | -10 | -20 |
+| Cap private hospital prices at 1.5 times Medicare’s | -20 | -29 | -8 | -92 | -1 | -20 | -42 |
+| A hospital without a contract gets at most twice Medicare’s price | -9 | -12 | -4 | -41 | 0 | -9 | -18 |
+| A hospital without a contract gets the usual price in its state | -5 | -7 | -2 | -24 | 0 | -5 | -10 |
+| Every payer pays hospitals the same price | -13 | +4 | +1 | 0 | -1 | -9 | +8 |
+| No official prices: Medicare pays what private plans pay | +82 | +76 | +22 | +247 | 0 | +34 | +112 |
+| Same price in a hospital clinic or an office | -7 | -9 | -3 | -29 | 0 | -6 | -13 |
+| Break up dominant hospital systems | -1 | -2 | -1 | -6 | 0 | -2 | -3 |
+| Ban contracts that keep insurers from saying no | -2 | -1 | 0 | -3 | 0 | -1 | -1 |
+| Make every price public | 0 | 0 | 0 | -1 | 0 | 0 | -1 |
+| Insurers spend employers’ money as carefully as their own | -3 | -4 | -1 | -12 | 0 | -2 | -6 |
+| Workers choose their own insurer, with their employer’s money | -27 | -17 | -5 | -46 | -1 | +56 | -24 |
+| Patients shop for tests and planned surgery | -29 | -7 | -2 | -17 | 0 | -7 | -9 |
+| Cap private doctor fees at 1.25 times Medicare’s | -43 | -4 | -2 | -1 | 0 | -6 | -7 |
+| 10% more doctors and nurse practitioners | -20 | -2 | -1 | 0 | 0 | -3 | -2 |
+| Set doctor fees by measured time, without the AMA’s committee | +4 | 0 | 0 | 0 | 0 | +1 | 0 |
+| Cut doctor fees that are set too high, and keep the savings | -20 | -1 | -1 | 0 | 0 | -2 | -1 |
+| No official doctor fees: Medicare pays the market price | +58 | +5 | +2 | 0 | 0 | +5 | +4 |
+| A quick clinic in every drugstore | -10 | +16 | +8 | -1 | 0 | +1 | 0 |
+| Nurses and pharmacists take over a quarter of doctors’ visits | -31 | +19 | 0 | 0 | 0 | -1 | 0 |
+| All simple care at what it has to cost | -79 | -18 | -11 | -51 | -1 | -19 | -33 |
+| Brand-name drug prices halfway to other countries | -1 | -1 | 0 | 0 | -99 | -11 | +1 |
+| Brand-name drug prices at the level of other countries | -3 | -3 | -1 | 0 | -205 | -23 | 0 |
+| Medicare bargains for all brand-name drugs | 0 | 0 | 0 | +1 | -47 | -5 | +2 |
+| One set of billing rules | +28 | +13 | -89 | +12 | 0 | -2 | +17 |
+| End extra payments to private Medicare plans | 0 | 0 | 0 | 0 | 0 | -21 | 0 |
 | Software writes the notes | -5 | -8 | +1 | +3 | 0 | 0 | +3 |
-| Records as short as in other countries | -18 | -55 | +6 | +16 | 0 | -1 | +20 |
-| Offices as lean as in the Netherlands | +24 | +20 | -76 | +30 | 0 | -1 | -25 |
-| Fuller hospitals: 80% of beds in use, not 65% | +1 | -19 | -5 | +24 | 0 | 0 | -13 |
+| Records as short as in other countries | -18 | -55 | +6 | +16 | 0 | -3 | +20 |
+| Offices as lean as in the Netherlands | +24 | +20 | -76 | +30 | 0 | -2 | -25 |
+| Fuller hospitals: 80% of beds in use, not 65% | +1 | -19 | -5 | +24 | 0 | -1 | -13 |
 | Day surgery in places that do nothing else | 0 | -6 | -2 | +7 | 0 | 0 | -4 |
-| Every provider buys supplies as cheaply as the best quarter | +13 | +8 | +2 | +12 | 0 | 0 | -46 |
-| The same care with less, in every way at once | +24 | -50 | -76 | +88 | 0 | -3 | -69 |
-| Raise employer deductibles by half | -6 | -5 | -2 | -3 | -3 | -2 | -6 |
-| Limit the tax break on employer insurance | -4 | -3 | -1 | -2 | -2 | -1 | -4 |
+| Every provider buys supplies as cheaply as the best quarter | +13 | +8 | +2 | +12 | 0 | -1 | -46 |
+| The same care with less, in every way at once | +24 | -50 | -76 | +88 | 0 | -7 | -69 |
+| Raise employer deductibles by half | -6 | -5 | -2 | -3 | -3 | -4 | -6 |
+| Limit the tax break on employer insurance | -4 | -4 | -1 | -2 | -2 | -3 | -5 |
 | Yearly limit of 7.5% of income | 0 | +1 | 0 | 0 | +1 | 0 | +1 |
-| Patients pay half of every bill, up to 7.5% of income | -27 | -21 | -8 | -13 | -8 | -9 | -26 |
-| Stop a quarter of low-value care | -7 | -9 | -3 | -2 | -1 | -1 | -11 |
-| A fifth less obesity, diabetes and heart disease | -12 | -36 | -11 | -4 | -23 | -5 | -54 |
-| Malpractice reform | -2 | -3 | -8 | 0 | 0 | -1 | -4 |
-| Cover everyone who is uninsured | +18 | +16 | +5 | +22 | +2 | +8 | +20 |
-| Medicaid pays Medicare rates | +33 | +4 | +2 | 0 | 0 | +1 | +5 |
-| Insurance for big bills only | -25 | -21 | -33 | -1 | -16 | -72 | -26 |
-| Repair the market in every way at once | -68 | +23 | -91 | -29 | -2 | -29 | -13 |
-| Let buyers say no in every way at once | -37 | -16 | -5 | -50 | +1 | -6 | -23 |
-| Insurance for big bills only, and every repair to the market | -87 | -1 | -116 | -37 | -18 | -94 | -40 |
-| The same care with less, in a repaired market | -123 | -62 | -84 | +1 | -3 | -35 | -125 |
-| A perfect market for private patients | -134 | -52 | -17 | -142 | -2 | -18 | -75 |
-| One public plan for everyone | +87 | +57 | -212 | -35 | -39 | -239 | +54 |
-| A moderate package | +6 | -16 | -95 | -49 | -100 | -32 | -22 |
-| A strong package | -69 | -26 | -94 | -76 | -211 | -39 | -37 |
+| Patients pay half of every bill, up to 7.5% of income | -28 | -21 | -8 | -13 | -8 | -24 | -26 |
+| Stop a quarter of low-value care | -7 | -9 | -3 | -2 | -1 | -3 | -11 |
+| A fifth less obesity, diabetes and heart disease | -12 | -36 | -11 | -4 | -24 | -12 | -54 |
+| Limit what courts award for malpractice | -2 | -3 | -8 | 0 | 0 | -1 | -4 |
+| Cover everyone who is uninsured | +27 | +23 | +8 | +27 | +5 | +34 | +28 |
+| No insurance through a job: everybody buys a plan on an exchange | +2 | +8 | +4 | -16 | +4 | +80 | +7 |
+| Medicaid pays doctors what Medicare pays | +33 | +4 | +2 | 0 | 0 | +3 | +5 |
+| Insurance for big bills only | -19 | -15 | -32 | +2 | -15 | -72 | -20 |
+| Repair the market in every way at once | -90 | +9 | -92 | -58 | -3 | +11 | -30 |
+| Let buyers say no in every way at once | -60 | -28 | -9 | -79 | 0 | +39 | -40 |
+| One price for all patients of a hospital, and no contracts | -24 | -2 | -1 | -6 | 0 | -1 | -3 |
+| An open market: any hospital, any state, no insurance through a job | -1 | +17 | +6 | +9 | +5 | -38 | +20 |
+| Insurance for big bills only, and every repair to the market | -101 | -7 | -115 | -59 | -19 | -95 | -49 |
+| The same care with less, in a repaired market | -143 | -74 | -86 | -27 | -3 | -9 | -139 |
+| A perfect market for private patients | -133 | -51 | -16 | -140 | -2 | -45 | -73 |
+| One public plan for everyone | +94 | +61 | -213 | -28 | -38 | -239 | +59 |
+| A moderate package of rules | +6 | -16 | -95 | -48 | -100 | -47 | -21 |
+| A strong package of rules | -59 | -17 | -92 | -68 | -213 | -50 | -26 |
 
 ## Hospitals and prices
 
@@ -1032,56 +1481,60 @@ Margin counts all payers. "At risk" is the change in the number of hospitals los
 
 | Lever | Private hospital price | Private doctor price | Hospital margin | Hospital unit cost | Hospitals at risk | Range |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Cap private hospital prices at 2 x Medicare | -18.1% | 0% | 2.1% | -3.6% | +208 | +44 to +322 |
-| Cap private hospital prices at 1.5 x Medicare | -34.8% | 0% | -1.3% | -7.3% | +539 | +142 to +797 |
-| Cap out-of-network hospital prices at 2 x Medicare | -16.2% | 0% | 2.4% | -3.2% | +179 | +37 to +269 |
-| A hospital without a contract gets the usual price in its state | -8.7% | 0% | 3.7% | -1.7% | +86 | +18 to +135 |
-| Every payer pays hospitals the same rate | -41.3% | 0% | 5.0% | 0.5% | -391 | -481 to -104 |
-| No official prices: Medicare pays what private plans pay | 0.0% | 0.0% | 16.6% | 17.8% | -906 | -1002 to -379 |
-| Same price in a hospital clinic or an office | -8.0% | 0% | 3.3% | -2.3% | +219 | +39 to +340 |
-| Break up dominant hospital systems | -2.5% | 0% | 4.7% | -0.5% | +39 | +8 to +68 |
-| Ban contracts that keep insurers from saying no | -1.1% | -0.3% | 4.9% | -0.2% | +11 | +5 to +16 |
-| Full price transparency | -0.6% | 0% | 5.0% | -0.1% | +8 | +3 to +8 |
-| Insurers spend employers’ money as carefully as their own | -4.6% | 0% | 4.4% | -0.9% | +61 | +10 to +104 |
-| Patients shop for tests and planned surgery | -7.2% | -5.7% | 4.0% | -1.4% | +104 | +16 to +140 |
-| Cap private physician fees at 1.25 x Medicare | 0% | -11.5% | 5.1% | 0% | +3 | 0 to +3 |
-| 10% more clinicians | 0% | -5.0% | 5.1% | 0% | +3 | 0 to +3 |
-| Set doctor fees by measured time, without the AMA committee | 0.0% | 0.4% | 5.1% | 0.0% | 0 | 0 to 0 |
-| Cut doctor fees that are set too high, and keep the savings | 0% | -2.6% | 5.1% | 0% | +1 | 0 to +3 |
+| Cap private hospital prices at twice Medicare’s | -17.5% | 0% | 2.2% | -3.5% | +198 | +43 to +307 |
+| Cap private hospital prices at 1.5 times Medicare’s | -34.0% | 0% | -1.1% | -7.1% | +525 | +140 to +778 |
+| A hospital without a contract gets at most twice Medicare’s price | -15.7% | 0% | 2.5% | -3.1% | +171 | +36 to +258 |
+| A hospital without a contract gets the usual price in its state | -8.9% | 0% | 3.6% | -1.7% | +93 | +18 to +139 |
+| Every payer pays hospitals the same price | -40.3% | 0% | 5.1% | 0.6% | -394 | -484 to -108 |
+| No official prices: Medicare pays what private plans pay | 0.0% | 0.0% | 16.5% | 17.7% | -905 | -1000 to -377 |
+| Same price in a hospital clinic or an office | -7.9% | 0% | 3.3% | -2.3% | +220 | +39 to +341 |
+| Break up dominant hospital systems | -2.5% | 0% | 4.7% | -0.5% | +39 | +9 to +69 |
+| Ban contracts that keep insurers from saying no | -1.1% | -0.3% | 4.9% | -0.2% | +11 | +6 to +16 |
+| Make every price public | -0.6% | 0% | 5.0% | -0.1% | +8 | +3 to +8 |
+| Insurers spend employers’ money as carefully as their own | -4.9% | 0% | 4.3% | -1.0% | +65 | +11 to +108 |
+| Workers choose their own insurer, with their employer’s money | -18.1% | -4.4% | 2.2% | -3.7% | +273 | +53 to +415 |
+| Patients shop for tests and planned surgery | -7.2% | -5.7% | 4.0% | -1.4% | +106 | +16 to +143 |
+| Cap private doctor fees at 1.25 times Medicare’s | 0% | -11.2% | 5.1% | 0% | +3 | +1 to +3 |
+| 10% more doctors and nurse practitioners | 0% | -5.0% | 5.1% | 0% | +3 | 0 to +3 |
+| Set doctor fees by measured time, without the AMA’s committee | 0.0% | 0.4% | 5.1% | 0.0% | 0 | 0 to 0 |
+| Cut doctor fees that are set too high, and keep the savings | 0% | -2.6% | 5.1% | 0% | +2 | 0 to +3 |
 | No official doctor fees: Medicare pays the market price | 0.0% | 0.0% | 5.1% | 0.0% | 0 | 0 to 0 |
 | A quick clinic in every drugstore | 0.0% | 0% | 5.1% | 0.0% | 0 | 0 to 0 |
 | Nurses and pharmacists take over a quarter of doctors’ visits | 0% | -1.2% | 5.1% | 0% | 0 | 0 to +1 |
-| All simple care at what it has to cost | -13.6% | -10.7% | 1.9% | -4.1% | +395 | +83 to +602 |
-| Brand-drug prices halfway to other countries | 0% | 0% | 5.1% | 0% | +3 | +1 to +4 |
-| Brand-drug prices at the level of other countries | 0% | 0% | 5.0% | -0.1% | +6 | +3 to +8 |
-| Medicare negotiates all brand drugs | 0% | 0.0% | 5.1% | 0.0% | 0 | 0 to 0 |
+| All simple care at what it has to cost | -13.4% | -10.6% | 1.9% | -4.1% | +393 | +83 to +601 |
+| Brand-name drug prices halfway to other countries | 0% | 0% | 5.1% | 0% | +3 | +3 to +4 |
+| Brand-name drug prices at the level of other countries | 0% | 0% | 5.0% | -0.1% | +6 | +3 to +8 |
+| Medicare bargains for all brand-name drugs | 0.0% | 0.0% | 5.1% | 0.0% | 0 | 0 to 0 |
 | One set of billing rules | -0.5% | -0.8% | 5.9% | -1.3% | -71 | -113 to -5 |
-| End extra payments to Medicare Advantage plans | 0.0% | 0.0% | 5.1% | 0.0% | 0 | 0 to 0 |
-| Software writes the notes | -0.2% | -0.3% | 5.3% | -0.4% | -15 | -32 to -3 |
-| Records as short as in other countries | -0.8% | -1.9% | 6.2% | -1.8% | -97 | -143 to -7 |
+| End extra payments to private Medicare plans | 0.0% | 0.0% | 5.1% | 0.0% | 0 | 0 to 0 |
+| Software writes the notes | -0.2% | -0.3% | 5.3% | -0.4% | -15 | -32 to -2 |
+| Records as short as in other countries | -0.8% | -1.9% | 6.2% | -1.8% | -96 | -143 to -7 |
 | Offices as lean as in the Netherlands | -1.3% | -0.7% | 7.1% | -3.2% | -172 | -256 to -14 |
-| Fuller hospitals: 80% of beds in use, not 65% | -1.0% | 0% | 6.8% | -2.6% | -151 | -215 to -11 |
-| Day surgery in places that do nothing else | -0.3% | 0% | 5.6% | -0.8% | -47 | -69 to -4 |
+| Fuller hospitals: 80% of beds in use, not 65% | -1.0% | 0.0% | 6.8% | -2.6% | -151 | -215 to -11 |
+| Day surgery in places that do nothing else | -0.3% | 0% | 5.6% | -0.8% | -46 | -67 to -4 |
 | Every provider buys supplies as cheaply as the best quarter | -0.5% | -0.4% | 5.9% | -1.3% | -69 | -110 to -5 |
-| The same care with less, in every way at once | -3.7% | -2.9% | 11.2% | -9.5% | -408 | -572 to -47 |
-| Raise employer deductibles by half | -0.2% | -0.1% | 5.0% | -0.2% | +9 | +3 to +11 |
+| The same care with less, in every way at once | -3.7% | -2.9% | 11.2% | -9.5% | -407 | -571 to -47 |
+| Raise employer deductibles by half | -0.2% | -0.1% | 5.0% | -0.2% | +9 | +3 to +13 |
 | Limit the tax break on employer insurance | -0.1% | -0.1% | 5.0% | -0.1% | +8 | +3 to +9 |
-| Yearly limit of 7.5% of income | -0.3% | -0.2% | 5.1% | 0% | +3 | +1 to +6 |
-| Patients pay half of every bill, up to 7.5% of income | -1.7% | -1.2% | 4.5% | -0.8% | +47 | +9 to +73 |
-| Stop a quarter of low-value care | 0% | 0% | 5.1% | -0.1% | +4 | +3 to +5 |
-| A fifth less obesity, diabetes and heart disease | 0% | 0% | 5.3% | 0.4% | -17 | -26 to -3 |
-| Malpractice reform | -0.2% | -0.2% | 5.1% | -0.2% | 0 | 0 to +2 |
-| Cover everyone who is uninsured | 0% | 0.0% | 6.4% | 1.4% | -122 | -166 to -29 |
-| Medicaid pays Medicare rates | 0.0% | 0.0% | 5.1% | 0.0% | 0 | 0 to 0 |
-| Insurance for big bills only | -3.0% | -2.3% | 5.3% | -0.4% | -55 | -73 to -5 |
-| Repair the market in every way at once | -16.0% | -12.3% | 3.5% | -4.6% | +141 | +43 to +210 |
-| Let buyers say no in every way at once | -19.6% | -6.3% | 1.9% | -3.9% | +293 | +57 to +471 |
-| Insurance for big bills only, and every repair to the market | -22.5% | -14.2% | 3.2% | -5.4% | +117 | +41 to +185 |
-| The same care with less, in a repaired market | -24.9% | -19.1% | 6.1% | -15.9% | +3 | -23 to +71 |
-| A perfect market for private patients | -50.2% | -26.9% | -5.1% | -10.6% | +968 | +325 to +1313 |
-| One public plan for everyone | -50.1% | -21.6% | 2.4% | -8.9% | +37 | +37 to +99 |
-| A moderate package | -20.8% | -0.8% | 1.9% | -6.1% | +288 | +68 to +428 |
-| A strong package | -35.6% | -20.8% | 0% | -8.4% | +400 | +116 to +619 |
+| Yearly limit of 7.5% of income | -0.3% | -0.2% | 5.1% | -0.1% | +6 | +2 to +7 |
+| Patients pay half of every bill, up to 7.5% of income | -1.7% | -1.3% | 4.5% | -0.9% | +50 | +9 to +77 |
+| Stop a quarter of low-value care | 0% | 0% | 5.1% | 0% | +4 | +3 to +5 |
+| A fifth less obesity, diabetes and heart disease | 0% | 0% | 5.3% | 0.3% | -15 | -24 to -3 |
+| Limit what courts award for malpractice | -0.2% | -0.2% | 5.1% | -0.2% | 0 | 0 to +2 |
+| Cover everyone who is uninsured | -0.1% | 0.0% | 6.5% | 1.4% | -137 | -193 to -31 |
+| No insurance through a job: everybody buys a plan on an exchange | -17.6% | -4.2% | 4.0% | -1.8% | +94 | +23 to +132 |
+| Medicaid pays doctors what Medicare pays | 0.0% | 0.0% | 5.1% | 0.0% | 0 | 0 to 0 |
+| Insurance for big bills only | -3.0% | -2.3% | 5.5% | -0.3% | -67 | -101 to -14 |
+| Repair the market in every way at once | -27.8% | -16.2% | 1.4% | -7.1% | +345 | +79 to +533 |
+| Let buyers say no in every way at once | -30.9% | -10.5% | -0.1% | -6.4% | +529 | +106 to +813 |
+| One price for all patients of a hospital, and no contracts | -1.0% | -5.7% | 4.8% | -0.1% | -95 | -121 to -21 |
+| An open market: any hospital, any state, no insurance through a job | -9.7% | -5.7% | 5.5% | 0.2% | -119 | -173 to -32 |
+| Insurance for big bills only, and every repair to the market | -33.5% | -18.1% | 1.6% | -7.5% | +284 | +76 to +449 |
+| The same care with less, in a repaired market | -35.4% | -22.7% | 4.1% | -18.1% | +172 | +110 to +210 |
+| A perfect market for private patients | -49.4% | -26.4% | -5.0% | -10.5% | +958 | +312 to +1306 |
+| One public plan for everyone | -49.3% | -21.1% | 2.9% | -8.4% | -14 | -14 to +17 |
+| A moderate package of rules | -20.4% | -0.8% | 2.0% | -6.1% | +281 | +66 to +420 |
+| A strong package of rules | -34.9% | -20.3% | 0.5% | -7.9% | +328 | +107 to +512 |
 
 ## Against published estimates
 
@@ -1089,47 +1542,49 @@ Designs differ, so only the order of magnitude is comparable. Where a lever was 
 
 | Lever | Model | Published | Unit | Fair test |
 | --- | ---: | ---: | --- | --- |
-| Cap private hospital prices at 2 x Medicare | 102.1 | 79 to 101 | $ billions saved per year | yes |
-| Cap out-of-network hospital prices at 2 x Medicare | -16.2 | -23 to -8 | percent change in private hospital prices if a hospital without a contract gets at most twice Medicare’s price | yes |
-| A hospital without a contract gets the usual price in its state | -8.7 | -30 to -16 | percent change in private hospital prices if it gets the average that private plans in its state pay | yes |
-| Same price in a hospital clinic or an office | 63.3 | 35 to 70 | $ billions saved per year, commercial plus Medicare | no, the price gap between clinics and offices comes from the same source |
+| Cap private hospital prices at twice Medicare’s | 104.0 | 79 to 101 | $ billions saved per year | yes |
+| A hospital without a contract gets at most twice Medicare’s price | -15.7 | -23 to -8 | percent change in private hospital prices if a hospital without a contract gets at most twice Medicare’s price | yes |
+| A hospital without a contract gets the usual price in its state | -8.9 | -30 to -16 | percent change in private hospital prices if it gets the average that private plans in its state pay | yes |
+| Same price in a hospital clinic or an office | 66.4 | 35 to 70 | $ billions saved per year, commercial plus Medicare | no, the price gap between clinics and offices comes from the same source |
 | Break up dominant hospital systems | -2.5 | -3 to -1 | percent change in commercial prices within ten years | yes |
-| Full price transparency | -0.6 | -1 to -0.1 | percent change in commercial prices within ten years | no, the effect was taken from this estimate |
+| Make every price public | -0.6 | -1 to -0.1 | percent change in commercial prices within ten years | no, the effect was taken from this estimate |
 | A quick clinic in every drugstore | 0.3 | -0.9 to 0 | percent change in health spending over ten years | yes |
-| Nurses and pharmacists take over a quarter of doctors’ visits | -0.2 | -1.3 to -0.6 | percent change in health spending over ten years | yes |
-| End extra payments to Medicare Advantage plans | 85.4 | 70 to 84 | $ billions of higher federal payments per year | no, the size of the extra payment comes from the same source |
-| Stop a quarter of low-value care | 33.8 | 13 to 29 | $ billions of savings judged achievable from cutting overtreatment | no, the amount of low-value care comes from the same source |
-| One public plan for everyone | -6.7 | -10 to 4.5 | percent change in national health spending | yes |
+| Nurses and pharmacists take over a quarter of doctors’ visits | -0.3 | -1.3 to -0.6 | percent change in health spending over ten years | yes |
+| End extra payments to private Medicare plans | 85.4 | 70 to 84 | $ billions of higher federal payments per year | no, the size of the extra payment comes from the same source |
+| Stop a quarter of low-value care | 35.5 | 13 to 29 | $ billions of savings judged achievable from cutting overtreatment | no, the amount of low-value care comes from the same source |
+| Cover everyone who is uninsured | 117.2 | 135 to 143 | $ billions a year of care, without the cost of running the plans | yes |
+| One public plan for everyone | -6.2 | -10 to 4.5 | percent change in national health spending | yes |
 
 ## What each answer hinges on
 
 | Lever | Assumption that moves it most |
 | --- | --- |
-| Cap private hospital prices at 2 x Medicare | How much more private plans pay hospitals than Medicare does |
-| Cap private hospital prices at 1.5 x Medicare | How much more private plans pay hospitals than Medicare does |
-| Cap out-of-network hospital prices at 2 x Medicare | How much more private plans pay hospitals than Medicare does |
-| A hospital without a contract gets the usual price in its state | How strongly the fallback price pulls negotiated prices |
-| Every payer pays hospitals the same rate | How far insurer overhead shrinks along with claims |
+| Cap private hospital prices at twice Medicare’s | How much more private plans pay hospitals than Medicare does |
+| Cap private hospital prices at 1.5 times Medicare’s | How much more private plans pay hospitals than Medicare does |
+| A hospital without a contract gets at most twice Medicare’s price | How much more private plans pay hospitals than Medicare does |
+| A hospital without a contract gets the usual price in its state | How strongly a price for when talks fail pulls the other prices along |
+| Every payer pays hospitals the same price | How much more private plans pay hospitals than Medicare does |
 | No official prices: Medicare pays what private plans pay | How much more private plans pay hospitals than Medicare does |
 | Same price in a hospital clinic or an office | Savings when care is paid at the office price |
 | Break up dominant hospital systems | How much local market share raises prices |
-| Ban contracts that keep insurers from saying no | Which official estimate of free contracts is right |
-| Full price transparency | Effect of transparency found by CBO |
+| Ban contracts that keep insurers from saying no | Which of the two official estimates is right |
+| Make every price public | How far prices fall once everybody can see them |
 | Insurers spend employers’ money as carefully as their own | How much more hospitals get when the employer pays the bills |
+| Workers choose their own insurer, with their employer’s money | What it costs to run plans that workers pick |
 | Patients shop for tests and planned surgery | How far prices fall when patients compare them |
-| Cap private physician fees at 1.25 x Medicare | How much more private plans pay doctors than Medicare does |
-| 10% more clinicians | Fee cut that more clinicians would bring |
-| Set doctor fees by measured time, without the AMA committee | Whether doctors do less of what pays less |
+| Cap private doctor fees at 1.25 times Medicare’s | How much more private plans pay doctors than Medicare does |
+| 10% more doctors and nurse practitioners | How far fees fall when more people compete for the work |
+| Set doctor fees by measured time, without the AMA’s committee | Whether doctors do less of what pays less |
 | Cut doctor fees that are set too high, and keep the savings | Whether doctors do less of what pays less |
 | No official doctor fees: Medicare pays the market price | How much more private plans pay doctors than Medicare does |
 | A quick clinic in every drugstore | How many visits to a quick clinic are extra |
 | Nurses and pharmacists take over a quarter of doctors’ visits | What nurses and pharmacists are paid for a visit |
 | All simple care at what it has to cost | How much of care is simple |
-| Brand-drug prices halfway to other countries | How cheap brand drugs are abroad |
-| Brand-drug prices at the level of other countries | How cheap brand drugs are abroad |
-| Medicare negotiates all brand drugs | How far insurer overhead shrinks along with claims |
+| Brand-name drug prices halfway to other countries | How cheap brand-name drugs are abroad |
+| Brand-name drug prices at the level of other countries | How cheap brand-name drugs are abroad |
+| Medicare bargains for all brand-name drugs | How strongly patients cut back when they pay more |
 | One set of billing rules | How much of what providers save reaches prices |
-| End extra payments to Medicare Advantage plans | How much of the cut private Medicare plans absorb |
+| End extra payments to private Medicare plans | How much of the cut private Medicare plans absorb |
 | Software writes the notes | How much of what providers save reaches prices |
 | Records as short as in other countries | How much of what providers save reaches prices |
 | Offices as lean as in the Netherlands | How much of what providers save reaches prices |
@@ -1141,24 +1596,27 @@ Designs differ, so only the order of magnitude is comparable. Where a lever was 
 | Limit the tax break on employer insurance | How much employers raise deductibles |
 | Yearly limit of 7.5% of income | How strongly patients cut back when they pay more |
 | Patients pay half of every bill, up to 7.5% of income | How strongly patients cut back when they pay more |
-| Stop a quarter of low-value care | How far insurer overhead shrinks along with claims |
+| Stop a quarter of low-value care | How far insurers’ own costs shrink along with the bills they pay |
 | A fifth less obesity, diabetes and heart disease | How much disease is avoided |
-| Malpractice reform | How much care is ordered for legal protection |
-| Cover everyone who is uninsured | How far insurer overhead shrinks along with claims |
-| Medicaid pays Medicare rates | How far insurer overhead shrinks along with claims |
+| Limit what courts award for malpractice | How much care is ordered for legal protection |
+| Cover everyone who is uninsured | How far insurers’ own costs shrink along with the bills they pay |
+| No insurance through a job: everybody buys a plan on an exchange | What it costs to run plans that workers pick |
+| Medicaid pays doctors what Medicare pays | How far insurers’ own costs shrink along with the bills they pay |
 | Insurance for big bills only | How fast patients cut back once they pay most of the bill |
-| Repair the market in every way at once | How well each of the repairs works |
-| Let buyers say no in every way at once | How well each of the repairs works |
-| Insurance for big bills only, and every repair to the market | How well each of the repairs works |
-| The same care with less, in a repaired market | How well each of the repairs works |
+| Repair the market in every way at once | How well each of its parts works |
+| Let buyers say no in every way at once | How well each of its parts works |
+| One price for all patients of a hospital, and no contracts | How well each of its parts works |
+| An open market: any hospital, any state, no insurance through a job | How well each of its parts works |
+| Insurance for big bills only, and every repair to the market | How well each of its parts works |
+| The same care with less, in a repaired market | How well each of its parts works |
 | A perfect market for private patients | How much more private plans pay hospitals than Medicare does |
 | One public plan for everyone | Hospital prices the public plan pays |
-| A moderate package | How much more private plans pay hospitals than Medicare does |
-| A strong package | How much more private plans pay hospitals than Medicare does |
+| A moderate package of rules | How much more private plans pay hospitals than Medicare does |
+| A strong package of rules | How much more private plans pay hospitals than Medicare does |
 
 ## 1999 and 2023: spending per person
 
-In 2023 dollars: a 1999 dollar counts as $1.83. If people today had the ages of 1999 and nothing else changed, spending would be 8% lower. Hospital spending grew 72%. At the prices of 1999, the care behind it grew 9%. Private prices rising faster than Medicare’s explain 37% of the growth, or 24% if the hospital association’s survey is right about today’s prices.
+In 2023 dollars: a 1999 dollar counts as $1.83. If people today had the ages of 1999 and nothing else changed, spending would be 8% lower. Hospital spending grew 72%. At the prices of 1999, the care behind it grew 9%. Private prices rising faster than Medicare’s explain 36% of the growth, or 23% if the hospital association’s survey is right about today’s prices.
 
 |  | 1999 | 2023 | Change |
 | --- | ---: | ---: | ---: |
@@ -1178,11 +1636,11 @@ Spending per person in 2023 dollars, by the deal behind the price. The last colu
 
 | Who set the price | 1999 | 2023 | Change | Of each $100, 1999 | 2023 | On the doctors’ list, 2023 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A government posts it | $2,402 | $4,031 | +68% | $28.8 | $27.7 | $4.7 |
+| A government posts it | $2,402 | $4,030 | +68% | $28.8 | $27.7 | $4.7 |
 | An insurer bargains for it | $1,828 | $3,093 | +69% | $21.9 | $21.2 | $8.6 |
-| Buyers can compare and go elsewhere | $1,148 | $1,726 | +50% | $13.8 | $11.8 |  |
-| Only one company may sell it | $638 | $1,506 | +136% | $7.6 | $10.3 |  |
-| An insurer bargains, with Medicare’s price to fall back on | $212 | $878 | +313% | $2.5 | $6.0 | $2.1 |
+| Buyers can compare and go elsewhere | $1,148 | $1,712 | +49% | $13.8 | $11.7 |  |
+| Only one company may sell it | $638 | $1,522 | +139% | $7.6 | $10.4 |  |
+| An insurer bargains, with Medicare’s price to fall back on | $212 | $877 | +313% | $2.5 | $6.0 | $2.1 |
 | Running the insurance | $452 | $1,098 | +143% | $5.4 | $7.5 |  |
 | Everything else | $1,662 | $2,240 | +35% | $19.9 | $15.4 |  |
 
@@ -1198,7 +1656,7 @@ After inflation, and by who sets the price.
 | A hospital stay, Medicare posts the price | A government posts it | $132 |
 | A dental visit, patients can compare | Buyers can compare and go elsewhere | $140 |
 | A hospital stay, an insurer bargains | An insurer bargains for it | $219 |
-| A brand-name drug, one maker | Only one company may sell it | $477 |
+| A brand-name drug, one maker | Only one company may sell it | $475 |
 
 A brand-name drug of today is mostly not the one of 1999. The price of a generic in 1999 is an estimate.
 
@@ -1208,29 +1666,29 @@ Simulated, in 2023 dollars. Prices are what the model takes in or works out befo
 
 |  | 1999 | 2023 | Change |
 | --- | ---: | ---: | ---: |
-| Hospital stays per 1,000 people | 96 | 71 | -25% |
-| A stay, paid by job insurance | $17,678 | $38,748 | +119% |
+| Hospital stays per 1,000 people | 96 | 72 | -25% |
+| A stay, paid by an employer plan | $17,678 | $38,748 | +119% |
 | A stay, paid by Medicare | $15,374 | $20,299 | +32% |
-| Day surgeries per 1,000 people | 168 | 342 | +104% |
-| Emergency visits per 1,000 people | 285 | 393 | +38% |
-| Doctor visits per person | 5.4 | 7.2 | +33% |
-| A primary-care visit, paid by job insurance | $106 | $138 | +31% |
+| Day surgeries per 1,000 people | 168 | 340 | +103% |
+| Emergency visits per 1,000 people | 285 | 399 | +40% |
+| Doctor visits per person | 5.4 | 7.2 | +32% |
+| A primary-care visit, paid by an employer plan | $106 | $138 | +31% |
 | The same visit, paid by Medicare | $92 | $108 | +18% |
-| Prescriptions per person | 9.6 | 19 | +98% |
+| Prescriptions per person | 9.6 | 19 | +97% |
 | Prescriptions that are generic | 47% | 88% |  |
-| An average brand-name prescription | $95 | $453 | +377% |
+| An average brand-name prescription | $95 | $451 | +375% |
 | An average generic prescription | $33 | $20 | -38% |
 | Dental visits per person | 1.6 | 1.7 | +6% |
 | A dental visit | $229 | $320 | +40% |
 | Nursing home residents per 1,000 people | 4.9 | 3.1 | -36% |
 | A year in a nursing home | $72,944 | $99,105 | +36% |
 | People with private insurance, per 1,000 | 597 | 518 | -13% |
-| A family plan through a job, per year | $11,461 | $22,021 | +92% |
-| Average deductible in a job plan, one person | $195 | $1,759 | +804% |
+| An employer plan for a family, per year | $11,447 | $23,268 | +103% |
+| Average deductible in an employer plan, one person | $195 | $1,759 | +804% |
 | People on Medicare, per 1,000 | 141 | 193 | +37% |
 | Medicare members in private plans | 17.0% | 49% |  |
 | People on Medicaid or CHIP, per 1,000 | 100 | 201 | +102% |
-| People insured through a job, per 1,000 | 552 | 466 | -16% |
+| People with an employer plan, per 1,000 | 552 | 466 | -16% |
 | Share that people pay as taxes | 48% | 54% |  |
 | Share that people pay at the counter | 15.9% | 11.4% |  |
 
@@ -1240,14 +1698,14 @@ Simulated, in 2023 dollars.
 
 | Coverage | Per 1,000, 1999 | 2023 | Care each, 1999 | 2023 | They pay in all, 1999 | 2023 | At the counter, 1999 | 2023 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| People without insurance | 145 | 74 | $1,709 | $1,760 | $2,713 | $4,730 | $1,519 | $1,587 |
-| People with an employer plan | 552 | 466 | $4,232 | $8,426 | $9,929 | $20,701 | $849 | $1,581 |
-| People who buy their own plan | 45 | 52 | $5,777 | $11,312 | $8,103 | $12,657 | $1,624 | $2,071 |
-| People on Medicaid | 95 | 180 | $8,989 | $11,563 | $789 | $1,349 | $371 | $484 |
-| Children on CHIP | 4.7 | 21 | $2,025 | $2,673 | $1,330 | $3,017 | $167 | $326 |
-| People on traditional Medicare | 117 | 98 | $16,231 | $22,098 | $8,997 | $15,316 | $2,851 | $2,681 |
-| People on Medicare Advantage (1999: People in Medicare HMOs) | 24 | 95 | $15,931 | $19,356 | $6,649 | $10,761 | $2,827 | $2,363 |
-| Military families | 18 | 15 | $5,364 | $8,551 | $4,234 | $8,429 | $546 | $858 |
+| People without insurance | 145 | 74 | $1,709 | $2,712 | $2,713 | $5,758 | $1,519 | $2,376 |
+| People with an employer plan | 552 | 466 | $4,232 | $8,800 | $9,882 | $20,946 | $849 | $1,540 |
+| People who buy their own plan | 45 | 52 | $5,777 | $7,292 | $8,352 | $8,496 | $1,624 | $1,499 |
+| People on Medicaid | 95 | 180 | $8,989 | $11,563 | $789 | $1,342 | $371 | $476 |
+| Children on CHIP | 4.7 | 21 | $2,025 | $2,673 | $1,330 | $3,006 | $167 | $315 |
+| People on traditional Medicare | 117 | 98 | $16,231 | $22,098 | $9,119 | $15,590 | $2,851 | $2,642 |
+| People in private Medicare plans | 24 | 95 | $15,931 | $19,356 | $6,673 | $10,766 | $2,827 | $2,328 |
+| Military families | 18 | 15 | $5,364 | $8,552 | $4,234 | $8,401 | $546 | $830 |
 
 ## Checks nothing was tuned to, for 1999
 
@@ -1255,12 +1713,12 @@ Simulated, in 2023 dollars.
 
 | Check | Model | Published | Result |
 | --- | ---: | ---: | --- |
-| Private insurance claims, share of the national accounts | 100% | 100% | match |
-| Private hospital claims, share of the national accounts | 100% | 100% | match |
-| Medicare claims, share of the national accounts | 99% | 100% | match |
-| Medicaid claims, share of the national accounts | 77% | 100% | miss |
-| Employer premium, one person | $2,090 | $2,270 | close |
-| Employer premium, family | $6,266 | $5,742 | close |
+| What private insurers pay, compared with the national accounts | 100% | 100% | match |
+| What private insurers pay hospitals, compared with the national accounts | 100% | 100% | match |
+| What Medicare pays, compared with the national accounts | 99% | 100% | match |
+| What Medicaid pays, compared with the national accounts | 77% | 100% | miss |
+| Average employer premium, one person | $2,087 | $2,270 | close |
+| Average employer premium, family | $6,259 | $5,742 | close |
 | Uninsured at ages 0 to 17 | 11.6% | 13.0% to 13.9% | close |
 | Uninsured at ages 18 to 24 | 24% | 27% to 29% | close |
 | Uninsured at ages 25 to 34 | 19.1% | 22% to 23% | close |
@@ -1274,12 +1732,12 @@ Simulated, in 2023 dollars.
 
 | Check | Model | Published | Result |
 | --- | ---: | ---: | --- |
-| Payments at the counter, share of the national accounts | 100% | 100% | match |
-| Private payments relative to hospital cost | 124% | 115% | close |
-| Medicare payments relative to hospital cost | 104% | 100% | match |
-| Medicaid payments relative to hospital cost | 101% | 96% | close |
-| Hospital margin, 25th percentile | -3.1% | -2.4% | close |
-| Hospital margin, 75th percentile | 7.4% | 7.0% | match |
+| What patients pay at the counter, compared with the national accounts | 100% | 100% | match |
+| What private insurers pay hospitals, compared with the cost of the care | 124% | 115% | close |
+| What Medicare pays hospitals, compared with the cost of the care | 104% | 100% | match |
+| What Medicaid pays hospitals, compared with the cost of the care | 101% | 96% | close |
+| Margin that a quarter of hospitals stay below | -3.1% | -2.4% | close |
+| Margin that a quarter of hospitals exceed | 7.4% | 7.0% | match |
 | People below the poverty line | 11.8% | 11.8% | match |
 | People below twice the poverty line | 31% | 30% | match |
 | Hospital stays per 100 people | 9.56 | 11.66 | close |
@@ -1296,17 +1754,17 @@ Simulated, in 2023 dollars. Spending per person rose from $8,342 to $14,572. The
 
 | Cause | $ per person | Of each $100 | Range | Hospitals | Doctors and clinics | Prescription drugs | Nursing, home and community care | Dentists, therapists, equipment | Elsewhere | Without it, today |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Newer drugs at higher prices | $1,123 | $18 | $1,097 to $1,146 | $293 | $231 | $599 | $0 | $0 | $0 | -$1,207 |
-| People are older | $1,109 | $18 | $1,075 to $1,127 | $442 | $229 | $122 | $234 | $82 | $0 | -$1,202 |
-| More care, or costlier care, for the same person | $976 | $16 | $689 to $1,523 | -$161 | $206 | $0 | $350 | $580 | $0 | -$913 |
-| Private plans pay more for the same care | $895 | $14 | $553 to $1,142 | $704 | $169 | $0 | $10 | $11 | $0 | -$940 |
-| More people have obesity and diabetes | $650 | $10 | $527 to $771 | $255 | $103 | $71 | $199 | $22 | $0 | -$752 |
+| Newer drugs at higher prices | $1,108 | $18 | $1,082 to $1,130 | $288 | $226 | $594 | $0 | $0 | $0 | -$1,203 |
+| People are older | $1,102 | $18 | $1,068 to $1,119 | $439 | $226 | $120 | $235 | $82 | $0 | -$1,187 |
+| More care, or costlier care, for the same person | $931 | $15 | $647 to $1,471 | -$182 | $181 | $0 | $351 | $580 | $0 | -$877 |
+| Private plans pay more for the same care | $856 | $14 | $516 to $1,102 | $678 | $158 | $0 | $10 | $10 | $0 | -$909 |
 | Running the insurance | $646 | $10 | does not move | $0 | $0 | $0 | $0 | $0 | $646 | -$646 |
+| More people have obesity and diabetes | $645 | $10 | $523 to $766 | $253 | $102 | $70 | $199 | $22 | $0 | -$745 |
 | Public health, research and buildings | $338 | $5 | does not move | $0 | $0 | $0 | $0 | $0 | $338 | -$338 |
-| More people are insured | $51 | $1 | $12 to $106 | $171 | -$83 | -$19 | -$25 | $8 | $0 | $121 |
-| Not explained | $442 | $7 | $206 to $550 | $157 | $420 | -$182 | $31 | $16 | $0 | -$361 |
+| More people are insured | $62 | $1 | $25 to $122 | $177 | -$78 | -$20 | -$25 | $8 | $0 | $86 |
+| Not explained | $541 | $9 | $307 to $652 | $208 | $457 | -$174 | $31 | $18 | $0 | -$466 |
 
-Health care took 13.2% of the economy in 1999 and 17.7% in 2023. At the share of 1999 it would cost $10,877 per person today, so $2,535 of the rise only kept pace with a richer country. If four of the causes were all as in 1999 (newer drugs at higher prices; private plans pay more for the same care; running the insurance; more people have obesity and diabetes), it would take 13.6%.
+Health care took 13.2% of the economy in 1999 and 17.7% in 2023. At the share of 1999 it would cost $10,877 per person today, so $2,535 of the rise only kept pace with a richer country. If four of the causes were all as in 1999 (newer drugs at higher prices; private plans pay more for the same care; running the insurance; more people have obesity and diabetes), it would take 13.7%.
 
 ## Who received the extra money since 1999
 
@@ -1315,7 +1773,7 @@ Per person of the whole population, in 2023 dollars.
 |  | 1999 | 2023 | Change | Of each $100 |
 | --- | ---: | ---: | ---: | ---: |
 | Suppliers and pharmacies | $1,241 | $2,251 | $1,011 | $16 |
-| Purchased services we cannot trace | $910 | $1,785 | $875 | $14 |
+| Purchased services that cannot be traced | $910 | $1,785 | $875 | $14 |
 | Other clinical staff and aides | $1,133 | $1,931 | $798 | $13 |
 | Doctors and dentists | $917 | $1,544 | $627 | $10 |
 | Insurer and program running costs | $411 | $984 | $573 | $9 |
@@ -1335,14 +1793,14 @@ Each change is tried alone, in 2023 dollars per person. The second column is wha
 
 | Cause | As in 1999 | Change | Against this cause | All it does | Amount of care | If hospitals and doctors do less for less pay |
 | --- | ---: | --- | ---: | ---: | ---: | ---: |
-| More people have obesity and diabetes | -$752 | A fifth less obesity, diabetes and heart disease | -$429 | -$429 | -4.2% | -4.2% |
-| More care, or costlier care, for the same person | -$913 | The same care with less, in every way at once | -$254 | -$254 | 0.1% | 0.1% |
-| More care, or costlier care, for the same person | -$913 | Stop a quarter of low-value care | -$100 | -$100 | -0.8% | -0.8% |
-| Newer drugs at higher prices | -$1,207 | Brand-drug prices at the level of other countries | -$655 | -$655 | 0.3% | 0.3% |
-| Private plans pay more for the same care | -$940 | Repair the market in every way at once | -$620 | -$620 | 0.8% | -0.8% |
-| Private plans pay more for the same care | -$940 | Cap private hospital prices at 1.5 x Medicare | -$606 | -$606 | 0.2% | -4.9% |
-| Running the insurance | -$646 | Insurance for big bills only | -$213 | -$574 | -2.7% | -2.3% |
-| Running the insurance | -$646 | One public plan for everyone | -$707 | -$969 | 5.3% | 1.8% |
+| More people have obesity and diabetes | -$745 | A fifth less obesity, diabetes and heart disease | -$450 | -$450 | -4.2% | -4.2% |
+| More care, or costlier care, for the same person | -$877 | The same care with less, in every way at once | -$266 | -$266 | 0.1% | 0.1% |
+| More care, or costlier care, for the same person | -$877 | Stop a quarter of low-value care | -$105 | -$105 | -0.8% | -0.8% |
+| Newer drugs at higher prices | -$1,203 | Brand-name drug prices at the level of other countries | -$694 | -$694 | 0.3% | 0.3% |
+| Private plans pay more for the same care | -$909 | Repair the market in every way at once | -$748 | -$748 | 0.9% | -2.7% |
+| Private plans pay more for the same care | -$909 | Cap private hospital prices at 1.5 times Medicare’s | -$626 | -$626 | 0.2% | -4.8% |
+| Running the insurance | -$646 | Insurance for big bills only | -$214 | -$507 | -2.3% | -1.6% |
+| Running the insurance | -$646 | One public plan for everyone | -$706 | -$899 | 5.4% | 2.3% |
 
 ## Four ways back toward the cost of 1999
 
@@ -1350,36 +1808,36 @@ Each step adds to those before it. In 1999 spending was $8,342 per person, 42.8%
 
 | Way | Step | $ billions a year | Change | Per person | Share of the economy | Amount of care | If hospitals and doctors do less for less pay | More hospitals losing over 5% |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Let the market work | Insurance for big bills only, and every repair to the market | -393 | -8.0% | $13,410 | 16.3% | -1.8% | -3.3% | +117 |
-| Let the market work | The same care takes less work and fewer things, and most of the saving reaches payers | -613 | -12.4% | $12,758 | 15.5% | -1.5% | -2.2% | -7 |
-| Let the market work | A quarter of the care that does not help patients stops | -638 | -12.9% | $12,686 | 15.4% | -2.3% | -2.9% | -5 |
-| Let the market work | Brand-name drugs cost what other rich countries pay | -839 | -17.0% | $12,090 | 14.7% | -1.5% | -2.1% | 0 |
-| Let the market work | A fifth less obesity, diabetes, high blood pressure and heart disease, so people need less care | -950 | -19.3% | $11,760 | 14.3% | -5.7% | -6.3% | -8 |
-| Let the market work | All of it, if everything works as badly as studies allow | -408 | -8.3% | $13,365 | 16.2% | -2.7% | -2.7% | -182 |
-| Let the market work | All of it, if everything works as well as studies allow | -1492 | -30.3% | $10,156 | 12.3% | -7.7% | -10.0% | +123 |
-| Limit prices by law | Private plans pay hospitals at most 1.5 times what Medicare pays, and doctors 1.1 times | -366 | -7.4% | $13,488 | 16.4% | 0.2% | -8.5% | +701 |
-| Limit prices by law | The same care takes less work and fewer things, and most of the saving reaches payers | -590 | -12.0% | $12,827 | 15.6% | 0.4% | -5.9% | +325 |
-| Limit prices by law | A quarter of the care that does not help patients stops | -615 | -12.5% | $12,753 | 15.5% | -0.4% | -6.6% | +322 |
-| Limit prices by law | Brand-name drugs cost what other rich countries pay | -831 | -16.9% | $12,114 | 14.7% | 0% | -6.2% | +324 |
-| Limit prices by law | A fifth less obesity, diabetes, high blood pressure and heart disease, so people need less care | -940 | -19.1% | $11,790 | 14.3% | -4.2% | -10.2% | +301 |
-| Limit prices by law | All of it, if everything works as badly as studies allow | -509 | -10.3% | $13,065 | 15.9% | -2.0% | -5.2% | +135 |
-| Limit prices by law | All of it, if everything works as well as studies allow | -1409 | -28.6% | $10,404 | 12.6% | -5.9% | -14.8% | +369 |
-| One public plan for everybody | The government pays all bills and sets all prices | -328 | -6.7% | $13,603 | 16.5% | 5.3% | 1.8% | +37 |
-| One public plan for everybody | The same care takes less work and fewer things, and most of the saving reaches payers | -692 | -14.1% | $12,523 | 15.2% | 5.2% | 2.0% | 0 |
-| One public plan for everybody | A quarter of the care that does not help patients stops | -720 | -14.6% | $12,443 | 15.1% | 4.4% | 1.2% | -2 |
-| One public plan for everybody | Brand-name drugs cost what other rich countries pay | -849 | -17.2% | $12,060 | 14.6% | 4.6% | 1.4% | -2 |
-| One public plan for everybody | A fifth less obesity, diabetes, high blood pressure and heart disease, so people need less care | -969 | -19.7% | $11,704 | 14.2% | 0.3% | -2.9% | -6 |
-| One public plan for everybody | All of it, if everything works as badly as studies allow | -146 | -3.0% | $14,140 | 17.2% | 4.4% | 7.1% | -585 |
-| One public plan for everybody | All of it, if everything works as well as studies allow | -1674 | -34.0% | $9,620 | 11.7% | -5.0% | -15.2% | +558 |
-| If competition were perfect | Private plans pay hospitals what care costs them, and doctors what Medicare pays | -476 | -9.7% | $13,164 | 16.0% | 0.3% | -11.2% | +965 |
-| If competition were perfect | The same care takes less work and fewer things, and most of the saving reaches payers | -689 | -14.0% | $12,534 | 15.2% | 0.6% | -8.8% | +548 |
-| If competition were perfect | A quarter of the care that does not help patients stops | -712 | -14.5% | $12,464 | 15.1% | -0.2% | -9.4% | +545 |
-| If competition were perfect | Brand-name drugs cost what other rich countries pay | -927 | -18.8% | $11,829 | 14.4% | 0.1% | -9.0% | +546 |
-| If competition were perfect | A fifth less obesity, diabetes, high blood pressure and heart disease, so people need less care | -1035 | -21.0% | $11,511 | 14.0% | -4.1% | -13.0% | +531 |
-| If competition were perfect | All of it, if everything works as badly as studies allow | -612 | -12.4% | $12,762 | 15.5% | -1.9% | -7.9% | +261 |
-| If competition were perfect | All of it, if everything works as well as studies allow | -1480 | -30.1% | $10,192 | 12.4% | -5.7% | -17.2% | +530 |
+| Let the market work | Insurance for big bills only, and every repair to the market | -444 | -9.0% | $13,257 | 16.1% | -1.3% | -4.1% | +284 |
+| Let the market work | The same care takes less work and fewer things, and most of the saving reaches payers | -663 | -13.5% | $12,610 | 15.3% | -1.0% | -3.1% | +122 |
+| Let the market work | A quarter of the care that does not help patients stops | -687 | -14.0% | $12,539 | 15.2% | -1.8% | -3.8% | +125 |
+| Let the market work | Brand-name drugs cost what other countries pay | -895 | -18.2% | $11,924 | 14.5% | -1.0% | -3.0% | +126 |
+| Let the market work | A fifth less obesity, diabetes, high blood pressure and heart disease, so people need less care | -1007 | -20.5% | $11,592 | 14.1% | -5.2% | -7.1% | +116 |
+| Let the market work | All of it, if everything works as badly as studies allow | -445 | -9.0% | $13,255 | 16.1% | -2.2% | -2.2% | -95 |
+| Let the market work | All of it, if everything works as well as studies allow | -1565 | -31.8% | $9,943 | 12.1% | -7.3% | -11.5% | +282 |
+| Limit prices by law | Private plans pay hospitals at most 1.5 times what Medicare pays, and doctors 1.1 times | -379 | -7.7% | $13,450 | 16.3% | 0.2% | -8.3% | +685 |
+| Limit prices by law | The same care takes less work and fewer things, and most of the saving reaches payers | -613 | -12.5% | $12,758 | 15.5% | 0.5% | -5.8% | +315 |
+| Limit prices by law | A quarter of the care that does not help patients stops | -639 | -13.0% | $12,681 | 15.4% | -0.3% | -6.4% | +314 |
+| Limit prices by law | Brand-name drugs cost what other countries pay | -866 | -17.6% | $12,009 | 14.6% | 0.0% | -6.0% | +316 |
+| Limit prices by law | A fifth less obesity, diabetes, high blood pressure and heart disease, so people need less care | -980 | -19.9% | $11,672 | 14.2% | -4.1% | -10.1% | +298 |
+| Limit prices by law | All of it, if everything works as badly as studies allow | -531 | -10.8% | $13,002 | 15.8% | -2.0% | -5.0% | +122 |
+| Limit prices by law | All of it, if everything works as well as studies allow | -1469 | -29.8% | $10,227 | 12.4% | -5.8% | -14.6% | +354 |
+| One public plan for everybody | The government pays all bills and sets all prices | -304 | -6.2% | $13,673 | 16.6% | 5.4% | 2.3% | -14 |
+| One public plan for everybody | The same care takes less work and fewer things, and most of the saving reaches payers | -672 | -13.6% | $12,585 | 15.3% | 5.4% | 2.5% | -39 |
+| One public plan for everybody | A quarter of the care that does not help patients stops | -699 | -14.2% | $12,504 | 15.2% | 4.5% | 1.8% | -40 |
+| One public plan for everybody | Brand-name drugs cost what other countries pay | -831 | -16.9% | $12,113 | 14.7% | 4.7% | 2.0% | -40 |
+| One public plan for everybody | A fifth less obesity, diabetes, high blood pressure and heart disease, so people need less care | -952 | -19.3% | $11,757 | 14.3% | 0.4% | -2.4% | -46 |
+| One public plan for everybody | All of it, if everything works as badly as studies allow | -111 | -2.3% | $14,242 | 17.3% | 4.8% | 7.9% | -624 |
+| One public plan for everybody | All of it, if everything works as well as studies allow | -1666 | -33.8% | $9,643 | 11.7% | -4.8% | -14.7% | +535 |
+| If competition were perfect | Private plans pay hospitals what care costs them, and doctors what Medicare pays | -496 | -10.1% | $13,104 | 15.9% | 0.3% | -11.0% | +956 |
+| If competition were perfect | The same care takes less work and fewer things, and most of the saving reaches payers | -719 | -14.6% | $12,446 | 15.1% | 0.6% | -8.6% | +538 |
+| If competition were perfect | A quarter of the care that does not help patients stops | -743 | -15.1% | $12,373 | 15.0% | -0.2% | -9.3% | +536 |
+| If competition were perfect | Brand-name drugs cost what other countries pay | -969 | -19.7% | $11,704 | 14.2% | 0.1% | -8.8% | +537 |
+| If competition were perfect | A fifth less obesity, diabetes, high blood pressure and heart disease, so people need less care | -1081 | -22.0% | $11,373 | 13.8% | -4.0% | -12.8% | +518 |
+| If competition were perfect | All of it, if everything works as badly as studies allow | -637 | -12.9% | $12,687 | 15.4% | -1.9% | -7.7% | +250 |
+| If competition were perfect | All of it, if everything works as well as studies allow | -1546 | -31.4% | $9,998 | 12.1% | -5.7% | -17.1% | +525 |
 
-If spending per person only followed prices from now on, health care would take the share of 1999 again in 26 years, because the economy grows by 1.1% a year per person. After all steps it would still take 7, 7, 7, 5 years, in the order of the table.
+If spending per person only followed prices from now on, health care would take the share of 1999 again in 26 years, because the economy grows by 1.1% a year per person. After all steps it would still take 6, 6, 7, 4 years, in the order of the table.
 
 ## One year in the life of person 13814
 
@@ -1387,31 +1845,31 @@ A simulated 51-year-old man with obesity, diabetes and asthma. Household income 
 
 | Care | Times | Medicare price | Paid | By the patient | By others | Billing minutes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Hospital stay (medical, surgical, psychiatric) | 1 | $35,467 | $64,857 | $2,997 | $61,860 | 73 |
-| Emergency visit (treated and released) | 1 | $236 | $544 | $134 | $410 | 32 |
-| Hospital outpatient imaging, lab, clinic and therapy | 7 | $574 | $1,326 | $61 | $1,264 | 84 |
-| Primary-care, urgent-care or nurse-practitioner visit | 4 | $943 | $1,102 | $56 | $1,046 | 52 |
-| Specialist, emergency or hospital physician visit | 4 | $1,165 | $1,507 | $136 | $1,371 | 52 |
-| Mental-health visit | 1 | $200 | $220 | $34 | $186 | 12 |
-| Office and independent-lab imaging and tests | 3 | $362 | $485 | $22 | $463 | 24 |
-| Physical therapy, chiropractic, optometry, podiatry | 3 | $242 | $267 | $12 | $254 | 21 |
-| Generic drugs | 37 | $598 | $686 | $200 | $486 | 0 |
-| Branded inhalers | 8 | $1,945 | $2,867 | $223 | $2,645 | 0 |
-| Branded hormones and contraceptives | 9 | $909 | $1,184 | $251 | $934 | 0 |
-| All other branded drugs | 8 | $1,665 | $2,278 | $223 | $2,055 | 0 |
+| Hospital stay (medical, surgical, psychiatric) | 1 | $37,491 | $68,558 | $3,033 | $65,525 | 73 |
+| Emergency visit (treated and released) | 1 | $249 | $575 | $131 | $444 | 32 |
+| Hospital outpatient imaging, lab, clinic and therapy | 7 | $606 | $1,400 | $62 | $1,339 | 84 |
+| Primary-care, urgent-care or nurse-practitioner visit | 4 | $991 | $1,158 | $55 | $1,103 | 52 |
+| Specialist, emergency or hospital physician visit | 4 | $1,225 | $1,584 | $132 | $1,452 | 52 |
+| Mental-health visit | 1 | $210 | $231 | $33 | $198 | 12 |
+| Office and independent-lab imaging and tests | 3 | $380 | $510 | $23 | $487 | 24 |
+| Physical therapy, chiropractic, optometry, podiatry | 3 | $253 | $279 | $12 | $267 | 21 |
+| Generic drugs | 37 | $626 | $718 | $194 | $524 | 0 |
+| Brand-name inhalers | 8 | $2,036 | $3,002 | $216 | $2,786 | 0 |
+| Brand-name hormones and contraceptives | 9 | $952 | $1,240 | $243 | $997 | 0 |
+| All other brand-name drugs | 8 | $1,743 | $2,385 | $216 | $2,169 | 0 |
 | Dental care | 4 | - | $1,010 | $283 | $727 | 0 |
 | Over-the-counter medicines and supplies | 3 | - | $254 | $254 | $0 | 0 |
 
-Total $78,588, of which $4,887 out of pocket. Others who paid: Private insurance.
+Total $82,904, of which $4,887 out of pocket. Others who paid: Private insurance.
 
 ## The same hospital and doctor care, priced by each payer
 
 | Payer | Price |
 | --- | ---: |
-| Traditional Medicare | $39,188 |
-| Medicare Advantage | $37,620 |
-| Medicaid | $40,549 |
-| Private insurance here | $70,308 |
+| Traditional Medicare | $41,404 |
+| Private Medicare plan | $39,748 |
+| Medicaid | $42,849 |
+| Private plan here | $74,296 |
 
 ## One year in the life of person 193072
 
@@ -1419,27 +1877,27 @@ A simulated 29-year-old woman with obesity, depression, a past cancer and kidney
 
 | Care | Times | Medicare price | Paid | By the patient | By others | Billing minutes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Primary-care, urgent-care or nurse-practitioner visit | 6 | $642 | $764 | $129 | $635 | 78 |
-| Specialist, emergency or hospital physician visit | 1 | $200 | $264 | $64 | $200 | 13 |
-| Mental-health visit | 14 | $2,882 | $3,234 | $781 | $2,453 | 168 |
-| Surgeon, anesthesia and procedure fees | 1 | $314 | $490 | $118 | $371 | 40 |
-| Physical therapy, chiropractic, optometry, podiatry | 1 | $95 | $106 | $26 | $81 | 7 |
-| Childbirth stay | 1 | $6,308 | $11,674 | $2,820 | $8,855 | 73 |
-| Generic drugs | 1 | $21 | $24 | $6 | $18 | 0 |
-| Branded hormones and contraceptives | 9 | $969 | $1,262 | $406 | $855 | 0 |
+| Primary-care, urgent-care or nurse-practitioner visit | 6 | $675 | $803 | $129 | $674 | 78 |
+| Specialist, emergency or hospital physician visit | 1 | $210 | $277 | $63 | $214 | 13 |
+| Mental-health visit | 14 | $3,022 | $3,390 | $777 | $2,613 | 168 |
+| Surgeon, anesthesia and procedure fees | 1 | $330 | $515 | $118 | $397 | 40 |
+| Physical therapy, chiropractic, optometry, podiatry | 1 | $99 | $111 | $25 | $86 | 7 |
+| Childbirth stay | 1 | $6,668 | $12,341 | $2,828 | $9,513 | 73 |
+| Generic drugs | 1 | $22 | $25 | $6 | $19 | 0 |
+| Brand-name hormones and contraceptives | 9 | $1,014 | $1,321 | $404 | $917 | 0 |
 | Dental care | 2 | - | $467 | $131 | $336 | 0 |
 | Over-the-counter medicines and supplies | 3 | - | $323 | $323 | $0 | 0 |
 
-Total $18,607, of which $4,804 out of pocket. Others who paid: Private insurance.
+Total $19,572, of which $4,804 out of pocket. Others who paid: Private insurance.
 
 ## The same hospital and doctor care, priced by each payer
 
 | Payer | Price |
 | --- | ---: |
-| Traditional Medicare | $10,441 |
-| Medicare Advantage | $10,023 |
-| Medicaid | $9,662 |
-| Private insurance here | $16,532 |
+| Traditional Medicare | $11,003 |
+| Private Medicare plan | $10,563 |
+| Medicaid | $10,190 |
+| Private plan here | $17,436 |
 
 ## One year in the life of person 5147
 
@@ -1459,7 +1917,7 @@ A simulated 77-year-old woman with high blood pressure, high cholesterol, obesit
 | Physical therapy, chiropractic, optometry, podiatry | 1 | $55 | $55 | $1 | $54 | 7 |
 | Generic drugs | 123 | $2,085 | $2,085 | $240 | $1,845 | 0 |
 | GLP-1 diabetes and weight-loss drugs | 9 | $4,109 | $4,109 | $472 | $3,636 | 0 |
-| Branded heart drugs and blood thinners | 10 | $3,139 | $3,139 | $361 | $2,778 | 0 |
+| Brand-name heart drugs and blood thinners | 10 | $3,139 | $3,139 | $361 | $2,778 | 0 |
 | Dental care | 1 | - | $495 | $307 | $188 | 0 |
 | Over-the-counter medicines and supplies | 5 | - | $436 | $436 | $0 | 0 |
 
@@ -1470,9 +1928,9 @@ Total $50,732, of which $2,152 out of pocket. Others who paid: Private insurance
 | Payer | Price |
 | --- | ---: |
 | Traditional Medicare | $40,468 |
-| Medicare Advantage | $38,849 |
+| Private Medicare plan | $38,849 |
 | Medicaid | $39,655 |
-| Private insurance here | $76,233 |
+| Private plan here | $76,233 |
 
 ## One year in the life of person 36986
 
@@ -1483,13 +1941,13 @@ A simulated 54-year-old woman with high blood pressure, arthritis, depression, d
 | Emergency visit (treated and released) | 3 | $2,372 | $2,514 | $15 | $2,499 | 96 |
 | Outpatient surgery or procedure (facility) | 1 | $225 | $238 | $1 | $237 | 75 |
 | Hospital outpatient imaging, lab, clinic and therapy | 1 | $99 | $105 | $1 | $104 | 12 |
-| Primary-care, urgent-care or nurse-practitioner visit | 12 | $1,637 | $1,178 | $7 | $1,171 | 156 |
+| Primary-care, urgent-care or nurse-practitioner visit | 12 | $1,636 | $1,178 | $7 | $1,171 | 156 |
 | Specialist, emergency or hospital physician visit | 5 | $698 | $502 | $3 | $499 | 65 |
 | Mental-health visit | 5 | $828 | $596 | $4 | $593 | 60 |
 | Office and independent-lab imaging and tests | 1 | $232 | $167 | $1 | $166 | 8 |
 | Physical therapy, chiropractic, optometry, podiatry | 4 | $317 | $228 | $1 | $227 | 28 |
 | Generic drugs | 12 | $228 | $262 | $2 | $260 | 0 |
-| HIV and other branded anti-infectives | 9 | $17,449 | $11,021 | $66 | $10,955 | 0 |
+| Brand-name drugs for HIV and other infections | 9 | $17,448 | $11,021 | $66 | $10,955 | 0 |
 | Dental care | 5 | - | $1,770 | $354 | $1,416 | 0 |
 | Glasses, hearing aids, wheelchairs, oxygen | 1 | $370 | $370 | $11 | $359 | 0 |
 | Over-the-counter medicines and supplies | 8 | - | $779 | $779 | $0 | 0 |
@@ -1501,30 +1959,32 @@ Total $19,730, of which $1,245 out of pocket. Others who paid: Medicaid.
 | Payer | Price |
 | --- | ---: |
 | Traditional Medicare | $6,407 |
-| Medicare Advantage | $6,151 |
+| Private Medicare plan | $6,151 |
 | Medicaid | $5,530 |
-| Private insurance here | $11,027 |
+| Private plan here | $11,027 |
 
-## One year in the life of person 3011
+## One year in the life of person 12890
 
-A simulated 44-year-old woman with high blood pressure and obesity. Household income $101,464 (2.9 times the poverty line).
+A simulated 38-year-old man with high blood pressure, high cholesterol and obesity. Household income $42,632 (2.9 times the poverty line).
 
 | Care | Times | Medicare price | Paid | By the patient | By others | Billing minutes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Emergency visit (treated and released) | 1 | $2,430 | $1,050 | $1,050 | $0 | 32 |
-| Primary-care, urgent-care or nurse-practitioner visit | 1 | $117 | $70 | $70 | $0 | 13 |
-| Office and independent-lab imaging and tests | 3 | $566 | $388 | $388 | $0 | 24 |
-| Ambulance | 1 | $473 | $440 | $440 | $0 | 20 |
-| Generic drugs | 4 | $64 | $67 | $67 | $0 | 0 |
-| Over-the-counter medicines and supplies | 3 | - | $261 | $261 | $0 | 0 |
+| Emergency visit (treated and released) | 1 | $211 | $91 | $91 | $0 | 32 |
+| Hospital outpatient imaging, lab, clinic and therapy | 1 | $30 | $13 | $13 | $0 | 12 |
+| Primary-care, urgent-care or nurse-practitioner visit | 4 | $334 | $194 | $194 | $0 | 52 |
+| Specialist, emergency or hospital physician visit | 2 | $276 | $178 | $178 | $0 | 26 |
+| Generic drugs | 1 | $21 | $21 | $21 | $0 | 0 |
+| Dental care | 1 | - | $687 | $687 | $0 | 0 |
+| Glasses, hearing aids, wheelchairs, oxygen | 2 | $706 | $706 | $706 | $0 | 0 |
+| Over-the-counter medicines and supplies | 6 | - | $670 | $670 | $0 | 0 |
 
-Total $2,275, of which $2,275 out of pocket. Others who paid: nobody. Care worth another $2,104 at cost was never paid for.
+Total $2,560, of which $2,560 out of pocket. Others who paid: nobody. Care worth another $486 at cost was never paid for.
 
 ## The same hospital and doctor care, priced by each payer
 
 | Payer | Price |
 | --- | ---: |
-| Traditional Medicare | $3,585 |
-| Medicare Advantage | $3,442 |
-| Medicaid | $3,407 |
-| Private insurance here | $7,085 |
+| Traditional Medicare | $851 |
+| Private Medicare plan | $817 |
+| Medicaid | $694 |
+| Private plan here | $1,176 |

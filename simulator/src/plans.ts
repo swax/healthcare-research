@@ -27,6 +27,28 @@ export interface Plan {
   highDeductible: boolean;
 }
 
+/** What a plan leaves to its member. */
+export type Share = Pick<Plan, 'deductible' | 'max' | 'coinsurance'>;
+/** Plans that people buy for themselves leave less to them if their income is low. */
+export interface OwnPlans {
+  /** The income up to which that holds, as a multiple of the poverty line. */
+  below: number;
+  reduced: Share;
+  usual: Share;
+}
+/** The plans that people buy for themselves today. */
+export const ownPlans = (P: Params['coverage']): OwnPlans => ({
+  below: P.nongroupReducedBelow,
+  reduced: {
+    deductible: P.nongroupReducedDeductible,
+    max: P.nongroupOutOfPocketMax * 0.35,
+    coinsurance: 0.15,
+  },
+  usual: { deductible: P.nongroupDeductible, max: P.nongroupOutOfPocketMax, coinsurance: 0.25 },
+});
+const shareFor = ({ below, reduced, usual }: OwnPlans, fpl: number): Share =>
+  fpl < below ? reduced : usual;
+
 export interface PlanMap {
   plans: Plan[];
   /** Plan of each person with private coverage, else -1. */
@@ -47,6 +69,7 @@ export function assignPlans(
   const byEmployer = new Map<number, number>();
   const rng = new Rng();
   const national = insurers.map((x) => x.share);
+  const own = ownPlans(P);
 
   let policies = 0;
   for (let i = 0; i < pop.n; i++)
@@ -61,15 +84,12 @@ export function assignPlans(
     const local = markets.markets[marketOf[pop.household[i]!]!]!.insurerShare;
     if (cov.main[i] === COV.nongroup) {
       rng.seed(seed, i, DRAW.plan);
-      const reduced = pop.households.fpl[pop.household[i]!]! < P.nongroupReducedBelow;
       of[i] = plans.length;
       plans.push({
         employer: -1,
         selfInsured: false,
         insurer: pick(rng.next(), local),
-        deductible: reduced ? P.nongroupReducedDeductible : P.nongroupDeductible,
-        max: reduced ? P.nongroupOutOfPocketMax * 0.35 : P.nongroupOutOfPocketMax,
-        coinsurance: reduced ? 0.15 : 0.25,
+        ...shareFor(own, pop.households.fpl[pop.household[i]!]!),
         highDeductible: false,
       });
       continue;
@@ -145,9 +165,12 @@ export function bigBillTerms(rule: NonNullable<Policy['bigBills']>, home: Home):
   };
 }
 
-export function termsUnder(plan: Plan, policy: Policy, home: Home): Terms {
-  const { bigBills, patientPart, yearlyLimit } = policy;
+export function termsUnder(had: Plan, policy: Policy, home: Home): Terms {
+  const { bigBills, exchange, patientPart, yearlyLimit } = policy;
   if (bigBills) return bigBillTerms(bigBills, home);
+  const plan = exchange?.plans
+    ? { ...had, ...shareFor(exchange.plans, home.fpl), highDeductible: false }
+    : had;
   const factor = plan.employer >= 0 ? (policy.deductibleFactor ?? 1) : 1;
   const deductible = patientPart === undefined ? plan.deductible * factor : 0;
   const usual = Math.max(plan.max, deductible);
@@ -169,10 +192,7 @@ export function termsUnder(plan: Plan, policy: Policy, home: Home): Terms {
 }
 
 /** What one person pays of a year's bills that run through the deductible. */
-export function memberPays(
-  plan: Pick<Plan, 'deductible' | 'max' | 'coinsurance'>,
-  bill: number,
-): number {
+export function memberPays(plan: Share, bill: number): number {
   const first = Math.min(bill, plan.deductible);
   return Math.min(plan.max, first + plan.coinsurance * (bill - first));
 }
@@ -188,7 +208,7 @@ export function typicalYears(mean: number, cv: number, points = 160): Float64Arr
 
 /** Share of all bills that members of a plan pay themselves, on average. */
 export function averageShare(
-  plan: Pick<Plan, 'deductible' | 'max' | 'coinsurance'>,
+  plan: Share,
   years: Float64Array,
   /** Share of bills that run through the deductible, and flat fees as a share of all bills. */
   through = 1,

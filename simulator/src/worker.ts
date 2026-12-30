@@ -2,6 +2,7 @@
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads';
 import { cpus } from 'node:os';
 import { type BigBills, compareBigBills } from './bigbills.ts';
+import { compareExchange, type Exchange } from './exchange.ts';
 import {
   type Growth,
   growthFrom,
@@ -15,7 +16,9 @@ import {
   WAYS,
 } from './growth.ts';
 import { compareLimits, type Limits } from './limits.ts';
-import { type Job, runJob, type Variant } from './sensitivity.ts';
+import { type Changes, changesOf, compareOpen, type Open, withRanges } from './open.ts';
+import type { Params } from './params.ts';
+import { type Job, moveRepairs, runJob, type Variant } from './sensitivity.ts';
 import { newStudy } from './study.ts';
 import { type EarlierYear, earlierYear } from './then.ts';
 
@@ -29,16 +32,27 @@ interface Task {
   past?: Size;
   limits?: Size;
   bigBills?: Size;
+  exchange?: Size;
+  open?: Size;
+  /** Only how much more or less is spent, with all assumptions as bad or as good as they can be. */
+  openChanges?: Size & { to?: 'least' | 'most' };
   splits?: Size & { ids: string[] };
   ways?: Size & { ids: WayId[]; luck: Luck };
 }
 if (!isMainThread) {
-  const { job, past, limits, bigBills, splits, ways } = (workerData ?? {}) as Task;
+  const task = (workerData ?? {}) as Task;
+  const { job, past, limits, bigBills, exchange, open, openChanges, splits, ways } = task;
   if (job) parentPort!.postMessage(runJob(job));
   else if (past) parentPort!.postMessage(earlierYear(past));
   else if (limits) parentPort!.postMessage(compareLimits(newStudy(limits)));
   else if (bigBills) parentPort!.postMessage(compareBigBills(newStudy(bigBills)));
-  else if (splits) parentPort!.postMessage(splitsUnder(splits, splits.ids));
+  else if (exchange) parentPort!.postMessage(compareExchange(newStudy(exchange)));
+  else if (open) parentPort!.postMessage(compareOpen(newStudy(open)));
+  else if (openChanges) {
+    const { to, ...size } = openChanges;
+    const edit = to && ((P: Params): void => moveRepairs(P, to));
+    parentPort!.postMessage(changesOf(newStudy({ ...size, edit })));
+  } else if (splits) parentPort!.postMessage(splitsUnder(splits, splits.ids));
   else if (ways) parentPort!.postMessage(takeWays(ways, ways.ids, ways.luck));
 }
 
@@ -82,6 +96,24 @@ export const runLimits = ({ agents, seed }: Size) => inWorker<Limits>({ limits: 
 /** Try insurance for big bills only while the rest runs. */
 export const runBigBills = ({ agents, seed }: Size) =>
   inWorker<BigBills>({ bigBills: { agents, seed } });
+
+/** End insurance through a job while the rest runs. */
+export const runExchange = ({ agents, seed }: Size) =>
+  inWorker<Exchange>({ exchange: { agents, seed } });
+
+/** Open the market while the rest runs. Only `side` people are asked how far the answers can move. */
+export async function runOpen({ agents, seed }: Size, side: number): Promise<Open> {
+  const small = { agents: Math.min(agents, side), seed };
+  const changes = (to?: 'least' | 'most'): Promise<Changes> =>
+    inWorker({ openChanges: { ...small, to } });
+  const [open, usual, ...ends] = await Promise.all([
+    inWorker<Open>({ open: { agents, seed } }),
+    changes(),
+    changes('least'),
+    changes('most'),
+  ]);
+  return withRanges(open, usual, ends);
+}
 
 export const runJobs = (jobs: Job[]) =>
   Promise.all(jobs.map((job) => inWorker<Variant[]>({ job })));

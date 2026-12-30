@@ -11,9 +11,9 @@ For readers who want to check the model or change it. What it says is in
 - [Care](#care) and [one year](#one-year)
 - [Squaring with the national accounts](#squaring-with-the-national-accounts)
 - [Hospitals](#hospitals)
-- [Where the money goes](#where-the-money-goes), [who sets the price](#who-sets-the-price) and [who can say
-  no](#who-can-say-no)
-- [Why the US pays more](#why-the-us-pays-more)
+- [Where the money goes](#where-the-money-goes), [who sets the price](#who-sets-the-price), [who can say
+  no](#who-can-say-no) and [who insurers work for](#who-insurers-work-for)
+- [Why the US pays more](#why-the-us-pays-more) and [the same care in Germany](#the-same-care-in-germany)
 - [The simulated 1999](#the-simulated-1999) and [why spending grew since](#why-spending-grew-since-1999)
 - [What simple care has to cost](#what-simple-care-has-to-cost)
 - [Levers](#levers) and [ranges](#ranges)
@@ -30,21 +30,21 @@ and receive bills. The bills add up to
 national totals that can be compared with the official accounts. To test a policy, the same people live
 the same year again under other rules.
 
-| Step         | What it does                                                | Code in `src/`                                                                                        |
-| ------------ | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| 1. People    | Ages, families, health, work and income                     | `population.ts`                                                                                       |
-| 2. Coverage  | Who is insured by what, and on which terms                  | `coverage.ts`, `plans.ts`                                                                             |
-| 3. Markets   | 895 areas with their real hospitals, and six insurers       | `filings.ts`, `markets.ts`                                                                            |
-| 4. Care      | How much care each person would use                         | `care.ts`                                                                                             |
-| 5. One year  | What happens to each person, at what price, and who pays    | `prices.ts`, `year.ts`                                                                                |
-| 6. Squaring  | National totals, matched to the official accounts           | `simulate.ts`, `accounts.ts`                                                                          |
-| 7. Hospitals | Revenue, cost and margin of every hospital                  | `hospitals.ts`, `reported.ts`, `claims.ts`, `follow.ts`                                               |
-| 8. Money     | The route of every dollar, and who set its price            | `flows.ts`, `setters.ts`                                                                              |
-| 9. Questions | Why the US pays more, what levers do, how sure we can be    | `rootcause.ts`, `refuse.ts`, `limits.ts`, `bigbills.ts`, `levers.ts`, `validate.ts`, `sensitivity.ts` |
-| 10. 1999     | 1999 beside today, why spending grew, and four ways back    | `then.ts`, `growth.ts`                                                                                |
-| 11. A clinic | What a short visit has to cost, from pay, rent and supplies | `clinic.ts`                                                                                           |
-| 12. Recipes  | What services take in minutes, materials and machines       | `basics.ts`                                                                                           |
-| 13. Pictures | The town and the money map                                  | `town.ts`, `explorer.ts`, and `../explorer/`                                                          |
+| Step         | What it does                                                | Code in `src/`                                                                                                                                                                             |
+| ------------ | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1. People    | Ages, families, health, work and income                     | `population.ts`                                                                                                                                                                            |
+| 2. Coverage  | Who is insured by what, and on which terms                  | `coverage.ts`, `plans.ts`                                                                                                                                                                  |
+| 3. Markets   | 895 areas with their real hospitals, and six insurers       | `filings.ts`, `markets.ts`                                                                                                                                                                 |
+| 4. Care      | How much care each person would use                         | `care.ts`                                                                                                                                                                                  |
+| 5. One year  | What happens to each person, at what price, and who pays    | `prices.ts`, `year.ts`                                                                                                                                                                     |
+| 6. Squaring  | National totals, matched to the official accounts           | `simulate.ts`, `accounts.ts`                                                                                                                                                               |
+| 7. Hospitals | Revenue, cost and margin of every hospital                  | `hospitals.ts`, `reported.ts`, `claims.ts`, `follow.ts`                                                                                                                                    |
+| 8. Money     | The route of every dollar, and who set its price            | `flows.ts`, `setters.ts`                                                                                                                                                                   |
+| 9. Questions | Why the US pays more, what levers do, how sure we can be    | `rootcause.ts`, `germany.ts`, `refuse.ts`, `insurers.ts`, `limits.ts`, `premiums.ts`, `exchange.ts`, `open.ts`, `oneprice.ts`, `bigbills.ts`, `levers.ts`, `validate.ts`, `sensitivity.ts` |
+| 10. 1999     | 1999 beside today, why spending grew, and four ways back    | `then.ts`, `growth.ts`                                                                                                                                                                     |
+| 11. A clinic | What a short visit has to cost, from pay, rent and supplies | `clinic.ts`                                                                                                                                                                                |
+| 12. Recipes  | What services take in minutes, materials and machines       | `basics.ts`                                                                                                                                                                                |
+| 13. Pictures | The town and the money map                                  | `town.ts`, `explorer.ts`, and `../explorer/`                                                                                                                                               |
 
 Three choices shape everything else.
 
@@ -70,7 +70,7 @@ and a label for how sure we are.
 Some also have a low and a high value, used for the [ranges](#ranges). `evidence.json` holds the
 published findings the results are compared with, and `levers.json` holds numbers that matter only once
 a policy is switched on. `1999.json` lists the inputs that had another value in 1999, and a few that only serve to
-compare the two years. A few constants that only shape a curve sit in the code, next to where they are used.
+compare the two years. `germany.json` holds what care costs and takes in Germany, and is only used to compare. A few constants that only shape a curve sit in the code, next to where they are used.
 
 `data/` holds seven derived files: the national accounts by service and payer (`nhe.json`), jobs and wages by
 employer (`labor.json`), what every hospital reports (`hospitals.json`), what happened to hospitals since 2016
@@ -107,6 +107,12 @@ in this order:
 
 Medicare members then split between the traditional program and private plans. Some also have Medicaid,
 a supplement or a retiree plan.
+
+**Who buys a plan** depends on income, age and frailty. How readily somebody sees a doctor makes no difference. That is
+set so that insurers pay about $5,400 a year for each member of such a plan, as they reported for 2023
+([NAIC](https://content.naic.org/sites/default/files/topics-industry-snapshot-analysis-reports-2023-annual-report-health.pdf)).
+In 1999 there were no subsidies for such plans, so there people who like to see a doctor buy one more readily. That is an
+assumption.
 
 | Coverage      | Millions | Coverage                    | Millions |
 | ------------- | -------: | --------------------------- | -------: |
@@ -217,10 +223,13 @@ plans pay hospitals.
 
 **3. Who pays more and who less.** Around a hospital's own price, an insurer pays less the larger its
 share of the local market is (−0.70 × share), and employers that pay the claims themselves pay 8% more.
-Both come from published studies.
+Plans that people buy for themselves pay less than those of small employers: 7% less to doctors, 13% less for hospital stays
+and 26% less for hospital care without a night
+([Hanson et al.](https://doi.org/10.1377/hlthaff.2024.00913)). All of these come from published studies. For 1999 nothing is
+known about plans that people bought, so there they pay like employers.
 
 **The national average** is set to 2.21 times Medicare. The range of 1.67 to 2.54 covers what the hospital
-association's survey, CBO and RAND say. Averaged over the bills of the simulated year it is 2.27, because
+association's survey, CBO and RAND say. Averaged over the bills of the simulated year it is 2.23, because
 the mix of care is a little different.
 
 To see what the average means, split it in two:
@@ -258,7 +267,7 @@ by 20 cents for every dollar that Medicare would add (range 0 to 33 cents,
 [Frakt](https://pmc.ncbi.nlm.nih.gov/articles/PMC3160596)). Where Medicaid came to pay more, private prices
 [hardly moved](#prices-and-costs-over-time).
 
-Prices of private doctors average about 1.37 times Medicare. They differ by service: 1.15 for a
+Prices of private doctors average about 1.36 times Medicare. They differ by service: 1.15 for a
 mental-health visit, 1.22 for primary care, 1.35 for a specialist, 1.40 for scans and lab tests and 1.60
 for procedures. Practices owned by hospitals charge 14% more. The insurer's size, the state and local luck
 matter about half as much as they do for hospitals.
@@ -284,7 +293,8 @@ clinic, exists only when a policy opens such clinics. Today's few are counted as
 
 Needs are scaled so that average use by age keeps its published shape and two anchors hold: use per
 employer-plan member under 65 (HCCI claims), and spending per member of traditional Medicare (MedPAC).
-Medicaid, the uninsured, own plans and private Medicare plans are predictions.
+Medicaid, the uninsured and private Medicare plans are predictions. What insurers pay for own plans is set through
+[who buys them](#coverage).
 
 Nobody can see a doctor every day, so use levels off as need grows:
 
@@ -335,7 +345,7 @@ Oregon's lottery and fell after the Massachusetts reform
 ## One year
 
 For each person and kind of care, the model draws how often it happens and what each time costs. Births
-follow from the family. Long-stay care is all year or not at all, and a branded drug is taken for a
+follow from the family. Long-stay care is all year or not at all, and a brand-name drug is taken for a
 year or not at all. The care is valued at Medicare's price, then the payer's own price applies:
 
 - **Private plans:** copays, a deductible, a share of the rest, and a yearly limit. In
@@ -392,9 +402,15 @@ The simulated bills are matched to the national health accounts for 2023 in thre
 The total therefore equals $4,925 billion by construction, and only the raw layer is evidence.
 [REPORT.md](../results/REPORT.md) lists the raw result and the factor for every large line.
 
-What insurers keep for running costs and profit is a share of claims that depends on the kind of plan,
-matched to the accounts. When a policy lowers claims, 40% of it falls along with them (range 15% to
-100%).
+What insurers keep for running costs and profit is a share of premiums that depends on the kind of plan: 7.5% where an
+employer pays the bills itself, 14.3% where it buys insurance, 18.3% in plans that people buy for themselves, 13.5% in
+private Medicare plans, 10.5% in Medicaid's and 20% in supplements. The shares come from regulators, a survey of employers, MedPAC and the accounts, and the one for supplements is an estimate.
+All together are matched to the accounts, which moves private Medicare plans to 10.6%.
+
+When a policy changes the claims, what insurers keep changes by the same percentage (range 65% to 120% of it). That is read
+off the national accounts. In every year since 1960 private insurers kept between 8% and 14% of premiums. From 1970, 1980 or
+1990 to 2023, a rise of 1% in the bills per person went with 0.97% to 1.15% more kept. From 1999 on it was 1.22%, and since
+2010 0.66%. Nobody has seen what happens when the bills fall by a lot.
 
 Of what insurers keep, 13% is profit at private plans, 8% at Medicare plans and 18% at Medicaid plans, as
 regulators counted for 2023
@@ -543,7 +559,7 @@ health spending.
 | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | A government posts it                                      | Hospitals and doctors for people with traditional Medicare, Medicaid, CHIP or military cover, and what public programs pay dentists, nursing homes and home care |
 | An insurer bargains, with Medicare's price to fall back on | Hospitals and doctors for members of private Medicare plans                                                                                                      |
-| An insurer bargains for it                                 | Hospitals and doctors for people with a job plan, their own plan or no insurance                                                                                 |
+| An insurer bargains for it                                 | Hospitals and doctors for people with an employer plan, their own plan or no insurance                                                                           |
 | Only one company may sell it                               | Brand-name drugs after rebates, and what the makers get for drugs that hospitals and clinics give                                                                |
 | Buyers can compare and go elsewhere                        | Generic drugs, drugstore goods and glasses, and what people and private plans pay for dentists, therapists outside hospitals, home care and nursing homes        |
 | Running the insurance                                      | What insurers and programs spend on themselves, and insurers' profit                                                                                             |
@@ -577,10 +593,10 @@ nothing by it. More than one reason can hold for the same dollar.
 - **The whole year counts for the first reason,** because by its end a cheaper place would have saved the patient
   nothing. During the year patients cannot be sure of that, so some may still look.
 - **It rests on how unevenly spending falls on people.** Three [checks](#checks) test that against claims. The costliest
-  tenth of members takes 68% of what job plans spend on hospitals and doctors, and 70% to 72% in claims. And 14% pay
+  tenth of members takes 68% of what employer plans spend on hospitals and doctors, and 70% to 72% in claims. And 15% pay
   over $2,400 a year themselves, against 12%, and 32% pay $1,000 or more, against 26%. So patients pay a little too much.
-  With 17% of ordinary bills through the deductible instead of 24%, and copays a fifth lower, the payments fit the
-  claims. Then $41 of each $100 instead of $49 goes to people at their limit, and $61 instead of $66 to at least one
+  With 17% of ordinary bills through the deductible instead of 24%, and copays a fifth lower, the payments come close to the
+  claims. Then $43 of each $100 instead of $50 goes to people at their limit, and $63 instead of $67 to at least one
   reason.
 - **What patients keep** is worked out by paying each bill again at a place that charges a fifth less. Many bills have a
   flat fee, so the patient saves nothing there either. Of each $100 saved on planned care they keep $6, and $11 if they
@@ -592,6 +608,122 @@ nothing by it. More than one reason can hold for the same dollar.
 
 What happened when a buyer could say no is taken from published studies, listed in `params/evidence.json`. The model
 does not use it.
+
+## Who insurers work for
+
+`insurers.ts` looks at private insurers as a business. The results are in
+[FINDINGS.md](../FINDINGS.md#who-do-insurers-work-for).
+
+- **What each kind of plan leaves them.** For six kinds of plan it lists the members, the claims and what insurers keep of
+  them, and says who picks the insurer and who pays when a bill is higher. Three of the amounts are held against what KFF
+  counts for each member. Plans for teeth are left out there, because KFF counts them apart.
+- **What they have kept since 1960** comes from the national accounts: premiums less what private insurance paid for care.
+- **If every hospital and doctor charges private plans 10% more or less,** the year runs again at those prices. What insurers
+  keep and earn follows the claims.
+- **If only one insurer gets prices 10% lower** and passes them on, its premium falls by the share of claims that goes to
+  hospitals and doctors. From that follows how many more members it needs to keep as much money as before. How many it would
+  win is worked out with published figures on how members react to a premium.
+- **If workers picked their own insurer,** with their employer's money, prices in employer plans would go 70% of the way to
+  those in plans that people buy for themselves (range 40% to 100%). Nobody would spend somebody else's money, so the 8% goes
+  too. Insurers would keep 15% of premiums (range 10% to 18%). The result is shown in two parts, what care costs and what the
+  plans cost to run. The worst case puts both numbers at the end where it saves least.
+
+What the largest insurers earn from other companies they own is taken from their own reports. The model does not know these
+companies, so it cannot say what splitting them up would bring.
+
+## Insurance without employers
+
+One policy ends insurance through jobs. Everybody who has private insurance or none buys a plan on an exchange. The results
+are in [FINDINGS.md](../FINDINGS.md#what-if-nobody-got-insurance-through-a-job).
+
+**The year itself** changes in three ways:
+
+- **Prices.** All plans pay the same, 70% of the way from what employer plans pay today to what plans pay that people buy for
+  themselves (range 40% to 100%), as if workers picked their insurer.
+- **Care.** People keep the terms of the plan they have today. Whoever has none gets a plan that leaves little to pay, as when the
+  uninsured are covered. In one version everybody gets the plan that people of the same income buy for themselves today.
+- **Running costs.** Insurers keep 15% of premiums (range 10% to 18%). In one version it is 7.5% (6% to 10%), as in the plans that
+  federal workers choose from, and in another 5%, as in Switzerland.
+
+**Who pays** is worked out for each family in `premiums.ts`:
+
+- **Today.** An employer pays one price for a single person and one for a family. The tax that nobody pays on that money
+  follows the Treasury's table by income and adds up to its total. It holds federal income and payroll tax. Families with a plan
+  of their own pay by age, and get today's help by income.
+- **On the exchange.** Premiums have to bring in what the plans need. They follow age by the official curve, on which 64 costs three
+  times as much as 21 and only three children under 21 count, and the part of the bills that the plan pays. In another version every
+  adult pays the same and children are free.
+- **The raise.** Employers pay out all that insurance costs them today. The tax on it equals today's tax break.
+- **Help.** That tax and today's help are shared out again, so the government spends what it does now. Help by need sets the most
+  that a family pays, as a share of its income above the poverty line, at the level that uses up the money. The other way gives
+  everybody the same amount.
+
+**What the running costs are for** is divided as insurers reported it for 2024 in plans that people buy for themselves: running
+the plan, selling it, the fee for the exchange, profit, and taxes. The reports hold taxes and fees together. The exchange's fee
+is estimated from states on HealthCare.gov where insurers neither gained nor lost, because there no tax on profit is due. The parts are
+scaled to the 15% that the exchange keeps, and the Swiss parts to its 5%. So the parts of the gap add up to what the exchange
+would save with Swiss running costs. Today's taxes and fees are the same share of the premium in plans that people buy, and 1.7%
+in plans that employers buy from an insurer. Employers that pay the bills themselves pay none.
+
+`exchange.ts` puts this together: what each step adds, who pays more by income and by age, what happens if the tenth stays
+out that needs the least care for its age, and what it would cost if the members of Medicare, Medicaid and the military
+joined. In that case plans pay for them what they pay for everybody, what they pay at the counter stays, and taxes pay their
+premiums. It also runs this with a price for hospitals and doctors without a contract, at the usual level of the state or at
+Medicare's.
+
+## No contracts between insurers and hospitals
+
+Another policy removes the contracts. Patients go where they like, and every plan pays the same for the same care. The results
+are in [FINDINGS.md](../FINDINGS.md#what-if-any-plan-worked-at-any-hospital).
+
+**Prices** no longer come from [bargaining](#prices). Each hospital starts from what private plans pay it on average today, and
+so do the doctors of each area. That price then changes by the kind of care:
+
+| Kind of care      | What belongs to it                                                                                                 | If patients pay or keep the difference | If plans pay every bill           |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------- | --------------------------------- |
+| It can be planned | Scans, lab tests, day surgery, procedures, and the half of hospital stays that does not begin in an emergency room | 0.85 times as much (0.75 to 0.95)      | 1.33 times as much (1.14 to 1.55) |
+| Emergencies       | Emergency rooms, ambulances and the other half of stays                                                            | The usual price in the state           | The same                          |
+| The rest          | Visits, births, infusions, therapy                                                                                 | As much as today (0.95 to 1.1)         | The same                          |
+
+- **The rule for emergencies** holds every hospital to the average price of its state. Hospitals that take less today go all the
+  way up to it, because patients who cannot choose give them no reason to stay below. The range starts at not going up at all.
+- **Without the rule** hospitals ask for a third more in an emergency. The plan pays today's price and the patient owes the rest. It
+  counts toward no deductible and no yearly limit. Patients who owe more use less care, as with any other bill.
+- **The difference** goes to whoever pays the bill. The model does not send single patients to a cheaper hospital. The price falls
+  for all, as if plans lowered their fixed amounts to what the care then costs.
+
+**The open market** adds the [exchange above](#insurance-without-employers) and 7.5% for running the plans. `open.ts` takes one
+step after another, and then the whole with one thing more or less. For its ranges all uncertain numbers go at once to the end
+where they save least, and to the end where they save most. It also works out:
+
+- **What travel could save,** as a ceiling. It is not part of any step. The share of care that members of traditional Medicare get
+  outside their own region, 22%, moves to the quarter of the states with the lowest prices, and the trips cost nothing.
+- **What plans cost without rules.** Adults are sorted into six groups, by age and by whether they have a lasting illness, and
+  children are one more. Each group pays what its care costs and 7.5% on top. Everybody still buys, and nobody gets help.
+- **Which hospitals gain,** in five groups of equal number, by what private plans pay them today compared with the average of their
+  state.
+
+**One price for all patients** is another way to protect those who cannot choose, in place of the rule for emergencies.
+`oneprice.ts` lets every hospital name its price. The results are in
+[FINDINGS.md](../FINDINGS.md#could-one-price-for-everybody-replace-the-limit).
+
+- **What a hospital wants** is the price that leaves it the most over what one more patient costs. That cost is 31% of today's average
+  private price. It knows what the others in its area ask. All hospitals choose in turn until none of them moves by more than 0.2% of
+  the average price. In a few areas prices never rest, because one hospital undercuts another until it pays more to give up. There
+  the average of the later rounds counts. Everywhere else they come to rest at the same point wherever they start.
+- **Patients who can choose** go to a hospital in proportion to its size today, and less often the more it asks. How strongly they
+  react is found by trial: a price for care that can be planned, and for that alone, has to come out at 0.85 on average, and one for
+  the rest at 1. So nothing new is assumed about them. Another 22% go to other areas and pay the average of the state there. What a
+  hospital loses to another one of the same owner is not lost.
+- **Patients who cannot choose** come whatever it costs, and their plan pays the one price. No hospital gets more than 1.33 times what
+  it gets today. `captivePull` says how far hospitals take advantage of them. The range goes from fully to half as much.
+- **Dollars, not multiples.** Prices in the model are multiples of what Medicare pays. Medicare pays small rural hospitals their full
+  cost, so the same multiple is more money there. Patients compare the money.
+- **Each hospital's mix** of patients follows from how much of its work is for people who do not stay overnight. Its report shows
+  nothing else about them.
+- **Patients who move** take their care along, also in the hospitals' books. Doctors' offices and ambulances are treated as under the
+  rule for emergencies.
+- **Left out:** distances inside an area, surgery centers, and the reason why a hospital is cheap or expensive today.
 
 ## States with and without permits
 
@@ -623,12 +755,63 @@ values drawn from their ranges. The report shows the 10th to 90th percentile.
 
 What stays unexplained is shown as its own line.
 
+**Public prices abroad.** How far Medicare's prices are above those abroad depends on the care, so there are five numbers.
+
+| Care                              | Price abroad where Medicare pays 1 |        Range | Where it comes from                                                     |
+| --------------------------------- | ---------------------------------: | -----------: | ----------------------------------------------------------------------- |
+| Hospital stay                     |                               0.66 | 0.50 to 0.80 | The middle of 28 kinds of stays [in Germany](#the-same-care-in-germany) |
+| Operation without a night         |                               0.70 | 0.50 to 0.95 | Between two ways to count in Germany, 0.66 and 0.74                     |
+| Scan, test or visit in a hospital |                               0.65 | 0.35 to 0.95 | Between Germany (0.4) and the Netherlands (0.8 to 1.0)                  |
+| Emergency visit                   |                               0.45 | 0.15 to 0.85 | The average of Germany, the Netherlands, France and Australia           |
+| Doctor's own fee                  |                               0.60 | 0.50 to 0.75 | Studies of doctors' fees. Germany comes to 0.59                         |
+
+Which price a patient's care gets is decided by the kind of care. Drugs given in a hospital or clinic follow the prices of
+drugs instead.
+
 The countries are Australia, Austria, Belgium, Canada, France, Germany, Japan, the Netherlands, Sweden,
 Switzerland and the United Kingdom.
 
+## The same care in Germany
+
+`germany.ts` lays what Medicare pays beside what German health plans pay for the same care in 2023. It does not affect
+the picture of today. It is the ground for the [prices abroad](#why-the-us-pays-more) used above. The results are in
+[FINDINGS.md](../FINDINGS.md#the-same-care-in-germany), all prices in
+[REPORT.md](../results/REPORT.md#the-same-hospital-stay-in-the-united-states-and-in-germany), and `npm run sim --
+germany` prints them.
+
+- **Dollars.** A euro counts for what it buys a household: €0.694 buys as much as $1. By all goods of the economy it is
+  €0.726, and at the bank €0.925.
+- **A stay in the US** is the average that Medicare paid hospitals for each of its groups of patients, plus 13% for the
+  doctors of an operation and 10% for those of an illness, who bill on their own.
+- **A stay in Germany** is a weight for the group times a base rate, plus the days times what nursing costs in that
+  group, plus €233 for the building, which the states pay. Doctors are included. The base rate is the one for the whole
+  country, and each state's own may differ a little.
+- **Matching.** Medicare has up to three levels for how sick a patient is, and Germany has its own. The mildest is
+  matched with the mildest and the sickest with the sickest. Where several German groups fit, their average counts. The
+  American number of patients at each level is used for both countries. No study says how well the two scales fit each
+  other.
+- **The middle** of all 28 kinds counts, not the average weighted by patients. Medicare's patients are old and often in
+  the hospital for an illness. The gap is about everybody.
+- **Care without a night** is compared the way patients usually get it in Germany. That is often a stay, or a visit to
+  an office. Items come from the list of doctors' fees, with its points of October 2026 at the value of 2023. The 30
+  services are weighted by what Medicare spends on them. They are two thirds of it, drugs aside.
+- **An average stay, line by line.** American hospitals report their payroll in one sum, and the wage survey says how it
+  is split. The German split is that of 2021, the last one printed, moved to what a stay cost in 2023.
+- **Hours of work** are [counted as before](#what-care-is-made-of) in the US. In Germany they are the full-time workers
+  of all hospitals, less the part for patients who go home the same day, at 2,035 paid hours a year each.
+- **More people or more pay.** The difference in the number of workers for a stay, doctors aside and at the average pay
+  of both countries, is what counts as more people. It compares the average worker, not the same job.
+- **Spending per person** sorts the American bills and the German accounts into the same seven kinds of care. The way
+  from one to the other has three steps: private plans pay Medicare's price, Medicare pays Germany's price, and people
+  get the German amount of care. Only care in hospitals and doctors' offices is taken apart this way.
+
+**Tests.** `test/germany.test.ts` holds prices that were put together here against prices that others found, such as the
+one of a new knee in an international survey. It also checks that the kinds of care add up to the published totals of
+both countries, and that the numbers in the table above follow from the comparison.
+
 ## The simulated 1999
 
-1999 is a second country, built by the same code. `params/1999.json` lists 125 inputs that were different
+1999 is a second country, built by the same code. `params/1999.json` lists 128 inputs that were different
 then: ages, coverage, wages, prices, amounts of care, hospital payments and plan designs, in dollars of
 that year. It has 279,000 people, each standing for 1,000, and its bills are matched to the national
 accounts of 1999.
@@ -825,50 +1008,53 @@ all spending, that nobody saves more than there is, and that every dollar saved 
 
 Each lever changes one or more rules in `policy.ts`, and the whole year runs again.
 
-| Lever                                                                             | What changes in the model                                                                                                                                    | What is not counted                                                        |
-| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
-| Hospital price cap (2 × or 1.5 ×)                                                 | No private price above the cap                                                                                                                               | Hospitals raising prices that sit below the cap                            |
-| Out-of-network cap                                                                | Prices above the cap move 90% of the way to it                                                                                                               | The same                                                                   |
-| Usual price without a contract                                                    | Prices above the state's average move 90% of the way to it                                                                                                   | Cheaper hospitals raising their prices                                     |
-| No official prices                                                                | Medicare pays hospitals and doctors the average private price of each service                                                                                | Private prices moving once Medicare's are gone                             |
-| Cap on doctor fees                                                                | No private fee above the cap                                                                                                                                 | Doctors seeing fewer or more patients                                      |
-| Same rate for every payer                                                         | One hospital price that keeps total hospital revenue                                                                                                         | Hospitals treating Medicaid patients more willingly                        |
-| Same price in a clinic or an office                                               | Eligible hospital outpatient care is paid the office price                                                                                                   | Hospitals closing clinics                                                  |
-| Break up hospital systems                                                         | No system bargains with more than 30% of its market                                                                                                          | Mergers it would prevent                                                   |
-| No contracts that tie insurers' hands                                             | Private prices fall by a quarter of what the White House expects                                                                                             | Mergers and other ways around it                                           |
-| Insurers as careful for employers                                                 | Plans that employers fund themselves no longer pay 8% more than other private plans at the same hospital                                                     | What insurers would charge for it                                          |
-| Publish every price                                                               | Buyers' dependence falls 0.8%, as CBO expects                                                                                                                | Hospitals learning what rivals charge                                      |
-| Patients shop                                                                     | Private prices of scans, lab tests, day surgery and procedures fall 15%                                                                                      | Hospitals raising other prices, bills for patients                         |
-| Measured doctor fees                                                              | On Medicare's list visits gain 10%. The rest loses 9% so the total stays the same                                                                            | More doctors choosing primary care                                         |
-| Cut fees that are too high                                                        | On Medicare's list procedures, scans and tests lose 10%                                                                                                      | Doctors turning Medicare patients away                                     |
-| No official doctor fees                                                           | Medicare pays doctors the average private price of each service                                                                                              | Private prices moving once Medicare's list is gone                         |
-| 10% more clinicians                                                               | Private doctor fees fall 5%, a guess                                                                                                                         | Extra visits, shorter waits                                                |
-| Quick clinics                                                                     | Visits for simple problems move to clinics that are a third cheaper, and 58% of the clinics' visits are extra                                                | Doctors filling the time they gain                                         |
-| Wider roles for nurses and pharmacists                                            | A quarter of visits to doctors are paid 85% of the fee                                                                                                       | The same, and whether enough nurses can be found                           |
-| Simple care at cost                                                               | Nobody pays more for the simple part of care than it has to cost                                                                                             | How to get there, hospitals raising other prices                           |
-| Brand-drug prices                                                                 | Net prices move to, or halfway to, those abroad                                                                                                              | Fewer new drugs, higher prices abroad                                      |
-| Medicare negotiates brand drugs                                                   | Medicare pays 40% less for brands                                                                                                                            | Higher prices for private plans                                            |
-| One set of billing rules                                                          | A quarter of provider billing work disappears, and a quarter of what that saves reaches payers                                                               | The cost of changing over                                                  |
-| Software writes the notes                                                         | Doctors need 2.8% and nurses 2.5% less time for the same care, and a quarter of what that saves reaches payers                                               | More visits in the time it frees, which is what happened in the study      |
-| Shorter records, leaner offices, fuller hospitals, focused surgery, better buying | [Providers need less](#what-care-is-made-of) for the same care. The same quarter reaches payers                                                              | The change itself, longer trips, fewer hospitals to choose from            |
-| The same care with less, all at once                                              | All of them except the software                                                                                                                              | The same                                                                   |
-| No extra Medicare Advantage payments                                              | Plans absorb part of the cut and members pay the rest                                                                                                        | Members moving back to traditional Medicare                                |
-| Higher deductibles                                                                | Employer deductibles rise by half                                                                                                                            | Harm from skipped care                                                     |
-| Limit the tax break                                                               | Employer deductibles rise by about a third                                                                                                                   | The extra tax revenue                                                      |
-| Yearly limit that follows income                                                  | Families with a private plan pay at most 7.5% of their income a year                                                                                         | What it costs to check incomes                                             |
-| Half of every bill                                                                | The same, and patients pay half of every bill until then. Below 1.5 times the poverty line they pay nothing                                                  | Harm from skipped care                                                     |
-| Less low-value care                                                               | A quarter of care judged of little value stops                                                                                                               | Which care that is, in practice                                            |
-| Less chronic disease                                                              | A fifth fewer people have obesity, diabetes, high blood pressure or heart disease                                                                            | The cost of getting there, longer lives                                    |
-| Malpractice reform                                                                | 0.5% less hospital and doctor care, lower liability costs                                                                                                    | Effects on safety                                                          |
-| Cover the uninsured                                                               | A private plan with low cost sharing, paid for by taxes                                                                                                      | People switching from employer plans                                       |
-| Medicaid pays Medicare rates                                                      | Doctors get Medicare's price for Medicaid patients                                                                                                           | Better access for them, and less for others                                |
-| Insurance for big bills only                                                      | [One plan](#one-year) for everybody with private insurance or none                                                                                           | Harm from skipped care, extra insurance for small bills, the change itself |
-| Every repair to the market                                                        | Thirteen of the rows above at once: none of them sets a price by law                                                                                         | Easier entry for new hospitals, shorter patents                            |
-| Every way to say no                                                               | Broken-up systems, free contracts, public prices, careful insurers, patients who shop, the limit of 7.5% and the usual price without a contract, all at once | The same                                                                   |
-| Big bills only, with every repair                                                 | The plan for big bills, every repair except the limited tax break, which would have nothing left to limit, and the usual price without a contract            | The same, and extra insurance                                              |
-| The same care with less, repaired market                                          | Every repair except the billing rules, and 74% of what providers save reaches payers, Medicare and Medicaid included                                         | The same, and how to get there                                             |
-| A perfect market                                                                  | Private plans pay hospitals at most their average cost (1.13 × Medicare) and doctors at most Medicare's price                                                | How to get there, costs that would fall further                            |
-| One public plan                                                                   | Everyone pays the same prices, and patients pay 5% of each bill                                                                                              | How taxes would be designed, the transition                                |
+| Lever                                                                             | What changes in the model                                                                                                                                                                          | What is not counted                                                                                                                                                         |
+| --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cap on hospital prices (2 or 1.5 times Medicare's)                                | No private price above the cap                                                                                                                                                                     | Hospitals raising prices that sit below the cap                                                                                                                             |
+| Cap for a hospital without a contract                                             | Prices above the cap move 90% of the way to it                                                                                                                                                     | The same                                                                                                                                                                    |
+| Usual price for a hospital without a contract                                     | Prices above the state's average move 90% of the way to it                                                                                                                                         | Cheaper hospitals raising their prices                                                                                                                                      |
+| No official prices                                                                | Medicare pays hospitals and doctors the average private price of each service                                                                                                                      | Private prices moving once Medicare's are gone                                                                                                                              |
+| Cap on doctor fees                                                                | No private fee above the cap                                                                                                                                                                       | Doctors seeing fewer or more patients                                                                                                                                       |
+| Same hospital price for every payer                                               | One hospital price that keeps total hospital revenue                                                                                                                                               | Hospitals treating Medicaid patients more willingly                                                                                                                         |
+| Same price in a clinic or an office                                               | Eligible hospital outpatient care is paid the office price                                                                                                                                         | Hospitals closing clinics                                                                                                                                                   |
+| Break up hospital systems                                                         | No system bargains with more than 30% of its market                                                                                                                                                | Mergers it would prevent                                                                                                                                                    |
+| Ban contracts that keep insurers from saying no                                   | Private prices fall by a quarter of what the White House expects                                                                                                                                   | Mergers and other ways around it                                                                                                                                            |
+| Insurers as careful for employers                                                 | Plans that employers fund themselves no longer pay 8% more than other private plans at the same hospital                                                                                           | What insurers would charge for it                                                                                                                                           |
+| Workers choose their own insurer                                                  | Prices in employer plans go 70% of the way to those in plans that people buy for themselves, the 8% goes as well, and the plans cost more to run                                                   | Fewer hospitals and doctors to choose from, what a free choice is worth                                                                                                     |
+| Make every price public                                                           | Buyers' dependence falls 0.8%, as CBO expects                                                                                                                                                      | Hospitals learning what rivals charge                                                                                                                                       |
+| Patients shop                                                                     | Private prices of scans, lab tests, day surgery and procedures fall 15%                                                                                                                            | Hospitals raising other prices, bills for patients                                                                                                                          |
+| Measured doctor fees                                                              | On Medicare's list visits gain 10%. The rest loses 9% so the total stays the same                                                                                                                  | More doctors choosing primary care                                                                                                                                          |
+| Cut fees that are too high                                                        | On Medicare's list procedures, scans and tests lose 10%                                                                                                                                            | Doctors turning Medicare patients away                                                                                                                                      |
+| No official doctor fees                                                           | Medicare pays doctors the average private price of each service                                                                                                                                    | Private prices moving once Medicare's list is gone                                                                                                                          |
+| 10% more doctors and nurse practitioners                                          | Private doctor fees fall 5%, a guess                                                                                                                                                               | Extra visits, shorter waits                                                                                                                                                 |
+| Quick clinics                                                                     | Visits for simple problems move to clinics that are a third cheaper, and 58% of the clinics' visits are extra                                                                                      | Doctors filling the time they gain                                                                                                                                          |
+| Wider roles for nurses and pharmacists                                            | A quarter of visits to doctors are paid 85% of the fee                                                                                                                                             | The same, and whether enough nurses can be found                                                                                                                            |
+| Simple care at cost                                                               | Nobody pays more for the simple part of care than it has to cost                                                                                                                                   | How to get there, hospitals raising other prices                                                                                                                            |
+| Brand-name drug prices                                                            | Net prices move to, or halfway to, those abroad                                                                                                                                                    | Fewer new drugs, higher prices abroad                                                                                                                                       |
+| Medicare bargains for all brand-name drugs                                        | Medicare pays 40% less for them                                                                                                                                                                    | Higher prices for private plans                                                                                                                                             |
+| One set of billing rules                                                          | A quarter of provider billing work disappears, and a quarter of what that saves reaches payers                                                                                                     | The cost of changing over                                                                                                                                                   |
+| Software writes the notes                                                         | Doctors need 2.8% and nurses 2.5% less time for the same care, and a quarter of what that saves reaches payers                                                                                     | More visits in the time it frees, which is what happened in the study                                                                                                       |
+| Shorter records, leaner offices, fuller hospitals, focused surgery, better buying | [Providers need less](#what-care-is-made-of) for the same care. The same quarter reaches payers                                                                                                    | The change itself, longer trips, fewer hospitals to choose from                                                                                                             |
+| The same care with less, all at once                                              | All of them except the software                                                                                                                                                                    | The same                                                                                                                                                                    |
+| No extra payments to private Medicare plans                                       | Plans absorb part of the cut and members pay the rest                                                                                                                                              | Members moving back to traditional Medicare                                                                                                                                 |
+| Higher deductibles                                                                | Employer deductibles rise by half                                                                                                                                                                  | Harm from skipped care                                                                                                                                                      |
+| Limit the tax break                                                               | Employer deductibles rise by about a third                                                                                                                                                         | The extra tax revenue                                                                                                                                                       |
+| Yearly limit that follows income                                                  | Families with a private plan pay at most 7.5% of their income a year                                                                                                                               | What it costs to check incomes                                                                                                                                              |
+| Half of every bill                                                                | The same, and patients pay half of every bill until then. Below 1.5 times the poverty line they pay nothing                                                                                        | Harm from skipped care                                                                                                                                                      |
+| Less low-value care                                                               | A quarter of care judged of little value stops                                                                                                                                                     | Which care that is, in practice                                                                                                                                             |
+| Less chronic disease                                                              | A fifth fewer people have obesity, diabetes, high blood pressure or heart disease                                                                                                                  | The cost of getting there, longer lives                                                                                                                                     |
+| Limit what courts award for malpractice                                           | 0.5% less hospital and doctor care, lower liability costs                                                                                                                                          | Effects on safety                                                                                                                                                           |
+| Cover the uninsured                                                               | A private plan with low cost sharing, paid for by taxes                                                                                                                                            | People switching from employer plans                                                                                                                                        |
+| No insurance through a job                                                        | [Everybody with private insurance or none](#insurance-without-employers) has to buy a plan on an exchange. Employers pay out what insurance costs them                                             | State income tax on the raises, higher pensions later, people who ignore the duty to buy, what a free choice is worth                                                       |
+| Medicaid pays doctors what Medicare pays                                          | Doctors get Medicare's price for Medicaid patients                                                                                                                                                 | Better access for them, and less for others                                                                                                                                 |
+| Insurance for big bills only                                                      | [One plan](#one-year) for everybody with private insurance or none                                                                                                                                 | Harm from skipped care, extra insurance for small bills, the change itself                                                                                                  |
+| Every repair to the market                                                        | Fourteen of the rows above at once: none of them sets a price by law                                                                                                                               | Easier entry for new hospitals, shorter patents                                                                                                                             |
+| Every way to say no                                                               | Broken-up systems, free contracts, public prices, careful insurers, workers who choose their insurer, patients who shop, the limit of 7.5% and the usual price without a contract, all at once     | The same                                                                                                                                                                    |
+| An open market                                                                    | [No contracts](#no-contracts-between-insurers-and-hospitals), and everybody with private insurance or none buys a plan on one exchange that costs as little to run as the plans of federal workers | Patients who go to more expensive hospitals if plans pay every bill, the time it takes to compare prices, what a free choice of doctors is worth, savings on contract talks |
+| Big bills only, with every repair                                                 | The plan for big bills, every repair except the limited tax break, which would have nothing left to limit, and the usual price without a contract                                                  | The same, and extra insurance                                                                                                                                               |
+| The same care with less, repaired market                                          | Every repair except the billing rules, and 74% of what providers save reaches payers, Medicare and Medicaid included                                                                               | The same, and how to get there                                                                                                                                              |
+| A perfect market                                                                  | Private plans pay hospitals at most their average cost (1.13 × Medicare) and doctors at most Medicare's price                                                                                      | How to get there, costs that would fall further                                                                                                                             |
+| One public plan                                                                   | Everyone pays the same prices, and patients pay 5% of each bill                                                                                                                                    | How taxes would be designed, the transition                                                                                                                                 |
 
 **How much care people get.** Every lever reports this in two numbers, with all care added up at Medicare's prices:
 
@@ -893,11 +1079,19 @@ The range runs from doctors making up 30% of a cut with more care to 1.5% less c
 **Shopping.** The 15% is set so that private plans save close to 5% of what they pay for care, the
 published estimate for paying one set price wherever care can be planned.
 
-**The market.** The thirteen repairs are: break up hospital systems, free contracts, publish every price, careful
-insurers, patients who shop, 10% more clinicians, measured doctor fees, quick clinics, wider roles, one set of billing
-rules, no extra Medicare Advantage payments, a limited tax break and malpractice reform. Together they save about as
-much as one by one. The 8% comes from claims in Massachusetts
+**The market.** The fourteen repairs are: break up hospital systems, free contracts, public prices, careful insurers,
+workers who choose their insurer, patients who shop, 10% more doctors and nurse practitioners, measured doctor fees, quick clinics, wider roles, one set of
+billing rules, no extra payments to private Medicare plans, a limited tax break and limits on what courts award for
+malpractice. Together they save a little less than one by one, because careful insurers and workers who choose both take away
+the same 8%. It comes from claims in Massachusetts
 ([Craig et al.](https://sites.bu.edu/tpri/2022/04/26/how-important-is-price-variation-between-health-insurers/)).
+
+**Workers who choose.** At eight hospitals the same insurer paid 11% less for plans that people buy than for its employer
+plans. That alone is 0.4 of the gap for care without a night and 0.85 for stays. The rest of the gap comes from cheaper
+insurers and from leaving hospitals out, which workers may accept less often. So 70% of the gap is a judgement. What the plans
+cost to run is what insurers kept of plans that people bought in 2024
+([KFF](https://www.kff.org/medicare/health-insurer-financial-performance/)). The repair and the plan for big bills work
+together: people who pick the insurer of that plan bring its prices down the same way.
 In the perfect market hospitals still lose money on Medicare patients, and their costs fall only as far as under
 other cuts.
 
@@ -918,9 +1112,9 @@ operations (range 0.6 to 1.3 times the shares).
 The public plan pays hospitals their average cost (1.13 × Medicare) and doctors 1.07 × Medicare. Brand
 drugs cost 38% less than private plans pay today, overhead is 2.5% of claims, and care can grow by at most
 6%. The moderate package combines the 2 × cap, the same price in clinics and offices, one set of billing
-rules, brand prices halfway, no extra Medicare Advantage payments and less low-value care. The strong
-package uses the 1.5 × cap, a 1.1 × cap on doctor fees and brand prices at the level abroad, and covers
-the uninsured.
+rules, brand-name drug prices halfway, no extra payments to private Medicare plans and less low-value care. The
+strong package uses the 1.5 × cap, a 1.1 × cap on doctor fees and brand-name drug prices at the level abroad, and
+covers the uninsured.
 
 A study finds that raising Medicaid's fees does improve access, partly at the expense of privately
 insured patients ([Alexander and Schnell](https://www.nber.org/papers/w26095)).
@@ -934,10 +1128,10 @@ and high end.
   more they pay doctors, how strongly patients respond to price, how fast they cut back once they pay most of
   the bill, how much market share raises prices, and how much more hospitals get when the employer pays the
   bills.
-- Forty-one others matter only once a lever is pulled.
+- Forty-seven others matter only once a lever is pulled.
 - Two more runs with other random people show the effect of chance.
-- **Every repair to the market at once** rests on many numbers, and so do every way to say no and the repairs
-  together with insurance for big bills only or with the same care with less. Moving one at a time would say too little. Two more runs set all
+- **Every repair to the market at once** rests on many numbers, and so do every way to say no, the open market, and the
+  repairs together with insurance for big bills only or with the same care with less. Moving one at a time would say too little. Two more runs set all
   of them to the end where the repairs save least, and to the end where they save most. Two numbers stay in the
   middle: how far visits are underpaid, and how closely private fees follow Medicare's. They decide who gets a
   doctor's dollar more than how many dollars there are, and their extremes multiply.
@@ -981,7 +1175,7 @@ insurers or services inside.
 
 **Known misses**
 
-- Claims-based prices and visits explain only 70% of what private insurers paid doctors.
+- Claims-based prices and visits explain only 66% of what private insurers paid doctors.
 - Private hospital prices are 2.2 to 2.5 times Medicare in claims data but about 1.7 in the hospital
   association's survey, which unpaid bills pull down. Hospitals' yearly reports allow 1.8 to 2.6. The model uses
   2.21. Savings from every price lever grow and shrink with this number.
@@ -989,10 +1183,10 @@ insurers or services inside.
   numbers give 2% here. If RAND is right, the harm from mergers may be understated.
 - MedPAC finds that hospitals under financial pressure hold their costs down and lose less on Medicare
   patients. Here a low surplus means high costs, so they lose more.
-- Uninsured people leave less unpaid care behind than hospitals report.
-- More members of job plans pay $1,000 or more a year themselves (32%) than claims show (26%).
+- More members of employer plans pay $1,000 or more a year themselves (32%) than claims show (26%), and more pay over $2,400
+  (15% against 12%).
 - In Oregon's lottery, hospital stays grew more and spending grew less than the model expects.
-- Patients pay hospitals $83 billion in the model and $37 billion in the national accounts, which count
+- Patients pay hospitals $84 billion in the model and $37 billion in the national accounts, which count
   these payments differently. The difference is scaled away.
 - More people have ten or more doctor visits than surveys show.
 - Traditional Medicare pays doctors about a third more for services on its list than MedPAC counts,
@@ -1007,14 +1201,16 @@ insurers or services inside.
 - Tax rates by income: federal from CBO's tables, state from ITEP's
 - The cost of marketplace credits (CBO)
 - Billing work as a share of provider revenue (Jiwani et al.)
-- The correction for rebates in RAND's drug price comparison
 - The effect of malpractice reform (CBO, 2009)
 - MedPAC's estimate for paying clinics and offices the same
 - Premiums that governments pay as employers, used only in checks
 
 **Judgement rather than data**
 
-- Prices, pay and use abroad rest on a few published comparisons, blended by judgement.
+- Pay and use abroad rest on a few published comparisons, blended by judgement. Prices abroad rest on Germany, with a few from the
+  Netherlands, France and Australia. Nothing as detailed was found for the other seven countries.
+- So is which American patients are as sick as which German ones. Depending on it, a German stay costs between 0.47 and 0.76 of
+  what Medicare pays.
 - How much care each hospital gives rests on five estimates (see
   [above](#how-much-care-a-hospital-gives)).
 - How far a price from claims can be trusted, and what a small sample is.
@@ -1025,6 +1221,10 @@ insurers or services inside.
 - So is when an owner is too large to refuse, and how many stays are emergencies.
 - So is how far prices fall when patients keep more of a saving, and which official estimate of free contracts to
   believe.
+- So is how far prices fall when workers pick their own insurer, and that they would put up with plans that leave hospitals
+  out. An exchange for everybody rests on the same numbers, and on employers paying out all of the money.
+- So is what visits and births would cost if insurers had no contracts, how far cheap hospitals would go up to a limit for
+  emergencies, and that doctors would ask for as much more as hospitals if plans paid every bill.
 - So are the overhead of one plan for big bills, the billing work it saves, and how patients act who pay more than the RAND
   experiment tested.
 - How much of a saving in billing reaches payers is read off what came back of extra costs, one hospital at a
@@ -1033,6 +1233,7 @@ insurers or services inside.
   service is simple.
 - So are the working day of therapists, technicians and dentists, the time a dialysis session takes, and the
   cost of a bed on a ward.
+- One Australian price and the material of a German cataract operation were read in search results only, not at the source.
 - Medicare's lists of minutes, staff and machines rest on surveys among doctors, not on measurements. Where nobody timed the
   work, they are the only source.
 - How much less hospitals and doctors would do for less pay is a judgement between studies that disagree.
@@ -1041,7 +1242,7 @@ insurers or services inside.
 - The split of the rise since 1999 knows two illnesses that became more common, obesity and diabetes. Where others became
   rarer, that shows up as less care for the same person.
 - The four ways back add up what studies found one change at a time. Nobody has seen them together.
-- 73 of the 125 inputs for 1999 are estimates, and half of those rest on judgement: drugs by class,
+- 73 of the 128 inputs for 1999 are estimates, and half of those rest on judgement: drugs by class,
   copays, plans that people bought themselves, and prices of therapy, infusions and home health. They
   decide who used what at which price. The totals come from the accounts.
 
@@ -1069,7 +1270,7 @@ insurers or services inside.
 
 ```bash
 npm run sim -- validate --agents 50000   # a quick look, a few seconds
-npm run sim -- all                       # everything, about two minutes
+npm run sim -- all                       # everything, about four minutes
 npm test                                 # includes the simulator's own tests
 npm run sim:check                        # types
 ```
@@ -1083,6 +1284,12 @@ npm run sim:check                        # types
   uncertain number, add that to `src/sensitivity.ts`.
 - **A check:** put the published value in `params/evidence.json` and compare it in `src/validate.ts`.
   Label it honestly as held out, trial or tuned.
+- **The page:** `explorer/index.html` holds the text and `explorer/chapters.js` the way around it. Each chapter is an
+  `article` with a title, a short answer (`class="answer"`) and sections with an `id`. The contents, the short answers on
+  the first page and the links at the end of a chapter are made from these. A new chapter also needs a link in `#bar`.
+  Numbers come from the results: write `<span data-n="name"></span>` and give `name` its value in `explorer/sections.js`.
+  A word that readers may not know becomes a `class="term"` button, with its explanation in the list of words in the last
+  chapter. The tests fail for a link, a number or a word that leads nowhere.
 - **Another year:** add it to `YEARS` in `scripts/derive-nhe.ts` for the accounts, then list the inputs
   that were different, as `params/1999.json` does.
 

@@ -118,17 +118,18 @@
       "c": "estimate"
     },
     "fullyInsuredLoad": {
-      "v": 0.135,
+      "v": 0.143,
       "u": "overhead and profit as a share of premium, insured employers",
-      "s": "model",
-      "c": "estimate",
-      "n": "Federal rules cap this at 15% (large group) and 20% (small group)."
+      "s": "naic-23",
+      "c": "reported",
+      "n": "Premiums of $221.8 billion and claims of $190.1 billion in 2023. Federal rules cap this at 15% (large employers) and 20% (small ones), after taxes and what is spent on better care."
     },
     "nongroupLoad": {
-      "v": 0.15,
-      "u": "overhead and profit as a share of premium, individual market",
-      "s": "model",
-      "c": "estimate"
+      "v": 0.183,
+      "u": "overhead and profit as a share of premium, plans that people buy for themselves",
+      "s": "naic-23",
+      "c": "reported",
+      "n": "Premiums of $104.0 billion and claims of $85.0 billion in 2023, a good year for insurers. It was 16% in 2022. Federal rules cap it at 20%."
     },
     "supplementLoad": {
       "v": 0.2,
@@ -161,13 +162,13 @@
       "c": "estimate"
     },
     "overheadFollowsClaims": {
-      "v": 0.4,
-      "lo": 0.15,
-      "hi": 1.0,
-      "u": "share of insurer overhead that moves with the dollar value of claims; the rest is per member",
-      "s": "model",
-      "c": "assumption",
-      "n": "Profit, premium taxes and commissions follow premiums. Claims handling, enrolment and customer service follow head count."
+      "v": 1.0,
+      "lo": 0.65,
+      "hi": 1.2,
+      "u": "change in what insurers keep, in percent, when the bills they pay change by 1%",
+      "s": "nhe",
+      "c": "calibrated",
+      "n": "Private insurers kept between 8% and 14% of premiums in every year since 1960. After inflation the bills per person grew 15 times and what insurers keep 12 times. From 1970, 1980 or 1990 on, both grew at nearly the same pace (0.97 to 1.15). The range covers shorter spans: 0.66 since 2010 and 1.22 since 1999. Nobody has seen what happens when the bills fall by a lot."
     },
     "profitShareOfLoad": {
       "v": { "private": 0.134, "medicare": 0.084, "medicaid": 0.184 },
@@ -185,6 +186,13 @@
   },
 
   "employer": {
+    "familyPlan": {
+      "v": 2.84,
+      "u": "what a family plan costs an employer and its worker together if one for a single person costs 1",
+      "s": "kff-ehbs",
+      "c": "reported",
+      "n": "$23,968 and $8,435 in 2023."
+    },
     "singleShare": {
       "v": 0.17,
       "u": "worker's share of a single premium",
@@ -230,9 +238,27 @@
     "marketplaceCredits": {
       "v": 80000,
       "u": "$ millions of federal premium credits for self-bought plans, 2023",
-      "s": "model",
+      "s": "treasury-esi",
       "c": "estimate",
-      "n": "From memory of CBO baseline projections."
+      "n": "The Treasury counted $68.9 billion for 13.4 million members in 2022. Raised here for more members and higher premiums."
+    },
+    "creditsByIncome": {
+      "v": [6420, 5770, 4610, 3220, 2560, 2060, 1650, 730],
+      "u": "$ of federal premium credits per member of a marketplace plan, 2022: income under 2 times the poverty line, 2 to 3, 3 to 4, 4 to 5, 5 to 6, 6 to 7, 7 to 8, and over 8",
+      "s": "treasury-esi",
+      "c": "reported",
+      "n": "Until 2025 there was no upper limit of income. Since 2026 there is one again, at 4 times the poverty line."
+    },
+    "taxBreak": {
+      "v": {
+        "perPerson": [1650, 1730, 1890, 2230, 2400, 2530, 2590, 2580],
+        "total": 320930,
+        "since": 1.067
+      },
+      "u": "what it was worth in 2022 that employer insurance is not taxed as pay: $ per person with such a plan, in the same groups of income; $ millions for all; and by how much premiums rose until 2023",
+      "s": "treasury-esi",
+      "c": "reported",
+      "n": "Income tax of $199.6 billion and payroll tax of $121.3 billion, federal only. Premiums for medical care only. The rise is that of a family plan in KFF's surveys, from $22,463 to $23,968."
     },
     "otherPrograms": {
       "v": { "federal": 0.18, "state": 0.34, "private": 0.48 },

@@ -17,7 +17,7 @@ import {
 import { raw } from './load.ts';
 import type { Params } from './params.ts';
 import { combine, type Policy, TODAY } from './policy.ts';
-import { buildPrices } from './prices.ts';
+import { pricesFor } from './prices.ts';
 import {
   amountsOfCare,
   INCOME_BANDS,
@@ -73,15 +73,6 @@ export function openStudy(
   const flows = buildFlows(base, base.outcome, base.accounts, labor);
   return { base, hospitals, flows, labor };
 }
-
-const pricesFor = (world: World, policy: Policy): ReturnType<typeof buildPrices> =>
-  buildPrices(
-    world.params.markets,
-    world.map,
-    policy,
-    1 - world.params.finance.hospital.medicareMargin,
-    world.seed,
-  );
 
 /** The hospital price that, paid by everyone, leaves total hospital revenue unchanged. */
 export function neutralHospitalPrice(study: Study): number {
@@ -153,6 +144,13 @@ export const BIG_BILLS = 'big-bills';
 export const BIG_MARKET = 'big-bills-market';
 /** The same care with less, in a market with every repair. */
 export const LEAN_MARKET = 'lean-market';
+/** No insurance through a job. Everybody without a public program buys a plan on an exchange. */
+export const EXCHANGE = 'exchange';
+
+/** That, and no contracts between insurers and hospitals either. Patients go where they like. */
+export const OPEN_MARKET = 'open-market';
+/** No contracts either, but each hospital names one price for all its private patients. */
+export const ONE_PRICE = 'one-price';
 
 /** Every lever for this country. */
 export const leversOf = (study: Study): Lever[] =>
@@ -171,7 +169,7 @@ export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever
 
   const cap200: Policy = {
     id: 'cap200',
-    label: 'Cap private hospital prices at 2 x Medicare',
+    label: 'Cap private hospital prices at twice Medicare\u2019s',
     hospitalCap: 2,
   };
   const siteNeutral: Policy = {
@@ -186,12 +184,12 @@ export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever
   };
   const brandHalf: Policy = {
     id: 'brand-halfway',
-    label: 'Brand-drug prices halfway to other countries',
+    label: 'Brand-name drug prices halfway to other countries',
     brandPrice: { factor: (1 + brandToPeers) / 2, payers: 'all' },
   };
   const advantage: Policy = {
     id: 'ma-parity',
-    label: 'End extra payments to Medicare Advantage plans',
+    label: 'End extra payments to private Medicare plans',
     medicareAdvantageParity: true,
   };
   const lowValue: Policy = {
@@ -201,7 +199,7 @@ export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever
   };
   const cap150: Policy = {
     id: 'cap150',
-    label: 'Cap private hospital prices at 1.5 x Medicare',
+    label: 'Cap private hospital prices at 1.5 times Medicare\u2019s',
     hospitalCap: 1.5,
   };
 
@@ -233,13 +231,18 @@ export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever
   };
   const transparency: Policy = {
     id: 'transparency',
-    label: 'Full price transparency',
+    label: 'Make every price public',
     buyerDependence: L.transparency,
   };
   const careful: Policy = {
     id: 'careful-insurers',
     label: 'Insurers spend employers\u2019 money as carefully as their own',
     carefulInsurers: true,
+  };
+  const choice: Policy = {
+    id: 'workers-choose',
+    label: 'Workers choose their own insurer, with their employer\u2019s money',
+    workersChoose: L.workersChoose,
   };
   const shopping: Policy = {
     id: 'shop-around',
@@ -248,12 +251,12 @@ export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever
   };
   const moreDoctors: Policy = {
     id: 'more-doctors',
-    label: '10% more clinicians',
+    label: '10% more doctors and nurse practitioners',
     physicianPriceFactor: L.moreDoctors,
   };
   const measured: Policy = {
     id: 'fees-measured',
-    label: 'Set doctor fees by measured time, without the AMA committee',
+    label: 'Set doctor fees by measured time, without the AMA\u2019s committee',
     doctorFees: feesTilted(P, L.visitsUnderpaid),
   };
   const clinics: Policy = {
@@ -273,7 +276,7 @@ export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever
   };
   const malpractice: Policy = {
     id: 'malpractice',
-    label: 'Malpractice reform',
+    label: 'Limit what courts award for malpractice',
     malpracticeReform: true,
   };
   const repairs = [
@@ -281,6 +284,7 @@ export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever
     openContracts,
     transparency,
     careful,
+    choice,
     shopping,
     moreDoctors,
     measured,
@@ -314,29 +318,34 @@ export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever
       cap200,
       'No private plan may pay a hospital more than twice what Medicare pays for the same service.',
     ),
-    make('prices', 'model', cap150, 'The same limit, set at one and a half times Medicare.'),
+    make(
+      'prices',
+      'model',
+      cap150,
+      'No private plan may pay a hospital more than one and a half times what Medicare pays for the same service.',
+    ),
     make(
       'prices',
       'model',
       {
         id: 'oon-cap',
-        label: 'Cap out-of-network hospital prices at 2 x Medicare',
+        label: 'A hospital without a contract gets at most twice Medicare\u2019s price',
         outOfNetworkCap: 2,
       },
-      'Hospitals stay free to negotiate, but a hospital that refuses a contract can collect only twice Medicare.',
+      'Hospitals stay free to bargain. But if a hospital and an insurer cannot agree, the hospital can collect only twice what Medicare pays.',
     ),
     make(
       'prices',
       'model',
       usualPrice,
-      'The same rule without Medicare\u2019s prices. If a hospital and an insurer cannot agree, the hospital collects what private plans in its state pay on average today.',
+      'If a hospital and an insurer cannot agree, the hospital collects what private plans in its state pay on average today. Medicare\u2019s prices play no part.',
     ),
     make(
       'prices',
       'model',
       {
         id: 'all-payer',
-        label: 'Every payer pays hospitals the same rate',
+        label: 'Every payer pays hospitals the same price',
         uniformHospitalPrice: neutralPrice,
       },
       'One hospital price for Medicare, Medicaid and private plans, set so hospitals take in the same total as today.',
@@ -373,13 +382,19 @@ export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever
       'prices',
       'imported',
       transparency,
-      'Prices are public and comparable. The size of the effect is taken from CBO.',
+      'Prices are public and can be compared. The size of the effect is taken from Congress\u2019s budget office (CBO).',
     ),
     make(
       'prices',
       'imported',
       careful,
       'Most large employers pay the bills themselves and only rent an insurer\u2019s contracts, so a high price costs the insurer nothing. Hospitals get about 8% more under such plans. Here the insurer bargains as hard as if it paid. The size of the gap is taken from a study in Massachusetts.',
+    ),
+    make(
+      'prices',
+      'imported',
+      choice,
+      'Employers still pay their part, but each worker picks the insurer, as people without employer insurance do. Insurers then have to win over the worker, not the employer. Plans that people buy for themselves pay doctors 7% less than employers\u2019 plans and hospitals 13% to 26% less, partly because fewer of them take such plans. They also cost more to run. Here employers\u2019 plans go most of that way.',
     ),
     make(
       'prices',
@@ -392,7 +407,7 @@ export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever
       'model',
       {
         id: 'physician-cap',
-        label: 'Cap private physician fees at 1.25 x Medicare',
+        label: 'Cap private doctor fees at 1.25 times Medicare\u2019s',
         physicianCap: 1.25,
       },
       'No private plan may pay a doctor or clinic more than one and a quarter times what Medicare pays for the same service.',
@@ -401,13 +416,13 @@ export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever
       'fees',
       'assumed',
       moreDoctors,
-      'More residencies and wider roles for nurse practitioners.',
+      'More training places for doctors, and wider roles for nurse practitioners.',
     ),
     make(
       'fees',
       'assumed',
       measured,
-      'Medicare stops asking the AMA\u2019s committee what each service is worth and measures the work instead. Visits gain 10%. Procedures, scans and tests lose as many dollars, because the law keeps Medicare\u2019s total the same. Private plans follow most of the way.',
+      'Medicare stops asking a committee of the American Medical Association what each service is worth, and measures the work instead. Visits gain 10%. Procedures, scans and tests lose as many dollars, because the law keeps Medicare\u2019s total the same. Private plans follow most of the way.',
     ),
     make(
       'fees',
@@ -432,7 +447,7 @@ export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever
         label: 'No official doctor fees: Medicare pays the market price',
         medicareBargains: 'doctors',
       },
-      'Medicare gives up its fee schedule and pays doctors what private plans have negotiated for the same service.',
+      'Medicare gives up its list of fees and pays doctors what private plans have negotiated for the same service.',
     ),
     make(
       'simple',
@@ -461,39 +476,39 @@ export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever
       'drugs',
       'model',
       brandHalf,
-      'US brand-drug prices move half the distance to the average of other wealthy countries, for everyone.',
+      'What Americans pay for brand-name drugs moves half the distance to the average of other countries.',
     ),
     make(
       'drugs',
       'model',
       {
         id: 'brand-peers',
-        label: 'Brand-drug prices at the level of other countries',
+        label: 'Brand-name drug prices at the level of other countries',
         brandPrice: { factor: brandToPeers, payers: 'all' },
       },
-      'Everyone in the US pays what other wealthy countries pay for brand drugs.',
+      'Everyone in the US pays what other countries pay for brand-name drugs.',
     ),
     make(
       'drugs',
       'model',
       {
         id: 'brand-medicare',
-        label: 'Medicare negotiates all brand drugs',
+        label: 'Medicare bargains for all brand-name drugs',
         brandPrice: { factor: 0.6, payers: 'medicare' },
       },
-      "Medicare gets 40% off today's net price on every brand drug; private plans pay the same as now.",
+      'Medicare gets 40% off what it pays today, after rebates, for every brand-name drug. Private plans pay the same as now.',
     ),
     make(
       'paperwork',
       'assumed',
       billing,
-      'Every insurer uses the same claim form, rules and prior-approval process. A quarter of the billing work in hospitals and practices goes away. They keep most of what they save, because prices hardly follow what a hospital spends.',
+      'Every insurer uses the same forms, the same rules and the same way to ask for approval before a treatment. A quarter of the billing work in hospitals and practices goes away. They keep most of what they save, because prices hardly follow what a hospital spends.',
     ),
     make(
       'paperwork',
       'model',
       advantage,
-      'Private Medicare plans are paid what the same person would cost in traditional Medicare.',
+      'Private Medicare plans, also called Medicare Advantage, are paid what the same person would cost in traditional Medicare. Today they get more.',
     ),
     make(
       'lean',
@@ -561,9 +576,14 @@ export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever
       'use',
       'model',
       { id: 'deductibles', label: 'Raise employer deductibles by half', deductibleFactor: 1.5 },
-      'Patients pay more of the bill, so they use less care, both needed and unneeded.',
+      'Patients pay more before the plan starts to pay, so they use less care, both needed and unneeded.',
     ),
-    make('use', 'model', taxCap, 'Employers respond by offering plans with higher deductibles.'),
+    make(
+      'use',
+      'model',
+      taxCap,
+      'What an employer pays for insurance is not taxed as pay. With a limit on that, employers would offer plans with higher deductibles.',
+    ),
     make(
       'use',
       'model',
@@ -595,25 +615,41 @@ export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever
         label: 'A fifth less obesity, diabetes and heart disease',
         prevention: L.preventionReach,
       },
-      'A healthier population, however achieved. Ignores the cost of getting there and of longer lives.',
+      'A healthier population, however it is achieved. The cost of getting there and of longer lives is not counted.',
     ),
     make(
       'use',
       'imported',
       malpractice,
-      'Less defensive care and lower liability premiums. The size is taken from CBO.',
+      'Doctors order less care just to be safe in court, and their insurance against lawsuits gets cheaper. The size is taken from Congress\u2019s budget office (CBO).',
     ),
     make(
       'coverage',
       'model',
       { id: 'cover-uninsured', label: 'Cover everyone who is uninsured', coverUninsured: true },
-      'Uninsured people get a private plan with low cost sharing, paid for by taxes.',
+      'Uninsured people get a private plan that leaves them little to pay at the counter. Taxes pay for it.',
+    ),
+    make(
+      'coverage',
+      'imported',
+      {
+        id: EXCHANGE,
+        label: 'No insurance through a job: everybody buys a plan on an exchange',
+        workersChoose: L.workersChoose,
+        coverUninsured: true,
+        exchange: { load: L.workersChooseLoad },
+      },
+      'Employers pay out as wages what insurance costs them today. Everybody who has private insurance, or none, has to buy a plan on an exchange, where all insurers sell under the same rules. They must take everybody. They may ask an older adult for up to three times as much as a young one, but nobody for more because of an illness. The raise is taxed like other pay. That money, with what helps people buy plans today, goes to families whose premium is high for their income. Medicare and Medicaid stay as they are.',
     ),
     make(
       'coverage',
       'model',
-      { id: 'medicaid-parity', label: 'Medicaid pays Medicare rates', medicaidParity: true },
-      'Raises what Medicaid pays doctors. More of them may then accept it, which is not counted here.',
+      {
+        id: 'medicaid-parity',
+        label: 'Medicaid pays doctors what Medicare pays',
+        medicaidParity: true,
+      },
+      'Today it pays them less. More doctors may then accept Medicaid, which is not counted here.',
     ),
     make(
       'coverage',
@@ -625,7 +661,7 @@ export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever
       'market',
       'imported',
       combine(REPAIRED, 'Repair the market in every way at once', ...repairs),
-      'No hospital system dominates its area or dictates whom an insurer has to take. Prices are public, patients shop, and insurers bargain hard for employers. There are more doctors, quick clinics and wider roles for nurses. Fees no longer rest on advice from a committee of doctors. Billing follows one set of rules, malpractice is reformed, and the extra money for private Medicare plans and part of the tax break for insurance end. None of this sets a price, and patents stay as they are. The range lets every repair work as badly, or as well, as studies allow, all at once.',
+      'No hospital system dominates its area or dictates whom an insurer has to take. Prices are public, patients shop, and workers choose their own insurer. There are more doctors, quick clinics and wider roles for nurses. Fees no longer rest on advice from a committee of doctors. Billing follows one set of rules, courts award less for malpractice, and the extra money for private Medicare plans and part of the tax break for insurance end. None of this sets a price, and patents stay as they are. The range lets every repair work as badly, or as well, as studies allow, all at once.',
     ),
     make(
       'market',
@@ -637,11 +673,44 @@ export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever
         openContracts,
         transparency,
         careful,
+        choice,
         shopping,
         incomeLimit,
         usualPrice,
       ),
-      'Only the changes that let somebody refuse a price. No hospital system dominates its area or dictates whom an insurer has to take, and insurers bargain hard for employers. Prices are public, and patients who pick a more expensive place for care that can be planned pay the difference. Their yearly limit follows their income. If talks fail, the usual price in the state applies. Medicare\u2019s prices play no part.',
+      'Only the changes that let somebody refuse a price. No hospital system dominates its area or dictates whom an insurer has to take, and workers choose their own insurer. Prices are public, and patients who pick a more expensive place for care that can be planned pay the difference. Their yearly limit follows their income. If talks fail, the usual price in the state applies. Medicare\u2019s prices play no part.',
+    ),
+    make(
+      'market',
+      'assumed',
+      {
+        id: ONE_PRICE,
+        label: 'One price for all patients of a hospital, and no contracts',
+        openDoors: {
+          planned: L.shoppedPrice,
+          urgent: 1,
+          other: L.otherWithoutContract,
+          onePrice: { most: L.noContract, pull: L.captivePull, travel: L.careTravel },
+        },
+      },
+      'Insurers have no contracts with hospitals and doctors. A plan pays a fixed amount for each service, and its members pay or keep the difference. Each hospital names one price for everybody with private insurance, and no office limits it. After an emergency, when nobody can choose, the plan pays that price. So patients who compare prices protect those who cannot. But their own price falls less, because a hospital that asks for more loses only those who can leave. Medicare and Medicaid stay as they are.',
+    ),
+    make(
+      'market',
+      'assumed',
+      {
+        id: OPEN_MARKET,
+        label: 'An open market: any hospital, any state, no insurance through a job',
+        openDoors: {
+          planned: L.shoppedPrice,
+          urgent: 1,
+          other: L.otherWithoutContract,
+          emergencyRise: L.emergencyRise,
+        },
+        coverUninsured: true,
+        exchange: { load: L.runningFederal },
+      },
+      'Insurers have no contracts with hospitals and doctors. A plan pays a fixed amount for each service, and its members go where they like, in any state. If a place charges more, they pay the difference. If it charges less, they keep it. In an emergency nobody has to pay more than the usual price in the state. Employers pay out as wages what insurance costs them today. Everybody who has private insurance, or none, buys a plan on one exchange for the whole country, which costs as little to run as the plans for federal workers. Medicare and Medicaid stay as they are.',
     ),
     make(
       'market',
@@ -655,7 +724,7 @@ export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever
         bigBills,
         { id: '', label: '', billingCost: L.bigBillsBilling * L.simplerBilling },
       ),
-      'The same plan for big bills in a market with every repair above. If a hospital and an insurer cannot agree, the usual price in the state applies. That is the only new price set by law. The range lets everything work as badly, or as well, as studies allow, all at once.',
+      'Insurance pays only for big bills, people choose who runs it for them, and the market is repaired in every way. If a hospital and an insurer cannot agree, the usual price in the state applies. That is the only new price set by law. The range lets everything work as badly, or as well, as studies allow, all at once.',
     ),
     make(
       'market',
@@ -690,14 +759,14 @@ export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever
         singlePayer: L.singlePayer,
         billingCost: P.finance.billing.singleRuleShare,
       },
-      'One plan, hospital prices at average cost, small cost sharing, drug prices partway to other countries.',
+      'Everybody is in one plan. Hospitals get what care costs them on average, patients pay little at the counter, and drug prices move partway to those of other countries.',
     ),
     make(
       'package',
       'model',
       combine(
         'moderate',
-        'A moderate package',
+        'A moderate package of rules',
         cap200,
         siteNeutral,
         billing,
@@ -705,14 +774,14 @@ export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever
         advantage,
         lowValue,
       ),
-      'The 2x cap, same-price clinics, simpler billing, drug prices halfway to other countries, no extra Medicare Advantage payments, and less low-value care, all at once.',
+      'Private hospital prices are capped at twice Medicare\u2019s. Clinics and offices get the same price, billing follows one set of rules, brand-name drug prices move halfway to those of other countries, private Medicare plans get no extra money, and a quarter of low-value care stops.',
     ),
     make(
       'package',
       'model',
       combine(
         'strong',
-        'A strong package',
+        'A strong package of rules',
         cap150,
         siteNeutral,
         billing,
@@ -726,7 +795,7 @@ export function allLevers(P: Params, neutralPrice: number, books?: Books): Lever
         advantage,
         lowValue,
       ),
-      "The 1.5x cap, a fee cap for doctors, drug prices at other countries' level, everything else in the moderate package, and coverage for the uninsured.",
+      'Private hospital prices are capped at 1.5 times Medicare\u2019s and private doctor fees at 1.1 times. Brand-name drugs cost what other countries pay, and the uninsured are covered. Clinics and offices get the same price, billing follows one set of rules, private Medicare plans get no extra money, and a quarter of low-value care stops.',
     ),
   ];
 }
@@ -794,6 +863,8 @@ const CARE_WHY: Record<string, string> = {
   prevention: 'because fewer of them are ill',
   malpractice: 'because doctors order less just to be safe in court',
   'cover-uninsured': 'because the uninsured go to the doctor more often once they are covered',
+  [EXCHANGE]: 'because the uninsured go to the doctor more often once they are covered',
+  [OPEN_MARKET]: 'because the uninsured go to the doctor more often once they are covered',
   strong: 'mostly because the uninsured are covered',
   'single-payer': 'because everybody is covered and pays little at the counter',
 };
@@ -873,7 +944,10 @@ export function runLever(
   const range = [lo, hi].map((x) =>
     atRisk(hospitalsUnder(base, today, outcome, prices, { ...policy, costFollowsRevenue: x })),
   );
-  const flows = buildFlows(base, outcome, accounts, labor, { hospitals: { today, now } });
+  const flows = buildFlows(base, outcome, accounts, labor, {
+    hospitals: { today, now },
+    today: study.flows,
+  });
 
   const households: Record<string, number> = {};
   const tally = (list: Flow[], sign: number): void => {

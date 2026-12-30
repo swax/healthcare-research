@@ -243,7 +243,7 @@ globalThis.Clinic = (() => {
       ),
       dotRow(
         'The cheap way earns less',
-        `At one Midwestern hospital group, freeing a pinched nerve in the wrist cost ${usd(facts.wrist[1])} in an operating room and ${usd(facts.wrist[0])} in a small procedure room. It kept about ${Math.round(dearEarns / cheapEarns)} times as much when it did it the dear way.`,
+        `At one Midwestern hospital group, freeing a pinched nerve in the wrist cost ${usd(facts.wrist[1])} in an operating room and ${usd(facts.wrist[0])} in a small procedure room. It kept about ${Math.round(dearEarns / cheapEarns)} times as much when it did it the expensive way.`,
         `${usd(dearEarns)} or ${usd(cheapEarns)}`,
         'left after costs, $50 a dot',
         el('div', {}, pebbles(dearEarns / 50), pebbles(cheapEarns / 50)),
@@ -283,30 +283,20 @@ globalThis.Clinic = (() => {
     $('clinic-rows').append(
       policyRow(
         'quick-clinics',
-        'A quick clinic in every drugstore',
         'Each visit is a third cheaper, but more than half of the visits are extra. That is why the total does not fall.',
       ),
-      policyRow(
-        'wider-roles',
-        'Nurses and pharmacists take over a quarter of doctors\u2019 visits',
-        'They get 85% of a doctor\u2019s fee.',
-      ),
+      policyRow('wider-roles', 'They get 85% of a doctor\u2019s fee.'),
       policyRow(
         'simple-at-cost',
-        'All simple care at what it has to cost',
         'The most there is to save. About nine tenths of it comes from tests, scans and small operations, not from visits.',
       ),
       policyRow(
         'shop-around',
-        'For comparison: let patients shop',
         'Private plans pay one set price for scans, lab tests and planned procedures, wherever they are done.',
+        { compare: true },
       ),
     );
-    $('clinic-town').addEventListener('click', () => {
-      page.show('town');
-      page.setPolicy('quick-clinics');
-      $('map').scrollIntoView();
-    });
+    $('clinic-town').addEventListener('click', () => page.toTown({ policy: 'quick-clinics' }));
   }
 
   return { enough, fill, numbers, total, visit };

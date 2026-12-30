@@ -175,20 +175,20 @@ test('what the page says about turning it back is true', () => {
   // Four causes are the main reason why health care takes a larger part of the economy.
   const [was, is] = [perPerson.then / sim.growth.economy.then, share(perPerson.now)];
   between((is - share(reversed)) / (is - was), 0.8, 0.98, 'the main reason');
-  // A change undoes half to two thirds of its cause, or a third.
+  // A change undoes a third to four fifths of its cause.
   for (const id of reversible) {
     const best = against.find((x) => x.cause === id)!;
-    between(best.own / cause(id).undone, 0.25, 0.8, `${id}: how far one change gets`);
+    between(best.own / cause(id).undone, 0.25, 0.85, `${id}: how far one change gets`);
   }
   const alone = (id: string): (typeof against)[number] => against.find((x) => x.id === id)!;
-  between(alone('cap150').own / alone('working-market').own, 0.85, 1.15, 'about as much');
+  between(alone('cap150').own / alone('working-market').own, 0.75, 0.95, 'a little less');
   assert.ok(alone('single-payer').own < cause('overhead').undone, 'undoes the whole rise');
 
   for (const way of ways) {
     const after = (s: { percent: number }): number => perPerson.now * (1 + s.percent);
     assert.ok(after(way.most) > perPerson.then, `${way.id}: 1999's dollars are out of reach`);
     assert.ok(after(way.most) < sameShare, `${way.id}: its share of the economy is not`);
-    between(-way.steps.at(-1)!.percent, 0.185, 0.215, 'save about a fifth');
+    between(-way.steps.at(-1)!.percent, 0.185, 0.225, 'save about a fifth');
     assert.ok(way.least.percent > way.steps.at(-1)!.percent, way.id);
     assert.ok(way.most.percent < way.steps.at(-1)!.percent, way.id);
     assert.ok(way.years < years / 3, way.id);

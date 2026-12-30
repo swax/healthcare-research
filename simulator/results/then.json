@@ -75,27 +75,27 @@
    "id": "posted",
    "label": "A government posts it",
    "then": 2402.24,
-   "now": 4031.05,
+   "now": 4030.08,
    "onList": {
     "then": 419.342,
-    "now": 682.51
+    "now": 681.956
    }
   },
   {
    "id": "bargained",
    "label": "An insurer bargains for it",
    "then": 1827.93,
-   "now": 3093.26,
+   "now": 3093.08,
    "onList": {
     "then": 814.296,
-    "now": 1255.33
+    "now": 1260.16
    }
   },
   {
    "id": "compared",
    "label": "Buyers can compare and go elsewhere",
    "then": 1148.2,
-   "now": 1726.01,
+   "now": 1711.68,
    "onList": {
     "then": 0,
     "now": 0
@@ -105,7 +105,7 @@
    "id": "patent",
    "label": "Only one company may sell it",
    "then": 637.562,
-   "now": 1505.99,
+   "now": 1522.33,
    "onList": {
     "then": 0,
     "now": 0
@@ -115,10 +115,10 @@
    "id": "linked",
    "label": "An insurer bargains, with Medicare’s price to fall back on",
    "then": 212.499,
-   "now": 878.309,
+   "now": 877.447,
    "onList": {
     "then": 63.0305,
-    "now": 305.266
+    "now": 304.787
    }
   },
   {
@@ -146,22 +146,22 @@
   {
    "setter": "compared",
    "label": "A generic drug, many makers",
-   "change": -0.383429
+   "change": -0.384332
   },
   {
    "setter": "posted",
    "label": "A doctor visit, Medicare posts the price",
-   "change": 0.177773
+   "change": 0.177772
   },
   {
    "setter": "bargained",
    "label": "A doctor visit, an insurer bargains",
-   "change": 0.306072
+   "change": 0.30607
   },
   {
    "setter": "posted",
    "label": "A hospital stay, Medicare posts the price",
-   "change": 0.320316
+   "change": 0.320315
   },
   {
    "setter": "compared",
@@ -176,7 +176,7 @@
   {
    "setter": "patent",
    "label": "A brand-name drug, one maker",
-   "change": 3.77035
+   "change": 3.75179
   }
  ],
  "shifts": [
@@ -186,12 +186,12 @@
    "label": "Hospital stays per 1,000 people",
    "unit": "number",
    "then": 95.5627,
-   "now": 71.4172
+   "now": 71.6124
   },
   {
    "id": "stayJob",
    "at": "provider/hospital",
-   "label": "A stay, paid by job insurance",
+   "label": "A stay, paid by an employer plan",
    "unit": "dollars",
    "then": 17677.6,
    "now": 38747.6
@@ -210,7 +210,7 @@
    "label": "Day surgeries per 1,000 people",
    "unit": "number",
    "then": 167.663,
-   "now": 341.811
+   "now": 340.32
   },
   {
    "id": "emergency",
@@ -218,7 +218,7 @@
    "label": "Emergency visits per 1,000 people",
    "unit": "number",
    "then": 284.72,
-   "now": 392.648
+   "now": 399.062
   },
   {
    "id": "visits",
@@ -226,12 +226,12 @@
    "label": "Doctor visits per person",
    "unit": "number",
    "then": 5.41875,
-   "now": 7.20117
+   "now": 7.16497
   },
   {
    "id": "visitJob",
    "at": "provider/physician",
-   "label": "A primary-care visit, paid by job insurance",
+   "label": "A primary-care visit, paid by an employer plan",
    "unit": "dollars",
    "then": 105.584,
    "now": 137.901
@@ -250,7 +250,7 @@
    "label": "Prescriptions per person",
    "unit": "number",
    "then": 9.5832,
-   "now": 18.9452
+   "now": 18.8803
   },
   {
    "id": "generic",
@@ -258,7 +258,7 @@
    "label": "Prescriptions that are generic",
    "unit": "percent",
    "then": 0.46633,
-   "now": 0.875672
+   "now": 0.875783
   },
   {
    "id": "brand",
@@ -266,7 +266,7 @@
    "label": "An average brand-name prescription",
    "unit": "dollars",
    "then": 94.9101,
-   "now": 452.754
+   "now": 450.993
   },
   {
    "id": "genericPrice",
@@ -274,7 +274,7 @@
    "label": "An average generic prescription",
    "unit": "dollars",
    "then": 32.9162,
-   "now": 20.2952
+   "now": 20.2655
   },
   {
    "id": "dental",
@@ -319,15 +319,15 @@
   {
    "id": "family",
    "at": "payer/private",
-   "label": "A family plan through a job, per year",
+   "label": "An employer plan for a family, per year",
    "unit": "dollars",
-   "then": 11460.6,
-   "now": 22020.9
+   "then": 11447,
+   "now": 23268
   },
   {
    "id": "deductible",
    "at": "payer/private",
-   "label": "Average deductible in a job plan, one person",
+   "label": "Average deductible in an employer plan, one person",
    "unit": "dollars",
    "then": 194.528,
    "now": 1758.81
@@ -359,7 +359,7 @@
   {
    "id": "onJob",
    "at": "employers",
-   "label": "People insured through a job, per 1,000",
+   "label": "People with an employer plan, per 1,000",
    "unit": "number",
    "then": 551.971,
    "now": 465.967
@@ -394,7 +394,7 @@
    "label": "Care they use, each",
    "unit": "dollars",
    "then": 1709.21,
-   "now": 1759.73
+   "now": 2712.12
   },
   {
    "id": "uninsuredPays",
@@ -402,7 +402,7 @@
    "label": "What they pay in all, each",
    "unit": "dollars",
    "then": 2712.79,
-   "now": 4729.57
+   "now": 5757.55
   },
   {
    "id": "uninsuredCounter",
@@ -410,7 +410,7 @@
    "label": "Paid at the counter, each",
    "unit": "dollars",
    "then": 1519.03,
-   "now": 1587.38
+   "now": 2376.46
   },
   {
    "id": "employerPeople",
@@ -426,15 +426,15 @@
    "label": "Care they use, each",
    "unit": "dollars",
    "then": 4231.93,
-   "now": 8425.84
+   "now": 8800.45
   },
   {
    "id": "employerPays",
    "at": "people/employer",
    "label": "What they pay in all, each",
    "unit": "dollars",
-   "then": 9928.98,
-   "now": 20700.5
+   "then": 9881.99,
+   "now": 20946.1
   },
   {
    "id": "employerCounter",
@@ -442,7 +442,7 @@
    "label": "Paid at the counter, each",
    "unit": "dollars",
    "then": 849.468,
-   "now": 1581.1
+   "now": 1539.99
   },
   {
    "id": "nongroupPeople",
@@ -458,15 +458,15 @@
    "label": "Care they use, each",
    "unit": "dollars",
    "then": 5776.63,
-   "now": 11311.6
+   "now": 7292.18
   },
   {
    "id": "nongroupPays",
    "at": "people/nongroup",
    "label": "What they pay in all, each",
    "unit": "dollars",
-   "then": 8102.68,
-   "now": 12656.5
+   "then": 8351.85,
+   "now": 8496.24
   },
   {
    "id": "nongroupCounter",
@@ -474,7 +474,7 @@
    "label": "Paid at the counter, each",
    "unit": "dollars",
    "then": 1624.07,
-   "now": 2071.02
+   "now": 1498.84
   },
   {
    "id": "medicaidPeople",
@@ -498,7 +498,7 @@
    "label": "What they pay in all, each",
    "unit": "dollars",
    "then": 789.282,
-   "now": 1349.35
+   "now": 1341.74
   },
   {
    "id": "medicaidCounter",
@@ -506,7 +506,7 @@
    "label": "Paid at the counter, each",
    "unit": "dollars",
    "then": 371.472,
-   "now": 483.799
+   "now": 476.189
   },
   {
    "id": "chipPeople",
@@ -530,7 +530,7 @@
    "label": "What they pay in all, each",
    "unit": "dollars",
    "then": 1329.89,
-   "now": 3017.24
+   "now": 3005.79
   },
   {
    "id": "chipCounter",
@@ -538,7 +538,7 @@
    "label": "Paid at the counter, each",
    "unit": "dollars",
    "then": 166.937,
-   "now": 326.374
+   "now": 314.918
   },
   {
    "id": "medicarePeople",
@@ -561,8 +561,8 @@
    "at": "people/medicare",
    "label": "What they pay in all, each",
    "unit": "dollars",
-   "then": 8997.25,
-   "now": 15315.7
+   "then": 9118.92,
+   "now": 15589.6
   },
   {
    "id": "medicareCounter",
@@ -570,7 +570,7 @@
    "label": "Paid at the counter, each",
    "unit": "dollars",
    "then": 2850.59,
-   "now": 2681.47
+   "now": 2642.23
   },
   {
    "id": "medicareAdvantagePeople",
@@ -593,8 +593,8 @@
    "at": "people/medicareAdvantage",
    "label": "What they pay in all, each",
    "unit": "dollars",
-   "then": 6648.52,
-   "now": 10760.8
+   "then": 6673.01,
+   "now": 10765.6
   },
   {
    "id": "medicareAdvantageCounter",
@@ -602,7 +602,7 @@
    "label": "Paid at the counter, each",
    "unit": "dollars",
    "then": 2826.97,
-   "now": 2363.32
+   "now": 2327.91
   },
   {
    "id": "militaryPeople",
@@ -618,7 +618,7 @@
    "label": "Care they use, each",
    "unit": "dollars",
    "then": 5363.6,
-   "now": 8551.47
+   "now": 8551.55
   },
   {
    "id": "militaryPays",
@@ -626,7 +626,7 @@
    "label": "What they pay in all, each",
    "unit": "dollars",
    "then": 4234.02,
-   "now": 8428.85
+   "now": 8400.62
   },
   {
    "id": "militaryCounter",
@@ -634,20 +634,20 @@
    "label": "Paid at the counter, each",
    "unit": "dollars",
    "then": 545.562,
-   "now": 858.354
+   "now": 830.133
   }
  ],
- "agesAlone": -0.082485,
+ "agesAlone": -0.0818456,
  "hospital": {
   "spending": 0.721112,
-  "care": 0.0941536,
-  "privatePrices": 0.370177,
-  "privatePricesLow": 0.238504
+  "care": 0.0941715,
+  "privatePrices": 0.363014,
+  "privatePricesLow": 0.229028
  },
  "checks": [
   {
    "id": "then-private",
-   "label": "Private insurance claims, share of the national accounts",
+   "label": "What private insurers pay, compared with the national accounts",
    "kind": "held out",
    "unit": "percent",
    "model": 1.00039,
@@ -659,7 +659,7 @@
   },
   {
    "id": "then-privateHospital",
-   "label": "Private hospital claims, share of the national accounts",
+   "label": "What private insurers pay hospitals, compared with the national accounts",
    "kind": "held out",
    "unit": "percent",
    "model": 1.00404,
@@ -671,7 +671,7 @@
   },
   {
    "id": "then-medicare",
-   "label": "Medicare claims, share of the national accounts",
+   "label": "What Medicare pays, compared with the national accounts",
    "kind": "held out",
    "unit": "percent",
    "model": 0.985058,
@@ -683,7 +683,7 @@
   },
   {
    "id": "then-medicaid",
-   "label": "Medicaid claims, share of the national accounts",
+   "label": "What Medicaid pays, compared with the national accounts",
    "kind": "held out",
    "unit": "percent",
    "model": 0.774704,
@@ -696,7 +696,7 @@
   },
   {
    "id": "then-counter",
-   "label": "Payments at the counter, share of the national accounts",
+   "label": "What patients pay at the counter, compared with the national accounts",
    "kind": "tuned",
    "unit": "percent",
    "model": 1.00009,
@@ -708,31 +708,31 @@
   },
   {
    "id": "then-premiumSingle",
-   "label": "Employer premium, one person",
+   "label": "Average employer premium, one person",
    "kind": "held out",
    "unit": "dollars",
-   "model": 2090,
+   "model": 2087.44,
    "low": 2270,
    "high": 2270,
    "source": "kff-ehbs-99",
-   "gap": 0.0792962,
+   "gap": 0.080425,
    "verdict": "close"
   },
   {
    "id": "then-premiumFamily",
-   "label": "Employer premium, family",
+   "label": "Average employer premium, family",
    "kind": "held out",
    "unit": "dollars",
-   "model": 6266.04,
+   "model": 6258.6,
    "low": 5742,
    "high": 5742,
    "source": "kff-ehbs-99",
-   "gap": 0.0912644,
+   "gap": 0.0899692,
    "verdict": "close"
   },
   {
    "id": "then-privatePaymentToCost",
-   "label": "Private payments relative to hospital cost",
+   "label": "What private insurers pay hospitals, compared with the cost of the care",
    "kind": "tuned",
    "unit": "percent",
    "model": 1.24126,
@@ -744,7 +744,7 @@
   },
   {
    "id": "then-medicarePaymentToCost",
-   "label": "Medicare payments relative to hospital cost",
+   "label": "What Medicare pays hospitals, compared with the cost of the care",
    "kind": "tuned",
    "unit": "percent",
    "model": 1.03618,
@@ -756,7 +756,7 @@
   },
   {
    "id": "then-medicaidPaymentToCost",
-   "label": "Medicaid payments relative to hospital cost",
+   "label": "What Medicaid pays hospitals, compared with the cost of the care",
    "kind": "tuned",
    "unit": "percent",
    "model": 1.00727,
@@ -768,7 +768,7 @@
   },
   {
    "id": "then-marginLow",
-   "label": "Hospital margin, 25th percentile",
+   "label": "Margin that a quarter of hospitals stay below",
    "kind": "tuned",
    "unit": "percent",
    "model": -0.0311069,
@@ -780,7 +780,7 @@
   },
   {
    "id": "then-marginHigh",
-   "label": "Hospital margin, 75th percentile",
+   "label": "Margin that a quarter of hospitals exceed",
    "kind": "tuned",
    "unit": "percent",
    "model": 0.0740328,
@@ -847,7 +847,7 @@
    "low": 0.129,
    "high": 0.138,
    "source": "census-cover-99",
-   "note": "The model gives early retirees no plan from their old employer, so too many of them are uninsured.",
+   "note": "The simulation gives early retirees no plan from their old employer, so too many of them are uninsured.",
    "gap": 0.255895,
    "verdict": "miss"
   },
@@ -908,7 +908,7 @@
    "low": 37.8,
    "high": 37.8,
    "source": "emergency-99",
-   "note": "The model counts only visits that do not end in a hospital stay. It leaves out visits paid by workers’ compensation and other small programs.",
+   "note": "The simulation counts only visits that do not end in a hospital stay. It leaves out visits paid by workers’ compensation and other small programs.",
    "gap": 0.246771,
    "verdict": "miss"
   },

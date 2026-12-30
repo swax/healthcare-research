@@ -191,8 +191,8 @@ export function assignCoverage(P: Params['coverage'], pop: Population, seed: num
     scores[i] =
       P.nongroupPull[fpl < 2.5 ? 0 : fpl > 4 ? 2 : 1]! +
       0.022 * (pop.age[i]! - 35) +
-      0.35 * pop.frailty[i]! +
-      P.signUpEffect * pop.careSeeking[i]!;
+      P.nongroupSelection.frailty * pop.frailty[i]! +
+      P.nongroupSelection.careSeeking * pop.careSeeking[i]!;
   }
   enrol(scores, draws(8), agents(T.nongroup), (i) => {
     main[i] = COV.nongroup;

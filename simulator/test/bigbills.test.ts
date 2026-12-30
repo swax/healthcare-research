@@ -259,9 +259,9 @@ test('what the page says about insurance for big bills only is true', () => {
   assert.ok(illness.ill.then > 1.5 * illness.ill.now && illness.ill.past > 0.5);
   // "Beyond the line a cheaper place saves the family next to nothing, as today."
   assert.ok(keeps.then.stays < 0.03 && keeps.then.planned < 0.25);
-  // "Repairs to the market do not quite bring prices down that far."
+  // "Every repair to the market together would bring prices a little below that."
   const market = prices.find((p) => p.id === 'market')!;
-  between(market.hospital / even.hospital, 1, 1.15, 'not quite');
+  between(market.hospital / even.hospital, 0.85, 0.99, 'a little below');
   assert.ok(prices.every((p, k) => k === 0 || p.change > prices[k - 1]!.change));
   // What everybody in one plan would cost depends on the price of the big bills.
   assert.ok(prices[0]!.change < 0 && prices.at(-1)!.change > 0);

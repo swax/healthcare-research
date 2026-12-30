@@ -1,0 +1,780 @@
+{
+ "stays": {
+  "list": [
+   {
+    "name": "New knee",
+    "kind": "operation",
+    "count": 77083,
+    "us": 19021.3,
+    "germany": 11813.3,
+    "mildest": 11813.3
+   },
+   {
+    "name": "New hip",
+    "kind": "operation",
+    "count": 77083,
+    "us": 19021.3,
+    "germany": 10657.4,
+    "mildest": 10657.4
+   },
+   {
+    "name": "New hip after a fracture",
+    "kind": "operation",
+    "count": 42555,
+    "us": 20389.7,
+    "germany": 13521.5,
+    "mildest": 13521.5
+   },
+   {
+    "name": "Repair of a broken hip",
+    "kind": "operation",
+    "count": 110777,
+    "us": 21866.1,
+    "germany": 12997.2,
+    "mildest": 7863.79
+   },
+   {
+    "name": "Fusing part of the spine",
+    "kind": "operation",
+    "count": 30637,
+    "us": 37919.4,
+    "germany": 11002.5,
+    "mildest": 11002.5
+   },
+   {
+    "name": "Heart bypass",
+    "kind": "operation",
+    "count": 45597,
+    "us": 55636.6,
+    "germany": 36550.5,
+    "mildest": 25551.5
+   },
+   {
+    "name": "New heart valve through an artery",
+    "kind": "operation",
+    "count": 62182,
+    "us": 55513.4,
+    "germany": 40154,
+    "mildest": 36132.9
+   },
+   {
+    "name": "Stent in a heart artery",
+    "kind": "operation",
+    "count": 95918,
+    "us": 24160.6,
+    "germany": 11897.9,
+    "mildest": 7054.36
+   },
+   {
+    "name": "Pacemaker",
+    "kind": "operation",
+    "count": 45339,
+    "us": 25530.1,
+    "germany": 12895.1,
+    "mildest": 10498
+   },
+   {
+    "name": "Gallbladder",
+    "kind": "operation",
+    "count": 37100,
+    "us": 17780.6,
+    "germany": 7559.6,
+    "mildest": 5914.53
+   },
+   {
+    "name": "Appendix",
+    "kind": "operation",
+    "count": 7939,
+    "us": 15641.1,
+    "germany": 7155.81,
+    "mildest": 5601.91
+   },
+   {
+    "name": "Bowel operation",
+    "kind": "operation",
+    "count": 89622,
+    "us": 31305.8,
+    "germany": 20848.7,
+    "mildest": 14659.9
+   },
+   {
+    "name": "Removal of the womb",
+    "kind": "operation",
+    "count": 2950,
+    "us": 12981.4,
+    "germany": 7457.99,
+    "mildest": 7457.99
+   },
+   {
+    "name": "Birth by cesarean",
+    "kind": "operation",
+    "count": 1670,
+    "us": 11667.8,
+    "germany": 6268.13,
+    "mildest": 5502.47
+   },
+   {
+    "name": "Birth",
+    "kind": "illness",
+    "count": 2573,
+    "us": 7754.11,
+    "germany": 4073.48,
+    "mildest": 3809.79
+   },
+   {
+    "name": "Pneumonia",
+    "kind": "illness",
+    "count": 181458,
+    "us": 11361.4,
+    "germany": 9363.59,
+    "mildest": 5981.41
+   },
+   {
+    "name": "Chronic lung disease",
+    "kind": "illness",
+    "count": 85526,
+    "us": 10271.4,
+    "germany": 11965.4,
+    "mildest": 4870.13
+   },
+   {
+    "name": "Heart failure",
+    "kind": "illness",
+    "count": 337195,
+    "us": 12562.2,
+    "germany": 16144.5,
+    "mildest": 6307.27
+   },
+   {
+    "name": "Heart attack without a procedure",
+    "kind": "illness",
+    "count": 138230,
+    "us": 13286.3,
+    "germany": 9169.62,
+    "mildest": 4853.64
+   },
+   {
+    "name": "Irregular heartbeat",
+    "kind": "illness",
+    "count": 148872,
+    "us": 8729.73,
+    "germany": 5872.43,
+    "mildest": 3358.2
+   },
+   {
+    "name": "Stroke",
+    "kind": "illness",
+    "count": 162315,
+    "us": 14095,
+    "germany": 12495.7,
+    "mildest": 7222.51
+   },
+   {
+    "name": "Brief stroke",
+    "kind": "illness",
+    "count": 28277,
+    "us": 8189.5,
+    "germany": 5436.61,
+    "mildest": 5436.61
+   },
+   {
+    "name": "Bleeding in the stomach or bowel",
+    "kind": "illness",
+    "count": 146594,
+    "us": 12771.3,
+    "germany": 5060.62,
+    "mildest": 4644.55
+   },
+   {
+    "name": "Diabetes",
+    "kind": "illness",
+    "count": 65546,
+    "us": 11438.2,
+    "germany": 9056.06,
+    "mildest": 4637.33
+   },
+   {
+    "name": "Kidney failure",
+    "kind": "illness",
+    "count": 169411,
+    "us": 11622.6,
+    "germany": 7596.07,
+    "mildest": 5600.07
+   },
+   {
+    "name": "Urinary infection",
+    "kind": "illness",
+    "count": 171100,
+    "us": 9648.88,
+    "germany": 7979.67,
+    "mildest": 4952.38
+   },
+   {
+    "name": "Skin infection",
+    "kind": "illness",
+    "count": 81606,
+    "us": 10387.5,
+    "germany": 6940.6,
+    "mildest": 4311.56
+   },
+   {
+    "name": "Blood poisoning",
+    "kind": "illness",
+    "count": 670889,
+    "us": 18003.7,
+    "germany": 16048.7,
+    "mildest": 9589.75
+   }
+  ],
+  "middle": 0.660051,
+  "average": 0.668148,
+  "weighted": 0.762326,
+  "operations": 0.595845,
+  "illnesses": 0.868887,
+  "mildest": 0.472869,
+  "economy": 0.630875,
+  "exchange": 0.495556,
+  "covered": 0.43877,
+  "whole": [
+   15739.7,
+   10422.1
+  ]
+ },
+ "withoutNight": {
+  "list": [
+   {
+    "name": "New knee",
+    "kind": "operation",
+    "count": 289000,
+    "us": 14523,
+    "germany": 11813.3,
+    "cheapest": 11813.3
+   },
+   {
+    "name": "New hip",
+    "kind": "operation",
+    "count": 155000,
+    "us": 14537,
+    "germany": 10657.4,
+    "cheapest": 10657.4
+   },
+   {
+    "name": "Correcting a heart rhythm, left side",
+    "kind": "operation",
+    "count": 69000,
+    "us": 24733,
+    "germany": 12746.7,
+    "cheapest": 12746.7
+   },
+   {
+    "name": "Correcting a heart rhythm, elsewhere",
+    "kind": "operation",
+    "count": 28000,
+    "us": 24625,
+    "germany": 8699.33,
+    "cheapest": 8699.33
+   },
+   {
+    "name": "Stent in a heart artery",
+    "kind": "operation",
+    "count": 116000,
+    "us": 11140,
+    "germany": 7054.36,
+    "cheapest": 2679.47
+   },
+   {
+    "name": "Shoulder operation",
+    "kind": "operation",
+    "count": 89000,
+    "us": 7834,
+    "germany": 6323.87,
+    "cheapest": 6323.87
+   },
+   {
+    "name": "Freeing a nerve in the lower back",
+    "kind": "operation",
+    "count": 87000,
+    "us": 7738,
+    "germany": 6951.29,
+    "cheapest": 6951.29
+   },
+   {
+    "name": "Gallbladder",
+    "kind": "operation",
+    "count": 176000,
+    "us": 6074,
+    "germany": 5914.53,
+    "cheapest": 5914.53
+   },
+   {
+    "name": "Defibrillator",
+    "kind": "operation",
+    "count": 29000,
+    "us": 33181,
+    "germany": 16268.4,
+    "cheapest": 16268.4
+   },
+   {
+    "name": "Pacemaker",
+    "kind": "operation",
+    "count": 69000,
+    "us": 10980,
+    "germany": 10498,
+    "cheapest": 10498
+   },
+   {
+    "name": "Looking into the heart’s arteries",
+    "kind": "operation",
+    "count": 293000,
+    "us": 3224,
+    "germany": 4309.45,
+    "cheapest": 790.744
+   },
+   {
+    "name": "Colonoscopy with a growth removed",
+    "kind": "operation",
+    "count": 891000,
+    "us": 1428,
+    "germany": 335.093,
+    "cheapest": 335.093
+   },
+   {
+    "name": "Prostate, through the urethra",
+    "kind": "operation",
+    "count": 151000,
+    "us": 5578,
+    "germany": 5766.34,
+    "cheapest": 5766.34
+   },
+   {
+    "name": "Prostate removed by keyhole",
+    "kind": "operation",
+    "count": 34000,
+    "us": 10484,
+    "germany": 15421.9,
+    "cheapest": 15421.9
+   },
+   {
+    "name": "Womb removed by keyhole",
+    "kind": "operation",
+    "count": 39000,
+    "us": 10050,
+    "germany": 7457.99,
+    "cheapest": 7457.99
+   },
+   {
+    "name": "Cataract",
+    "kind": "operation",
+    "count": 301000,
+    "us": 2592,
+    "germany": 1110.03,
+    "cheapest": 1110.03
+   },
+   {
+    "name": "MRI",
+    "kind": "scan",
+    "count": 2925000,
+    "us": 301,
+    "germany": 174.334,
+    "cheapest": 174.334
+   },
+   {
+    "name": "CT with dye",
+    "kind": "scan",
+    "count": 2400000,
+    "us": 455,
+    "germany": 155.626,
+    "cheapest": 155.626
+   },
+   {
+    "name": "CT without dye",
+    "kind": "scan",
+    "count": 3793000,
+    "us": 149,
+    "germany": 88.4089,
+    "cheapest": 88.4089
+   },
+   {
+    "name": "Ultrasound",
+    "kind": "scan",
+    "count": 3792000,
+    "us": 135,
+    "germany": 23.675,
+    "cheapest": 23.675
+   },
+   {
+    "name": "Ultrasound of the heart",
+    "kind": "scan",
+    "count": 1768000,
+    "us": 571,
+    "germany": 122.349,
+    "cheapest": 50.8268
+   },
+   {
+    "name": "Heart scan with a tracer",
+    "kind": "scan",
+    "count": 593000,
+    "us": 1402,
+    "germany": 459.22,
+    "cheapest": 459.22
+   },
+   {
+    "name": "PET scan",
+    "kind": "scan",
+    "count": 497000,
+    "us": 1602,
+    "germany": 1303.29,
+    "cheapest": 1303.29
+   },
+   {
+    "name": "X-ray",
+    "kind": "scan",
+    "count": 6797000,
+    "us": 96.5,
+    "germany": 20.2811,
+    "cheapest": 20.2811
+   },
+   {
+    "name": "Visit in a hospital clinic",
+    "kind": "clinic",
+    "count": 27486000,
+    "us": 209,
+    "germany": 67.3055,
+    "cheapest": 67.3055
+   },
+   {
+    "name": "Infusion",
+    "kind": "treatment",
+    "count": 5608000,
+    "us": 207,
+    "germany": 73.343,
+    "cheapest": 27.3174
+   },
+   {
+    "name": "Infusion against cancer",
+    "kind": "treatment",
+    "count": 2340000,
+    "us": 333,
+    "germany": 144.368,
+    "cheapest": 73.343
+   },
+   {
+    "name": "Radiation, one session",
+    "kind": "treatment",
+    "count": 1856000,
+    "us": 608,
+    "germany": 158.937,
+    "cheapest": 158.937
+   },
+   {
+    "name": "Emergency visit",
+    "kind": "emergency",
+    "count": 9467000,
+    "us": 525,
+    "germany": 129.664,
+    "cheapest": 129.664
+   },
+   {
+    "name": "Chest pain, watched for a day",
+    "kind": "watched",
+    "count": 863000,
+    "us": 2789,
+    "germany": 2826.32,
+    "cheapest": 2826.32
+   }
+  ],
+  "kinds": {
+   "operation": [
+    0.740941,
+    0.659479
+   ],
+   "scan": [
+    0.407213,
+    0.387276
+   ],
+   "clinic": [
+    0.322036,
+    0.322036
+   ],
+   "treatment": [
+    0.340267,
+    0.201988
+   ],
+   "emergency": [
+    0.24698,
+    0.24698
+   ],
+   "watched": [
+    1.01338,
+    1.01338
+   ]
+  },
+  "all": 0.558609,
+  "cheapest": 0.508167,
+  "ofHospitals": [
+   0.49231,
+   0.0621254
+  ]
+ },
+ "inOffice": {
+  "list": [
+   {
+    "name": "Visit",
+    "us": 111.46,
+    "count": 197981000,
+    "germany": 65.3735
+   },
+   {
+    "name": "MRI of a joint",
+    "us": 159.88,
+    "count": 503000,
+    "germany": 174.334
+   },
+   {
+    "name": "MRI of the brain",
+    "us": 164,
+    "count": 324000,
+    "germany": 174.334
+   },
+   {
+    "name": "CT of the belly with dye",
+    "us": 210.32,
+    "count": 688000,
+    "germany": 155.626
+   },
+   {
+    "name": "X-ray of an arm or leg",
+    "us": 27.85,
+    "count": 831000,
+    "germany": 16.3904
+   },
+   {
+    "name": "X-ray of the chest",
+    "us": 23.84,
+    "count": 3283000,
+    "germany": 24.1717
+   },
+   {
+    "name": "Ultrasound of the heart",
+    "us": 175.17,
+    "count": 2934000,
+    "germany": 122.349
+   },
+   {
+    "name": "Ultrasound of the belly",
+    "us": 101.67,
+    "count": 457000,
+    "germany": 23.675
+   },
+   {
+    "name": "Mammogram",
+    "us": 138.18,
+    "count": 3142000,
+    "germany": 87.5811
+   },
+   {
+    "name": "Blood count",
+    "us": 7.59,
+    "count": 26224000,
+    "germany": 1.54156
+   }
+  ],
+  "all": 0.59104
+ },
+ "stay": {
+  "lines": {
+   "doctors": [
+    2328.99,
+    1995.23
+   ],
+   "nurses": [
+    4451.04,
+    2135.02
+   ],
+   "treating": [
+    1802.8,
+    1418.34
+   ],
+   "offices": [
+    1548.48,
+    373.011
+   ],
+   "otherStaff": [
+    407.701,
+    432.355
+   ],
+   "supplies": [
+    2857.48,
+    1863.7
+   ],
+   "buildings": [
+    1428.74,
+    335.687
+   ],
+   "bought": [
+    2749.6,
+    1868.79
+   ]
+  },
+  "total": [
+   17574.8,
+   10422.1
+  ],
+  "days": [
+   5.08505,
+   7.20225
+  ],
+  "perThousand": [
+   100.44,
+   206.54
+  ]
+ },
+ "work": {
+  "forTen": [
+   50.1103,
+   25.0509
+  ],
+  "hours": {
+   "doctors": [
+    1.02688,
+    2.50072
+   ],
+   "nurses": [
+    13.5167,
+    5.53841
+   ],
+   "treating": [
+    6.30069,
+    3.86558
+   ],
+   "offices": [
+    5.72025,
+    0.967077
+   ],
+   "otherStaff": [
+    2.37601,
+    1.09494
+   ]
+  },
+  "day": [
+   28.9405,
+   13.9667
+  ],
+  "worker": [
+   114495,
+   104176
+  ],
+  "stay": [
+   147.164,
+   100.592
+  ],
+  "people": 0.840097,
+  "administration": [
+   0.253,
+   0.0749578
+  ]
+ },
+ "knee": {
+  "lines": {
+   "doctors": [
+    1254,
+    2046.9
+   ],
+   "hands": [
+    1754.51,
+    2863.66
+   ],
+   "joint": [
+    4278,
+    2559.18
+   ],
+   "supplies": [
+    822.797,
+    1100.07
+   ],
+   "room": [
+    1000.83,
+    1094.83
+   ],
+   "rest": [
+    5164.85,
+    2148.62
+   ]
+  },
+  "total": [
+   14275,
+   11813.3
+  ],
+  "privatePlans": 12065
+ },
+ "perPerson": {
+  "kinds": {
+   "stays": [
+    2426.79,
+    2250.94
+   ],
+   "withoutNight": [
+    3942.9,
+    1291.98
+   ],
+   "drugs": [
+    2694.49,
+    1522.91
+   ],
+   "administration": [
+    1062.25,
+    420.691
+   ],
+   "professionals": [
+    985.864,
+    1044.03
+   ],
+   "longTerm": [
+    1867.39,
+    1871.61
+   ],
+   "rest": [
+    452.306,
+    160.215
+   ]
+  },
+  "total": [
+   13432,
+   8562.37
+  ]
+ },
+ "steps": {
+  "stays": {
+   "us": 2426.79,
+   "aboveMedicare": 232.741,
+   "aboveGermany": 745.867,
+   "atGermanPrices": 1448.19,
+   "germany": 2250.94,
+   "amount": 1.55432
+  },
+  "withoutNight": {
+   "us": 3942.9,
+   "aboveMedicare": 519.205,
+   "aboveGermany": 1584.38,
+   "atGermanPrices": 1839.32,
+   "germany": 1291.98,
+   "amount": 0.702421
+  }
+ },
+ "elsewhere": {
+  "clinic": {
+   "Germany": 0.322036,
+   "Netherlands": 0.766265
+  },
+  "scans": {
+   "Germany": 0.469924,
+   "Netherlands": 1.01554
+  },
+  "emergency": {
+   "Germany": 0.160532,
+   "France": 0.391647,
+   "Netherlands": 0.42629,
+   "Australia": 0.847274
+  }
+ }
+}

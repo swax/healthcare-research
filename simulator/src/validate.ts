@@ -9,6 +9,7 @@ import { type Baseline, overheadFrom, targetOf } from './accounts.ts';
 import { careWeight, inHealthPlans, useFactors } from './care.ts';
 import type { Flow } from './flows.ts';
 import { type HospitalReport, marginAt, paidByCase } from './hospitals.ts';
+import { planLedgers } from './insurers.ts';
 import { TODAY } from './policy.ts';
 import { FUNDING, INCOME_BANDS, simulate, spendAt, toAccounts } from './simulate.ts';
 import {
@@ -133,11 +134,10 @@ export function validate(
   const closure = rawClosure(base);
   const ratio = (test: (r: ClosureRow) => boolean): number => closureShare(closure, test);
   const whole = { v: [1], s: 'nhe' };
-  const note =
-    'Before any correction factor. 100% means the claims-based model reproduces the accounts.';
+  const note = 'Before any correction. 100% means that the simulated bills add up to the accounts.';
   add(
     'raw-private',
-    'Private insurance claims, share of the national accounts',
+    'What private insurers pay, compared with the national accounts',
     'held out',
     'percent',
     ratio((r) => r.payer === PAYER_LABEL.phi),
@@ -146,7 +146,7 @@ export function validate(
   );
   add(
     'raw-medicare',
-    'Medicare claims, share of the national accounts',
+    'What Medicare pays, compared with the national accounts',
     'held out',
     'percent',
     ratio((r) => r.payer === PAYER_LABEL.medicare),
@@ -155,7 +155,7 @@ export function validate(
   );
   add(
     'raw-medicaid',
-    'Medicaid claims, share of the national accounts',
+    'What Medicaid pays, compared with the national accounts',
     'held out',
     'percent',
     ratio((r) => r.payer === PAYER_LABEL.medicaid),
@@ -164,7 +164,7 @@ export function validate(
   );
   add(
     'raw-hospital',
-    'Private hospital claims, share of the national accounts',
+    'What private insurers pay hospitals, compared with the national accounts',
     'held out',
     'percent',
     ratio((r) => r.payer === PAYER_LABEL.phi && r.sector === SECTOR_LABEL.hospital),
@@ -173,12 +173,12 @@ export function validate(
   );
   add(
     'raw-physician',
-    'Private physician claims, share of the national accounts',
+    'What private insurers pay doctors, compared with the national accounts',
     'held out',
     'percent',
     ratio((r) => r.payer === PAYER_LABEL.phi && r.sector === SECTOR_LABEL.physician),
     whole,
-    'The largest hole in the model. Claims data put private doctor bills 30% below the national accounts, so the model scales them up without knowing whether more care or higher prices are missing.',
+    'The largest hole in the simulation. Claims data put private doctor bills 30% below the national accounts, so they are scaled up without knowing whether more care or higher prices are missing.',
   );
 
   // What employer coverage costs.
@@ -199,9 +199,38 @@ export function validate(
     premium.family,
     fact('premiumFamily'),
   );
+
+  // What insurers keep. The shares come from regulators, so this tests how much care members use.
+  const plans = planLedgers(base);
+  add(
+    'kept-insured',
+    'What insurers keep of a plan that an employer buys, per member and year',
+    'held out',
+    'dollars',
+    plans.insured.perMember!,
+    fact('keptInsured'),
+    'Without plans for teeth, as in the published figure, which also leaves out part of California.',
+  );
+  add(
+    'kept-advantage',
+    'What insurers keep of a private Medicare plan, per member and year',
+    'held out',
+    'dollars',
+    plans.advantage.perMember!,
+    fact('keptAdvantage'),
+  );
+  add(
+    'kept-own',
+    'What insurers keep of a plan that people buy for themselves, per member and year',
+    'tuned',
+    'dollars',
+    plans.nongroup.perMember!,
+    fact('keptOwn'),
+    'Who buys such a plan was set so that the bills per member match what regulators report.',
+  );
   add(
     'esi-oop',
-    'Yearly out-of-pocket cost per employer-plan member',
+    'What members of employer plans pay themselves in a year, on average',
     'tuned',
     'dollars',
     employerOutOfPocket(base),
@@ -221,16 +250,16 @@ export function validate(
   );
   add(
     'pay-thousand',
-    'Members of job plans who pay $1,000 or more a year themselves',
+    'Members of employer plans who pay $1,000 or more a year themselves',
     'held out',
     'percent',
     members.payThousand,
     fact('payThousand'),
-    'Patients pay a little too much here. So the simulator may count too many who reach their yearly limit.',
+    'Patients pay a little too much here. So the simulation may count too many who reach their yearly limit.',
   );
   add(
     'high-payers',
-    'Members of job plans who pay over $2,400 a year themselves',
+    'Members of employer plans who pay over $2,400 a year themselves',
     'held out',
     'percent',
     members.payMuch,
@@ -398,16 +427,16 @@ export function validate(
   );
   add(
     'ptc-private',
-    'Private payments relative to hospital cost',
+    'What private insurers pay hospitals, compared with the cost of the care',
     'held out',
     'percent',
     hospitals.paymentToCost.private,
     fact('privatePaymentToCost'),
-    'Published sources disagree. In claims data private plans pay 2.2 to 2.5 times Medicare. The hospital association\u2019s survey implies about 1.7 times, and hospitals\u2019 yearly reports allow 1.8 to 2.6. The model follows the claims.',
+    'Published sources disagree. In claims data private plans pay 2.2 to 2.5 times Medicare. The hospital association\u2019s survey implies about 1.7 times, and hospitals\u2019 yearly reports allow 1.8 to 2.6. The simulation follows the claims.',
   );
   add(
     'ptc-medicare',
-    'Medicare payments relative to hospital cost',
+    'What Medicare pays hospitals, compared with the cost of the care',
     'tuned',
     'percent',
     hospitals.paymentToCost.medicare,
@@ -415,7 +444,7 @@ export function validate(
   );
   add(
     'ptc-medicaid',
-    'Medicaid payments relative to hospital cost',
+    'What Medicaid pays hospitals, compared with the cost of the care',
     'held out',
     'percent',
     hospitals.paymentToCost.medicaid,
@@ -423,26 +452,26 @@ export function validate(
   );
   add(
     'unpaid',
-    'Hospital care for uninsured people that nobody paid for, $ billions',
+    'Hospital care for uninsured people that nobody paid for',
     'held out',
     'billions',
     unpaidHospitalCare(base) / 1e9,
     fact('unpaidHospital'),
-    'Simulated uninsured people either use too little hospital care or pay too much of their bills. The upper end of the published range counts all bad debt as theirs.',
+    'The upper end of the published range counts all bad debt of hospitals as theirs.',
   );
   const quartiles = P.finance.hospital.marginQuartiles;
   add(
     'margin-low',
-    'Hospital operating margin, 25th percentile',
+    'Operating margin that a quarter of hospitals stay below',
     'held out',
     'percent',
     marginAt(hospitals, 0.25),
     { v: [quartiles[0]!], s: 'medpac-hosp' },
-    'Margins come from the reports that MedPAC uses too, so this mostly shows that they were read well.',
+    'Both numbers come from the same reports, so this mostly shows that they were read well.',
   );
   add(
     'margin-high',
-    'Hospital operating margin, 75th percentile',
+    'Operating margin that a quarter of hospitals exceed',
     'held out',
     'percent',
     marginAt(hospitals, 0.75),
@@ -450,12 +479,12 @@ export function validate(
   );
   add(
     'pressure',
-    'Medicare margin of squeezed hospitals minus comfortable ones',
+    'Medicare margin where other patients bring in little, minus where they bring in much',
     'held out',
     'percent',
     pressureGap(hospitals),
     fact('pressureMarginGap'),
-    'MedPAC finds that hospitals earning little from other patients hold their costs down. The reports for 2023 show the same, more weakly. In the model a low margin simply means high costs, which gets the sign wrong.',
+    'MedPAC, which advises Congress on Medicare, finds that hospitals earning little from other patients hold their costs down. The reports for 2023 show the same, more weakly. In the simulation a low margin simply means high costs, which gets the sign wrong.',
   );
 
   // Who funds it, on the government's own definitions.
@@ -501,7 +530,7 @@ export function validate(
     .reduce((s, f) => s + f.amount, 0);
   add(
     'one-percent',
-    'Employer premiums saved by a 1% cut in hospital prices, $ billions',
+    'Employer premiums saved by a 1% cut in hospital prices',
     'held out',
     'billions',
     employerHospital / 1e11,
@@ -513,7 +542,7 @@ export function validate(
   const reported = (v: number[], s: string): { v: number[]; s: string } => ({ v, s });
   add(
     'oregon-er',
-    'Oregon lottery: extra emergency visits on gaining Medicaid',
+    'Oregon\u2019s Medicaid lottery: extra emergency visits',
     'experiment',
     'percent',
     oregon.emergency,
@@ -522,16 +551,16 @@ export function validate(
   );
   add(
     'oregon-stay',
-    'Oregon lottery: extra hospital stays',
+    'Oregon\u2019s Medicaid lottery: extra hospital stays',
     'experiment',
     'percent',
     oregon.stays,
     reported([0.3], 'oregon'),
-    'The model expects hospital stays to respond less to coverage than they did in the trial.',
+    'The simulation expects hospital stays to respond less to coverage than they did there.',
   );
   add(
     'oregon-visit',
-    'Oregon lottery: extra office visits',
+    'Oregon\u2019s Medicaid lottery: extra office visits',
     'experiment',
     'percent',
     oregon.visits,
@@ -539,12 +568,12 @@ export function validate(
   );
   add(
     'oregon-spend',
-    'Oregon lottery: extra spending',
+    'Oregon\u2019s Medicaid lottery: extra spending',
     'experiment',
     'percent',
     oregon.spending,
     reported([0.32, 0.35], 'oregon'),
-    'The trial measured use from surveys and priced it afterward; the model prices each service.',
+    'The trial measured use from surveys and priced it afterward. The simulation prices each service.',
   );
   const rand = randExperiment(base);
   add(

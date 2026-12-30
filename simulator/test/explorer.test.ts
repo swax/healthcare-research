@@ -4,10 +4,14 @@ import { test } from 'node:test';
 import '../explorer/dots.js';
 import { whatCareIsMadeOf } from '../src/basics.ts';
 import type { BigBills } from '../src/bigbills.ts';
+import type { Exchange } from '../src/exchange.ts';
+import type { Open } from '../src/open.ts';
 import type { ClaimsReport } from '../src/claims.ts';
 import { pack, type Pack } from '../src/explorer.ts';
 import { balances } from '../src/flows.ts';
+import type { Germany } from '../src/germany.ts';
 import type { Growth } from '../src/growth.ts';
+import { whoInsurersWorkFor } from '../src/insurers.ts';
 import { leversOf, runLever } from '../src/levers.ts';
 import { evidence, loadFilings, loadParams, sources } from '../src/load.ts';
 import { privateDollar } from '../src/hospitals.ts';
@@ -90,12 +94,16 @@ const sim = pack({
     prices: priceExperiments(study.base),
     dollar: privateDollar(study.base),
   },
+  germany: {} as Germany,
   hospitals: readReports(loadParams().markets, loadFilings()),
   claims: {} as ClaimsReport,
   states: {} as StatesReport,
   refuse: refusals(study.base),
+  insurers: whoInsurersWorkFor(study.base),
   limits: { designs: [], levels: [] },
   bigBills: {} as BigBills,
+  exchange: {} as Exchange,
+  open: {} as Open,
   growth: {} as Growth,
   basics: whatCareIsMadeOf(study, loadFilings(), () => []),
   portraits: { someone: tracer(study.base)(77) },

@@ -34,7 +34,7 @@ export const CAUSES = [...SWITCHES, 'overhead', 'others'] as const;
 export type CauseId = (typeof CAUSES)[number];
 type Switch = (typeof SWITCHES)[number];
 
-/** What each cause is called, and which of the 50 changes work against it. */
+/** What each cause is called, and which of the 51 changes work against it. */
 const ABOUT: Record<CauseId, { label: string; against: string[] }> = {
   ages: { label: 'People are older', against: [] },
   illness: { label: 'More people have obesity and diabetes', against: ['prevention'] },
@@ -531,7 +531,7 @@ export const WAYS = {
     first:
       'Private plans pay hospitals at most 1.5 times what Medicare pays, and doctors 1.1 times',
     plain:
-      'The same care also costs the same in a clinic and in a hospital, private Medicare plans get no extra money, and lawsuits against doctors are limited.',
+      'The same care also costs the same in a clinic and in a hospital, private Medicare plans get no extra money, and courts award less for malpractice.',
   },
   one: {
     label: 'One public plan for everybody',
@@ -543,14 +543,14 @@ export const WAYS = {
     label: 'If competition were perfect',
     first: 'Private plans pay hospitals what care costs them, and doctors what Medicare pays',
     plain:
-      'Nobody knows a way to get there. This shows the most that competition among hospitals and doctors could do. Private Medicare plans get no extra money, and lawsuits against doctors are limited.',
+      'Nobody knows a way to get there. This shows the most that competition among hospitals and doctors could do. Private Medicare plans get no extra money, and courts award less for malpractice.',
   },
 } as const;
 export type WayId = keyof typeof WAYS;
 const LATER = [
   'The same care takes less work and fewer things, and most of the saving reaches payers',
   'A quarter of the care that does not help patients stops',
-  'Brand-name drugs cost what other rich countries pay',
+  'Brand-name drugs cost what other countries pay',
   'A fifth less obesity, diabetes, high blood pressure and heart disease, so people need less care',
 ];
 

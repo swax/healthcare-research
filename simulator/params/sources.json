@@ -380,7 +380,7 @@
     "year": 2022
   },
   "rand-drugs": {
-    "title": "RAND, International Prescription Drug Price Comparisons (2022 data; net-price adjustment entered from memory)",
+    "title": "RAND, International Prescription Drug Price Comparisons (2022 data)",
     "url": "https://www.rand.org/pubs/research_reports/RRA788-3.html",
     "year": 2022
   },
@@ -789,7 +789,7 @@
     "url": "https://www.cms.gov/newsroom/press-releases/cms-delivers-savings-seniors-15-major-drugs-cancer-chronic-disease"
   },
   "same-insurer": {
-    "title": "Healthcare Dive on price ratios between job plans and private Medicare plans of the same insurer at the same hospital (2026; a study in Health Affairs)",
+    "title": "Healthcare Dive on price ratios between employer plans and private Medicare plans of the same insurer at the same hospital (2026; a study in Health Affairs)",
     "url": "https://www.healthcaredive.com/news/Trends-in-Price-Ratios-Between-Commercial-Medicare-Advantage-Plans/877785/"
   },
   "half-until-limit": {
@@ -1213,6 +1213,591 @@
     "title": "Wisconsin Hospital Association, brief on Medicare’s final rule for hospital stays in fiscal year 2023",
     "url": "https://www.wha.org/getmedia/39a2ef31-8953-4494-a538-4cfac51eecac/2023IPPSFinalRuleSummary.pdf",
     "year": 2023
+  },
+  "eurostat-ppp": {
+    "title": "Eurostat, purchasing power parities and price levels, 2021 to 2023 (table prc_ppp_ind)",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind/default/table",
+    "year": 2023
+  },
+  "eurostat-people": {
+    "title": "Eurostat, population on average over the year (table demo_gind)",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table",
+    "year": 2023
+  },
+  "fed-rates": {
+    "title": "Federal Reserve, Foreign Exchange Rates, yearly averages (G.5A)",
+    "url": "https://www.federalreserve.gov/releases/g5a/20240201/",
+    "year": 2023
+  },
+  "destatis-accounts": {
+    "title": "German Federal Statistical Office (Destatis), health spending by provider (in German)",
+    "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Gesundheit/Gesundheitsausgaben/Tabellen/einrichtungen.html",
+    "year": 2023
+  },
+  "destatis-costs": {
+    "title": "Destatis, Kostennachweis der Krankenhäuser 2021 (what German hospitals spend, line by line)",
+    "url": "https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEHeft_derivate_00074817/2120630217004.pdf",
+    "year": 2021
+  },
+  "destatis-stay-cost": {
+    "title": "Destatis, GENESIS table 23121-0001: cost of a hospital stay by year, read through a data service",
+    "url": "https://api.agentdatahub.de/data/genesis/23121-0001",
+    "year": 2023
+  },
+  "destatis-hospitals": {
+    "title": "Destatis, press release of September 27, 2024: hospitals, stays and staff in 2023 (in German)",
+    "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2024/09/PD24_372_231.html",
+    "year": 2023
+  },
+  "dkg-figures": {
+    "title": "German Hospital Federation, key figures of the hospital statistics, November 2024 (in German)",
+    "url": "https://dkgev.de/fileadmin/default/Mediapool/3_Service/3.3._Zahlen-Fakten/Foliensatz_KHstatistik20241119.pdf",
+    "year": 2023
+  },
+  "drg-list": {
+    "title": "InEK, Fallpauschalen-Katalog 2023 (German prices for hospital stays)",
+    "url": "https://www.g-drg.de/content/download/12313/file/Fallpauschalenkatalog_2023_20221124.pdf",
+    "year": 2023
+  },
+  "drg-method": {
+    "title": "InEK, final report on the 2023 prices: how many hospitals measure their costs (in German)",
+    "url": "https://www.g-drg.de/content/download/12738/file/Abschlussbericht_aG-DRG_2023_2022-12-21.pdf",
+    "year": 2021
+  },
+  "drg-base": {
+    "title": "GKV-Spitzenverband, base rate for hospital stays (in German)",
+    "url": "https://www.gkv-spitzenverband.de/krankenversicherung/krankenhaeuser/budgetverhandlungen/bundesbasisfallwert/bundesbasisfallwert.jsp",
+    "year": 2023
+  },
+  "nursing-day": {
+    "title": "German hospital payment act (KHEntgG), section 15 (in German)",
+    "url": "https://www.buzer.de/gesetz/507/al171319-0.htm",
+    "year": 2023
+  },
+  "point-value-23": {
+    "title": "Deutsches Ärzteblatt, value of a point on the list of doctors’ fees in 2023 (in German)",
+    "url": "https://www.aerzteblatt.de/archiv/227592",
+    "year": 2023
+  },
+  "kvb-fees": {
+    "title": "KVB (doctors’ association of Bavaria), all items on the list of doctors’ fees with their points, October 2026 (in German)",
+    "url": "https://www.kvb.de/fileadmin/kvb/Mitglieder/Abrechnung/KVB-EBM-Uebersicht-GOP.pdf",
+    "year": 2026
+  },
+  "kbv-23": {
+    "title": "KBV (national association of German health plan doctors), what practices took in in 2023 (in German)",
+    "url": "https://www.kbv.de/praxis/tools-und-services/praxisnachrichten/2025/06-05/umsatzsteigerung-der-praxen-bleibt-deutlich-unter-der-inflationsrate-zahlen-fuer-2023-veroeffentlicht",
+    "year": 2023
+  },
+  "kbv-visits": {
+    "title": "KBV, facts and figures: patients and visits in a year (in German)",
+    "url": "https://www.kbv.de/infothek/zahlen-und-fakten",
+    "year": 2026
+  },
+  "german-emergency": {
+    "title": "Deutsches Ärzteblatt, what hospitals get for emergency patients who go home (in German)",
+    "url": "https://www.aerzteblatt.de/archiv/notfallversorgung-finanzierungsluecke-viel-geringer-c51ce88d-9961-41cf-8348-ce9153792bd1",
+    "year": 2016
+  },
+  "same-price-anywhere": {
+    "title": "KVBW (doctors’ association of Baden-Württemberg), operations with one price in hospitals and offices, March 2024 (in German)",
+    "url": "https://www.kvbawue.de/praxis/aktuelles/nachrichten-zum-praxisalltag/news-artikel/hybrid-drg-jetzt-ueber-die-kvbw-abrechnen",
+    "year": 2024
+  },
+  "german-fee-committee": {
+    "title": "German Federal Ministry of Health, the committee that sets the value of doctors’ services (Bewertungsausschuss, in German)",
+    "url": "https://www.bundesgesundheitsministerium.de/service/begriffe-von-a-z/b/bewertungsausschuss",
+    "year": 2025
+  },
+  "joint-book": {
+    "title": "German Society for Orthopaedics and Trauma, Weißbuch Gelenkersatz (white paper on joint replacement), costs of 2013 by line",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK546137/",
+    "year": 2013
+  },
+  "cms-stays-23": {
+    "title": "CMS, Medicare Inpatient Hospitals by Geography and Service, 2023",
+    "url": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-inpatient-hospitals/medicare-inpatient-hospitals-by-geography-and-service",
+    "year": 2023
+  },
+  "cms-doctors-23": {
+    "title": "CMS, Medicare Physician and Other Practitioners by Provider and Service, 2023",
+    "url": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners/medicare-physician-other-practitioners-by-provider-and-service",
+    "year": 2023
+  },
+  "medpac-outpatient-23": {
+    "title": "MedPAC Data Book, July 2025, charts 7-6 and 7-7 (hospital care without a night, 2023)",
+    "url": "https://www.medpac.gov/wp-content/uploads/2025/07/July2025_MedPAC_DataBook_Sec7_SEC.pdf",
+    "year": 2023
+  },
+  "dutch-costs": {
+    "title": "Zorginstituut Nederland, Kostenhandleiding 2024 (what care costs in the Netherlands, in Dutch)",
+    "url": "https://www.zorginstituutnederland.nl/publicaties/publicatie/2024/01/16/richtlijn-voor-het-uitvoeren-van-economische-evaluaties-in-de-gezondheidszorg",
+    "year": 2022
+  },
+  "french-emergency": {
+    "title": "Cour des comptes, L’accueil et le traitement des urgences à l’hôpital, November 2024 (in French)",
+    "url": "https://www.ccomptes.fr/fr/publications/laccueil-et-le-traitement-des-urgences-lhopital",
+    "year": 2021
+  },
+  "australian-emergency": {
+    "title": "IHACPA, National Hospital Cost Data Collection, public hospitals, 2022–23",
+    "url": "https://www.ihacpa.gov.au/sites/default/files/2025-05/nhcdc_public_sector_infographic_2022-23.pdf",
+    "year": 2022
+  },
+  "us-emergency-cost": {
+    "title": "AHRQ HCUP Statistical Brief 311, Costs of Treat-and-Release Emergency Department Visits, 2021",
+    "url": "https://hcup-us.ahrq.gov/reports/statbriefs/sb311-ED-visit-costs-2021.pdf",
+    "year": 2021
+  },
+  "nurse-load": {
+    "title": "Sermeus and Bruyneel on the RN4CAST study: patients per nurse in twelve countries of Europe and the US (HealthManagement, 2013)",
+    "url": "https://healthmanagement.org/c/hospital/IssueArticle/the-nurses-work-environment-key-to-nurse-and-patient-satisfaction",
+    "year": 2010
+  },
+  "german-losses": {
+    "title": "AOK on the Krankenhaus-Barometer 2024: how many German hospitals lose money (in German)",
+    "url": "https://www.aok.de/pp/gg/update/krankenhaus-barometer-2024/",
+    "year": 2023
+  },
+  "visit-minutes": {
+    "title": "Irving and others, International variations in primary care physician consultation time (BMJ Open, 2017)",
+    "url": "https://bmjopen.bmj.com/content/7/10/e017902",
+    "year": 2017
+  },
+  "cdc-office": {
+    "title": "CDC FastStats, Physician office visits (2019)",
+    "url": "https://www.cdc.gov/nchs/fastats/physician-visits.htm",
+    "year": 2019
+  },
+  "own-plan-prices": {
+    "title": "Hanson, McCarthy, Molloy and Stockley, Providers Paid Substantially Less by Marketplace Nongroup Insurers Than by Employer Small-Group Plans, 2021 (Health Affairs, December 2024; abstract)",
+    "url": "https://doi.org/10.1377/hlthaff.2024.00913",
+    "year": 2021
+  },
+  "own-plan-hospitals": {
+    "title": "Randall, Duffy, Green and Trish, Insurers Negotiate Lower Hospital Prices for HIX Than for Commercial Groups (American Journal of Managed Care, September 2022)",
+    "url": "https://www.ajmc.com/view/insurers-negotiate-lower-hospital-prices-for-hix-than-for-commercial-groups",
+    "year": 2021
+  },
+  "kff-insurers": {
+    "title": "KFF, Health Insurer Financial Performance in 2024 (February 2026)",
+    "url": "https://www.kff.org/medicare/health-insurer-financial-performance/",
+    "year": 2024
+  },
+  "own-plan-premiums": {
+    "title": "Holahan and Wengle, How Do Marketplace Premiums Compare with Premiums in the Large- and Small-Group Markets? (Urban Institute, July 2024)",
+    "url": "https://www.urban.org/research/publication/how-do-marketplace-premiums-compare-premiums-large-and-small-group-markets",
+    "year": 2022
+  },
+  "self-funded-prices": {
+    "title": "Sen, Chang and Hargraves, Health Care Service Price Comparison Suggests That Employers Lack Leverage To Negotiate Lower Prices (Health Affairs, September 2023; abstract)",
+    "url": "https://doi.org/10.1377/hlthaff.2023.00257"
+  },
+  "choice-worth": {
+    "title": "Dafny, Ho and Varela, Let Them Have Choice: Gains from Shifting Away from Employer-Sponsored Health Insurance and toward an Individual Exchange (American Economic Journal: Economic Policy, 2013; abstract)",
+    "url": "https://ideas.repec.org/a/aea/aejpol/v5y2013i1p32-58.html"
+  },
+  "spending-rule": {
+    "title": "CMS, Medical Loss Ratio (the least part of premiums that insurers have to spend on care)",
+    "url": "https://www.cms.gov/marketplace/private-health-insurance/medical-loss-ratio"
+  },
+  "spending-rule-study": {
+    "title": "Cicala, Lieber and Marone, Regulating Markups in US Health Insurance (American Economic Journal: Applied Economics, 2019; abstract)",
+    "url": "https://ideas.repec.org/a/aea/aejapp/v11y2019i4p71-104.html"
+  },
+  "spending-rule-now": {
+    "title": "KFF, 2026 Medical Loss Ratio Rebates (July 2026)",
+    "url": "https://www.kff.org/private-insurance/medical-loss-ratio-rebates/",
+    "year": 2025
+  },
+  "own-pharmacies": {
+    "title": "Kakani, Yde, Kanter, Frank and Bond, Profit Regulation and Strategic Transfer Pricing by Vertically Integrated Firms: Evidence from Health Care (NBER working paper 35043, April 2026; abstract)",
+    "url": "https://ideas.repec.org/p/nbr/nberwo/35043.html"
+  },
+  "own-practices": {
+    "title": "Petris Center, University of California, Berkeley, UnitedHealthcare Pays Optum Providers More Than Non-Optum Providers (on a study in Health Affairs, November 2025)",
+    "url": "https://petris.org/unitedhealthcare-pays-optum-providers-more-than-non-optum-providers/",
+    "year": 2024
+  },
+  "own-firms": {
+    "title": "Frank and Peterson, Mapping vertical integration in US health insurance (Brookings, September 2026)",
+    "url": "https://www.brookings.edu/articles/mapping-vertical-integration-in-us-health-insurance/",
+    "year": 2025
+  },
+  "ftc-pharmacies": {
+    "title": "Federal Trade Commission, Specialty Generic Drugs: A Growing Profit Center for Vertically Integrated Pharmacy Benefit Managers (second interim staff report, January 2025)",
+    "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/PBM-6b-Second-Interim-Staff-Report.pdf",
+    "year": 2022
+  },
+  "unitedhealth-23": {
+    "title": "UnitedHealth Group, results for 2023",
+    "url": "https://www.unitedhealthgroup.com/content/dam/UHG/PDF/investors/2023/UNH-Q4-2023-Release.pdf",
+    "year": 2023
+  },
+  "cvs-23": {
+    "title": "CVS Health, results for 2023",
+    "url": "https://www.sec.gov/Archives/edgar/data/64803/000006480324000006/cvs_ex99x1q4-23.htm",
+    "year": 2023
+  },
+  "cigna-23": {
+    "title": "The Cigna Group, results for 2023",
+    "url": "https://www.sec.gov/Archives/edgar/data/1739940/000095015924000033/ex99-1.htm",
+    "year": 2023
+  },
+  "elevance-23": {
+    "title": "Elevance Health, results for 2023",
+    "url": "https://www.sec.gov/Archives/edgar/data/1156039/000119312524013498/d736006dex991.htm",
+    "year": 2023
+  },
+  "humana-23": {
+    "title": "Humana, results for 2023",
+    "url": "https://www.sec.gov/Archives/edgar/data/49071/000004907124000007/hum-2023q48kxex99x2detailed.htm",
+    "year": 2023
+  },
+  "michigan-complaint": {
+    "title": "United States and State of Michigan v. Blue Cross Blue Shield of Michigan, complaint (October 18, 2010)",
+    "url": "https://www.justice.gov/atr/case-document/file/489536/dl",
+    "year": 2010
+  },
+  "insurer-mergers": {
+    "title": "Dafny, Duggan and Ramanarayanan, Paying a Premium on Your Premium? Consolidation in the US Health Insurance Industry (American Economic Review, 2012; abstract)",
+    "url": "https://ideas.repec.org/a/aea/aecrev/v102y2012i2p1161-85.html",
+    "year": 2007
+  },
+  "merger-premiums": {
+    "title": "Brot-Goldberg, Cooper, Craig, Klarnet, Lurie and Miller, Who Pays for Rising Health Care Prices? Evidence from Hospital Mergers (2024; summary by Yale’s Tobin Center)",
+    "url": "https://tobin.yale.edu/sites/default/files/publication-documents/2024-06/Hospital%20Mergers%20Summary.pdf"
+  },
+  "middlemen-law": {
+    "title": "KFF, What to Know About Pharmacy Benefit Managers (PBMs) and Federal Efforts at Regulation (2026)",
+    "url": "https://www.kff.org/medicare/issue-brief/what-to-know-about-pharmacy-benefit-managers-pbms-and-federal-efforts-at-regulation/",
+    "year": 2026
+  },
+  "insurer-clauses": {
+    "title": "Arnold, Gudiksen, King, Fulton and Scheffler, Do State Bans of Most-Favored-Nation Contract Clauses Restrain Price Growth? Evidence From Hospital Prices (Milbank Quarterly, June 2022; abstract)",
+    "url": "https://www.milbank.org/quarterly/articles/do-state-bans-of-most-favored-nation-contract-clauses-restrain-price-growth-evidence-from-hospital-prices/",
+    "year": 2016
+  },
+  "own-plan-demand": {
+    "title": "Abraham, Drake, Sacks and Simon, Demand for Health Insurance Marketplace Plans Was Highly Elastic in 2014-2015 (NBER working paper 23597, 2017; abstract)",
+    "url": "https://econpapers.repec.org/RePEc:nbr:nberwo:23597",
+    "year": 2015
+  },
+  "kff-ehbs-19": {
+    "title": "KFF, 2019 Employer Health Benefits Survey, section 14: Employer Practices and Health Plan Networks",
+    "url": "https://www.kff.org/report-section/ehbs-2019-section-14-employer-practices-and-health-plan-networks/",
+    "year": 2019
+  },
+  "uninsured-cost": {
+    "title": "Blavin and Simpson, How Expiration of ACA Tax Credits Will Affect Healthcare Spending (Urban Institute for the Robert Wood Johnson Foundation, September 2025)",
+    "url": "https://www.rwjf.org/en/insights/our-research/2025/09/how-expiration-of-aca-tax-credits-will-affect-healthcare-spending.html",
+    "year": 2025
+  },
+  "treasury-esi": {
+    "title": "US Treasury, Office of Tax Analysis, Federal Tax Expenditures for the Tax Exclusion for Employer-Sponsored Health Insurance Premiums and Marketplace Premium Tax Credit, 2022 (December 2024)",
+    "url": "https://home.treasury.gov/system/files/131/ESI-PTC-Expenditure-2022-12052024.pdf",
+    "year": 2024
+  },
+  "cms-age-curve": {
+    "title": "CMS, State Specific Age Curve Variations (column “Default”)",
+    "url": "https://www.cms.gov/CCIIO/Programs-and-Initiatives/Health-Insurance-Market-Reforms/Downloads/StateSpecAgeCrv053117.pdf",
+    "year": 2017
+  },
+  "age-rule": {
+    "title": "Code of Federal Regulations, title 45, section 147.102: Fair health insurance premiums",
+    "url": "https://www.law.cornell.edu/cfr/text/45/147.102",
+    "year": 2026
+  },
+  "swiss-running": {
+    "title": "moneyland.ch, Running Expenses of Mandatory Health Insurance (2026, and 2023 for the year 2022)",
+    "url": "https://www.moneyland.ch/en/running-expenses-mandatory-health-insurance-2026",
+    "year": 2025
+  },
+  "naic-24": {
+    "title": "NAIC, 2024 Supplemental Health Care Exhibit Report (part 1, all states together and by state; shares worked out for this simulator)",
+    "url": "https://content.naic.org/sites/default/files/hcs-24.pdf",
+    "year": 2024
+  },
+  "swiss-results": {
+    "title": "Swiss Federal Office of Public Health, Jahresabschlüsse 2024 der Versicherer liegen vor (insurers’ results for 2024; July 2025, in German)",
+    "url": "https://www.bag.admin.ch/de/jahresabschluesse-2024-der-versicherer-liegen-vor",
+    "year": 2024
+  },
+  "swiss-count": {
+    "title": "Swiss Federal Office of Public Health, Kennzahlen Krankenversicherer (key figures on health insurers; September 2025, in German)",
+    "url": "https://www.bag.admin.ch/dam/en/sd-web/S45VrqfyLzCZ/PG26-FB-Kennzahlen%20Krankenversicherer_DE.pdf",
+    "year": 2025
+  },
+  "swiss-brokers": {
+    "title": "CSS, Stop broker calls (a Swiss insurer on the limit for brokers’ commissions)",
+    "url": "https://www.css.ch/en/about-css/who-we-are/facts-figures/broker-calls.html"
+  },
+  "dutch-running": {
+    "title": "Dutch minister of health, Antwoord op vragen van het lid Agema, Aanhangsel van de Handelingen 1263 (answer to parliament on insurers’ running costs; January 2023, in Dutch)",
+    "url": "https://zoek.officielebekendmakingen.nl/ah-tk-20222023-1263.pdf",
+    "year": 2021
+  },
+  "dutch-switch": {
+    "title": "Dutch Healthcare Authority (NZa), Informatiekaart Zorgverzekeringen 2025 (May 2025, in Dutch)",
+    "url": "https://zoek.officielebekendmakingen.nl/blg-1200849.pdf",
+    "year": 2025
+  },
+  "federal-costs": {
+    "title": "Federal Employees Health Benefits Acquisition Regulation, part 1631, Contract cost principles and procedures (selling costs, 1631.205-75)",
+    "url": "https://www.acquisition.gov/fehbar/part-1631%E2%80%94contract-cost-principles-and-procedures",
+    "year": 2026
+  },
+  "federal-profit": {
+    "title": "Federal Employees Health Benefits Acquisition Regulation, part 1615, Contracting by negotiation (profit analysis factors, 1615.404-70)",
+    "url": "https://www.acquisition.gov/fehbar/part-1615%E2%80%94contracting-negotiation",
+    "year": 2026
+  },
+  "federal-fund": {
+    "title": "5 U.S.C. 8909, Employees Health Benefits Fund (no state taxes on the premiums, at most 1% for the government’s own costs)",
+    "url": "https://www.law.cornell.edu/uscode/text/5/8909",
+    "year": 2026
+  },
+  "federal-members": {
+    "title": "U.S. Office of Personnel Management, Federal Benefits Open Season Highlights, 2027 Plan Year",
+    "url": "https://www.opm.gov/healthcare-insurance/open-season/agency-benefits-officers/housing-for-os-materials/2026-federal-benefits-open-season-highlights-for-plan-year-2027.pdf",
+    "year": 2027
+  },
+  "federal-switch": {
+    "title": "KFF Health News, After Shutdown, Federal Employees Face New Uncertainty: Affording Health Insurance (November 2025)",
+    "url": "https://kffhealthnews.org/news/article/federal-worker-health-insurance-fehb-premiums-increases/",
+    "year": 2025
+  },
+  "exchange-fee": {
+    "title": "KFF, What We Know about Trump’s $500 ACA Checks and the User Fees Funding Them (October 2026)",
+    "url": "https://www.kff.org/affordable-care-act/what-we-know-about-trumps-500-aca-checks-and-the-user-fees-funding-them/",
+    "year": 2027
+  },
+  "exchange-enrollment": {
+    "title": "CMS, Health Insurance Exchanges 2026 Open Enrollment Report",
+    "url": "https://www.cms.gov/files/document/health-insurance-exchanges-2026-open-enrollment-report.pdf",
+    "year": 2026
+  },
+  "same-premium": {
+    "title": "42 U.S.C. 18021(a)(1)(C)(iii), Qualified health plan defined (the same premium with or without an agent)",
+    "url": "https://www.law.cornell.edu/uscode/text/42/18021",
+    "year": 2026
+  },
+  "pennsylvania-brokers": {
+    "title": "Pennie (Pennsylvania’s exchange), 2026 Producer Commissions",
+    "url": "https://agency.pennie.com/wp-content/uploads/2025/11/PY2026-Producer-Commissions.pdf",
+    "year": 2026
+  },
+  "california-brokers": {
+    "title": "Covered California, 2028 Minimum Commission Rate Standards and Guidelines",
+    "url": "https://hbex.coveredca.com/financial-reports/Covered%20California%20Minimum%20Commission%20Guidance.pdf",
+    "year": 2028
+  },
+  "california-stays": {
+    "title": "Wolf, Slosar and Menashe, Assessment of Churn in Coverage Among California’s Health Insurance Marketplace Enrollees (JAMA Health Forum, 2022; abstract)",
+    "url": "https://doi.org/10.1001/jamahealthforum.2022.4484",
+    "year": 2021
+  },
+  "medicare-brokers": {
+    "title": "Marr and Meyers, Removal Of Medicare Advantage Broker Commissions Associated With A 21 Percent Enrollment Decline, 2025–26 (Health Affairs, November 2026; abstract)",
+    "url": "https://doi.org/10.1377/hlthaff.2026.00910",
+    "year": 2026
+  },
+  "vermont-brokers": {
+    "title": "VTDigger, Health insurance brokers balk at state-set rates (June 2013)",
+    "url": "https://vtdigger.org/2013/06/05/health-insurance-brokers-balk-at-state-set-rates/",
+    "year": 2013
+  },
+  "uninsured-by-state": {
+    "title": "U.S. Census Bureau, Health Insurance Coverage by State: 2023 and 2024 (September 2025, table 2)",
+    "url": "https://www2.census.gov/library/publications/2025/demo/acsbr-024.pdf",
+    "year": 2024
+  },
+  "gao-self-funded": {
+    "title": "GAO, Employer-Based Health Plans: Issues, Trends, and Challenges Posed by ERISA (1995, on state taxes on premiums)",
+    "url": "https://www.gao.gov/assets/hehs-95-167.pdf",
+    "year": 1995
+  },
+  "swiss-insurers": {
+    "title": "Swiss Federal Office of Public Health, Health insurance: Key points in brief",
+    "url": "https://www.bag.admin.ch/en/health-insurance-key-points-in-brief",
+    "year": 2026
+  },
+  "swiss-fees": {
+    "title": "European Observatory on Health Systems and Policies, Switzerland: Health system review, 3.7 Payment mechanisms (updated February 2026)",
+    "url": "https://eurohealthobservatory.who.int/monitors/health-systems-monitor/countries-hspm/hspm/switzerland-2015/financing/payment-mechanisms",
+    "year": 2026
+  },
+  "kff-benchmark": {
+    "title": "KFF State Health Facts, Marketplace Average Monthly Benchmark Premiums (updated November 2026)",
+    "url": "https://www.kff.org/affordable-care-act/state-indicator/marketplace-average-benchmark-premiums/",
+    "year": 2027
+  },
+  "kff-subsidies": {
+    "title": "KFF, Explaining Health Care Reform: Questions About Health Insurance Subsidies (October 2026)",
+    "url": "https://www.kff.org/affordable-care-act/explaining-health-care-reform-questions-about-health-insurance-subsidies/",
+    "year": 2027
+  },
+  "kff-mandate": {
+    "title": "KFF, How Repeal of the Individual Mandate and Expansion of Loosely Regulated Plans are Affecting 2019 Premiums (October 2018)",
+    "url": "https://www.kff.org/affordable-care-act/issue-brief/how-repeal-of-the-individual-mandate-and-expansion-of-loosely-regulated-plans-are-affecting-2019-premiums/",
+    "year": 2019
+  },
+  "kff-networks": {
+    "title": "KFF, How Narrow or Broad Are ACA Marketplace Physician Networks? (August 2024)",
+    "url": "https://www.kff.org/health-costs/issue-brief/how-narrow-or-broad-are-aca-marketplace-physician-networks/",
+    "year": 2021
+  },
+  "kff-ma-26": {
+    "title": "KFF, Medicare Advantage 2026 Spotlight: A First Look at Plan Offerings (December 2025)",
+    "url": "https://www.kff.org/medicare/issue-brief/medicare-advantage-2026-spotlight-a-first-look-at-plan-offerings/",
+    "year": 2026
+  },
+  "more-insurers": {
+    "title": "Dafny, Gruber and Ody, More Insurers Lower Premiums: Evidence from Initial Pricing in the Health Insurance Marketplaces (American Journal of Health Economics, 2015; abstract)",
+    "url": "https://ideas.repec.org/a/tpr/amjhec/v1y2015i1p53-81.html",
+    "year": 2014
+  },
+  "healthy-americans": {
+    "title": "Galston, The Healthy Americans Act is No Laughing Matter (Brookings, April 2009)",
+    "url": "https://www.brookings.edu/articles/the-healthy-americans-act-is-no-laughing-matter/",
+    "year": 2009
+  },
+  "job-lock": {
+    "title": "Madrian, Employment-Based Health Insurance and Job Mobility: Is there Evidence of Job-Lock? (Quarterly Journal of Economics, 1994; abstract)",
+    "url": "https://ideas.repec.org/a/oup/qjecon/v109y1994i1p27-54..html",
+    "year": 1987
+  },
+  "wages-for-insurance": {
+    "title": "Kolstad and Kowalski, Mandate-based health reform and the labor market: Evidence from the Massachusetts reform (Journal of Health Economics, 2016; abstract)",
+    "url": "https://ideas.repec.org/a/eee/jhecon/v47y2016icp81-106.html",
+    "year": 2016
+  },
+  "ho-lee": {
+    "title": "Ho and Lee, Equilibrium Provider Networks: Bargaining and Exclusion in Health Care Markets (working paper of the article in the American Economic Review, 2019)",
+    "url": "https://bfi.uchicago.edu/wp-content/uploads/EquilibriumProviderNetworks_No.2017-13.pdf",
+    "year": 2004
+  },
+  "no-contract": {
+    "title": "Prager and Tilipman, Regulating Out-of-Network Hospital Payments: Disagreement Payoffs, Negotiated Prices, and Access (NBER working paper 33727, 2025)",
+    "url": "https://ideas.repec.org/p/nbr/nberwo/33727.html"
+  },
+  "hmo-prices": {
+    "title": "Cutler, McClellan and Newhouse, How Does Managed Care Do It? (RAND Journal of Economics, 2000; abstract)",
+    "url": "https://ideas.repec.org/a/rje/randje/v31y2000iautumnp526-548.html"
+  },
+  "any-pharmacy": {
+    "title": "Klick and Wright, The Effect of Any Willing Provider and Freedom of Choice Laws on Prescription Drug Expenditures (American Law and Economics Review, 2015; summary)",
+    "url": "https://www.mercatus.org/publication/effect-any-willing-provider-and-freedom-choice-laws-prescription-drug-expenditures"
+  },
+  "plan-types": {
+    "title": "U.S. Bureau of Labor Statistics, Understanding health plan types (Beyond the Numbers, January 2015)",
+    "url": "https://www.bls.gov/opub/btn/volume-4/understanding_health_plan_types.htm"
+  },
+  "first-plans": {
+    "title": "Thomasson, Health Insurance in the United States (EH.net encyclopedia)",
+    "url": "https://eh.net/encyclopedia/health-insurance-in-the-united-states/"
+  },
+  "guild-choice": {
+    "title": "Enthoven, The U.S. Experience with Managed Care and Managed Competition (working paper, June 2000)",
+    "url": "https://healthpolicy.fsi.stanford.edu/node/24422",
+    "year": 2000
+  },
+  "dutch-plans-25": {
+    "title": "Dutch Healthcare Authority (NZa), Informatiekaart Zorgverzekeringen 2025 (May 2025, in Dutch)",
+    "url": "https://zoek.officielebekendmakingen.nl/blg-1200849.pdf",
+    "year": 2025
+  },
+  "dutch-plans-26": {
+    "title": "Dutch Healthcare Authority (NZa), Informatiekaart Zorgverzekeringen voorjaar 2026 (May 2026, in Dutch)",
+    "url": "https://zoek.officielebekendmakingen.nl/blg-1251825.pdf",
+    "year": 2026
+  },
+  "arbitration-26": {
+    "title": "Hoadley and Watts, Spending On IDR Process Pushes No Surprises Act Costs To More Than $22.4 Billion Over Just Four Years (Georgetown University, August 2026)",
+    "url": "https://chir.georgetown.edu/spending-on-idr-process-pushes-no-surprises-act-costs-to-more-than-22-4-billion-over-just-four-years/",
+    "year": 2025
+  },
+  "plans-without": {
+    "title": "CMS, HHS Notice of Benefit and Payment Parameters for 2027 Final Rule (fact sheet, May 2026)",
+    "url": "https://www.cms.gov/newsroom/fact-sheets/hhs-notice-benefit-payment-parameters-2027-final-rule",
+    "year": 2027
+  },
+  "state-lines": {
+    "title": "Milliman, Selling insurance across state lines: Intended and unintended consequences (2017)",
+    "url": "https://www.milliman.com/-/media/milliman/importedfiles/uploadedfiles/insight/2017/selling-insurance-across-state-lines.ashx",
+    "year": 2017
+  },
+  "state-lines-review": {
+    "title": "Georgetown University, Return of Proposals for Across State Lines Sale of Insurance: Still a Dumb Idea (2015)",
+    "url": "https://chir.georgetown.edu/the-return-of-proposals-for-the-across-state-lines-sale-of-insurance/",
+    "year": 2015
+  },
+  "blue-areas": {
+    "title": "Duane Morris, Blue Cross Blue Shield Plans Agree to Structural Changes and Payment of $2.67 Billion in ‘Historic’ Antitrust Settlement (December 2020)",
+    "url": "https://www.duanemorris.com/alerts/blue_cross_blue_shield_plans_agree_structural_changes_payment_billion_historic_antitrust_1220.html",
+    "year": 2020
+  },
+  "care-travel": {
+    "title": "Dingel, Gottlieb, Lozinski and Mourot, Market Size and Trade in Medical Services (summary of the working paper, March 2023)",
+    "url": "https://bfi.uchicago.edu/wp-content/uploads/2023/03/Market-Size-and-Trade-in-Medical-Servicesv3.pdf",
+    "year": 2017
+  },
+  "eu-patients": {
+    "title": "European Commission, Trend report, reference years 2021–2023: Member State data on cross-border patient healthcare following Directive 2011/24/EU (September 2025)",
+    "url": "https://health.ec.europa.eu/publications/trend-report-reference-years-2021-2023-member-state-data-cross-border-patient-healthcare-following_en",
+    "year": 2023
+  },
+  "swiss-across": {
+    "title": "Swiss Health Observatory, Obsan Bulletin 10/2016 on the use of hospital care (in German)",
+    "url": "https://www.obsan.admin.ch/sites/default/files/obsan_bulletin_2016-10_d.pdf",
+    "year": 2014
+  },
+  "swiss-base-rate": {
+    "title": "Swiss Federal Office of Public Health, Inpatient tariff structures",
+    "url": "https://www.bag.admin.ch/en/inpatient-tariff-structures",
+    "year": 2026
+  },
+  "licences": {
+    "title": "Oh and Kleiner, Does Universal Occupational Licensing Recognition Improve Patient Access? Evidence from Healthcare Utilization (NBER working paper 34030, 2025; abstract)",
+    "url": "https://ideas.repec.org/p/nbr/nberwo/34030.html"
+  },
+  "french-fees": {
+    "title": "Dormont and Péron, Does Health Insurance Encourage the Rise in Medical Prices? A Test on Balance Billing in France (Health Economics, 2016; abstract)",
+    "url": "https://ideas.repec.org/p/hal/journl/hal-01340009.html",
+    "year": 2012
+  },
+  "medicare-extra": {
+    "title": "McKnight, Medicare Balance Billing Restrictions: Impacts on Physicians and Beneficiaries (working paper of the article in the Journal of Health Economics, 2007; abstract)",
+    "url": "https://econpapers.repec.org/RePEc:ore:uoecwp:2004-13"
+  },
+  "before-2014": {
+    "title": "KFF, Pre-existing Conditions and Medical Underwriting in the Individual Insurance Market Prior to the ACA (December 2016)",
+    "url": "https://www.kff.org/health-reform/issue-brief/pre-existing-conditions-and-medical-underwriting-in-the-individual-insurance-market-prior-to-the-aca/",
+    "year": 2015
+  },
+  "one-price-idea": {
+    "title": "Porter and Teisberg, Michael Porter’s Prescription For the High Cost of Health Care (Harvard Business School, Working Knowledge, July 2004)",
+    "url": "https://www.library.hbs.edu/working-knowledge/michael-porters-prescription-for-the-high-cost-of-health-care",
+    "year": 2004
+  },
+  "german-one-price": {
+    "title": "Germany, Krankenhausentgeltgesetz (law on hospital charges), section 8 (in German)",
+    "url": "https://www.gesetze-im-internet.de/khentgg/__8.html"
+  },
+  "shoppers-protect": {
+    "title": "Whaley and Brown, Firm responses to targeted consumer incentives: Evidence from reference pricing for surgical services (Journal of Health Economics, 2018)",
+    "url": "https://bcht.berkeley.edu/sites/default/files/firm_responses_to_targeted_consumer_incentives_evidence_from_reference_pricing_for_surgical_services_7.18.pdf",
+    "year": 2013
+  },
+  "best-price-rule": {
+    "title": "Scott Morton, The Strategic Response by Pharmaceutical Firms to the Medicaid Most-Favored-Customer Rules (RAND Journal of Economics, 1997; abstract)",
+    "url": "https://econpapers.repec.org/RePEc:rje:randje:v:28:y:1997:i:summer:p:269-290",
+    "year": 1991
+  },
+  "cdc-emergency-tables": {
+    "title": "CDC, National Hospital Ambulatory Medical Care Survey: 2022 Emergency Department Summary Tables",
+    "url": "https://cdc.gov/nchs/data/nhamcs/web_tables/2022-nhamcs-ed-web-tables.pdf",
+    "year": 2022
   },
   "model": {
     "title": "Modelling choice made for this simulator; see simulator/docs/MODEL.md",

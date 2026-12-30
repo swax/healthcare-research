@@ -36,17 +36,17 @@ globalThis.TownView = (() => {
 
   const COVER = [
     'no insurance',
-    'insurance through a job',
+    'an employer plan',
     'an insurance plan of their own',
     'Medicaid',
-    'CHIP',
+    'public insurance for children (CHIP)',
     'traditional Medicare',
     'a private Medicare plan',
     'military coverage',
   ];
   const PLANS = [
     'No insurance',
-    'Job insurance',
+    'Employer plan',
     'Own plan',
     'Medicaid',
     'CHIP',
@@ -54,9 +54,6 @@ globalThis.TownView = (() => {
     'Private Medicare plan',
     'Military',
   ];
-  /** Private Medicare plans were nearly all HMOs in 1999. */
-  const COVER_THEN = COVER.with(6, 'a Medicare HMO');
-  const PLANS_THEN = PLANS.with(6, 'Medicare HMO');
   const PAYER = [
     'the patient',
     'a private insurer',
@@ -271,7 +268,7 @@ globalThis.TownView = (() => {
     /** What passes through every box of the money map, $ millions for the country. */
     const boxesNow = () => (past() ? shown.boxes : page.sizeNow);
     const person = (i) => describePerson(residents[i]);
-    const coverOf = (code) => (past() ? COVER_THEN : COVER)[code];
+    const coverOf = (code) => COVER[code];
     const long = (id) => shown.read.long(id);
 
     /** Go to a year. Returns whether the picture was of another one. */
@@ -359,8 +356,10 @@ globalThis.TownView = (() => {
       );
       return s < 1;
     }
-    /** Quick clinics stand only where a policy opens them. */
+    /** Quick clinics stand only where a policy opens them, and employers where they buy insurance. */
     const stands = ({ id }) => sizesNow[id].through > 0;
+    /** A building that a policy has emptied keeps its name, above the outline of today. */
+    const isNamed = (site) => stands(site) || sizesToday[site.id].through > 0;
 
     function paintBack(dark) {
       const { width, height } = cam;
@@ -511,7 +510,7 @@ globalThis.TownView = (() => {
           change(now, was, `${sign(now - was)}${cash(now - was)}`),
         );
       }
-      for (const site of SITES) tags.get(site.id).node.hidden = !stands(site);
+      for (const site of SITES) tags.get(site.id).node.hidden = !isNamed(site);
       tags.get('payer/medicare').node.firstChild.textContent = one ? 'Public plan' : 'Medicare';
       for (const [, { node, what }] of tags)
         node.setAttribute('aria-pressed', String(same(focus, what)));
@@ -544,7 +543,7 @@ globalThis.TownView = (() => {
       };
       const clash = (r, q) =>
         r.x < q.x + q.w + 5 && q.x < r.x + r.w + 5 && r.y < q.y + q.h && q.y < r.y + r.h;
-      const boxes = SITES.filter(stands).map((site) => {
+      const boxes = SITES.filter(isNamed).map((site) => {
         const { node } = tags.get(site.id);
         const { parts, was } = plans.get(site.id);
         const tops = parts.map(([x0, y0, x1, y1, z], k) =>
@@ -984,6 +983,7 @@ globalThis.TownView = (() => {
       const all = sum(ways.map((x) => x[1]));
       const share = (...names) =>
         pct(sum(ways.filter((x) => names.includes(x[0])).map((x) => x[1])) / all);
+      const raises = HOW['pay replaced by premiums'];
       const ends = [...boxesNow()].filter(
         ([x]) => x.startsWith('end/') && x.split('/').length === 2,
       );
@@ -998,7 +998,11 @@ globalThis.TownView = (() => {
           el(
             'p',
             {},
-            `Residents ${past() ? 'paid' : 'pay'} nearly all of it in the end: ${share(HOW.taxes)} as taxes, ${share(HOW.premium, HOW['premium taken from pay'], HOW['pay replaced by premiums'])} as insurance premiums and ${share(HOW['out of pocket'])} at the counter. The premiums include raises they never got, because the employer bought insurance with that money.`,
+            `Residents ${past() ? 'paid' : 'pay'} nearly all of it in the end: ${share(HOW.taxes)} as taxes, ${share(HOW.premium, HOW['premium taken from pay'], raises)} as insurance premiums and ${share(HOW['out of pocket'])} at the counter. ${
+              ways.some((x) => x[0] === raises && x[1] > 0)
+                ? 'The premiums include raises they never got, because the employer bought insurance with that money.'
+                : 'Employers pay out as raises what insurance cost them, and people buy their plans with it.'
+            }`,
           ),
           button('Follow a patient', anyPatient),
           button('Visit a home', () => anyHome(town.homes)),
@@ -1034,9 +1038,7 @@ globalThis.TownView = (() => {
     const hundred = (k) =>
       bars(
         `Paid ${page.policy ? 'today ' : ''}for care that costs $100 at Medicare\u2019s price`,
-        prices
-          .map((x, c) => [(past() ? PLANS_THEN : PLANS)[c], 100 * x[k]])
-          .sort((a, b) => b[1] - a[1]),
+        prices.map((x, c) => [PLANS[c], 100 * x[k]]).sort((a, b) => b[1] - a[1]),
         'var(--money)',
         (x) => usd(x),
       );
@@ -1049,7 +1051,7 @@ globalThis.TownView = (() => {
       const needs = (facts.patientsAnHour[1] * slots) / 4;
       return `About ${day} people come in on a weekday. A clinic needs about ${needs} to pay its way, so in real life one would have to serve ${Math.round(needs / day)} towns of this size.`;
     }
-    const runClinic = () => $('clinic').scrollIntoView();
+    const runClinic = () => (location.hash = 'clinic');
 
     /** Whose working day was timed at the hospital and at the doctors. */
     const TIMED = { [HOSPITAL]: ['nurses', 'nurse'], [DOCTORS]: ['officeDoctors', 'doctor'] };
@@ -1070,7 +1072,7 @@ globalThis.TownView = (() => {
           {},
           `Of an hour that a ${trade} works here, ${near} minutes are spent with patients, ${records} on records and ${rest} on everything else.`,
         ),
-        button('See what care is made of', () => $('made').scrollIntoView()),
+        button('See what care is made of', () => (location.hash = 'made')),
       );
     }
 
@@ -1079,6 +1081,14 @@ globalThis.TownView = (() => {
         paths: id === IN ? [IN] : ['end'],
       };
       const now = sizesNow[id].through;
+      if (!now)
+        return [
+          lead(
+            nameOf(id),
+            '$0 a year',
+            el('p', {}, 'With this change no money for health care goes through here any more.'),
+          ),
+        ];
       const note = (past() && NOTE_THEN[id]) || (NOTE[id] ?? NOTES[paths[0]]);
       nowLine = el('p', {});
       const first = lead(
@@ -1352,7 +1362,7 @@ globalThis.TownView = (() => {
           shows: isCare,
         },
         {
-          title: 'Workers are ochre',
+          title: 'Workers are gold',
           text: `${staff.length} residents earn a wage in health care. ${doing('nurses')} of them are nurses, and ${doing('admin', 'total')} do office work such as billing, scheduling and insurance. The others are aides, therapists, technicians, doctors and support staff. In a hospital ${pct(near)} of the working time is spent with patients.`,
           hour: 7.9,
           shows: (leg) => leg.kind === 'worker',
@@ -1365,7 +1375,7 @@ globalThis.TownView = (() => {
         },
         {
           title: 'The same care has different prices',
-          text: `After a visit a white bill goes to the insurer and a coin comes back. When Medicare\u2019s price for hospital care is $100, job insurance pays about ${usd(100 * prices[1][0])}. An insurer has to bargain, and it cannot walk away from the only hospital in town.`,
+          text: `After a visit a white bill goes to the insurer and a coin comes back. When Medicare\u2019s price for hospital care is $100, employer plans pay about ${usd(100 * prices[1][0])}. An insurer has to bargain, and it cannot walk away from the only hospital in town.`,
           hour: 14.5,
           shows: isPayment,
         },
@@ -1414,19 +1424,19 @@ globalThis.TownView = (() => {
         },
         {
           title: 'More hospital stays, smaller bills',
-          text: `Per 1,000 people there were ${Math.round(stays.then)} hospital stays a year. Today there are ${Math.round(stays.now)}. But job insurance paid about ${price(stay.then)} for one, and today it pays ${price(stay.now)}. Part of that is more treatment per stay. The model cannot tell how much.`,
+          text: `Per 1,000 people there were ${Math.round(stays.then)} hospital stays a year. Today there are ${Math.round(stays.now)}. But employer plans paid about ${price(stay.then)} for one, and today they pay ${price(stay.now)}. Part of that is more treatment per stay. The simulation cannot tell how much.`,
           hour: 14.5,
           shows: isPayment,
         },
         {
           title: 'Private prices pulled away',
-          text: `When Medicare\u2019s price for hospital care was $100, job insurance paid about ${hundreds[0]}. Today it pays ${hundreds[1]}. If that gap had stayed as small as it was, hospital spending would have grown ${pct(THEN.hospital.privatePricesLow)} to ${pct(THEN.hospital.privatePrices)} less.`,
+          text: `When Medicare\u2019s price for hospital care was $100, employer plans paid about ${hundreds[0]}. Today they pay ${hundreds[1]}. If that gap had stayed as small as it was, hospital spending would have grown ${pct(THEN.hospital.privatePricesLow)} to ${pct(THEN.hospital.privatePrices)} less.`,
           hour: 14.5,
           shows: isPayment,
         },
         {
           title: 'Insurance took a smaller bite',
-          text: `A family plan through a job cost about ${price(family.then)} a year. Now it costs ${price(family.now)}. The average deductible was about ${price(deductible.then)} a person. Now it is ${price(deductible.now)}.`,
+          text: `An employer plan for a family cost about ${price(family.then)} a year. Now it costs ${price(family.now)}. The average deductible was about ${price(deductible.then)} a person. Now it is ${price(deductible.now)}.`,
           hour: 11,
           shows: isPaidIn,
         },
@@ -1444,6 +1454,7 @@ globalThis.TownView = (() => {
       'brand-peers': 'Cut drug prices',
       'quick-clinics': 'Open quick clinics',
       'cover-uninsured': 'Cover everyone',
+      exchange: 'No insurance through jobs',
       'big-bills': 'Insure big bills only',
       'single-payer': 'One public plan',
     };
@@ -1497,6 +1508,9 @@ globalThis.TownView = (() => {
             ? ` Doctors and hospitals lose $${comma(p.moved)} billion, but the clinics take in more than that.`
             : '',
           ` ${UI.careText(p)}`,
+          p.visits.everyone
+            ? ' In the picture people stay in the neighborhood they live in today.'
+            : '',
         );
       } else {
         title.textContent = stops[touring ? step : 0].title;
@@ -1554,7 +1568,8 @@ globalThis.TownView = (() => {
         return [
           capital(person(who)),
           [
-            el('b', {}, `Now ${whereabouts(who).words}.`),
+            // This changes all the time, so screen readers are not told about it by themselves.
+            el('b', { 'aria-live': 'off' }, `Now ${whereabouts(who).words}.`),
             ` ${cover} This year\u2019s care costs ${cash(carePaid(who))}, and ${cash(own)} of it is paid at the counter. Bills and payments for this patient stay bright.`,
           ],
         ];
@@ -1575,6 +1590,8 @@ globalThis.TownView = (() => {
         ];
       }
       const [now, was] = [sizesNow[site].through, sizesToday[site].through];
+      if (!now)
+        return [nameOf(site), [`Today ${cash(was)} passes through in a year. Then nothing would.`]];
       const share = was > 0 ? now / was - 1 : 0;
       const change =
         differs() && Math.abs(share) >= 0.004
@@ -1663,7 +1680,7 @@ globalThis.TownView = (() => {
         sizesFrom = sizesShown;
         const stood = stands({ id: CLINIC });
         sizesNow = town.sizes(amounts());
-        if (focus?.site && !stands({ id: focus.site })) focus = null;
+        if (focus?.site && !isNamed({ id: focus.site })) focus = null;
         // A phone shows only part of the town, so go to the clinic when it opens.
         if (cam && !stood && stands({ id: CLINIC })) lookAt(...town.stops[CLINIC].curb, 1);
         town.live(amounts(), page.policy);

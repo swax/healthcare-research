@@ -11,6 +11,7 @@ import levers from '../params/levers.json' with { type: 'json' };
 import clinic from '../params/clinic.json' with { type: 'json' };
 import states from '../params/states.json' with { type: 'json' };
 import basics from '../params/basics.json' with { type: 'json' };
+import germany from '../params/germany.json' with { type: 'json' };
 import year1999 from '../params/1999.json' with { type: 'json' };
 import evidence from '../params/evidence.json' with { type: 'json' };
 import sources from '../params/sources.json' with { type: 'json' };
@@ -42,6 +43,7 @@ export const raw = {
   clinic,
   states,
   basics,
+  germany,
 };
 /** What was different in 1999, and how to compare it with today. */
 export { year1999 };

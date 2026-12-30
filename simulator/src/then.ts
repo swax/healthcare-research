@@ -211,7 +211,7 @@ function checksOf(study: Study, records: Records, facts: Record<string, Publishe
         { v: [1], s: 'nhe' },
         {
           id: `then-${id}`,
-          label: `${what}, share of the national accounts`,
+          label: `What ${what}, compared with the national accounts`,
           kind: id === 'counter' ? 'tuned' : 'held out',
           unit: 'percent',
           model: closureShare(closure, test),
@@ -219,33 +219,45 @@ function checksOf(study: Study, records: Records, facts: Record<string, Publishe
         },
       ),
     );
-  accounts('private', 'Private insurance claims', (r) => r.payer === PAYER_LABEL.phi);
+  accounts('private', 'private insurers pay', (r) => r.payer === PAYER_LABEL.phi);
   accounts(
     'privateHospital',
-    'Private hospital claims',
+    'private insurers pay hospitals',
     (r) => r.payer === PAYER_LABEL.phi && r.sector === SECTOR_LABEL.hospital,
   );
-  accounts('medicare', 'Medicare claims', (r) => r.payer === PAYER_LABEL.medicare);
+  accounts('medicare', 'Medicare pays', (r) => r.payer === PAYER_LABEL.medicare);
   accounts(
     'medicaid',
-    'Medicaid claims',
+    'Medicaid pays',
     (r) => r.payer === PAYER_LABEL.medicaid,
     'Part of what Medicaid paid hospitals in 1999 was lump sums that belong to no patient, so bills cannot explain it.',
   );
-  accounts('counter', 'Payments at the counter', (r) => r.payer === PAYER_LABEL.oop);
+  accounts('counter', 'patients pay at the counter', (r) => r.payer === PAYER_LABEL.oop);
 
   const premium = employerPremiums(base);
-  add('premiumSingle', 'Employer premium, one person', 'held out', 'dollars', premium.single);
-  add('premiumFamily', 'Employer premium, family', 'held out', 'dollars', premium.family);
+  add(
+    'premiumSingle',
+    'Average employer premium, one person',
+    'held out',
+    'dollars',
+    premium.single,
+  );
+  add('premiumFamily', 'Average employer premium, family', 'held out', 'dollars', premium.family);
 
   const { private: byPrivate, medicare, medicaid } = hospitals.paymentToCost;
-  const ofCost = 'payments relative to hospital cost';
-  add('privatePaymentToCost', `Private ${ofCost}`, 'tuned', 'percent', byPrivate);
-  add('medicarePaymentToCost', `Medicare ${ofCost}`, 'tuned', 'percent', medicare);
-  add('medicaidPaymentToCost', `Medicaid ${ofCost}`, 'tuned', 'percent', medicaid);
+  const ofCost = 'hospitals, compared with the cost of the care';
+  add('privatePaymentToCost', `What private insurers pay ${ofCost}`, 'tuned', 'percent', byPrivate);
+  add('medicarePaymentToCost', `What Medicare pays ${ofCost}`, 'tuned', 'percent', medicare);
+  add('medicaidPaymentToCost', `What Medicaid pays ${ofCost}`, 'tuned', 'percent', medicaid);
   const margin = (p: number): number => marginAt(hospitals, p);
-  add('marginLow', 'Hospital margin, 25th percentile', 'tuned', 'percent', margin(0.25));
-  add('marginHigh', 'Hospital margin, 75th percentile', 'tuned', 'percent', margin(0.75));
+  add(
+    'marginLow',
+    'Margin that a quarter of hospitals stay below',
+    'tuned',
+    'percent',
+    margin(0.25),
+  );
+  add('marginHigh', 'Margin that a quarter of hospitals exceed', 'tuned', 'percent', margin(0.75));
 
   // Who had no insurance. Only the total was set.
   for (const [from, to] of [
@@ -265,7 +277,7 @@ function checksOf(study: Study, records: Records, facts: Record<string, Publishe
         (i) => pop.age[i]! >= from && pop.age[i]! <= to,
       ),
       from === 45
-        ? 'The model gives early retirees no plan from their old employer, so too many of them are uninsured.'
+        ? 'The simulation gives early retirees no plan from their old employer, so too many of them are uninsured.'
         : undefined,
     );
   const poor = (line: number): number =>
@@ -293,7 +305,7 @@ function checksOf(study: Study, records: Records, facts: Record<string, Publishe
     'held out',
     'number',
     100 * records.perPerson('emergency'),
-    'The model counts only visits that do not end in a hospital stay. It leaves out visits paid by workers\u2019 compensation and other small programs.',
+    'The simulation counts only visits that do not end in a hospital stay. It leaves out visits paid by workers\u2019 compensation and other small programs.',
   );
   for (const [id, who, groups] of [
     ['emergencyPrivate', 'privately insured people', PRIVATE],
@@ -335,7 +347,7 @@ function readings(study: Study, records: Records): Reading[] {
   const stays = 1000 * records.perPerson('inpatient', 'birth');
   add('stays', 'Hospital stays per 1,000 people', 'number', stays);
   const stay = (groups: number[]): number => records.price(['inpatient'], groups);
-  add('stayJob', 'A stay, paid by job insurance', 'dollars', stay(JOB));
+  add('stayJob', 'A stay, paid by an employer plan', 'dollars', stay(JOB));
   add('stayMedicare', 'A stay, paid by Medicare', 'dollars', stay([COV.medicare]));
   const surgeries = 1000 * records.perPerson('opSurgery');
   add('daySurgery', 'Day surgeries per 1,000 people', 'number', surgeries);
@@ -346,7 +358,7 @@ function readings(study: Study, records: Records): Reading[] {
   const visits = records.perPerson('primaryVisit', 'specialistVisit', 'mentalVisit');
   add('visits', 'Doctor visits per person', 'number', visits);
   const visit = (groups: number[]): number => records.price(['primaryVisit'], groups);
-  add('visitJob', 'A primary-care visit, paid by job insurance', 'dollars', visit(JOB));
+  add('visitJob', 'A primary-care visit, paid by an employer plan', 'dollars', visit(JOB));
   add('visitMedicare', 'The same visit, paid by Medicare', 'dollars', visit([COV.medicare]));
 
   at = 'provider/drugs';
@@ -369,13 +381,13 @@ function readings(study: Study, records: Records): Reading[] {
   at = 'payer/private';
   const { family } = employerPremiums(base);
   add('onPrivate', 'People with private insurance, per 1,000', 'number', perThousand(PRIVATE));
-  add('family', 'A family plan through a job, per year', 'dollars', family);
+  add('family', 'An employer plan for a family, per year', 'dollars', family);
   const { cov, plans } = base.world;
   const deductible = records.mean(
     (i) => plans.plans[plans.of[i]!]!.deductible,
     (i) => cov.main[i] === COV.employer,
   );
-  add('deductible', 'Average deductible in a job plan, one person', 'dollars', deductible);
+  add('deductible', 'Average deductible in an employer plan, one person', 'dollars', deductible);
   at = 'payer/medicare';
   add('onMedicare', 'People on Medicare, per 1,000', 'number', perThousand(MEDICARE));
   const inPrivatePlans = records.members([COV.medicareAdvantage]) / records.members(MEDICARE);
@@ -383,7 +395,7 @@ function readings(study: Study, records: Records): Reading[] {
   at = 'payer/medicaid';
   add('onMedicaid', 'People on Medicaid or CHIP, per 1,000', 'number', perThousand(MEDICAID));
   at = 'employers';
-  add('onJob', 'People insured through a job, per 1,000', 'number', perThousand(JOB));
+  add('onJob', 'People with an employer plan, per 1,000', 'number', perThousand(JOB));
   at = 'government/federal';
   add('taxes', 'Share that people pay as taxes', 'percent', share('taxes'));
   at = 'people';

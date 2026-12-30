@@ -73,15 +73,18 @@ test('repairs to the market save less than rules on prices', () => {
   assert.ok(repaired!.change > perfect!.change && perfect!.change > rules!.change);
   // "Rules on prices would save more than twice as much."
   assert.ok(rules!.change < 2 * repaired!.change);
-  between((-1000 * repaired!.change) / sim.total, 0.0375, 0.045, 'about 4%');
-  between(repaired!.low / rules!.change, 0.85, 0.97, 'at best a little less than the rules');
+  between((-1000 * repaired!.change) / sim.total, 0.045, 0.055, 'about 5%');
+  // "If all did as well as the most hopeful studies say, they would save more than the rules. If all
+  // did badly, health care would cost more."
+  between(repaired!.low / rules!.change, 1.05, 1.3, 'at best more than the rules');
+  between(repaired!.high / -repaired!.change, 0.1, 0.45, 'at worst nothing is saved');
   // Taking the government's list of fees away saves nothing.
   assert.ok(policy('fees-bargain').low > 0);
   const { gap, us } = sim.why.gap;
   const closes = (p: typeof repaired): number => ((-1000 * p!.change) / sim.total) * (us / gap);
-  between(closes(repaired), 0.09, 0.11, 'a tenth of the gap');
+  between(closes(repaired), 0.1, 0.13, 'a little more than a tenth of the gap');
   between(closes(perfect), 0.18, 0.23, 'about a fifth');
-  between(closes(rules), 0.24, 0.27, 'about a quarter');
+  between(closes(rules), 0.22, 0.25, 'almost a quarter');
 });
 
 test('every text counts the changes to the rules correctly', () => {

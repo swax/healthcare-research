@@ -17,7 +17,7 @@ import { combine, type Policy, TODAY } from './policy.ts';
 import { refusals } from './refuse.ts';
 import { INCOME_BANDS, type Outcome, simulate, spendAt } from './simulate.ts';
 import { bandOf, bit, type Condition, COV, PAY, PAYERS } from './types.ts';
-import { inBigBills } from './world.ts';
+import { inBigBills, type World } from './world.ts';
 import { owedOn, YearSimulator } from './year.ts';
 
 /** What families pay directly, for everybody in the plan. */
@@ -48,7 +48,7 @@ export const STEPS = {
   claims: 'Small bills need no claim',
   planned: 'A set sum for care that can be planned',
   usual: 'The usual price if a hospital and an insurer cannot agree',
-  systems: 'No dominant systems, open contracts, public prices, careful insurers',
+  systems: 'No dominant systems, open contracts, public prices, people who pick their insurer',
   sellers: 'More doctors, quick clinics and every other repair',
 } as const;
 export type StepId = keyof typeof STEPS;
@@ -138,7 +138,10 @@ const VISITS: ReadonlySet<string> = new Set([
 ]);
 /** Illnesses that need care year after year. */
 const LASTING: Condition[] = ['diabetes', 'heartDisease', 'copd', 'stroke', 'kidneyDisease'];
-const LASTING_BITS = [...LASTING, 'activeCancer' as const].reduce((all, c) => all | bit(c), 0);
+export const LASTING_BITS = [...LASTING, 'activeCancer' as const].reduce(
+  (all, c) => all | bit(c),
+  0,
+);
 
 const sum = (list: ArrayLike<number>): number => {
   let all = 0;
@@ -269,7 +272,7 @@ const each = (paid: Paid, count: number): Paid => ({
 });
 
 /** What some payers' patients cost today, per unit of care: hospitals, doctors and brand drugs. */
-function pricesPaid(
+export function pricesPaid(
   study: Study,
   coverages: readonly number[],
 ): { hospital: number; physician: number; brand: number } {
@@ -293,15 +296,10 @@ function pricesPaid(
   };
 }
 
-function exampleOf({ base }: Study, rule: NonNullable<Policy['bigBills']>): Example {
-  const { world } = base;
-  const { povertyLineEach, povertyLineOne } = world.params.people;
-  const [people, income] = [4, 100_000];
-  const fpl = income / (povertyLineOne + (people - 1) * povertyLineEach);
-  const { coinsurance, deductible, max } = bigBillTerms(rule, { income, fpl });
+/** What employers' plans pay for one use of a service, as in published claims, $. */
+export function priceOfOne(world: World): (id: string) => number {
   const claims = simulate(world, TODAY, {});
-  /** What job insurance pays for one use, as in published claims, $. */
-  const price = (id: string): number => {
+  return (id) => {
     const { index } = world.items.find((x) => x.id === id)!;
     let paid = 0;
     for (let b = 0; b < INCOME_BANDS.length; b++)
@@ -309,6 +307,15 @@ function exampleOf({ base }: Study, rule: NonNullable<Policy['bigBills']>): Exam
         paid += claims.spend[spendAt(world, COV.employer, b, index, q)]!;
     return paid / claims.events[COV.employer * world.items.length + index]!;
   };
+}
+
+function exampleOf({ base }: Study, rule: NonNullable<Policy['bigBills']>): Example {
+  const { world } = base;
+  const { povertyLineEach, povertyLineOne } = world.params.people;
+  const [people, income] = [4, 100_000];
+  const fpl = income / (povertyLineOne + (people - 1) * povertyLineEach);
+  const { coinsurance, deductible, max } = bigBillTerms(rule, { income, fpl });
+  const price = priceOfOne(world);
   const bills = [
     { id: 'visit', bill: price('primaryVisit') },
     { id: 'stay', bill: price('inpatient') },
@@ -361,7 +368,10 @@ export function compareBigBills(study: Study): BigBills {
   /** The plan together with some of the repairs. */
   const withRepairs = (...ids: string[]): Policy =>
     combine('step', 'Step', ...ids.map(lever), plan);
-  const buyers = ['antitrust', 'open-contracts', 'transparency', 'careful-insurers'];
+  const buyers = [
+    ...['antitrust', 'open-contracts', 'transparency'],
+    ...['careful-insurers', 'workers-choose'],
+  ];
   const saved = (policy: Policy): number => run(policy).result.change;
   const steps: Step[] = [
     { id: 'use', change: use.result.change },

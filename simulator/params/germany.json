@@ -1,0 +1,1172 @@
+{
+  "_about": "What the same care costs and takes in Germany, beside the United States. src/germany.ts turns it into the comparison. Nothing here affects the simulated year. Prices are for 2023 unless a note says otherwise.",
+  "euro": {
+    "living": {
+      "v": 0.6941,
+      "u": "€ that buy in Germany what $1 buys in the US, 2023, measured on all that households use",
+      "s": "eurostat-ppp",
+      "c": "reported",
+      "n": "Used for every comparison unless something else is said. The rates were 1.0902 and 1.57068 for one average euro of the European Union. In 2021 the result was the same."
+    },
+    "economy": {
+      "v": 0.7262,
+      "u": "the same, measured on the whole economy",
+      "s": "eurostat-ppp",
+      "c": "reported"
+    },
+    "exchange": {
+      "v": 0.9245,
+      "u": "€ that $1 bought at a bank, average of 2023",
+      "s": "fed-rates",
+      "c": "reported",
+      "n": "$1.0817 for a euro."
+    }
+  },
+  "people": {
+    "v": 83287273,
+    "u": "people in Germany, average of 2023",
+    "s": "eurostat-people",
+    "c": "reported"
+  },
+  "perPerson": {
+    "v": 8441,
+    "u": "$ of health spending per person at purchasing power, 2023",
+    "s": "ps-use",
+    "c": "reported",
+    "n": "Published. Adding up the German accounts and dividing by people gives almost the same."
+  },
+  "spending": {
+    "v": {
+      "hospitals": 121058,
+      "rehabClinics": 12581,
+      "offices": 67168,
+      "dentists": 30853,
+      "therapists": 21504,
+      "pharmacies": 65983,
+      "medicalGoods": 22056,
+      "homeNursing": 34208,
+      "nursingHomes": 48192,
+      "ambulances": 7998,
+      "administration": 24320,
+      "households": 25797,
+      "abroad": 2021,
+      "publicHealth": 7241
+    },
+    "u": "€ million in 2023 by who gives the care, without investment",
+    "s": "destatis-accounts",
+    "c": "reported",
+    "n": "As of April 2026."
+  },
+  "costs": {
+    "v": {
+      "doctors": 24406422,
+      "doctorsWithBills": 704360,
+      "nursing": 25218609,
+      "nursesHired": 1651530,
+      "technical": 10392756,
+      "theater": 7457712,
+      "offices": 4694498,
+      "otherStaff": 5441373,
+      "medicalSupplies": 24159852,
+      "all": 126942214,
+      "stays": 109329884,
+      "outpatient": 7242078
+    },
+    "u": "€ thousand that all hospitals spent in 2021",
+    "s": "destatis-costs",
+    "c": "reported",
+    "n": "The last year with a printed split. The bills of doctors who are not employees are booked under medical supplies, hired nurses under other costs. `technical` is laboratories, imaging and therapy; `theater` is operating rooms, anesthesia, emergency rooms and midwives. What is left of the total after `stays` and `outpatient` is research, teaching and services for others."
+  },
+  "officeSupplies": {
+    "v": 4820815,
+    "u": "€ thousand of office supplies and shared office services in the same year",
+    "s": "destatis-costs",
+    "c": "reported"
+  },
+  "costPerStay": {
+    "v": {
+      "2021": 6530,
+      "2022": 6796,
+      "2023": 7001,
+      "2024": 7316
+    },
+    "u": "€ that a stay costs hospitals, doctors included, buildings paid by the states left out",
+    "s": "destatis-stay-cost",
+    "c": "reported"
+  },
+  "buildings": {
+    "v": 233,
+    "lo": 200,
+    "hi": 420,
+    "u": "€ for each stay that the states pay for buildings and machines, 2023",
+    "s": "dkg-figures",
+    "c": "estimate",
+    "n": "About €4.0 billion a year, shared out over all stays."
+  },
+  "hospitals": {
+    "v": {
+      "hospitals": 1874,
+      "beds": 476924,
+      "stays": 17202131,
+      "days": 123894000,
+      "fullTime": 987297,
+      "doctors": 176774,
+      "nursing": 391506
+    },
+    "u": "all German hospitals in 2023; workers as full-time workers",
+    "s": "destatis-hospitals",
+    "c": "reported",
+    "n": "The total of workers was revised in 2026."
+  },
+  "workers": {
+    "v": {
+      "technical": 160647,
+      "theater": 109714,
+      "offices": 67638,
+      "otherStaff": 76581
+    },
+    "u": "full-time workers in 2021: what each group cost, divided by the cost of one of them",
+    "s": "destatis-costs",
+    "c": "estimate",
+    "n": "Moved to 2023 with the total. The people at the desk of a ward or clinic often count as medical staff in Germany, so part of the difference in office work is only a difference in counting."
+  },
+  "paidHours": {
+    "v": 2035,
+    "lo": 2010,
+    "hi": 2090,
+    "u": "hours that a full-time worker is paid for in a year",
+    "s": "model",
+    "c": "assumption",
+    "n": "39 hours a week. People with full-time jobs of any kind worked 39.8 hours a week in Germany in 2023."
+  },
+  "price": {
+    "baseRate": {
+      "v": 4000.71,
+      "u": "€ for a stay of average difficulty, 2023",
+      "s": "drg-base",
+      "c": "reported"
+    },
+    "nursingDay": {
+      "v": 230,
+      "u": "€ for one day of average nursing, 2023",
+      "s": "nursing-day",
+      "c": "reported",
+      "n": "What a hospital gets until it has agreed on its own amount. Nursing on the wards is paid at cost."
+    },
+    "groups": {
+      "v": {
+        "B69C": [0.711, 4.2, 1.234],
+        "B69D": [0.572, 4, 0.8219],
+        "B70A": [1.715, 11, 1.5363],
+        "B70B": [1.292, 8, 1.3827],
+        "B70C": [1.19, 7.1, 1.2813],
+        "B70D": [0.917, 6, 1.1271],
+        "B70F": [0.765, 6.3, 0.8804],
+        "E65A": [1.452, 16.6, 1.07],
+        "E65B": [0.698, 8, 0.743],
+        "E65C": [0.54, 6, 0.7152],
+        "E79A": [1.033, 11.4, 1.0291],
+        "E79B": [0.715, 7.6, 1.2615],
+        "E79C": [0.605, 6.6, 0.987],
+        "F01C": [3.084, 5.8, 0.8603],
+        "F01E": [2.433, 5.9, 0.8988],
+        "F01F": [1.963, 4.6, 0.8356],
+        "F06C": [6.069, 16, 1.949],
+        "F06D": [4.577, 13.4, 1.5608],
+        "F06E": [3.594, 10.3, 1.3186],
+        "F12D": [2.222, 11.4, 1.1451],
+        "F12E": [1.667, 7.9, 0.7953],
+        "F12F": [1.222, 5.4, 0.8891],
+        "F49G": [0.546, 3.5, 0.7128],
+        "F50A": [1.978, 3.4, 0.8965],
+        "F50B": [1.527, 3.4, 0.8586],
+        "F50C": [1.039, 3.3, 0.8869],
+        "F52A": [2.698, 16.6, 1.2884],
+        "F52B": [1.057, 5, 0.9758],
+        "F56A": [2.31, 11.7, 1.1766],
+        "F56B": [1.048, 3.6, 0.8558],
+        "F58A": [1.801, 10.8, 1.0654],
+        "F58B": [0.775, 3.4, 0.8152],
+        "F60A": [1.278, 11.9, 1.0162],
+        "F60B": [0.528, 5.2, 0.8558],
+        "F62B": [1.824, 17.2, 1.0156],
+        "F62C": [0.675, 8, 0.785],
+        "F71A": [1.152, 12.2, 0.9654],
+        "F71B": [0.366, 3.6, 0.7653],
+        "F74Z": [0.317, 2.8, 0.7151],
+        "F98A": [7.161, 12.7, 1.3752],
+        "F98B": [5.584, 9.5, 1.1473],
+        "G18A": [3.774, 17.6, 0.9778],
+        "G18B": [2.492, 12.8, 0.882],
+        "G18C": [2.014, 10.3, 0.7957],
+        "G22A": [1.368, 7.1, 1.1128],
+        "G22C": [1, 5, 0.7022],
+        "G23B": [0.77, 3.2, 0.7809],
+        "G67A": [0.589, 5.7, 0.8552],
+        "G67B": [0.438, 4.1, 0.7971],
+        "G73Z": [0.656, 5.7, 0.8452],
+        "H08A": [1.609, 9.1, 0.7575],
+        "H08C": [0.817, 3.6, 0.7291],
+        "I08D": [2.523, 14, 0.9564],
+        "I08F": [1.486, 9, 0.8549],
+        "I08G": [1.1, 4.7, 0.7627],
+        "I09H": [1.72, 7.8, 0.682],
+        "I09I": [1.356, 8.1, 0.686],
+        "I10E": [1.039, 5.2, 0.6486],
+        "I10F": [0.881, 4.9, 0.6448],
+        "I29B": [1.006, 2.8, 0.8408],
+        "I29C": [0.807, 2.7, 0.8342],
+        "I44C": [1.687, 7.7, 0.6874],
+        "I47B": [1.802, 9.9, 0.8533],
+        "I47C": [1.497, 7.2, 0.7097],
+        "J25Z": [0.747, 2.8, 0.8382],
+        "J64A": [1.601, 15.9, 1.0582],
+        "J64B": [0.489, 6.6, 0.6953],
+        "J64C": [0.429, 4.7, 0.7319],
+        "K60C": [1.353, 12.9, 1.0659],
+        "K60E": [0.768, 8.2, 0.6253],
+        "K60F": [0.532, 6, 0.6213],
+        "L60C": [1.075, 9.7, 1.0219],
+        "L60D": [0.606, 6.6, 0.81],
+        "L63B": [1.163, 12.4, 1.0572],
+        "L63D": [0.534, 6.1, 0.9647],
+        "L63E": [0.475, 5.5, 0.8053],
+        "M01B": [2.337, 7.1, 0.6869],
+        "M02B": [0.762, 4.5, 0.6965],
+        "N21A": [1.162, 4.1, 0.7759],
+        "N21B": [0.974, 3.2, 0.8288],
+        "O01E": [0.951, 4.4, 0.6809],
+        "O01F": [0.753, 3.3, 0.7559],
+        "O60C": [0.589, 3.5, 0.6186],
+        "O60D": [0.491, 2.9, 0.6702],
+        "T60C": [1.856, 14.3, 1.3199],
+        "T60D": [1.107, 10.2, 1.3359],
+        "T60E": [0.812, 9.6, 0.9217]
+      },
+      "u": "German groups of patients: weight against the average stay, average days, weight of a day of nursing",
+      "s": "drg-list",
+      "c": "reported",
+      "n": "The price of a stay is weight × base rate + days × weight of nursing × nursing day. It covers the doctors."
+    }
+  },
+  "fees": {
+    "point": {
+      "v": 0.114915,
+      "u": "€ for one point on the list of doctors’ fees, 2023",
+      "s": "point-value-23",
+      "c": "reported"
+    },
+    "points": {
+      "v": {
+        "mri": 1053,
+        "ctBelly": 724,
+        "ctHead": 534,
+        "dye": 216,
+        "ultrasound": 143,
+        "heartUltrasound": 307,
+        "heartQuarter": 739,
+        "heartScanLoad": 815,
+        "heartScanRest": 604,
+        "pet": 5653,
+        "xrayLimb": 99,
+        "xrayChest": 146,
+        "mammogram": 529,
+        "catheter": 3175,
+        "stent": 3799,
+        "colonoscopy": 1765,
+        "removal": 259,
+        "cataract": 3754,
+        "watching": 488,
+        "infusion": 165,
+        "care2Hours": 443,
+        "care4Hours": 872,
+        "radiation": 960
+      },
+      "u": "points that German doctors get for a service, scanner and staff included",
+      "s": "kvb-fees",
+      "c": "reported",
+      "n": "As of October 2026; points change slowly. `heartQuarter` is a flat rate for a heart patient’s quarter of a year that includes the ultrasound."
+    },
+    "materials": {
+      "v": {
+        "catheter": 184,
+        "stent": 1058.4,
+        "heartTracer": 77.84,
+        "petTracer": 255,
+        "cataract": 283,
+        "bloodCount": 1.07
+      },
+      "u": "€ on top for materials, and the whole price of a blood count",
+      "s": "kvb-fees",
+      "c": "estimate",
+      "n": "From the same list, except the lens and other materials of a cataract operation. They cost between €190 and €283 depending on the region, read in search results only."
+    },
+    "emergency": {
+      "v": 90,
+      "lo": 70,
+      "hi": 130,
+      "u": "€ for an emergency patient who goes home again, 2023",
+      "s": "german-emergency",
+      "c": "estimate",
+      "n": "A study found €71 to €93 for 2016, everything included. The middle was moved to 2023 with the value of a point."
+    },
+    "perCase": {
+      "v": {
+        "family": 72.29,
+        "specialist": 80.82,
+        "all": 78.5
+      },
+      "u": "€ that a practice gets for a patient in a quarter of a year, everything included, 2023",
+      "s": "kbv-23",
+      "c": "reported",
+      "n": "Tests, scans and small procedures are part of it, so the price of the visit alone is lower."
+    },
+    "contactsPerCase": {
+      "v": 1.73,
+      "u": "visits and calls of a patient in a quarter of a year",
+      "s": "kbv-visits",
+      "c": "estimate",
+      "n": "One billion contacts and 578 million patients per quarter in a year."
+    }
+  },
+  "medicareStays": {
+    "v": {
+      "190": [10061, 59273],
+      "191": [8032, 21030],
+      "192": [6386, 5223],
+      "193": [11486, 128561],
+      "194": [7765, 44966],
+      "195": [6101, 7931],
+      "233": [67463, 9977],
+      "234": [44365, 9047],
+      "235": [54482, 11332],
+      "236": [36295, 15241],
+      "242": [29750, 15591],
+      "243": [20045, 20115],
+      "244": [16330, 9633],
+      "246": [27240, 31322],
+      "247": [17380, 42731],
+      "266": [57446, 22196],
+      "267": [44509, 39986],
+      "280": [14424, 87026],
+      "281": [8543, 36679],
+      "282": [6953, 14525],
+      "291": [11582, 321106],
+      "292": [8536, 13999],
+      "293": [5882, 2090],
+      "308": [10924, 49772],
+      "309": [7003, 65220],
+      "310": [5343, 33880],
+      "321": [26460, 9016],
+      "322": [16841, 12849],
+      "329": [42064, 30763],
+      "330": [22310, 39863],
+      "331": [15769, 18996],
+      "338": [23882, 453],
+      "339": [14585, 1559],
+      "340": [11044, 1080],
+      "341": [20390, 363],
+      "342": [12970, 1367],
+      "343": [9924, 1149],
+      "377": [16068, 57076],
+      "378": [8983, 82625],
+      "379": [6192, 6893],
+      "397": [22095, 309],
+      "398": [14268, 954],
+      "399": [10542, 705],
+      "417": [21174, 10207],
+      "418": [14625, 17920],
+      "419": [11765, 8973],
+      "459": [59282, 3436],
+      "460": [33557, 30637],
+      "469": [28479, 5693],
+      "470": [16833, 77083],
+      "480": [25450, 28754],
+      "481": [17904, 66748],
+      "482": [14190, 15275],
+      "521": [25045, 15242],
+      "522": [18044, 42555],
+      "602": [12955, 19815],
+      "603": [8317, 61791],
+      "637": [13074, 28565],
+      "638": [8605, 32669],
+      "639": [6260, 4312],
+      "682": [13276, 80197],
+      "683": [8329, 82015],
+      "684": [5862, 7199],
+      "689": [10243, 80547],
+      "690": [7463, 90553],
+      "742": [18100, 2702],
+      "743": [11488, 2950],
+      "786": [20878, 382],
+      "787": [11378, 978],
+      "788": [8838, 692],
+      "805": [11218, 284],
+      "806": [7683, 1063],
+      "807": [6603, 1510],
+      "871": [17657, 562896],
+      "872": [9643, 107993],
+      "064": [18109, 68105],
+      "065": [9518, 74971],
+      "066": [6911, 19239],
+      "069": [7445, 28277],
+      "all": [18086, 6926093]
+    },
+    "u": "groups of patients in Medicare: $ paid to the hospital for a stay, number of stays, 2023",
+    "s": "cms-stays-23",
+    "c": "reported",
+    "n": "`all` is every group together, also those that are not compared."
+  },
+  "sameStays": {
+    "v": [
+      {
+        "name": "New knee",
+        "kind": "operation",
+        "levels": [[["470"], ["I44C"]]]
+      },
+      {
+        "name": "New hip",
+        "kind": "operation",
+        "levels": [[["470"], ["I47C"]]]
+      },
+      {
+        "name": "New hip after a fracture",
+        "kind": "operation",
+        "levels": [[["522"], ["I47B"]]]
+      },
+      {
+        "name": "Repair of a broken hip",
+        "kind": "operation",
+        "levels": [
+          [["482"], ["I08G"]],
+          [["481"], ["I08F"]],
+          [["480"], ["I08D"]]
+        ]
+      },
+      {
+        "name": "Fusing part of the spine",
+        "kind": "operation",
+        "levels": [[["460"], ["I09I", "I09H"]]]
+      },
+      {
+        "name": "Heart bypass",
+        "kind": "operation",
+        "levels": [
+          [["236"], ["F06E"]],
+          [["234"], ["F06D"]],
+          [["235", "233"], ["F06C"]]
+        ]
+      },
+      {
+        "name": "New heart valve through an artery",
+        "kind": "operation",
+        "levels": [
+          [["267"], ["F98B"]],
+          [["266"], ["F98A"]]
+        ]
+      },
+      {
+        "name": "Stent in a heart artery",
+        "kind": "operation",
+        "levels": [
+          [
+            ["247", "322"],
+            ["F58B", "F56B", "F52B"]
+          ],
+          [
+            ["246", "321"],
+            ["F58A", "F56A", "F52A"]
+          ]
+        ]
+      },
+      {
+        "name": "Pacemaker",
+        "kind": "operation",
+        "levels": [
+          [
+            ["244", "243"],
+            ["F12F", "F12E"]
+          ],
+          [["242"], ["F12D"]]
+        ]
+      },
+      {
+        "name": "Gallbladder",
+        "kind": "operation",
+        "levels": [
+          [["419", "418"], ["H08C"]],
+          [["417"], ["H08A"]]
+        ]
+      },
+      {
+        "name": "Appendix",
+        "kind": "operation",
+        "levels": [
+          [["343", "340", "399"], ["G23B"]],
+          [["342", "339", "398"], ["G22C"]],
+          [["341", "338", "397"], ["G22A"]]
+        ]
+      },
+      {
+        "name": "Bowel operation",
+        "kind": "operation",
+        "levels": [
+          [["331"], ["G18C"]],
+          [["330"], ["G18B"]],
+          [["329"], ["G18A"]]
+        ]
+      },
+      {
+        "name": "Removal of the womb",
+        "kind": "operation",
+        "levels": [[["743"], ["N21B", "N21A"]]]
+      },
+      {
+        "name": "Birth by cesarean",
+        "kind": "operation",
+        "levels": [
+          [["788"], ["O01F"]],
+          [["787"], ["O01E"]]
+        ]
+      },
+      {
+        "name": "Birth",
+        "kind": "illness",
+        "levels": [
+          [["807"], ["O60D"]],
+          [["806"], ["O60C"]]
+        ]
+      },
+      {
+        "name": "Pneumonia",
+        "kind": "illness",
+        "levels": [
+          [["195"], ["E79C"]],
+          [["194"], ["E79B"]],
+          [["193"], ["E79A"]]
+        ]
+      },
+      {
+        "name": "Chronic lung disease",
+        "kind": "illness",
+        "levels": [
+          [["192"], ["E65C"]],
+          [["191"], ["E65B"]],
+          [["190"], ["E65A"]]
+        ]
+      },
+      {
+        "name": "Heart failure",
+        "kind": "illness",
+        "levels": [
+          [["293", "292"], ["F62C"]],
+          [["291"], ["F62B"]]
+        ]
+      },
+      {
+        "name": "Heart attack without a procedure",
+        "kind": "illness",
+        "levels": [
+          [["282", "281"], ["F60B"]],
+          [["280"], ["F60A"]]
+        ]
+      },
+      {
+        "name": "Irregular heartbeat",
+        "kind": "illness",
+        "levels": [
+          [["310", "309"], ["F71B"]],
+          [["308"], ["F71A"]]
+        ]
+      },
+      {
+        "name": "Stroke",
+        "kind": "illness",
+        "levels": [
+          [["066"], ["B70F", "B70D"]],
+          [["065"], ["B70C", "B70B"]],
+          [["064"], ["B70A"]]
+        ]
+      },
+      {
+        "name": "Brief stroke",
+        "kind": "illness",
+        "levels": [[["069"], ["B69C", "B69D"]]]
+      },
+      {
+        "name": "Bleeding in the stomach or bowel",
+        "kind": "illness",
+        "levels": [
+          [
+            ["379", "378"],
+            ["G67A", "G67B"]
+          ],
+          [["377"], ["G73Z"]]
+        ]
+      },
+      {
+        "name": "Diabetes",
+        "kind": "illness",
+        "levels": [
+          [["639"], ["K60F"]],
+          [["638"], ["K60E"]],
+          [["637"], ["K60C"]]
+        ]
+      },
+      {
+        "name": "Kidney failure",
+        "kind": "illness",
+        "levels": [
+          [["684", "683"], ["L60D"]],
+          [["682"], ["L60C"]]
+        ]
+      },
+      {
+        "name": "Urinary infection",
+        "kind": "illness",
+        "levels": [
+          [["690"], ["L63D", "L63E"]],
+          [["689"], ["L63B"]]
+        ]
+      },
+      {
+        "name": "Skin infection",
+        "kind": "illness",
+        "levels": [
+          [["603"], ["J64B", "J64C"]],
+          [["602"], ["J64A"]]
+        ]
+      },
+      {
+        "name": "Blood poisoning",
+        "kind": "illness",
+        "levels": [
+          [["872"], ["T60E", "T60D"]],
+          [["871"], ["T60C"]]
+        ]
+      }
+    ],
+    "u": "stays compared with each other: Medicare’s groups and the German ones, from the mildest patients to the sickest",
+    "s": "model",
+    "c": "assumption",
+    "n": "Where several German groups fit, their average counts. How the two lists draw the line between milder and sicker patients is the weakest point of the comparison."
+  },
+  "doctorsOnTop": {
+    "v": {
+      "operation": 0.13,
+      "illness": 0.1,
+      "all": 0.115
+    },
+    "u": "what doctors bill Medicare for a stay, as a share of what the hospital gets",
+    "s": "cms-doctors-23",
+    "c": "estimate",
+    "n": "German prices include the doctors, so they have to be added on the American side. Visits in hospitals alone come to 7%."
+  },
+  "withoutNight": {
+    "v": [
+      {
+        "name": "New knee",
+        "kind": "operation",
+        "count": 289,
+        "hospital": 13048,
+        "doctors": 1475,
+        "german": {
+          "stay": ["I44C"]
+        }
+      },
+      {
+        "name": "New hip",
+        "kind": "operation",
+        "count": 155,
+        "hospital": 13048,
+        "doctors": 1489,
+        "german": {
+          "stay": ["I47C"]
+        }
+      },
+      {
+        "name": "Correcting a heart rhythm, left side",
+        "kind": "operation",
+        "count": 69,
+        "hospital": 23481,
+        "doctors": 1252,
+        "german": {
+          "stay": ["F50A"]
+        }
+      },
+      {
+        "name": "Correcting a heart rhythm, elsewhere",
+        "kind": "operation",
+        "count": 28,
+        "hospital": 23481,
+        "doctors": 1144,
+        "german": {
+          "stay": ["F50B", "F50C"]
+        }
+      },
+      {
+        "name": "Stent in a heart artery",
+        "kind": "operation",
+        "count": 116,
+        "hospital": 10615,
+        "doctors": 525,
+        "german": {
+          "stay": ["F58B", "F56B", "F52B"]
+        },
+        "cheapest": {
+          "fees": ["catheter", "stent"],
+          "materials": ["stent"]
+        }
+      },
+      {
+        "name": "Shoulder operation",
+        "kind": "operation",
+        "count": 89,
+        "hospital": 6615,
+        "doctors": 1219,
+        "german": {
+          "stay": ["I29B", "I29C"]
+        }
+      },
+      {
+        "name": "Freeing a nerve in the lower back",
+        "kind": "operation",
+        "count": 87,
+        "hospital": 6615,
+        "doctors": 1123,
+        "german": {
+          "stay": ["I10E", "I10F"]
+        }
+      },
+      {
+        "name": "Gallbladder",
+        "kind": "operation",
+        "count": 176,
+        "hospital": 5212,
+        "doctors": 862,
+        "german": {
+          "stay": ["H08C"]
+        }
+      },
+      {
+        "name": "Defibrillator",
+        "kind": "operation",
+        "count": 29,
+        "hospital": 32076,
+        "doctors": 1105,
+        "german": {
+          "stay": ["F01F", "F01E", "F01C"]
+        }
+      },
+      {
+        "name": "Pacemaker",
+        "kind": "operation",
+        "count": 69,
+        "hospital": 10329,
+        "doctors": 651,
+        "german": {
+          "stay": ["F12F", "F12E"]
+        }
+      },
+      {
+        "name": "Looking into the heart’s arteries",
+        "kind": "operation",
+        "count": 293,
+        "hospital": 2958,
+        "doctors": 266,
+        "german": {
+          "stay": ["F49G"]
+        },
+        "cheapest": {
+          "fees": ["catheter"],
+          "materials": ["catheter"]
+        }
+      },
+      {
+        "name": "Colonoscopy with a growth removed",
+        "kind": "operation",
+        "count": 891,
+        "hospital": 1083,
+        "doctors": 345,
+        "german": {
+          "fees": ["colonoscopy", "removal"]
+        }
+      },
+      {
+        "name": "Prostate, through the urethra",
+        "kind": "operation",
+        "count": 151,
+        "hospital": 4702,
+        "doctors": 876,
+        "german": {
+          "stay": ["M02B"]
+        }
+      },
+      {
+        "name": "Prostate removed by keyhole",
+        "kind": "operation",
+        "count": 34,
+        "hospital": 9087,
+        "doctors": 1397,
+        "german": {
+          "stay": ["M01B"]
+        }
+      },
+      {
+        "name": "Womb removed by keyhole",
+        "kind": "operation",
+        "count": 39,
+        "hospital": 9087,
+        "doctors": 963,
+        "german": {
+          "stay": ["N21A", "N21B"]
+        }
+      },
+      {
+        "name": "Cataract",
+        "kind": "operation",
+        "count": 301,
+        "hospital": 2159,
+        "doctors": 433,
+        "german": {
+          "fees": ["cataract", "watching"],
+          "materials": ["cataract"]
+        }
+      },
+      {
+        "name": "MRI",
+        "kind": "scan",
+        "count": 2925,
+        "hospital": 234,
+        "doctors": 67,
+        "german": {
+          "fees": ["mri"]
+        }
+      },
+      {
+        "name": "CT with dye",
+        "kind": "scan",
+        "count": 2400,
+        "hospital": 368,
+        "doctors": 87,
+        "german": {
+          "fees": ["ctBelly", "dye"]
+        }
+      },
+      {
+        "name": "CT without dye",
+        "kind": "scan",
+        "count": 3793,
+        "hospital": 107,
+        "doctors": 42,
+        "german": {
+          "fees": ["ctHead"]
+        }
+      },
+      {
+        "name": "Ultrasound",
+        "kind": "scan",
+        "count": 3792,
+        "hospital": 107,
+        "doctors": 28,
+        "german": {
+          "fees": ["ultrasound"]
+        }
+      },
+      {
+        "name": "Ultrasound of the heart",
+        "kind": "scan",
+        "count": 1768,
+        "hospital": 503,
+        "doctors": 68,
+        "german": {
+          "fees": ["heartQuarter"]
+        },
+        "cheapest": {
+          "fees": ["heartUltrasound"]
+        }
+      },
+      {
+        "name": "Heart scan with a tracer",
+        "kind": "scan",
+        "count": 593,
+        "hospital": 1327,
+        "doctors": 75,
+        "german": {
+          "fees": ["heartScanLoad", "heartScanRest"],
+          "materials": ["heartTracer", "heartTracer"]
+        }
+      },
+      {
+        "name": "PET scan",
+        "kind": "scan",
+        "count": 497,
+        "hospital": 1489,
+        "doctors": 113,
+        "german": {
+          "fees": ["pet"],
+          "materials": ["petTracer"]
+        }
+      },
+      {
+        "name": "X-ray",
+        "kind": "scan",
+        "count": 6797,
+        "hospital": 87,
+        "doctors": 9.5,
+        "german": {
+          "average": ["xrayLimb", "xrayChest"]
+        }
+      },
+      {
+        "name": "Visit in a hospital clinic",
+        "kind": "clinic",
+        "count": 27486,
+        "hospital": 121,
+        "doctors": 88,
+        "german": {
+          "contact": "specialist"
+        }
+      },
+      {
+        "name": "Infusion",
+        "kind": "treatment",
+        "count": 5608,
+        "hospital": 207,
+        "doctors": 0,
+        "german": {
+          "fees": ["care2Hours"]
+        },
+        "cheapest": {
+          "fees": ["infusion"]
+        }
+      },
+      {
+        "name": "Infusion against cancer",
+        "kind": "treatment",
+        "count": 2340,
+        "hospital": 333,
+        "doctors": 0,
+        "german": {
+          "fees": ["care4Hours"]
+        },
+        "cheapest": {
+          "fees": ["care2Hours"]
+        }
+      },
+      {
+        "name": "Radiation, one session",
+        "kind": "treatment",
+        "count": 1856,
+        "hospital": 572,
+        "doctors": 36,
+        "german": {
+          "fees": ["radiation"]
+        }
+      },
+      {
+        "name": "Emergency visit",
+        "kind": "emergency",
+        "count": 9467,
+        "hospital": 381,
+        "doctors": 144,
+        "german": {
+          "emergency": true
+        }
+      },
+      {
+        "name": "Chest pain, watched for a day",
+        "kind": "watched",
+        "count": 863,
+        "hospital": 2439,
+        "doctors": 350,
+        "german": {
+          "stay": ["F74Z"]
+        }
+      }
+    ],
+    "u": "care in American hospitals without a night: thousand times a year, $ from Medicare to the hospital and to doctors, 2023, and how Germany pays for the same",
+    "s": "medpac-outpatient-23",
+    "c": "reported",
+    "n": "The services Medicare spends most on. Together they are two thirds of what it pays hospitals for care without a night, drugs aside. Doctors’ fees come from CMS’s list by doctor for 2023. `german` is how patients usually get it in Germany, often as a stay. `cheapest` is the price there if nobody stays the night. Half of the plain scans are taken to be CT and half ultrasound."
+  },
+  "inOffice": {
+    "v": [
+      {
+        "name": "Visit",
+        "count": 197981,
+        "us": 111.46,
+        "german": {
+          "contact": "all"
+        }
+      },
+      {
+        "name": "MRI of a joint",
+        "count": 503,
+        "us": 159.88,
+        "german": {
+          "fees": ["mri"]
+        }
+      },
+      {
+        "name": "MRI of the brain",
+        "count": 324,
+        "us": 164,
+        "german": {
+          "fees": ["mri"]
+        }
+      },
+      {
+        "name": "CT of the belly with dye",
+        "count": 688,
+        "us": 210.32,
+        "german": {
+          "fees": ["ctBelly", "dye"]
+        }
+      },
+      {
+        "name": "X-ray of an arm or leg",
+        "count": 831,
+        "us": 27.85,
+        "german": {
+          "fees": ["xrayLimb"]
+        }
+      },
+      {
+        "name": "X-ray of the chest",
+        "count": 3283,
+        "us": 23.84,
+        "german": {
+          "fees": ["xrayChest"]
+        }
+      },
+      {
+        "name": "Ultrasound of the heart",
+        "count": 2934,
+        "us": 175.17,
+        "german": {
+          "fees": ["heartQuarter"]
+        }
+      },
+      {
+        "name": "Ultrasound of the belly",
+        "count": 457,
+        "us": 101.67,
+        "german": {
+          "fees": ["ultrasound"]
+        }
+      },
+      {
+        "name": "Mammogram",
+        "count": 3142,
+        "us": 138.18,
+        "german": {
+          "fees": ["mammogram"]
+        }
+      },
+      {
+        "name": "Blood count",
+        "count": 26224,
+        "us": 7.59,
+        "german": {
+          "materials": ["bloodCount"]
+        }
+      }
+    ],
+    "u": "care in doctors’ offices: thousand times a year, $ from Medicare, 2023, and how Germany pays for the same",
+    "s": "cms-doctors-23",
+    "c": "reported"
+  },
+  "kneeCost": {
+    "v": {
+      "doctors": 1203.56,
+      "nursing": 935.55,
+      "technical": 748.26,
+      "drugs": 118.26,
+      "implant": 1504.78,
+      "supplies": 528.57,
+      "machines": 446.37,
+      "overhead": 1263.37
+    },
+    "u": "€ that a stay for a new knee cost German hospitals in 2013, by line",
+    "s": "joint-book",
+    "c": "reported",
+    "n": "The payment institute measures this in a sample of hospitals every year. This is the last split that is printed."
+  },
+  "usReports": {
+    "v": {
+      "hospitals": 3197,
+      "stays": 30377631,
+      "days": 154471644,
+      "cost": 1028478811408,
+      "stayCost": 484567231064,
+      "fullTime": 4542686,
+      "stayFullTime": 2120717,
+      "salaries": 444978320722,
+      "benefits": 97590011832,
+      "hiredNurses": 32271973743
+    },
+    "u": "general hospitals in the US, 2023, added up from their reports: $ and full-time workers",
+    "s": "cms-hcris",
+    "c": "reported",
+    "n": "The part for stays follows the charges."
+  },
+  "usStays": {
+    "v": 100.44,
+    "u": "hospital stays for every 1,000 people in the US, 2021",
+    "s": "ps-use",
+    "c": "reported",
+    "n": "The average of similar countries is 158. The German number is in `hospitals`."
+  },
+  "others": {
+    "rates": {
+      "v": {
+        "netherlands": 0.7493,
+        "france": 0.7081,
+        "australia": 1.432
+      },
+      "u": "money that buys there what $1 buys in the US: Netherlands 2022 and France 2021 measured on households, Australia 2022 on the whole economy",
+      "s": "eurostat-ppp",
+      "c": "estimate",
+      "n": "Australia from the International Monetary Fund."
+    },
+    "dutch": {
+      "v": {
+        "clinic": 120,
+        "emergency": 258,
+        "scans": {
+          "MRI": 267,
+          "CT without dye": 188,
+          "Ultrasound": 103,
+          "X-ray": 82.17,
+          "Heart scan with a tracer": 515,
+          "PET scan": 963
+        }
+      },
+      "u": "€ that one visit or scan costs in a Dutch hospital, 2022",
+      "s": "dutch-costs",
+      "c": "reported",
+      "n": "Prices that studies in the Netherlands have to use. The CT price is an average of scans with and without dye."
+    },
+    "frenchEmergency": {
+      "v": 224,
+      "u": "€ that a visit costs a public emergency room in France, 2021",
+      "s": "french-emergency",
+      "c": "reported"
+    },
+    "australianEmergency": {
+      "v": 980,
+      "u": "Australian $ that a visit costs a public emergency room, 2022–23",
+      "s": "australian-emergency",
+      "c": "reported",
+      "n": "Read in a search result, not in the report itself."
+    },
+    "usEmergency": {
+      "v": 750,
+      "u": "$ that a visit costs an American emergency room if the patient goes home, 2021, without doctors’ bills",
+      "s": "us-emergency-cost",
+      "c": "reported",
+      "n": "$1,040 for patients with Medicare."
+    }
+  }
+}

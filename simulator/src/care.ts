@@ -75,6 +75,17 @@ export const YES_OR_NO: ReadonlySet<ItemKind> = new Set(['nursing', 'community',
  */
 export const careWeight = ({ drug }: Item): number => drug?.net ?? 1;
 
+/** Care that can be planned, so that patients could compare prices first. */
+export const SHOPPABLE: ReadonlySet<string> = new Set([
+  'opSurgery',
+  'opTests',
+  'procedures',
+  'tests',
+]);
+
+/** Always an emergency. Of hospital stays only some are. Births are counted apart from stays. */
+export const EMERGENCIES: ReadonlySet<string> = new Set(['emergency', 'ambulance']);
+
 /** What runs through a health plan. Long-lasting care, dentists and small items are settled apart. */
 export const inHealthPlans = ({ kind }: Item): boolean => !YES_OR_NO.has(kind) && kind !== 'simple';
 

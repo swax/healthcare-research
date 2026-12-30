@@ -159,6 +159,12 @@
         "c": "estimate",
         "n": "Free prevention came with the law of 2010."
       },
+      "nongroupSelection": {
+        "v": { "frailty": 0.35, "careSeeking": 0.9 },
+        "s": "model",
+        "c": "assumption",
+        "n": "There were no subsidies. People paid the whole premium, so those who expected to need care were probably more ready to buy a plan, as with Medicaid."
+      },
       "nongroupDeductible": { "v": 1200, "s": "model", "c": "estimate" },
       "nongroupReducedBelow": { "v": 0, "s": "model", "c": "estimate" },
       "nongroupOutOfPocketMax": { "v": 3000, "s": "model", "c": "estimate" },
@@ -501,6 +507,12 @@
           "c": "estimate",
           "n": "Private plans paid 115.1% of cost and Medicare 100.0%. For 2016 the same source gives 144.8% and 86.8%, or 1.67 times."
         }
+      },
+      "ownPlanPrices": {
+        "v": { "doctors": 1, "stays": 1, "withoutNight": 1 },
+        "s": "model",
+        "c": "assumption",
+        "n": "The marketplaces, where insurers compete for people who can compare them, opened in 2014. No study of the prices in such plans before that was found."
       },
       "physicianEmployedShare": { "v": 0.25, "s": "model", "c": "estimate" },
       "publicPrices": {

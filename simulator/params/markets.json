@@ -382,6 +382,13 @@
     "s": "cbo-prices",
     "c": "estimate"
   },
+  "ownPlanPrices": {
+    "v": { "doctors": 0.931, "stays": 0.867, "withoutNight": 0.737 },
+    "u": "price in plans that people choose and buy for themselves, relative to plans that small employers buy: doctors, hospital stays, and hospital care without a night",
+    "s": "own-plan-prices",
+    "c": "reported",
+    "n": "From the 2021 claims of nearly everybody in such plans on the marketplaces. On average they paid 152% of Medicare's price, and small employers' plans 179%. These plans also leave out more hospitals and doctors, and cheaper insurers have more of the members. At eight large hospitals the same insurer paid 11% less for them than for its employer plans (Randall and others, 2022)."
+  },
 
   "publicPrices": {
     "medicareAdvantage": {

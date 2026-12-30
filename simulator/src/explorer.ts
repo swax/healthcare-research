@@ -27,14 +27,18 @@ import {
   visitPrices,
 } from './clinic.ts';
 import type { ClaimsReport } from './claims.ts';
+import type { Exchange } from './exchange.ts';
 import type { Filing, Filings } from './filings.ts';
 import type { OverTime } from './follow.ts';
 import { type Flow, countPeople, type PeopleRow, providerPath } from './flows.ts';
+import { type Germany, KINDS, KNEE_LINES, LINES, SPENT_ON } from './germany.ts';
 import type { Growth } from './growth.ts';
+import { type Insurers, PLANS } from './insurers.ts';
 import { labelOf } from './labels.ts';
 import type { LeverResult, Study } from './levers.ts';
 import type { Limits } from './limits.ts';
 import { evidence, overTime } from './load.ts';
+import type { Open } from './open.ts';
 import type { Params } from './params.ts';
 import { type Judged, onRecord, type Raises } from './raises.ts';
 import type { Refusals } from './refuse.ts';
@@ -70,12 +74,16 @@ export interface Parts {
   town: Town;
   ranges: Record<string, Range>;
   why: Why;
+  germany: Germany;
   hospitals: Reported;
   claims: ClaimsReport;
   states: StatesReport;
   refuse: Refusals;
+  insurers: Insurers;
   limits: Limits;
   bigBills: BigBills;
+  exchange: Exchange;
+  open: Open;
   growth: Growth;
   basics: Basics;
   portraits: Record<string, Trace>;
@@ -111,6 +119,11 @@ export interface Pack {
   clinic: ClinicPack;
   /** With published facts on whether private prices make up for other payers. */
   why: Why & { facts: Record<string, number[]> };
+  /** The same care in Germany, the names of its parts, and published facts on work there. */
+  germany: Germany & {
+    names: Record<'kinds' | 'lines' | 'kneeLines' | 'spentOn', Record<string, string>>;
+    facts: Record<string, number[]>;
+  };
   /** What real hospitals report, in groups, and what insurance claims show about their prices. */
   hospitals: Pick<Reported, 'comparisons'> & { claims: ClaimsReport };
   /** What moves first, prices or costs, with published facts on the same question. */
@@ -121,10 +134,16 @@ export interface Pack {
   market: Record<string, number[]>;
   /** Where nobody can say no to a price, and what happened where somebody could. */
   refuse: Refusals & { facts: Record<string, number[]> };
+  /** What private insurers keep, who picks them, and published facts on what they earn from. */
+  insurers: Insurers & { names: typeof PLANS; facts: Record<string, number[]> };
   /** What patients pay if their yearly limit follows income, with published facts on ways to say no. */
   limits: Limits & { facts: Record<string, number[]> };
   /** Insurance for big bills only, with published facts on plans of that kind. */
   bigBills: BigBills & { facts: Record<string, number[]> };
+  /** No insurance through a job, with published facts on exchanges. */
+  exchange: Exchange & { facts: Record<string, number[]> };
+  /** No contracts with hospitals, no state lines, no insurance through a job, with published facts. */
+  open: Open & { facts: Record<string, number[]> };
   /** Why spending grew since the earlier year and what would bring it back, with published facts. */
   growth: Growth & { facts: Record<string, number[]> };
   /** What care is made of, the names of its parts, and published facts on doing it with less. */
@@ -464,6 +483,11 @@ export function pack(parts: Parts): Pack {
       ...parts.why,
       facts: facts(evidence.shortfall),
     },
+    germany: {
+      ...parts.germany,
+      names: { kinds: KINDS, lines: LINES, kneeLines: KNEE_LINES, spentOn: SPENT_ON },
+      facts: facts(evidence.germany),
+    },
     hospitals: { comparisons: parts.hospitals.comparisons, claims: parts.claims },
     overTime: {
       years: overTime.years,
@@ -476,8 +500,11 @@ export function pack(parts: Parts): Pack {
     },
     market: facts(evidence.market),
     refuse: { ...parts.refuse, facts: facts(evidence.refuse) },
+    insurers: { ...parts.insurers, names: PLANS, facts: facts(evidence.insurers) },
     limits: { ...parts.limits, facts: facts(evidence.limits) },
     bigBills: { ...parts.bigBills, facts: facts(evidence.bigBills) },
+    exchange: { ...parts.exchange, facts: facts(evidence.exchange) },
+    open: { ...parts.open, facts: facts(evidence.open) },
     growth: { ...parts.growth, facts: facts(evidence.growth) },
     basics: {
       ...parts.basics,

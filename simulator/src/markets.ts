@@ -53,6 +53,10 @@ export interface MarketMap {
 
 const sum = (list: readonly number[]): number => list.reduce((s, x) => s + x, 0);
 
+/** People who use a hospital, under any plan. */
+export const usersOf = (map: MarketMap, h: Hospital): number =>
+  map.markets[h.market]!.population * h.share;
+
 /**
  * Hospitals of one area that belong to the same system, as positions in the reports. A hospital that
  * RAND does not list, such as a children's hospital, goes with those that share a name with it.

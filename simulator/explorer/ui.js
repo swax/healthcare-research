@@ -4,6 +4,9 @@ globalThis.UI = (() => {
   const { SIM: sim, Dots } = globalThis;
   const $ = (id) => document.getElementById(id);
 
+  /** Some names in the data have straight apostrophes. */
+  const curly = (text) => (typeof text === 'string' ? text.replaceAll("'", '\u2019') : text);
+
   /** Build an element. Text is always added as text, never as markup. */
   const el = (tag, props = {}, ...children) => {
     const node = document.createElement(tag);
@@ -11,7 +14,7 @@ globalThis.UI = (() => {
       if (key === 'class') node.className = value;
       else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
       else node.setAttribute(key, value);
-    node.append(...children.flat());
+    node.append(...children.flat().map(curly));
     return node;
   };
 
@@ -21,7 +24,7 @@ globalThis.UI = (() => {
   /** $ millions as billions: 1,501 or 3.6. */
   const bn = (m) => {
     const x = Math.abs(m) / 1000;
-    return x >= 9.95 ? comma(x) : x.toFixed(1);
+    return x >= 9.95 || x === 0 ? comma(x) : x.toFixed(1);
   };
   const sign = (x) => (x < 0 ? '\u2212' : '+');
   const words = (m) =>
@@ -55,17 +58,17 @@ globalThis.UI = (() => {
     'people/medicaid':
       'They pay little themselves. Their care is funded by everyone else\u2019s taxes.',
     'people/uninsured':
-      'They use less care and pay for it out of pocket. Most of the money shown here is taxes they pay for other people\u2019s care.',
+      'They use less care and pay for it at the counter. Most of the money shown here is taxes they pay for other people\u2019s care.',
     elsewhere:
       'Donations, investment income, parking, cafeterias and similar income that pays for care but does not come from patients or taxes.',
     employers:
-      'Employers write the checks, but economists broadly agree that workers carry the cost through smaller raises. The model assumes they carry all of it.',
+      'Employers write the checks, but economists broadly agree that workers carry the cost through smaller raises. The simulation assumes they carry all of it.',
     'payer/private':
       'They pay hospitals more than twice what Medicare pays for the same service. They bargain for each price, hospital by hospital.',
     'payer/medicare':
       'Medicare sets its prices. They are far below what private insurers pay and still well above public prices in similar countries.',
     'payer/medicaid': 'States set the prices, usually the lowest of any large payer for doctors.',
-    'payer/other': 'Copied from the national accounts. The model does not simulate these programs.',
+    'payer/other': 'Copied from the national accounts and not simulated.',
     'payer/military':
       'Budgets for military families are simulated. Veterans\u2019 care is copied from the national accounts.',
     'provider/hospital':
@@ -77,8 +80,7 @@ globalThis.UI = (() => {
     'provider/longTerm':
       'Medicaid pays for almost half of it, usually after people have used up their savings.',
     'end/doctors': 'Pay and practice income before tax, benefits included.',
-    'end/office':
-      'Billing, coding, scheduling, records and management inside hospitals and practices.',
+    'end/office': 'Billing, scheduling, records and management inside hospitals and practices.',
     'end/owners':
       'Operating surplus of hospitals and practices, plus what wholesalers and pharmacy middlemen keep. Most hospitals are nonprofit but still aim for a surplus.',
     'end/insurers':
@@ -118,12 +120,12 @@ globalThis.UI = (() => {
     if (rest > 0) top.push(['All others', rest]);
     const biggest = Math.max(...top.map((r) => r[1]));
     return el(
-      'div',
+      'figure',
       {},
-      el('h3', {}, title),
+      el('figcaption', { class: 'title' }, title),
       el(
         'ul',
-        { class: 'bars' },
+        { class: 'bars', role: 'list' },
         top.map(([name, x, more]) =>
           el(
             'li',
@@ -200,7 +202,7 @@ globalThis.UI = (() => {
 
   const GROUP = {
     prices: 'Prices of care',
-    fees: 'Doctor fees',
+    fees: 'Doctors\u2019 fees',
     simple: 'Simple care',
     drugs: 'Drug prices',
     paperwork: 'Paperwork and overhead',
@@ -211,7 +213,7 @@ globalThis.UI = (() => {
     package: 'Combinations',
   };
 
-  /** How sure the model is about a policy. */
+  /** How far the answer for a policy may be off. */
   function rangeText(p) {
     const [a, b] = [Math.abs(p.low), Math.abs(p.high)].sort((x, y) => x - y);
     const b0 = (x) => (x >= 10 ? comma(x) : x < 0.3 ? '0' : x.toFixed(1).replace(/\.0$/, ''));
@@ -275,17 +277,31 @@ globalThis.UI = (() => {
   /** One line of a dot chart: what it is, how much, how sure, and the same as dots. */
   const dotRow = (label, note, amount, more, dots) =>
     el(
-      'div',
+      'li',
       { class: 'reason' },
-      el('div', {}, el('h3', {}, label), note ? el('p', {}, note) : ''),
+      el('div', {}, el('div', { class: 'name' }, label), note ? el('p', {}, note) : ''),
       el('div', {}, el('div', { class: 'amount' }, amount, el('small', {}, more)), dots),
     );
-  /** What a policy does to the country's bill, as such a line. Each dot is $1 billion a year. */
-  function policyRow(id, label, note) {
+  /**
+   * What a policy does to the country's bill and to care, as such a line. Each dot is $1 billion a
+   * year. Its name leads to the list of all policies. `compare` marks one that is only there to
+   * compare with.
+   */
+  function policyRow(id, note, { name, compare } = {}) {
     const p = sim.policies.find((x) => x.id === id);
     const size = Math.abs(p.change);
-    const dots = pebbles(size, p.change < 0 ? 'less' : '');
-    return dotRow(label, note, `${sign(p.change)}$${comma(size)}B`, rangeText(p), dots);
+    const label = name ?? p.label;
+    return dotRow(
+      el(
+        'a',
+        { href: `#change-${id}` },
+        compare ? `For comparison: ${label.charAt(0).toLowerCase()}${label.slice(1)}` : label,
+      ),
+      note,
+      `${sign(p.change)}$${comma(size)}B`,
+      `${rangeText(p)}, ${careRange(p)}`,
+      pebbles(size, p.change < 0 ? 'less' : ''),
+    );
   }
 
   /**
@@ -319,18 +335,23 @@ globalThis.UI = (() => {
       run(button.dataset.v);
     });
 
-  /** Rows of a table. Each cell repeats its column name, which narrow screens show beside it. */
+  /**
+   * Rows of a table. The first cell names the row. The others repeat their column's name, which
+   * narrow screens show beside them.
+   */
   function fillTable(id, rows) {
     const table = $(id);
     const columns = [...table.tHead.rows[0].cells];
     table.tBodies[0].replaceChildren(
-      ...rows.map((row) =>
+      ...rows.map(([name, ...row]) =>
         el(
           'tr',
           {},
-          row.map((x, k) =>
-            el('td', { class: columns[k].className, 'data-l': columns[k].textContent }, x),
-          ),
+          el('th', { scope: 'row' }, name),
+          row.map((x, k) => {
+            const { className, textContent } = columns[k + 1];
+            return el('td', { class: className, 'data-l': textContent }, x);
+          }),
         ),
       ),
     );

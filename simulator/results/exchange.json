@@ -1,0 +1,477 @@
+{
+ "steps": [
+  {
+   "id": "insured",
+   "label": "Everybody who has private insurance buys it on the exchange",
+   "change": -63859000000,
+   "care": 0.000945287,
+   "careOffered": -0.0300009,
+   "atRisk": 263
+  },
+  {
+   "id": "everybody",
+   "label": "Everybody without insurance buys a plan there too",
+   "change": 88100100000,
+   "care": 0.0152934,
+   "careOffered": 0.00197982,
+   "atRisk": 94
+  }
+ ],
+ "more": [
+  {
+   "id": "lean",
+   "label": "People pick plans as lean as those they buy for themselves today",
+   "change": 41222500000,
+   "care": 0.00809233,
+   "careOffered": -0.00767523,
+   "atRisk": 107
+  },
+  {
+   "id": "federal",
+   "label": "Running the plans costs what it does in those that federal workers choose from",
+   "change": -33464700000,
+   "care": 0.0152934,
+   "careOffered": 0.00197982,
+   "atRisk": 94
+  },
+  {
+   "id": "running",
+   "label": "Running the plans costs as little as in Switzerland",
+   "change": -69720800000,
+   "care": 0.0152934,
+   "careOffered": 0.00197982,
+   "atRisk": 94
+  },
+  {
+   "id": "repairs",
+   "label": "Every other repair to the market, and the usual price in the state if talks fail",
+   "change": -120740000000,
+   "care": 0.0275104,
+   "careOffered": -0.000192357,
+   "atRisk": 210
+  },
+  {
+   "id": "all",
+   "label": "Lean plans, run as for federal workers, and every other repair",
+   "change": -264746000000,
+   "care": 0.0211644,
+   "careOffered": -0.00772373,
+   "atRisk": 230
+  }
+ ],
+ "programs": [
+  {
+   "id": "bargain",
+   "label": "What exchange plans pay everywhere",
+   "change": 954875000000,
+   "care": 0.00939518,
+   "careOffered": 0.0457234,
+   "atRisk": -929
+  },
+  {
+   "id": "usual",
+   "label": "No more than the usual price in the state if there is no contract",
+   "change": 842569000000,
+   "care": 0.0101187,
+   "careOffered": 0.046492,
+   "atRisk": -886
+  },
+  {
+   "id": "medicare",
+   "label": "No more than Medicare’s price if there is no contract",
+   "change": -113001000000,
+   "care": 0.0193646,
+   "careOffered": -0.0652648,
+   "atRisk": 515
+  }
+ ],
+ "kept": [
+  {
+   "id": "run",
+   "label": "Running the plan: claims, computers, offices",
+   "here": 0.059,
+   "abroad": 0.043,
+   "cost": 87872800000,
+   "gap": 25173300000
+  },
+  {
+   "id": "sell",
+   "label": "Selling it: brokers and sales staff",
+   "here": 0.036,
+   "abroad": 0.003,
+   "cost": 53617300000,
+   "gap": 49242900000
+  },
+  {
+   "id": "fee",
+   "label": "The fee for running the exchange",
+   "here": 0.021,
+   "abroad": 0,
+   "cost": 31276800000,
+   "gap": 31276800000
+  },
+  {
+   "id": "profit",
+   "label": "Profit, and refunds that the law orders",
+   "here": 0.018,
+   "abroad": 0,
+   "cost": 26808700000,
+   "gap": 26808700000
+  },
+  {
+   "id": "tax",
+   "label": "Taxes",
+   "here": 0.017,
+   "abroad": 0,
+   "cost": 25319300000,
+   "gap": 25319300000
+  }
+ ],
+ "fees": [
+  11749000000,
+  56596000000
+ ],
+ "federal": {
+  "kept": {
+   "usual": 0.075,
+   "least": 0.06,
+   "most": 0.1
+  },
+  "change": {
+   "least": -55449800000,
+   "most": 4805710000
+  }
+ },
+ "hospitalPrice": [
+  2.22689,
+  1.83445
+ ],
+ "premiums": {
+  "employers": 1249300000000,
+  "own": 121109000000,
+  "exchange": 1497330000000
+ },
+ "money": {
+  "taxBreak": 342432000000,
+  "credits": 80000000000
+ },
+ "limit": 0.171268,
+ "equal": 2113.78,
+ "newTaxes": 94759900000,
+ "helped": 0.546353,
+ "forty": {
+  "likeEmployers": 553.696,
+  "silver": 468.547
+ },
+ "workers": [
+  {
+   "families": 645000,
+   "byEmployer": 10071.4,
+   "taxBreak": 1914.73,
+   "own": 0,
+   "price": 9861.1,
+   "help": 9096.56,
+   "counter": [
+    2298.6,
+    2249.8
+   ],
+   "change": {
+    "need": -7440.98,
+    "equal": -1008.77,
+    "keep": -219.162
+   },
+   "more": 0
+  },
+  {
+   "families": 5930000,
+   "byEmployer": 12792.7,
+   "taxBreak": 2432.08,
+   "own": 33.6366,
+   "price": 12394,
+   "help": 8623.16,
+   "counter": [
+    2992.57,
+    2863.71
+   ],
+   "change": {
+    "need": -6752.21,
+    "equal": -1526.08,
+    "keep": -485.347
+   },
+   "more": 0.00236088
+  },
+  {
+   "families": 20963000,
+   "byEmployer": 15211,
+   "taxBreak": 3336.59,
+   "own": 48.7171,
+   "price": 14686.7,
+   "help": 5885.55,
+   "counter": [
+    3471.55,
+    3311.24
+   ],
+   "change": {
+    "need": -3282.33,
+    "equal": -1614.04,
+    "keep": -616.358
+   },
+   "more": 0.201116
+  },
+  {
+   "families": 16217000,
+   "byEmployer": 17101.3,
+   "taxBreak": 4818.67,
+   "own": 100.019,
+   "price": 16031.6,
+   "help": 2189.49,
+   "counter": [
+    3660.57,
+    3549.65
+   ],
+   "change": {
+    "need": 1348.56,
+    "equal": -1226.13,
+    "keep": -979.205
+   },
+   "more": 0.596904
+  },
+  {
+   "families": 29175000,
+   "byEmployer": 19562.7,
+   "taxBreak": 6124.62,
+   "own": 56.7422,
+   "price": 17589.8,
+   "help": 203.482,
+   "counter": [
+    3987.21,
+    3884.98
+   ],
+   "change": {
+    "need": 3789.29,
+    "equal": -1309.03,
+    "keep": -1513.8
+   },
+   "more": 0.708826
+  }
+ ],
+ "allWorkers": {
+  "families": 72930000,
+  "byEmployer": 17130.1,
+  "taxBreak": 4695.36,
+  "own": 61.678,
+  "price": 15918,
+  "help": 3041.61,
+  "counter": [
+   3670.55,
+   3548
+  ],
+  "change": {
+   "need": 257.435,
+   "equal": -1393.26,
+   "keep": -1041.89
+  },
+  "more": 0.47429
+ },
+ "own": [
+  {
+   "families": 4413000,
+   "byEmployer": 0,
+   "taxBreak": 0,
+   "own": 1440.43,
+   "price": 10743.3,
+   "help": 9054.55,
+   "counter": [
+    1302.06,
+    1223.76
+   ],
+   "change": {
+    "need": 169.976,
+    "equal": 6756.78,
+    "keep": 169.976
+   },
+   "more": 0.649671
+  },
+  {
+   "families": 9222000,
+   "byEmployer": 0,
+   "taxBreak": 0,
+   "own": 3280.63,
+   "price": 12760.2,
+   "help": 5416.94,
+   "counter": [
+    3118.77,
+    2646.42
+   ],
+   "change": {
+    "need": 3590.31,
+    "equal": 5864.08,
+    "keep": 3590.31
+   },
+   "more": 0.830622
+  }
+ ],
+ "none": [
+  {
+   "families": 8450000,
+   "byEmployer": 0,
+   "taxBreak": 0,
+   "own": 0,
+   "price": 9359.18,
+   "help": 8389.27,
+   "counter": [
+    1884.08,
+    1040.21
+   ],
+   "change": {
+    "need": 126.038,
+    "equal": 6281.46,
+    "keep": 126.038
+   },
+   "more": 0.559053
+  },
+  {
+   "families": 8733000,
+   "byEmployer": 0,
+   "taxBreak": 0,
+   "own": 0,
+   "price": 10564.6,
+   "help": 4558.03,
+   "counter": [
+    4009.5,
+    1927.09
+   ],
+   "change": {
+    "need": 3924.12,
+    "equal": 6023.7,
+    "keep": 3924.12
+   },
+   "more": 0.914462
+  }
+ ],
+ "kinds": [
+  {
+   "id": "young",
+   "label": "Single, 19 to 34",
+   "families": 11307000,
+   "today": 8181.05,
+   "price": {
+    "age": 5403.02,
+    "same": 8881.15
+   },
+   "change": {
+    "age": -1200.36,
+    "same": 1035.98
+   }
+  },
+  {
+   "id": "middle",
+   "label": "Single, 35 to 54",
+   "families": 9018000,
+   "today": 8181.05,
+   "price": {
+    "age": 8108.17,
+    "same": 9357.79
+   },
+   "change": {
+    "age": 157.283,
+    "same": 833.333
+   }
+  },
+  {
+   "id": "older",
+   "label": "Single, 55 to 64",
+   "families": 6623000,
+   "today": 8181.05,
+   "price": {
+    "age": 14753.5,
+    "same": 9636.44
+   },
+   "change": {
+    "age": 3581.64,
+    "same": 1538.77
+   }
+  },
+  {
+   "id": "couple",
+   "label": "Two or more adults, the oldest 55 to 64",
+   "families": 8277000,
+   "today": 22352.6,
+   "price": {
+    "age": 26778.7,
+    "same": 21388.9
+   },
+   "change": {
+    "age": 2997.33,
+    "same": 949.778
+   }
+  },
+  {
+   "id": "children",
+   "label": "With children",
+   "families": 20699000,
+   "today": 25540.4,
+   "price": {
+    "age": 20650,
+    "same": 18245.5
+   },
+   "change": {
+    "age": -125.334,
+    "same": -1790.83
+   }
+  }
+ ],
+ "examples": [
+  {
+   "ages": [
+    27
+   ],
+   "income": 45000,
+   "byEmployer": 8181.05,
+   "price": 5448.57,
+   "help": 0,
+   "tax": 1890.99,
+   "change": -841.492
+  },
+  {
+   "ages": [
+    62
+   ],
+   "income": 60000,
+   "byEmployer": 8181.05,
+   "price": 14936.8,
+   "help": 5994.83,
+   "tax": 2233.63,
+   "change": 2994.53
+  },
+  {
+   "ages": [
+    42,
+    40,
+    12,
+    9
+   ],
+   "income": 100000,
+   "byEmployer": 23234.2,
+   "price": 21487.5,
+   "help": 6673.5,
+   "tax": 5370.41,
+   "change": -3049.73
+  }
+ ],
+ "why": {
+  "healthiest": {
+   "part": 0.000547812,
+   "rise": 0.117411
+  },
+  "ill": {
+   "people": 24168000,
+   "cost": 15410.2
+  },
+  "others": {
+   "people": 133100000,
+   "cost": 6834.68
+  }
+ },
+ "raise": 12849.2
+}

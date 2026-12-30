@@ -339,6 +339,23 @@ function overheadInStep({ base }: Study, outcome: Outcome): number {
   return overheadFrom(world, outcome).private * overheadFactor.private - accounts.overhead.private;
 }
 
+/**
+ * The price at which a plan costs as much as today. Between two of the prices the change is close to
+ * a straight line. If all of them save money, or none does, the line through the nearest two goes on.
+ */
+export function breakEven(
+  prices: readonly Pick<AtPrice, 'hospital' | 'physician' | 'change'>[],
+): Pick<AtPrice, 'hospital' | 'physician'> {
+  const over = prices.findIndex((p) => p.change > 0);
+  const at = over < 0 ? prices.length - 1 : Math.max(1, over);
+  const [low, high] = [prices[at - 1]!, prices[at]!];
+  const part = low.change / (low.change - high.change);
+  return {
+    hospital: low.hospital + part * (high.hospital - low.hospital),
+    physician: low.physician + part * (high.physician - low.physician),
+  };
+}
+
 export function compareBigBills(study: Study): BigBills {
   const { base } = study;
   const { world } = base;
@@ -462,14 +479,7 @@ export function compareBigBills(study: Study): BigBills {
     ),
     at('private', 'What private plans pay today', privately.hospital, privately.physician),
   ];
-  // Between two of these prices the change is close to a straight line.
-  const over = prices.findIndex((p) => p.change > 0);
-  const [low, high] = [prices[over - 1]!, prices[over]!];
-  const part = low.change / (low.change - high.change);
-  const even = {
-    hospital: low.hospital + part * (high.hospital - low.hospital),
-    physician: low.physician + part * (high.physician - low.physician),
-  };
+  const even = breakEven(prices);
 
   const { deductible, most, part: beyond } = rule;
   return {

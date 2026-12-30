@@ -99,8 +99,8 @@ since.
 
 ![The simulated health system as a small town](simulator/docs/town.png)
 
-Open `simulator/explorer/index.html` in a browser to watch it run, and start reading with
-[simulator/FINDINGS.md](simulator/FINDINGS.md).
+Open `simulator/explorer/index.html` in a browser to watch it run. The [white paper](simulator/docs/white-paper.pdf)
+has the main findings on two pages, and [simulator/FINDINGS.md](simulator/FINDINGS.md) the full story.
 
 ```bash
 npm run sim            # list the commands

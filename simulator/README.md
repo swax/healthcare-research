@@ -71,7 +71,8 @@ _The town: 1,000 residents who together look like the country. Open
 - No single change closes the gap. The strongest package tried saves about 11%, and every dollar saved
   is somebody's income.
 
-[FINDINGS.md](FINDINGS.md) has the full story, including where the model is wrong.
+The [white paper](docs/white-paper.pdf) has the main points on two pages. [FINDINGS.md](FINDINGS.md) has the full story,
+including where the model is wrong.
 
 ## The page
 
@@ -135,6 +136,7 @@ Add `--agents 50000` for a faster, rougher run, or `--seed 2` for a different se
 | Path                                             | What it holds                                                                                                                                                                |
 | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`FINDINGS.md`](FINDINGS.md)                     | what the simulator says and how far to trust it                                                                                                                              |
+| [`docs/white-paper.pdf`](docs/white-paper.pdf)   | the main findings on two pages                                                                                                                                               |
 | [`docs/MODEL.md`](docs/MODEL.md)                 | how it works, its limits, and how to change it                                                                                                                               |
 | [`results/REPORT.md`](results/REPORT.md)         | every result table (generated)                                                                                                                                               |
 | [`results/PARAMETERS.md`](results/PARAMETERS.md) | every input with its source and how sure it is (generated)                                                                                                                   |

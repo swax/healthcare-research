@@ -230,6 +230,8 @@ export function reactionFor(F: Field, part: Float64Array, aim: number): number {
     start = prices.asked;
     const miss = average(F.map, choices(F, reaction, prices).paid) - aim;
     if (Math.abs(miss) < 0.0005) break;
+    // At the end of the range, or where prices do not follow, another round finds nothing better.
+    if (reaction === before?.reaction || miss === before?.miss) break;
     const next: number = before
       ? reaction - (miss * (reaction - before.reaction)) / (miss - before.miss)
       : reaction * (1 + 1.4 * miss);

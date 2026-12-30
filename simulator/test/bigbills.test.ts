@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import '../explorer/data.js';
-import { LAST_OF_PLAN } from '../src/bigbills.ts';
+import { breakEven, LAST_OF_PLAN } from '../src/bigbills.ts';
 import { inHealthPlans } from '../src/care.ts';
 import type { Pack } from '../src/explorer.ts';
 import type { Flow } from '../src/flows.ts';
@@ -196,6 +196,17 @@ test('the last steps are the two changes on the list', () => {
   assert.ok(Math.abs(steps.at(-1)!.change / 1e9 - policy(BIG_MARKET)) < 0.01);
   // Every step helps.
   steps.forEach((s, k) => assert.ok(s.change < (steps[k - 1]?.change ?? 0), s.id));
+});
+
+test('the price at which nothing changes is found, also outside the prices that were tried', () => {
+  const at = (...changes: number[]): number[] => {
+    const prices = changes.map((change, k) => ({ hospital: 1 + k, physician: 1, change }));
+    const { hospital, physician } = breakEven(prices);
+    return [hospital, physician];
+  };
+  assert.deepEqual(at(-10, 10, 30), [1.5, 1]);
+  assert.deepEqual(at(-30, -20, -10), [4, 1], 'all of them save money');
+  assert.deepEqual(at(10, 20, 30), [0, 1], 'none of them does');
 });
 
 test('the settings of the plan rest on what the simulation shows', () => {

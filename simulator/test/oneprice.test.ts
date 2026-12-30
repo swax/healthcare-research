@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { hospitalsUnder } from '../src/hospitals.ts';
 import { leversOf, ONE_PRICE, runLever } from '../src/levers.ts';
 import type { Hospital, MarketMap } from '../src/markets.ts';
-import { choices, type Field, highest, settle } from '../src/oneprice.ts';
+import { choices, type Field, highest, reactionFor, settle } from '../src/oneprice.ts';
 import type { Policy } from '../src/policy.ts';
 import {
   averageOver,
@@ -77,6 +77,14 @@ test('two rivals ask for cost plus what patients let them have', () => {
     const { asked } = settle(F, [{ part: all(F, 1), reaction }]);
     for (const x of asked) near(x, 0.3 + 2 / reaction, 0.005, `reaction ${reaction}`);
   }
+});
+
+test('a price that no reaction can bring about still gives an answer', () => {
+  const F = field(country([1, 2]));
+  const at = (aim: number): number => reactionFor(F, all(F, 1), aim);
+  near(at(0.8), 4, 0.01, 'within reach');
+  assert.equal(at(0.2), 12, 'below cost: as strong as it gets');
+  assert.equal(at(6), 0.3, 'above every price: as weak as it gets');
 });
 
 test('patients who cannot leave raise the one price for everybody', () => {
